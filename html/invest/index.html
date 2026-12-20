@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>经济金融 · 课程工作台</title>
+<style>
+@font-face{font-family:"Source Han Sans SC VF";src:url("assets/fonts/source-han-sans-sc-vf.otf") format("opentype");font-weight:250 900;font-display:block;}
+@font-face{font-family:"Source Han Serif CN";src:url("assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");font-weight:600;font-display:block;}
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080d14; --panel:#0d141e; --panel2:#111a26; --line:rgba(255,255,255,.075);
+  --tx:#e6edf6; --tx2:#a2b0c1; --tx3:#6d7b8d;
+  --acc:#e6b566;
+}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--tx);font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow:hidden;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+
+.app{display:flex;flex-direction:column;height:100vh;}
+
+/* ---------- 顶栏 ---------- */
+.topbar{height:58px;flex:0 0 58px;display:flex;align-items:center;gap:26px;padding:0 20px;
+  background:linear-gradient(180deg,#0e1621,#0b121b);border-bottom:1px solid var(--line);}
+.brand{display:flex;align-items:baseline;gap:9px;min-width:196px;}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);align-self:center;transition:.25s;}
+.brand b{font-size:16px;font-weight:600;letter-spacing:.02em;}
+.brand em{font-style:normal;font-size:11.5px;color:var(--tx3);letter-spacing:.16em;}
+.courses{display:flex;gap:8px;flex:1;}
+.cbtn{display:flex;align-items:center;gap:9px;height:36px;padding:0 15px;border-radius:9px;border:1px solid transparent;
+  color:var(--tx2);font-size:14.5px;transition:.18s;white-space:nowrap;}
+.cbtn i{width:6px;height:6px;border-radius:50%;background:#3d4a5a;transition:.18s;}
+.cbtn:hover{background:rgba(255,255,255,.045);color:var(--tx);}
+.cbtn.on{background:rgba(255,255,255,.06);border-color:var(--cl);color:#fff;}
+.cbtn.on i{background:var(--cl);box-shadow:0 0 10px var(--cl);}
+.cbtn .cn{font-weight:600;}
+.cbtn .cc{font-size:11.5px;color:var(--tx3);letter-spacing:.04em;}
+.topright{display:flex;align-items:center;gap:18px;}
+.hint{font-size:12px;color:#4e5b6c;letter-spacing:.02em;}
+.pbar{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--tx3);}
+.pbar .track{width:96px;height:4px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;}
+.pbar .fill{height:100%;background:var(--acc);border-radius:2px;transition:.3s;}
+
+/* ---------- 主体 ---------- */
+.body{flex:1;display:grid;grid-template-columns:286px 1fr;min-height:0;}
+
+/* ---------- 左栏 ---------- */
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative;}
+.grip{position:absolute;top:0;right:-3px;width:6px;height:100%;cursor:col-resize;z-index:6;}
+.grip:hover{background:rgba(var(--accrgb),.4);}
+.side-head{flex:0 0 auto;padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;}
+.side-head .st{font-size:12px;letter-spacing:.16em;color:var(--tx3);}
+.side-head .st b{display:block;font-size:13.5px;letter-spacing:.02em;color:#cfd8e4;font-weight:600;margin-top:4px;line-height:1.5;text-wrap:pretty;}
+.side-head .tg{font-size:11.5px;color:var(--tx3);border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap;flex:0 0 auto;margin-left:10px;}
+.side-head .tg:hover{color:var(--tx);border-color:rgba(255,255,255,.2);}
+.side-head .acts{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.side-head .sbtn{width:26px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--tx3);}
+.side-head .sbtn:hover{color:var(--tx);border-color:rgba(255,255,255,.2);}
+.side-head .sbtn svg{width:13px;height:13px;}
+.gh.hit{background:rgba(var(--accrgb),.16);border-radius:6px;}
+.tree{flex:1;overflow-y:auto;padding:8px 8px 24px;}
+.tree::-webkit-scrollbar{width:8px;}
+.tree::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px;}
+.grp{margin-bottom:1px;}
+.gh{display:flex;align-items:center;width:100%;padding:7px 9px 7px 4px;border-radius:6px;color:#c7d2e0;font-size:13.5px;text-align:left;}
+.gh:hover{background:rgba(255,255,255,.045);}
+.gh.on{background:rgba(255,255,255,.05);color:#eaf1f8;}
+.gh.on .gm{color:#8a97a8;}
+.gh .cv{width:15px;height:15px;flex:0 0 15px;position:relative;opacity:.5;transition:.18s;}
+.gh .cv::before{content:"";position:absolute;left:4px;top:4px;width:5px;height:5px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(-45deg);transition:.18s;}
+.grp.closed .gh .cv::before{transform:rotate(45deg);}
+.gh .gt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:600;letter-spacing:.01em;}
+.gh .gm{flex:0 0 auto;margin-left:8px;font-size:10.5px;color:#4f5c6e;font-variant-numeric:tabular-nums;}
+.items{margin:1px 0 7px 0;padding-left:20px;border-left:1px solid rgba(255,255,255,.075);margin-left:12px;}
+.grp.closed .items{display:none;}
+.item{display:flex;align-items:center;width:100%;padding:6px 8px 6px 2px;border-radius:6px;color:#93a1b4;font-size:13px;line-height:1.5;text-align:left;}
+.item:hover{background:rgba(255,255,255,.045);color:#d5dfea;}
+.item .id{flex:0 0 34px;font-size:10.5px;color:#5d6b80;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-align:left;}
+.item .it{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;}
+.item .bd{width:5px;height:5px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:transparent;flex:0 0 5px;margin-left:6px;}
+.item.seen .bd{background:var(--acc2);border-color:transparent;opacity:.85;}
+.item.pend .it{color:#7b899b;}
+.item.pend .bd{background:#3a4557;opacity:.9;}
+.item.on{background:linear-gradient(90deg,rgba(var(--accrgb),.22),rgba(var(--accrgb),.07) 78%,rgba(var(--accrgb),.02));color:#fff;font-weight:600;}
+.item.on .id{color:var(--acc);}
+.item.on .it{color:#fff;}
+.item.on:hover{background:linear-gradient(90deg,rgba(var(--accrgb),.28),rgba(var(--accrgb),.1) 78%,rgba(var(--accrgb),.03));}
+.side-foot{flex:0 0 auto;border-top:1px solid var(--line);padding:11px 16px;font-size:11.5px;color:#4f5c6e;line-height:1.7;}
+.side-foot b{color:#8b9aad;font-weight:600;}
+
+/* ---------- 工作区 ---------- */
+.work{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);}
+.tabs{flex:0 0 42px;display:flex;align-items:flex-end;gap:4px;padding:0 10px;background:#0a111a;border-bottom:1px solid var(--line);}
+.tabs-home{display:flex;align-items:flex-end;height:100%;flex:0 0 auto;}
+.tabs-home .tab{margin-right:4px;}
+.tabscroll{display:flex;align-items:flex-end;gap:2px;flex:1;min-width:0;overflow-x:auto;height:100%;padding-left:2px;}
+.tabscroll::-webkit-scrollbar{height:0;}
+.tab{position:relative;display:flex;align-items:center;gap:7px;height:34px;padding:0 8px 0 11px;border-radius:8px 8px 0 0;font-size:12.5px;color:#8e9cae;
+  border:1px solid transparent;border-bottom:none;max-width:240px;user-select:none;}
+.tab:hover{background:rgba(255,255,255,.04);color:#c8d3e0;}
+.tab.on{background:var(--panel2);color:#eaf1f8;border-color:var(--line);}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--panel2);}
+.tab .d{width:5px;height:5px;border-radius:50%;background:var(--tb);flex:0 0 5px;}
+.tab .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tab.ov{font-weight:600;letter-spacing:.01em;}
+.tab.pinned{background:rgba(255,255,255,.028);}
+.tab .x{width:16px;height:16px;flex:0 0 16px;border-radius:4px;display:grid;place-items:center;font-size:13px;color:#5f6d80;opacity:0;transition:.12s;}
+.tab:hover .x,.tab.on .x{opacity:1;}
+.tab .x:hover{background:rgba(255,255,255,.12);color:#fff;}
+.tab .pn{width:14px;height:14px;flex:0 0 14px;display:grid;place-items:center;font-size:7px;color:#7d8b9e;opacity:.75;}
+.tab .pn:hover{color:#fff;opacity:1;}
+.tab.drag{opacity:.32;}
+.tab.dropbefore::before,.tab.dropafter::after{content:"";position:absolute;top:5px;bottom:5px;width:2px;background:var(--acc);border-radius:2px;}
+.tab.dropbefore::before{left:-2px;}
+.tab.dropafter::after{right:-2px;}
+.tab.add{flex:0 0 30px;width:30px;height:32px;margin-bottom:1px;padding:0;justify-content:center;color:#5f6d80;font-size:16px;border-radius:7px;}
+.tab.add:hover{background:rgba(255,255,255,.07);}
+.tab.add.list{font-size:11px;}
+
+/* 右键菜单 */
+.ctx{position:fixed;z-index:120;min-width:198px;background:#111a26;border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:5px;
+  box-shadow:0 20px 44px rgba(0,0,0,.6);font-size:12.5px;color:#c8d3e0;}
+.ctx button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;padding:7px 10px;border-radius:6px;text-align:left;color:#c8d3e0;}
+.ctx button:hover{background:rgba(255,255,255,.08);color:#fff;}
+.ctx button[disabled]{opacity:.32;pointer-events:none;}
+.ctx .kk{font-size:10.5px;color:#5f6d80;}
+.ctx .sep{height:1px;background:rgba(255,255,255,.09);margin:5px 4px;}
+
+/* 课程总览 */
+.ovw{padding:44px 46px 60px;max-width:1180px;}
+.ovw .lead .role{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.18em;color:#9aa8ba;}
+.ov .lead .role::before{content:"";width:26px;height:2px;background:#9aa8ba;}
+.ovw .lead h1{font-family:"Source Han Serif CN",serif;font-size:50px;line-height:1.24;margin-top:16px;font-weight:600;}
+.ovw .lead .tl{margin-top:14px;font-size:16px;line-height:1.9;color:#9dabbe;max-width:1000px;}
+.ovg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+.ovc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;cursor:pointer;transition:.18s;}
+.ovc:hover{background:var(--panel2);border-color:rgba(255,255,255,.2);transform:translateY(-2px);}
+.ovc .tag{font-size:11px;letter-spacing:.16em;color:var(--cl);}
+.ovc h2{font-family:"Source Han Serif CN",serif;font-size:25px;font-weight:600;margin-top:10px;line-height:1.35;}
+.ovc .p{font-size:13.5px;color:#94a2b4;margin-top:8px;line-height:1.7;}
+.ovc .m{display:flex;gap:18px;margin-top:16px;font-size:11.5px;color:#6d7b8d;}
+.ovc .m b{color:#c7d3e1;font-weight:600;}
+.ovc .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden;}
+.ovc .bar i{display:block;height:100%;border-radius:2px;}
+.ovc .act{display:flex;align-items:center;gap:12px;margin-top:16px;}
+.ovc .go{font-size:12.5px;color:var(--cl);}
+.ovc:hover .go{text-decoration:underline;}
+.ovw .tips{margin-top:22px;font-size:12px;color:#5c6a7c;line-height:1.8;border-left:2px solid rgba(255,255,255,.1);padding-left:12px;}
+@media (max-width:1420px){.hint{display:none;}}
+.crumb{flex:0 0 40px;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid var(--line);background:#0b131d;font-size:12px;color:#6f7e91;}
+.crumb .sep{color:#37424f;}
+.crumb .cur{color:#cfd9e6;}
+.crumb .tag{margin-left:auto;display:flex;align-items:center;gap:6px;}
+.crumb .tag .pill{font-size:11px;padding:3px 9px;border-radius:999px;border:0;background:rgba(255,255,255,.055);color:#8593a6;}
+.crumb .tag .pill.ok{color:#8fbf9f;background:rgba(143,191,159,.1);}
+.crumb .tag .pill.wait{color:#b08a6a;background:rgba(176,138,106,.1);}
+.crumb .lnk{cursor:pointer;border-radius:4px;padding:2px 4px;margin:-2px -2px;}
+.crumb .lnk:hover{color:#dbe6f2;background:rgba(255,255,255,.05);}
+.cbtn2{font-size:11.5px;color:#8b98a9;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:4px 9px;}
+.cbtn2:hover{color:#fff;border-color:rgba(255,255,255,.24);}
+
+.view{flex:1;min-height:0;position:relative;overflow-y:auto;overflow-x:hidden;}
+.view::-webkit-scrollbar{width:10px;}
+.view::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:5px;}
+
+/* 章节 iframe */
+#viewContent{min-height:0;}
+#panes{position:static;}
+#panes .frameBox{pointer-events:auto;}
+.frameBox{position:relative;width:100%;overflow:hidden;background:#0b1220;opacity:0;transition:opacity .18s ease;}
+.frameBox.on{opacity:1;}
+.skel{display:flex;align-items:center;gap:10px;padding:52px 46px;font-size:12.5px;letter-spacing:.06em;color:#5f6d80;}
+.skel i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.16);border-top-color:var(--acc);animation:sk .8s linear infinite;}
+@keyframes sk{to{transform:rotate(360deg)}}
+.frameBox.clip{position:absolute;inset:0;}
+.frameBox iframe{position:absolute;top:0;left:0;border:0;display:block;transform-origin:0 0;background:#0b1220;}
+.frameBox iframe{border:0;display:block;transform-origin:0 0;background:#0b1220;}
+
+/* 课程首页 */
+.home{padding:44px 46px 60px;max-width:1180px;}
+.home .role{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.18em;color:var(--acc);}
+.home .role::before{content:"";width:26px;height:2px;background:var(--acc);}
+.home h1{font-family:"Source Han Serif CN",serif;font-size:50px;line-height:1.22;margin-top:18px;font-weight:600;}
+.home .tl{font-size:19px;color:#b7c5d6;margin-top:12px;line-height:1.7;}
+.home .in{margin-top:18px;font-size:16px;line-height:1.9;color:#9dabbe;max-width:1000px;}
+.stats{display:flex;gap:10px;margin-top:26px;}
+.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
+.stat .k{font-size:11px;letter-spacing:.12em;color:#5f6d80;}
+.stat .v{font-size:23px;font-weight:600;margin-top:6px;color:#e9f1fa;font-variant-numeric:tabular-nums;}
+.stat .v span{font-size:12px;color:#6d7b8d;font-weight:400;margin-left:3px;}
+.h2{display:flex;align-items:center;gap:12px;margin:40px 0 16px;font-size:13px;letter-spacing:.14em;color:#7180a4;}
+.h2 b{font-size:16px;letter-spacing:.02em;color:#dbe4ef;font-weight:600;}
+.h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent);}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pt .t{font-size:14px;font-weight:600;color:#dfe7f1;}
+.pt .d{font-size:13px;color:#8d9bad;line-height:1.75;margin-top:6px;}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pt2{border-left:2px solid var(--acc);padding-left:14px;}
+.pt2 .t{font-size:13.5px;font-weight:600;color:#dbe4ef;letter-spacing:.02em;}
+.pt2 .d{font-size:13px;color:#8d9bad;line-height:1.8;margin-top:5px;}
+.blk{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;}
+.bcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.18s;cursor:pointer;}
+.bcard:hover{border-color:rgba(255,255,255,.18);background:var(--panel2);transform:translateY(-1px);}
+.bcard .bh{display:flex;align-items:center;gap:10px;}
+.bcard .bk{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.07);color:#c8d4e2;}
+.bcard .bn{font-size:14.5px;font-weight:600;color:#e2eaf4;}
+.bcard .bm{margin-left:auto;font-size:10.5px;color:#5b6879;}
+.bcard .bd2{font-size:12px;color:#7f8d9f;margin-top:6px;line-height:1.6;}
+.bcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+.chip{font-size:10.5px;padding:2.5px 7px;border-radius:5px;background:rgba(255,255,255,.05);color:#8391a3;}
+.chip:hover{background:rgba(255,255,255,.12);color:#dbe4ef;}
+.chip.pend{color:#9dabbd;background:transparent;border:1px dashed rgba(255,255,255,.2);}
+.cta{display:flex;gap:10px;margin-top:32px;}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:9px;font-size:13.5px;border:1px solid rgba(255,255,255,.14);color:#cfdae7;}
+.btn:hover{background:rgba(255,255,255,.06);}
+.btn.pri{background:var(--acc);color:#0b1018;border-color:transparent;font-weight:600;}
+.btn.pri:hover{filter:brightness(1.08);}
+
+/* 待建章节 */
+.waitpage{padding:40px 46px 60px;max-width:1000px;}
+.waitpage .e{font-size:11.5px;letter-spacing:.2em;color:#b08a6a;}
+.waitpage h1{font-family:"Source Han Serif CN",serif;font-size:34px;line-height:1.3;margin-top:14px;font-weight:600;}
+.waitpage .sid{font-size:12px;color:#5f6d80;letter-spacing:.12em;margin-top:8px;}
+.waitpage .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;}
+.waitpage .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+.waitpage .box .k{font-size:11px;letter-spacing:.12em;color:#5f6d80;margin-bottom:8px;}
+.waitpage .box .v{font-size:13.5px;line-height:1.85;color:#a8b6c8;}
+.waitpage .note{margin-top:22px;font-size:12.5px;color:#6b7a8d;line-height:1.8;border-left:2px solid rgba(230,181,102,.4);padding-left:14px;}
+.waitpage .nav{display:flex;gap:10px;margin-top:26px;}
+
+/* 侧栏折叠 */
+.app.sidehide .side{display:none;}
+.app.sidehide .body{grid-template-columns:0 1fr;}
+
+/* 命令面板 */
+:root{--accrgb:127,212,232;}
+.pal{position:fixed;inset:0;z-index:200;background:rgba(6,10,16,.66);backdrop-filter:blur(3px);
+  display:flex;justify-content:center;align-items:flex-start;padding-top:13vh;}
+.pal[hidden]{display:none;}
+.palbox{width:660px;max-width:92vw;background:#0e1621;border:1px solid rgba(255,255,255,.14);border-radius:13px;
+  box-shadow:0 34px 90px rgba(0,0,0,.72);overflow:hidden;}
+.palbox input{width:100%;height:54px;padding:0 18px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);
+  color:#eaf2fb;font-size:15px;outline:none;font-family:inherit;}
+.palbox input::placeholder{color:#5b6878;}
+.pallist{max-height:54vh;overflow:auto;padding:6px;}
+.pallist::-webkit-scrollbar{width:8px;}
+.pallist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px;}
+.palrow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-size:13px;color:#b9c6d6;cursor:pointer;}
+.palrow .pk{flex:0 0 44px;font-size:11px;color:#6e7d90;font-variant-numeric:tabular-nums;}
+.palrow .pnm{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d7e1ee;}
+.palrow .pmt{margin-left:auto;flex:0 0 auto;font-size:11px;color:#5f6d80;}
+.palrow .pwt{flex:0 0 auto;font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid rgba(176,138,106,.35);color:#b08a6a;}
+.palrow.sel{background:rgba(var(--accrgb),.14);}
+.palrow.sel .pnm{color:#fff;}
+.palempty{padding:26px;text-align:center;font-size:12.5px;color:#5b6878;}
+.palfoot{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:11px;color:#4f5c6e;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><i id="brandDot"></i><b>经济金融</b><em>学习工作台</em></div>
+    <nav class="courses" id="courses"></nav>
+    <div class="topright">
+      <span class="hint">Ctrl+K 搜索章节 · 中键新标签 · Alt+←/→ 翻章</span>
+      <div class="pbar"><div class="track"><div class="fill" id="pfill"></div></div><span id="ptext"></span></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="side">
+      <div class="side-head">
+        <div class="st">课程目录<b id="sideCourse">—</b></div>
+        <div class="acts">
+          <button class="sbtn" id="sideSearch" title="搜索章节（Ctrl+K）"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg></button>
+          <button class="tg" id="toggleAll">收起</button>
+        </div>
+      </div>
+      <div class="tree" id="tree"></div>
+      <div class="side-foot" id="sideFoot"></div>
+      <div class="grip" id="grip" title="拖动调整宽度 · 双击复位"></div>
+    </aside>
+
+    <main class="work">
+      <div class="tabs"><div class="tabs-home" id="tabHome"></div><div class="tabscroll" id="tabs"></div><button class="tab add" id="tabList" title="全部标签">▾</button><button class="tab add" id="tabAdd" title="新开一个标签（当前课程介绍）">+</button></div>
+      <div class="crumb" id="crumb"></div>
+      <div class="view" id="view"><div id="viewContent"></div><div id="panes"></div></div>
+    </main>
+  </div>
+</div>
+
+<div class="pal" id="pal" hidden>
+  <div class="palbox">
+    <input id="palInput" placeholder="搜索章节：编号或关键词，如 A4 / 久期 / 现金流" autocomplete="off" spellcheck="false">
+    <div class="pallist" id="palList"></div>
+    <div class="palfoot"><span>↑ ↓ 选择 · Enter 打开 · Esc 关闭</span><span>Ctrl + K</span></div>
+  </div>
+</div>
+
+<script>
+const COURSES = [{"key":"c1","short":"基础课","name":"全球经济金融运行底层逻辑","dir":"全球经济金融运行底层逻辑/","accent":"#7fd4e8","accent2":"#8fbf9f","rgb":"127,212,232","tagline":"从概念到配置，搭起你的全球宏观视野","role":"基础课","intro":"目标是建立对全球经济与金融运行底层逻辑的理解与认知：钱是什么、利率与汇率怎么定价、债务与信用如何被创造、周期与危机如何传导，最后收口到一套可执行的配置流程。","points":[["六层递进","L0 地图 → L1 概念 → L2 国内循环 → L3 国际网络 → L4 资产层 → L5 周期与危机 → L6 配置框架，一层解决一个问题。"],["先直觉后式子","每页都是「先讲直觉、再上最简式子」：式子只保留能手算的那几个，符号逐个解释。"]],"paths":[["顺层通读","L0 → L1（七页）→ L2 → L3 → L4 → L5 → L6，共 13 页正文，外加 3 页专题与样片，建立完整框架。"],["先图后文","先看两张专题图谱（危机推演、价格联动）建立直觉，再回头补概念。"]],"total":16,"builtCount":16,"unit":"页","home":"index.html","blocks":[{"key":"L0","name":"第 0 层 · 先看全景","meta":"1 页","items":[{"id":"L0","title":"课程地图：六层递进","file":"第0层-全球经济金融课程地图.html","desc":"先看清整张系统图：六层怎么递进、每层解决什么问题、最后收口到哪里。","got":"一张六层地图 + 学习路径","built":true}]},{"key":"L1","name":"第 1 层 · 概念积木","meta":"7 页","items":[{"id":"L1.0","title":"底层原理工具箱","file":"L1-原理工具箱.html","desc":"八条最常用的经济学与财务地基概念，配最简式子，讲清符号含义。","got":"八条地基概念 + 式子","built":true},{"id":"L1.1","title":"概念一 · 货币是什么","file":"L1-概念一-货币是什么.html","desc":"先不看行情和指标，把最基础的积木搞清楚：我们天天说的钱，本质上是什么。","got":"货币的三层职能与信用本质","built":true},{"id":"L1.2","title":"概念二 · 利率：钱的价格","file":"L1-概念二-利率.html","desc":"为什么借钱要付利息；利率怎样一步步影响存款、贷款、债券和股票的价格。","got":"利率传导链","built":true},{"id":"L1.3","title":"概念三 · 通胀与通缩","file":"L1-概念三-通胀与物价.html","desc":"物价总水平为什么涨、为什么跌；两者怎样连接利率、政策与各类资产价格。","got":"通胀—利率—资产三联图","built":true},{"id":"L1.4","title":"概念四 · 汇率：钱的外国价格","file":"L1-概念四-汇率.html","desc":"一种货币用另一种货币标价由什么决定，怎样连接贸易、资本流动与资产价格。","got":"汇率三层驱动","built":true},{"id":"L1.5","title":"概念五 · 债务与信用","file":"L1-概念五-债务与信用.html","desc":"信用如何创造债务；政府、企业、家庭债务各有什么特点，债务怎样连接增长与风险。","got":"三部门债务结构","built":true},{"id":"L1.6","title":"概念六 · 资产价格","file":"L1-概念六-资产价格.html","desc":"股票、债券、房产、大宗商品、黄金的价格由什么决定，各类资产如何此消彼长。","got":"五类资产定价锚","built":true}]},{"key":"L2","name":"第 2 层 · 国内循环","meta":"1 页","items":[{"id":"L2","title":"国内循环：钱怎么转起来","file":"L2-国内循环.html","desc":"生产、收入、消费、储蓄、投资怎样周而复始；各部门在循环里扮演什么角色。","got":"部门循环图 + 漏出注入","built":true}]},{"key":"L3","name":"第 3 层 · 国际网络","meta":"1 页","items":[{"id":"L3","title":"国际网络：循环怎样跨境","file":"L3-国际网络.html","desc":"贸易与资本怎样跨境流动，美元体系怎么环流，汇率与国际收支怎样串起各国循环。","got":"国际收支与美元环流","built":true}]},{"key":"L4","name":"第 4 层 · 资产层","meta":"1 页","items":[{"id":"L4","title":"资产层：每类资产赚什么钱","file":"L4-资产层.html","desc":"股票、债券、房产、大宗商品、黄金，以及现金、外汇与另类资产的收益主线、风险特征与组合角色。","got":"资产收益—风险对照","built":true}]},{"key":"L5","name":"第 5 层 · 周期与危机","meta":"1 页","items":[{"id":"L5","title":"周期与危机：风险怎样传导","file":"L5-周期与危机.html","desc":"信用、库存与债务周期的轮转；泡沫的形成与破裂；风险如何从局部传到全局。","got":"周期轮转 + 危机传导链","built":true}]},{"key":"L6","name":"第 6 层 · 配置框架","meta":"1 页","items":[{"id":"L6","title":"投资配置框架：把概念串成流程","file":"L6-投资配置框架.html","desc":"环境判断 → 驱动识别 → 资产选择 → 风险仓位控制 → 复盘修正。","got":"五步决策流程","built":true}]},{"key":"S","name":"专题与样片","meta":"3 页","items":[{"id":"S1","title":"全球宏观金融危机推演框架","file":"全球宏观金融危机推演框架.html","desc":"把危机的酝酿、触发、放大与出清拆成可复用的推演步骤。","got":"危机推演框架图","built":true},{"id":"S2","title":"全球资产价格联动逻辑图谱","file":"全球资产价格联动逻辑图谱.html","desc":"股、债、汇、商品、黄金在同一张图上怎么互相牵动。","got":"联动图谱","built":true},{"id":"S3","title":"样片 · 银行怎么创造贷款","file":"样片-银行怎么创造贷款.html","desc":"用一个具体过程讲清存款与贷款谁先谁后，货币是怎么被创造出来的。","got":"货币创造流程图","built":true}]}]},{"key":"c2","short":"进阶课","name":"全球资产分析与投资","dir":"全球资产分析与投资/","accent":"#e6b566","accent2":"#8fbf9f","rgb":"230,181,102","tagline":"从看懂世界，到给资产定价","role":"进阶课","intro":"十板块五十章，目标是建立全面深入的全球各类资产分析、投研与投资能力：先有一套能给任何资产生效的定价语言，再逐类资产拆开，最后落到研究流程、组合约束与 A 股本土规则。","points":[["四条洞见主线","所有定价本质都是要价；价格是预期的快照；收益的四种来源各有死法；研究在假设、不在结论。"],["双轨读法","主线 19 + 19 + 12 章三段落，或按三档深度读（概览 16 章 / 标准 50 章 / 深研 50 章＋建模）。"]],"paths":[["主线三段","第一段 A→G（定价到研究）19 章；第二段 C/D/E/F 资产广度 19 章；第三段 H/I/J 收口 12 章。"],["工具先行","先读 A1–A7 七章，拿到一套能对任何资产开口的定价语言，再进入具体品种。"]],"total":50,"builtCount":17,"unit":"章","home":"全球资产分析与投资-课程主页.html","blocks":[{"key":"A","name":"定价总纲","meta":"7 章 · 定价语言","items":[{"id":"A1","title":"一切估值都是未来现金流折现","desc":"三要素：未来自由现金流、贴现率、终值；终值占七成意味着什么；r 与 g 各动一点，估值差多少。","got":"DCF 拆解图 + 敏感性矩阵","built":true,"file":"A1-现金流折现.html"},{"id":"A2","title":"贴现率从哪来：风险与回报的定价","desc":"无风险利率、股权风险溢价、国别溢价如何叠成折现率；CAPM 为什么在 A 股与新兴市场常失灵；同一笔钱投美股与投越南差在哪。","got":"折现率阶梯表 + ERP 四法","built":true,"file":"A2-贴现率从哪来.html"},{"id":"A3","title":"DDM 与股息：最简特例","desc":"稳定分红资产：股息、增长与要求回报三者的关系；为什么银行与公用事业常用它，成长股为什么不能用。","got":"戈登式 + 派息率×ROE 矩阵 + 两阶段算例","built":true,"file":"A3-DDM与股息.html"},{"id":"A4","title":"相对估值：倍数只是简写","desc":"16 种倍数的全称、算式与陷阱：PE 的四种口径、PB 的内核是 ROE、PS 与净利率的恒等式、EV/EBITDA 的边界；行业倍数地图，以及跨行业比倍数、用峰值利润算 PE 的误用。","got":"倍数名录 16 条 + 行业倍数地图 + 隐含 r/g 反推","built":true,"file":"A4-相对估值.html"},{"id":"A5","title":"隐含预期与预期差","desc":"用反推 DCF 读出当前价格已假设的增长率与利润率；一致预期怎么用、什么时候是反向指标；判断自己与市场的分歧在哪一点。","got":"隐含 g 反推 + 预期差账本","built":true,"file":"A5-隐含预期与预期差.html"},{"id":"A6","title":"价格如何被交易出来","desc":"订单簿与做市、买卖价差、流动性冲击与拥挤交易；处置效应、锚定、过度反应如何在价格上留痕；为什么\"便宜\"常常更便宜。","got":"成本三算 + 容量检查","built":true,"file":"A6-价格如何被交易出来.html"},{"id":"A7","title":"跨资产定价语言","desc":"把五大类资产放进同一张\"要价\"表：风险溢价、流动性与期限各自在不同资产里如何体现，跨资产比较的正确姿势。","got":"五资产要价表 + ERP 刻度","built":true,"file":"A7-跨资产定价语言.html"}]},{"key":"B","name":"股票","meta":"5 章 · 权益定价","items":[{"id":"B1","title":"收益分解：股息、增长、估值、回购","desc":"长期收益≈股息＋盈利增长＋估值变化＋回购，短期由流动性与风险偏好主导；不同市场结构下四项的权重差异。","got":"四段归因 + 十年/一年双算例","built":true,"file":"B1-收益分解.html"},{"id":"B2","title":"风格与因子：逻辑、失效与我的暴露","desc":"价值、成长、质量、动量、小盘各自赚的是什么钱、什么时候集体失效；把因子当诊断工具，看自己的持仓实际押了什么。","got":"五因子失效表 + 组合暴露归因","built":true,"file":"B2-风格与因子.html"},{"id":"B3","title":"周期股与资源股","desc":"为什么周期股要用正常化盈利而非当期利润；成本曲线决定谁在低价时还活着；库存周期与股价的先后关系。","got":"正常化 PE 三档 + 成本曲线 + 库存四阶段","built":true,"file":"B3-周期股与资源股.html"},{"id":"B4","title":"金融股与地产","desc":"银行的 PB-ROE 关系与不良率真实性，地产公司的 NAV 折价与资产负债表定价，与普通制造股有何不同。","got":"八项专用指标 + PB / NAV 反推","built":true,"file":"B4-金融股与地产.html"},{"id":"B5","title":"被动化与资金流","desc":"ETF 与指数如何改变定价与波动结构；指数纳入与剔除、被动再平衡的可预期冲击；A 股 ETF 扩容后的新规律。","got":"冲击三算式 + 纳入窗口四段","built":true,"file":"B5-被动化与资金流.html"}]},{"key":"C","name":"债券与利率","meta":"5 章 · 固定收益","items":[{"id":"C1","title":"利率从哪来","desc":"政策利率、通胀预期、期限溢价、全球联动四层；中性利率之争；为什么长端利率常常不由央行决定。","got":"四层拆解 + 泰勒规则算例","built":true,"file":"C1-利率从哪来.html"},{"id":"C2","title":"定价、久期与凸性","desc":"利率上行债券为什么跌、跌多少由久期决定；凸性为什么让涨跌不对称；票息与资本利得的贡献怎么拆。","got":"三档精度 + DV01 + 凸性修正","built":true,"file":"C2-定价久期与凸性.html"},{"id":"C3","title":"收益率曲线","desc":"正常、平坦、倒挂三种形态各自在说什么；曲线倒挂与经济衰退的历史关系，以及它为什么这次可能不一样。","got":"四形态 + 远期反推 + 骑乘算例","built":true,"file":"C3-收益率曲线.html"},{"id":"C4","title":"信用利差与信用分析","desc":"利差是市场给违约风险开的价；信用分析四问：还得起吗、愿意还吗、抵押够吗、周期在哪一段。","got":"盈亏平衡违约率 + 三档对照","built":true,"file":"C4-信用利差与信用分析.html"},{"id":"C5","title":"可转债：股债混合定价","desc":"转股价值与纯债价值的底与顶；溢价率的含义；强赎、回售与条款博弈如何改变收益分布。","got":"四个价格 + 双低 + 强赎算例","built":true,"file":"C5-可转债.html"}]},{"key":"D","name":"商品与实物资产","meta":"4 章 · 实物定价","items":[{"id":"D1","title":"商品定价：供需、库存、成本曲线","desc":"现货紧张度与库存周期如何驱动价格；成本曲线给出价格的下限与出清位置；资本开支周期决定供给弹性。","got":"供需平衡表框架 + 成本曲线","built":false,"file":""},{"id":"D2","title":"期限结构与基差","desc":"contango 与 backwardation 是供需的实时投票；基差交易赚的是什么钱，以及展期损益如何悄悄吃掉收益。","got":"期限结构读法 + 展期损益算例","built":false,"file":""},{"id":"D3","title":"黄金：没有现金流怎么定价","desc":"实际利率、美元、央行购金、避险与货币信用四条线；黄金是保险而非收益引擎，它在组合里替代的是什么。","got":"黄金四因子表 + 组合角色定位","built":false,"file":""},{"id":"D4","title":"房地产与 REITs","desc":"租金、资本化率、NAV 三者的关系；利率如何通过资本化率重估不动产；REITs 的现金流结构与股票定价的差异。","got":"NAV 拆解 + 资本化率敏感性","built":false,"file":""}]},{"key":"E","name":"外汇与跨境","meta":"4 章 · 货币定价","items":[{"id":"E1","title":"汇率三层框架","desc":"短期看利差与资本流，长期看购买力平价，中间层看政策与预期；为什么汇率是最难预测的价格。","got":"日/季/年三层框架","built":false,"file":""},{"id":"E2","title":"套息交易与尾部风险","desc":"套息赚的是利差，赔的是汇率突变；风险偏好翻转时高息货币同时下跌，为什么这类策略的亏损是阶跃式的。","got":"套息收益/风险拆解","built":false,"file":""},{"id":"E3","title":"美元体系与流动性传导","desc":"美元如何通过贸易逆差与资本回流形成环流，美联储的松紧如何经由美元影响新兴市场资产价格。","got":"美元传导链路图","built":false,"file":""},{"id":"E4","title":"汇率对冲与跨境落地","desc":"该不该对冲的决策树；远期、期权与自然对冲的成本比较；QDII、港股通、额度、税与结算的现实约束。","got":"对冲决策表 + 通道成本对照","built":false,"file":""}]},{"key":"F","name":"衍生品与另类","meta":"3 章 · 结构化定价","items":[{"id":"F1","title":"期权：五因素与平价","desc":"期权费＝内在价值＋时间价值；标的价、行权价、波动率、时间、利率各自怎么影响价格；看涨看跌平价为什么必然成立。","got":"五因素敏感表 + 平价等式","built":false,"file":""},{"id":"F2","title":"期货与基差交易","desc":"期货价格与现货的基差关系，套保与投机的角色分工；移仓成本、保证金与杠杆如何改变实际收益。","got":"基差结构图 + 杠杆损益算例","built":false,"file":""},{"id":"F3","title":"另类资产：PE/VC、对冲基金、加密","desc":"没有现金流的资产靠什么定价；流动性分层与费用结构如何吃掉收益；加密的供给规则与叙事周期。","got":"另类资产对照表 + 尽调清单","built":false,"file":""}]},{"key":"G","name":"研究方法","meta":"8 章 · 从报表到行业","items":[{"id":"G1","title":"信息与验证","desc":"数据源分层：官方、公司、第三方、纪要与卖方各自可信度；财报原文怎么读；一个数字至少两个独立来源；如何识别叙事噪声。","got":"信息源清单 + 交叉验证四步","built":false,"file":""},{"id":"G2","title":"三张表勾稽","desc":"净利润怎么走到留存收益、经营现金流为什么天然不等于净利润、哪一处对不上就是线索。","got":"勾稽检查清单（5 条）","built":false,"file":""},{"id":"G3","title":"杜邦拆解与盈利质量","desc":"ROE 拆成净利率×周转×杠杆，三种赚钱模式与各自风险；判断高 ROE 是靠效率还是靠借钱。","got":"杜邦树 + 模式对照","built":false,"file":""},{"id":"G4","title":"现金流背离与粉饰识别","desc":"收入增长但应收与存货同步飙升意味着什么；经营现金流长期低于净利润的六种解释；排雷信号的优先级。","got":"12 条信号清单","built":false,"file":""},{"id":"G5","title":"产业链地图与供需","desc":"上游资源—中游制造—下游需求，谁卡脖子、谁有定价权；供需两端的驱动变量与产能投放节奏。","got":"产业链地图模板","built":false,"file":""},{"id":"G6","title":"竞争壁垒与成本曲线","desc":"成本、网络、切换成本、品牌、牌照五类壁垒如何逐一验证；成本曲线决定行业在什么价位出清。","got":"壁垒验证清单 + 成本曲线","built":false,"file":""},{"id":"G7","title":"周期位置与景气指标","desc":"价格、库存、产能利用率、开工率、订单如何拼出周期位置；领先、同步、滞后指标的用法与误用。","got":"景气仪表盘","built":false,"file":""},{"id":"G8","title":"回测与建模的六种自欺","desc":"过拟合、幸存者偏差、前视偏差、样本外失效、多重比较、叙事拟合；为什么\"回测很漂亮\"往往是最危险的信号。","got":"六坑检查表 + 最小可信回测","built":false,"file":""}]},{"key":"H","name":"组合与风险","meta":"5 章 · 约束条件","items":[{"id":"H1","title":"相关性与真分散","desc":"分散不是多买几只，是买相关性低的；相关性与波动率共同决定组合波动；三个典型的伪分散。","got":"相关性矩阵表","built":false,"file":""},{"id":"H2","title":"指标与风险预算","desc":"夏普、最大回撤、卡玛、胜率与盈亏比各衡量什么、什么时候会骗人；风险预算怎么按波动贡献分配。","got":"指标口径表 + 预算表","built":false,"file":""},{"id":"H3","title":"仓位、再平衡与止损","desc":"固定比例、波动率目标、凯利简化版三种仓位法；再平衡触发条件；止损位怎么定才不被噪音打掉。","got":"仓位三法对照","built":false,"file":""},{"id":"H4","title":"回撤管理与极端情景","desc":"回撤从哪来：相关性在危机中会同时上升；压力测试怎么做才有意义；流动性枯竭时的处置顺序。","got":"压力测试模板","built":false,"file":""},{"id":"H5","title":"杠杆、执行与成本","desc":"两融、保证金与回购的机制与爆仓路径；滑点与冲击成本怎么估；佣金、印花税、汇兑与跨境结算的真实拖累。","got":"成本清单 + 杠杆损益表","built":false,"file":""}]},{"key":"I","name":"A 股","meta":"5 章 · 本土约束","items":[{"id":"I1","title":"制度约束","desc":"涨跌停、T+1、两融与做空受限、注册制与退市，如何改变价格发现速度、纠错成本与风险分布。","got":"制度影响表","built":false,"file":""},{"id":"I2","title":"资金结构与题材周期","desc":"游资、量化、公募、北向各自的定价角色；题材的生命周期与接力结构，为什么同一个逻辑能反复炒。","got":"题材接力图","built":false,"file":""},{"id":"I3","title":"估值适配","desc":"哪些全球通用方法在 A 股失灵、哪些被过度使用；同一套 DCF 在不同风险溢价下的用法差异。","got":"方法适配表","built":false,"file":""},{"id":"I4","title":"A 股财报与披露特性","desc":"业绩预告与快报的时点价值、商誉减值、减持与质押、关联交易、审计意见与停牌；哪些信号在 A 股更早出现。","got":"本土排雷清单","built":false,"file":""},{"id":"I5","title":"政策怎么读、怎么映射","desc":"财政、货币、监管、产业政策的文件层级与真实意图；从文件到行业再到标的的映射路径；政策周期的节奏感。","got":"政策映射三步表","built":false,"file":""}]},{"key":"J","name":"实战与洞见","meta":"4 章 · 收口","items":[{"id":"J1","title":"跨资产联动与情景映射","desc":"增长×通胀×流动性三种冲击下，股、债、商品、黄金、汇率各自怎么反应；用情景表替代单点预测。","got":"情景映射表","built":false,"file":""},{"id":"J2","title":"完整研究链路案例","desc":"环境判断→行业选择→公司拆解→估值→买入条件，用一个虚拟案例走完，每步写明输入、判断与输出。","got":"全链路案例","built":false,"file":""},{"id":"J3","title":"投资备忘录","desc":"把研究写成能执行的结论：核心假设、证伪条件、仓位与退出；为什么写不清的结论等于没有结论。","got":"备忘录模板","built":false,"file":""},{"id":"J4","title":"复盘与认知纠错","desc":"复盘记什么才有效；如何区分\"判断错\"与\"运气差\"；修正框架而不是给自己的结论找理由。","got":"双表复盘法","built":false,"file":""}]}]}];
+const LS = "jj_workbench_v1";
+
+const S = {
+  course: "c2",
+  tabs: [],
+  active: 0,
+  zoom: "fit",
+  sideW: 286,
+  seen: {},
+  closed: {},
+};
+
+function course(k){ return COURSES.find(c => c.key === k); }
+function blkOf(c, bk){ return (c.blocks || []).find(b => b.key === bk); }
+function chOf(c, bk, id){ const b = blkOf(c, bk); return b ? b.items.find(i => i.id === id) : null; }
+
+/* ---------- 顶栏 ---------- */
+function renderCourses(){
+  const box = document.getElementById("courses");
+  box.innerHTML = "";
+  COURSES.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "cbtn" + (c.key === S.course ? " on" : "");
+    b.style.setProperty("--cl", c.accent);
+    b.innerHTML = `<i></i><span class="cn">${c.name}</span><span class="cc">${c.role} · ${c.total} ${c.unit}</span>`;
+    b.onclick = () => switchCourse(c.key);
+    box.appendChild(b);
+  });
+  const c = course(S.course);
+  document.documentElement.style.setProperty("--acc", c.accent);
+  document.documentElement.style.setProperty("--accrgb", c.rgb || "127,212,232");
+  document.getElementById("brandDot").style.background = c.accent;
+  document.getElementById("sideCourse").textContent = c.name;
+  const p = Math.round(c.builtCount / c.total * 100);
+  document.getElementById("pfill").style.width = p + "%";
+  document.getElementById("pfill").style.background = c.accent;
+  document.getElementById("ptext").textContent = `${c.builtCount}/${c.total} ${c.unit}`;
+}
+
+/* ---------- 左栏 ---------- */
+function renderTree(){
+  const c = course(S.course);
+  const box = document.getElementById("tree");
+  const act = S.tabs[S.active];
+  box.innerHTML = "";
+  c.blocks.forEach(b => {
+    const built = b.items.filter(i => i.built).length;
+    const hasAct = act && !act.ov && !act.home && act.course === c.key && act.block === b.key;
+    const grp = document.createElement("div");
+    grp.className = "grp" + (S.closed[c.key + ":" + b.key] ? " closed" : "");
+
+    const gname = (c.key === "c2" && b.key !== "S" ? b.key + " · " : "") + b.name;
+    const h = document.createElement("button");
+    h.className = "gh" + (hasAct ? " on" : "");
+    h.title = gname + "（" + b.meta + "）";
+    h.innerHTML = `<span class="cv"></span><span class="gt">${gname}</span><span class="gm">${built}/${b.items.length}</span>`;
+    h.onclick = () => { S.closed[c.key + ":" + b.key] = !S.closed[c.key + ":" + b.key]; renderTree(); save(); };
+    grp.appendChild(h);
+
+    const ul = document.createElement("div");
+    ul.className = "items";
+    b.items.forEach(it => {
+      const el = document.createElement("button");
+      const on = isActive(c.key, b.key, it.id);
+      const seen = !!S.seen[c.key + ":" + b.key + ":" + it.id];
+      el.className = "item" + (it.built ? "" : " pend") + (seen && it.built ? " seen" : "") + (on ? " on" : "");
+      el.title = it.id + " " + it.title + "　[" + (it.built ? (seen ? "已读" : "未读") : "待建") + "]";
+      el.innerHTML = `<span class="id">${it.id}</span><span class="it">${it.title}</span>` + (it.built ? `<span class="bd"></span>` : "");
+      el.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey) openTab(c.key, b.key, it.id, true);
+        else openTab(c.key, b.key, it.id, false);
+      };
+      el.onauxclick = (e) => { if (e.button === 1) { e.preventDefault(); openTab(c.key, b.key, it.id, true); } };
+      ul.appendChild(el);
+    });
+    grp.appendChild(ul);
+    box.appendChild(grp);
+  });
+  const c2 = course(S.course);
+  const seenN = c2.blocks.reduce((a, b) => a + b.items.filter(i => S.seen[c2.key + ":" + b.key + ":" + i.id]).length, 0);
+  document.getElementById("sideFoot").innerHTML =
+    `本课程 <b>${c2.builtCount}</b> / ${c2.total} ${c2.unit} 已上线 · 已读 <b>${seenN}</b><br>实心点＝已读　空心点＝未读　灰点＝待建`;
+}
+
+function isActive(ck, bk, id){
+  const t = S.tabs[S.active];
+  return t && t.course === ck && t.block === bk && t.chapter === id && !t.home;
+}
+
+/* ---------- 标签 ---------- */
+let uidSeq = 1;
+let dragIdx = null;
+function mkTab(o){ o.uid = "t" + (uidSeq++); if (o.ov) o.pin = true; return o; }
+function ovIndex(){ return S.tabs.findIndex(t => t.ov); }
+
+function tabLabel(t){
+  if (t.ov) return "课程总览";
+  if (t.home) return course(t.course).short + " · 课程介绍";
+  const c = course(t.course);
+  const ch = chOf(c, t.block, t.chapter);
+  return ch ? t.chapter + " " + ch.title : t.chapter;
+}
+function tabTitle(t){
+  if (t.ov) return "经济金融 / 课程总览";
+  const c = course(t.course);
+  if (t.home) return c.name + " / 课程介绍";
+  const b = blkOf(c, t.block), ch = chOf(c, t.block, t.chapter);
+  return c.name + " / " + (b ? b.name : t.block) + " / " + t.chapter + " " + (ch ? ch.title : "");
+}
+function tabSrc(t){
+  if (t.ov || t.home) return "";
+  const c = course(t.course), ch = chOf(c, t.block, t.chapter);
+  return ch && ch.built ? c.dir + ch.file : "";
+}
+
+function ensureOv(){
+  const i = ovIndex();
+  if (i < 0) S.tabs.unshift(mkTab({ ov: true, pin: true }));
+  else if (i !== 0) { const t = S.tabs.splice(i, 1)[0]; S.tabs.unshift(t); }
+}
+
+function normTabs(keepUid){
+  ensureOv();
+  const ov = S.tabs.filter(t => t.ov);
+  const pin = S.tabs.filter(t => !t.ov && t.pin);
+  const rest = S.tabs.filter(t => !t.ov && !t.pin);
+  S.tabs = [...ov, ...pin, ...rest];
+  if (keepUid) { const i = S.tabs.findIndex(t => t.uid === keepUid); if (i >= 0) S.active = i; }
+}
+
+function activate(i){
+  const t = S.tabs[i];
+  if (!t) return;
+  S.active = i;
+  if (t.course) S.course = t.course;
+  renderAll(); save();
+}
+
+function openTab(ck, bk, id, asNew){
+  const exists = S.tabs.findIndex(t => t.course === ck && t.block === bk && t.chapter === id && !t.home && !t.ov);
+  if (exists >= 0) { if (S.course !== ck) S.course = ck; activate(exists); return; }
+  S.course = ck;
+  S.seen[ck + ":" + bk + ":" + id] = 1;
+  const t = mkTab({ course: ck, block: bk, chapter: id, home: false });
+  S.tabs.splice(S.active + 1, 0, t);
+  S.active = S.active + 1;
+  renderAll(); save();
+}
+
+function openHome(ck, asNew){
+  const idx = S.tabs.findIndex(t => t.course === ck && t.home && !t.ov);
+  if (idx >= 0 && !asNew) { S.course = ck; activate(idx); return; }
+  S.course = ck;
+  const t = mkTab({ course: ck, home: true });
+  S.tabs.splice(S.active + 1, 0, t);
+  S.active = S.active + 1;
+  renderAll(); save();
+}
+
+function closeTab(i){
+  const t = S.tabs[i];
+  if (!t || t.ov) return;
+  S.tabs.splice(i, 1);
+  if (S.active > i) S.active--;
+  else if (S.active === i) S.active = Math.min(i, S.tabs.length - 1);
+  ensureOv();
+  const nt = S.tabs[S.active];
+  if (nt && nt.course) S.course = nt.course;
+  renderAll(); save();
+}
+
+function closeOthers(i){
+  const keep = S.tabs[i];
+  if (!keep) return;
+  S.tabs = S.tabs.filter((t, k) => t.ov || k === i);
+  S.active = S.tabs.indexOf(keep);
+  normTabs(keep.uid);
+  if (keep.course) S.course = keep.course;
+  renderAll(); save();
+}
+
+function closeRight(i){
+  S.tabs = S.tabs.filter((t, k) => k <= i || t.ov || t.pin);
+  if (S.active > S.tabs.length - 1) S.active = S.tabs.length - 1;
+  normTabs(S.tabs[S.active] && S.tabs[S.active].uid);
+  const nt = S.tabs[S.active];
+  if (nt && nt.course) S.course = nt.course;
+  renderAll(); save();
+}
+
+function closeAll(){
+  S.tabs = S.tabs.filter(t => t.ov || t.pin);
+  S.active = 0;
+  ensureOv();
+  renderAll(); save();
+}
+
+function togglePin(i){
+  const t = S.tabs[i];
+  if (!t || t.ov) return;
+  t.pin = !t.pin;
+  normTabs(t.uid);
+  renderAll(); save();
+}
+
+function moveTab(from, to, after){
+  if (from == null || to == null || from === to) return;
+  const t = S.tabs[from];
+  if (!t || t.ov) return;
+  let dest = to + (after ? 1 : 0);
+  if (from < dest) dest--;
+  dest = Math.max(1, dest);
+  if (dest === from) return;
+  const activeUid = S.tabs[S.active] && S.tabs[S.active].uid;
+  S.tabs.splice(from, 1);
+  S.tabs.splice(dest, 0, t);
+  normTabs();
+  const ai = S.tabs.findIndex(x => x.uid === activeUid);
+  S.active = ai >= 0 ? ai : dest;
+  const at = S.tabs[S.active];
+  if (at && at.course) S.course = at.course;
+  renderAll(); save();
+}
+
+function clearDrop(){
+  document.querySelectorAll(".tab.dropbefore,.tab.dropafter").forEach(e => e.classList.remove("dropbefore", "dropafter"));
+}
+
+function copyText(txt){
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  } catch (e) {}
+}
+
+/* 右键菜单 */
+let ctxEl = null;
+function hideCtx(){ if (ctxEl) { ctxEl.remove(); ctxEl = null; } }
+
+function showCtx(x, y, i){
+  hideCtx();
+  const t = S.tabs[i];
+  if (!t) return;
+  const src = tabSrc(t);
+  const rows = [
+    ["关闭", "Ctrl+W", () => closeTab(i), !!t.ov],
+    ["关闭其他", "", () => closeOthers(i), S.tabs.length <= 1],
+    ["关闭右侧", "", () => closeRight(i), i >= S.tabs.length - 1],
+    ["关闭全部（保留固定页）", "", () => closeAll(), false],
+    "sep",
+    [t.pin && !t.ov ? "取消固定" : "固定到最左", "", () => togglePin(i), !!t.ov],
+    ["复制路径", "", () => copyText(tabTitle(t)), false],
+    ["在新窗口打开", "", () => { if (src) window.open(src, "_blank"); }, !src],
+    ["重新载入", "", () => { dropPane(t.uid); renderView(); }, !src]
+  ];
+  const box = document.createElement("div");
+  box.className = "ctx";
+  rows.forEach(r => {
+    if (r === "sep") { const d = document.createElement("div"); d.className = "sep"; box.appendChild(d); return; }
+    const [label, kk, fn, dis] = r;
+    const btn = document.createElement("button");
+    btn.innerHTML = `<span>${label}</span><span class="kk">${kk}</span>`;
+    if (dis) btn.disabled = true;
+    btn.onclick = () => { hideCtx(); fn(); };
+    box.appendChild(btn);
+  });
+  document.body.appendChild(box);
+  ctxEl = box;
+  const r = box.getBoundingClientRect();
+  box.style.left = Math.min(x, window.innerWidth - r.width - 8) + "px";
+  box.style.top = Math.min(y, window.innerHeight - r.height - 8) + "px";
+}
+
+function makeTabEl(t, i){
+  const acc = t.course ? course(t.course).accent : "#9db0c6";
+  const el = document.createElement("div");
+  el.className = "tab" + (i === S.active ? " on" : "") + (t.ov ? " ov" : "") + (t.pin && !t.ov ? " pinned" : "");
+  el.style.setProperty("--tb", acc);
+  el.draggable = !t.ov;
+  el.title = tabTitle(t) + (t.ov ? " · 固定页" : " · 双击固定 · 右键更多");
+  const right = t.ov
+    ? `<span class="pn" title="固定页">◉</span>`
+    : t.pin
+      ? `<span class="pn" title="取消固定">◉</span>`
+      : `<span class="x" title="关闭">×</span>`;
+  el.innerHTML = `<span class="d"></span><span class="tx">${tabLabel(t)}</span>${right}`;
+
+  el.onclick = (e) => {
+    if (e.target.closest(".x")) { closeTab(i); return; }
+    if (e.target.closest(".pn")) { if (!t.ov) togglePin(i); return; }
+    activate(i);
+  };
+  el.onauxclick = (e) => { if (e.button === 1) { e.preventDefault(); closeTab(i); } };
+  el.oncontextmenu = (e) => { e.preventDefault(); activate(i); showCtx(e.clientX, e.clientY, i); };
+  el.ondblclick = () => { if (!t.ov) togglePin(i); };
+
+  if (!t.ov) {
+    el.ondragstart = (e) => {
+      dragIdx = i;
+      el.classList.add("drag");
+      e.dataTransfer.effectAllowed = "move";
+      try { e.dataTransfer.setData("text/plain", String(i)); } catch (err) {}
+    };
+    el.ondragend = () => { el.classList.remove("drag"); clearDrop(); dragIdx = null; };
+    el.ondragover = (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      const r = el.getBoundingClientRect();
+      const after = (e.clientX - r.left) > r.width / 2;
+      document.querySelectorAll(".tab.dropbefore,.tab.dropafter").forEach(n => n.classList.remove("dropbefore", "dropafter"));
+      el.classList.add(after ? "dropafter" : "dropbefore");
+    };
+    el.ondragleave = () => el.classList.remove("dropbefore", "dropafter");
+    el.ondrop = (e) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const after = (e.clientX - r.left) > r.width / 2;
+      const from = dragIdx;
+      clearDrop();
+      moveTab(from, i, after);
+    };
+  }
+  return el;
+}
+
+function renderTabs(){
+  const home = document.getElementById("tabHome");
+  const box = document.getElementById("tabs");
+  home.innerHTML = "";
+  box.innerHTML = "";
+  S.tabs.forEach((t, i) => {
+    const el = makeTabEl(t, i);
+    (t.ov ? home : box).appendChild(el);
+  });
+  const on = box.querySelector(".tab.on");
+  if (on) {
+    const l = on.offsetLeft, r = l + on.offsetWidth;
+    if (l < box.scrollLeft) box.scrollLeft = l - 8;
+    else if (r > box.scrollLeft + box.clientWidth) box.scrollLeft = r - box.clientWidth + 8;
+  }
+}
+
+/* ---------- 面包屑 ---------- */
+function renderCrumb(){
+  const t = S.tabs[S.active];
+  const box = document.getElementById("crumb");
+  if (!t) { box.innerHTML = ""; return; }
+  const sep = `<span class="sep">/</span>`;
+  const head = [`<span>经济金融</span>`];
+
+  if (t.ov) {
+    box.innerHTML = head.join("") + sep + `<span class="cur">课程总览</span>` +
+      `<span class="tag"><span class="pill">2 门课 · 独立入口</span>
+        <button class="cbtn2" id="crC1">基础课介绍</button>
+        <button class="cbtn2" id="crC2">进阶课介绍</button></span>`;
+    document.getElementById("crC1").onclick = () => openHome("c1", false);
+    document.getElementById("crC2").onclick = () => openHome("c2", false);
+    return;
+  }
+
+  const c = course(t.course);
+  head.push(sep, `<span class="lnk" id="crCourse" title="回到本课程介绍">${c.name}</span>`);
+  if (!t.home) {
+    const b = blkOf(c, t.block);
+    const ch = chOf(c, t.block, t.chapter);
+    head.push(sep, `<span class="lnk" id="crBlock" title="在左侧目录中定位该板块">${b ? b.name : t.block}</span>`);
+    head.push(sep, `<span class="cur">${t.chapter} ${ch ? ch.title : ""}</span>`);
+    const st = ch && ch.built ? `<span class="pill ok">已上线</span>` : `<span class="pill wait">待建</span>`;
+    box.innerHTML = head.join("") + `<span class="tag">${st}
+      ${ch && ch.built ? `<button class="cbtn2" id="zoomBtn">${S.zoom === "fit" ? "适应宽度" : "100% 原始"}</button>
+      <button class="cbtn2" id="newWin">新窗口打开</button>
+      <button class="cbtn2" id="courseHome">课程主页</button>` : `<button class="cbtn2" id="courseHome">课程主页</button>`}</span>`;
+    if (ch && ch.built) {
+      document.getElementById("zoomBtn").onclick = () => { S.zoom = S.zoom === "fit" ? "full" : "fit"; renderCrumb(); renderView(); };
+      document.getElementById("newWin").onclick = () => window.open(c.dir + ch.file, "_blank");
+    }
+    document.getElementById("courseHome").onclick = () => window.open(c.dir + c.home, "_blank");
+    document.getElementById("crCourse").onclick = () => openHome(c.key, false);
+    document.getElementById("crBlock").onclick = () => focusBlock(c.key, t.block);
+  } else {
+    head.push(sep, `<span class="cur">课程介绍</span>`);
+    box.innerHTML = head.join("") + `<span class="tag"><span class="pill">${c.total} ${c.unit} · 已上线 ${c.builtCount}</span></span>`;
+  }
+}
+
+/* 面包屑点板块：展开并滚到左树对应分组 */
+function focusBlock(ck, bk){
+  const key = ck + ":" + bk;
+  S.closed[key] = false;
+  renderTree(); save();
+  const c = course(ck);
+  const i = c.blocks.findIndex(b => b.key === bk);
+  const g = document.getElementById("tree").children[i];
+  if (g) {
+    g.scrollIntoView({ block: "start", behavior: "smooth" });
+    g.querySelector(".gh").classList.add("hit");
+    setTimeout(() => g.querySelector(".gh").classList.remove("hit"), 900);
+  }
+}
+
+/* ---------- 视图：章节 iframe 常驻，滚动交给外壳（滚动条全站统一） ---------- */
+const PANES = {};
+const SCROLL = {};
+
+function curScale(){
+  const v = document.getElementById("view");
+  const w = v.clientWidth || 1;
+  const full = S.zoom === "full";
+  let sc = full ? 1 : Math.min(1, w / 1440);
+  if (!full && sc < 0.62) sc = 0.62;
+  return sc;
+}
+
+function applyNativeScale(){
+  const vc = document.getElementById("viewContent");
+  if (!vc) return;
+  const k = curScale();
+  vc.style.zoom = k === 1 ? "" : k.toFixed(4);
+  vc.style.width = k === 1 ? "100%" : "calc(100% / " + k.toFixed(4) + ")";
+}
+
+function setContent(html){
+  const v = document.getElementById("view");
+  const vc = document.getElementById("viewContent");
+  v.style.overflowX = "hidden";
+  vc.innerHTML = html;
+  applyNativeScale();
+  progScroll = true;
+  v.scrollTop = 0;
+  requestAnimationFrame(() => { progScroll = false; });
+  return vc;
+}
+
+function paneFor(t){
+  const c = course(t.course), ch = chOf(c, t.block, t.chapter);
+  const src = c.dir + ch.file;
+  let p = PANES[t.uid];
+  if (p && p.src === src) return p;
+  if (p) dropPane(t.uid);
+  const box = document.createElement("div");
+  box.className = "frameBox";
+  box.style.display = "none";
+  box.style.height = "0px";
+  const f = document.createElement("iframe");
+  f.style.transformOrigin = "0 0";
+  f.style.width = "1440px";
+  f.style.visibility = "hidden";
+  box.appendChild(f);
+  document.getElementById("panes").appendChild(box);
+  p = PANES[t.uid] = { uid: t.uid, box: box, iframe: f, src: src, h: 0, fallback: false, ready: false, t0: Date.now() };
+  setTimeout(() => {
+    if (!p.ready && !p.h && !p.fallback) { p.fallback = true; layoutPane(p); revealPane(p); }
+  }, 800);
+  setTimeout(() => {
+    if (!p.ready && p.h) revealPane(p);
+  }, 750);
+  f.setAttribute("src", src + "?embed=1");
+  return p;
+}
+
+function revealPane(p){
+  if (!p || p.ready) return;
+  p.ready = true;
+  p.iframe.style.visibility = "";
+  p.box.classList.add("on");
+  const at = S.tabs[S.active];
+  if (at && at.uid === p.uid) {
+    const vc = document.getElementById("viewContent");
+    const el = vc.firstElementChild;
+    if (el && el.classList.contains("skel")) vc.innerHTML = "";
+    if (!p.restored) { p.restored = true; setScroll(SCROLL[p.uid] || 0); }
+  }
+}
+
+function dropPane(uid){ const p = PANES[uid]; if (p) { p.box.remove(); delete PANES[uid]; } }
+function prunePanes(){
+  const live = {}; S.tabs.forEach(t => live[t.uid] = 1);
+  Object.keys(PANES).forEach(k => { if (!live[k]) dropPane(k); });
+}
+
+function layoutPane(p){
+  if (!p) return;
+  const v = document.getElementById("view");
+  const box = p.box, f = p.iframe;
+  const w = v.clientWidth || 1, vh = v.clientHeight || 600;
+  const full = S.zoom === "full";
+  const sc = curScale();
+  const needW = Math.round(1440 * sc);
+  f.style.transformOrigin = "0 0";
+  f.style.width = "1440px";
+  f.style.transform = "scale(" + sc.toFixed(4) + ")";
+  if (p.h) {
+    box.classList.remove("clip");
+    box.style.width = needW + "px";
+    box.style.marginLeft = "auto";
+    box.style.marginRight = "auto";
+    box.style.height = Math.max(200, Math.round(p.h * sc)) + "px";
+    f.style.left = "0px";
+    f.style.height = p.h + "px";
+    v.style.overflowX = needW > w + 1 ? "auto" : "hidden";
+  } else if (p.fallback) {
+    box.classList.add("clip");
+    box.style.width = "";
+    box.style.marginLeft = "";
+    box.style.marginRight = "";
+    box.style.height = "";
+    f.style.transform = "scale(" + sc.toFixed(4) + ")";
+    f.style.left = "0px";
+    f.style.height = Math.round(vh / sc) + "px";
+    v.style.overflowX = "hidden";
+  } else {
+    box.classList.remove("clip");
+    box.style.width = needW + "px";
+    box.style.marginLeft = "auto";
+    box.style.marginRight = "auto";
+    box.style.height = "0px";
+    f.style.left = "0px";
+    f.style.height = Math.round(vh / sc) + "px";
+    v.style.overflowX = needW > w + 1 ? "auto" : "hidden";
+  }
+}
+
+function refitActive(){
+  const t = S.tabs[S.active];
+  if (t) layoutPane(PANES[t.uid]);
+}
+
+function renderView(){
+  Object.keys(PANES).forEach(k => { PANES[k].box.style.display = "none"; });
+  const v = document.getElementById("view");
+  const t = S.tabs[S.active];
+  if (!t) { setContent(""); return; }
+  if (t.ov) { setContent(overviewHTML()); bindOverview(); return; }
+
+  const c = course(t.course);
+  if (t.home) { setContent(homeHTML(c)); bindHome(c); return; }
+
+  const b = blkOf(c, t.block);
+  const ch = chOf(c, t.block, t.chapter);
+
+  if (!ch || !ch.built) {
+    /* 前后章跨板块串成一条线，B1 也能回到 A7 */
+    const line = [];
+    c.blocks.forEach(bb => bb.items.forEach(i => line.push({ bk: bb.key, it: i })));
+    const at = line.findIndex(x => x.it.id === t.chapter && x.bk === t.block);
+    const prev = at > 0 ? line[at - 1] : null;
+    const next = at >= 0 && at < line.length - 1 ? line[at + 1] : null;
+    const box = setContent(`
+      <div class="waitpage">
+        <div class="e">${c.short} · ${b.name} · ${t.chapter}</div>
+        <h1>${ch ? ch.title : t.chapter}</h1>
+        <div class="sid">本章规划已定，讲义待撰写</div>
+        <div class="grid">
+          <div class="box"><div class="k">讲什么</div><div class="v">${ch ? ch.desc : "—"}</div></div>
+          <div class="box"><div class="k">拿到什么</div><div class="v">${ch ? ch.got : "—"}</div></div>
+        </div>
+        <div class="note">本章将按统一体例交付：直觉先行 → 结构图 → 最简式子 → 手算算例 → 常见误区 → 自检清单，并在页首给出本章术语卡。上线后此处会直接嵌入全文，左侧目录对其点亮。</div>
+        <div class="nav">
+          ${prev ? `<button class="btn" data-go="${prev.it.id}" data-bk="${prev.bk}">← ${prev.it.id} ${prev.it.title}</button>` : ""}
+          ${next ? `<button class="btn" data-go="${next.it.id}" data-bk="${next.bk}">${next.it.id} ${next.it.title} →</button>` : ""}
+        </div>
+      </div>`);
+    box.querySelectorAll("[data-go]").forEach(el => el.onclick = () => openTab(c.key, el.dataset.bk, el.dataset.go, false));
+    return;
+  }
+
+  setContent("");
+  const p = paneFor(t);
+  p.box.style.display = "";
+  layoutPane(p);
+  if (p.h || p.fallback || p.ready) {
+    revealPane(p);
+  } else {
+    setContent(`<div class="skel"><i></i>载入中…</div>`);
+  }
+  setScroll(SCROLL[t.uid] || 0);
+}
+
+let scrollSaveT = 0;
+let progScroll = false;
+function setScroll(y){
+  progScroll = true;
+  document.getElementById("view").scrollTop = y;
+  requestAnimationFrame(() => { progScroll = false; });
+}
+document.getElementById("view").addEventListener("scroll", () => {
+  if (progScroll) return;
+  const t = S.tabs[S.active];
+  if (!t) return;
+  SCROLL[t.uid] = document.getElementById("view").scrollTop;
+  const now = Date.now();
+  if (now - scrollSaveT > 600) { scrollSaveT = now; save(); }
+});
+
+window.addEventListener("resize", () => { refitActive(); applyNativeScale(); });
+
+function homeHTML(c){
+  const pct = Math.round(c.builtCount / c.total * 100);
+  const blocks = c.blocks.map(b => {
+    const chips = b.items.map(i => `<button class="chip${i.built ? "" : " pend"}" data-blk="${b.key}" data-id="${i.id}" title="${i.id} ${i.title}">${i.id}</button>`).join("");
+    return `<div class="bcard" data-blk="${b.key}" data-id="${b.items[0].id}">
+      <div class="bh"><span class="bk">${b.key === "S" ? "◇" : b.key.replace("L","")}</span>
+        <span class="bn">${b.name}</span><span class="bm">${b.meta}</span></div>
+      <div class="bd2">${b.items.slice(0, 2).map(i => i.title).join(" · ")}${b.items.length > 2 ? " …" : ""}</div>
+      <div class="chips">${chips}</div>
+    </div>`;
+  }).join("");
+
+  return `<div class="home">
+    <div class="role">${c.role} · ${c.name}</div>
+    <h1>${c.tagline}</h1>
+    <div class="tl">${c.intro}</div>
+    <div class="stats">
+      <div class="stat"><div class="k">规模</div><div class="v">${c.total}<span>${c.unit}</span></div></div>
+      <div class="stat"><div class="k">已上线</div><div class="v">${c.builtCount}<span>${c.unit}</span></div></div>
+      <div class="stat"><div class="k">完成度</div><div class="v">${pct}<span>%</span></div></div>
+      <div class="stat"><div class="k">结构</div><div class="v">${c.key === "c1" ? 6 : c.blocks.length}<span>${c.key === "c1" ? "层" : "板块"}</span></div></div>
+    </div>
+
+    <div class="h2"><b>课程的两个支点</b>FOUNDATION</div>
+    <div class="pts">${c.points.map(p => `<div class="card pt"><div class="t">${p[0]}</div><div class="d">${p[1]}</div></div>`).join("")}</div>
+
+    <div class="h2"><b>两种读法</b>READING PATHS</div>
+    <div class="paths">${c.paths.map(p => `<div class="pt2"><div class="t">${p[0]}</div><div class="d">${p[1]}</div></div>`).join("")}</div>
+
+    <div class="h2"><b>${c.key === "c1" ? "六层结构" : "十个板块"}</b>STRUCTURE</div>
+    <div class="blk">${blocks}</div>
+
+    <div class="cta">
+      <button class="btn pri" id="startBtn">从第一${c.unit}开始 →</button>
+      <button class="btn" id="origBtn">打开原始课程主页</button>
+    </div>
+  </div>`;
+}
+
+function bindHome(c){
+  const v = document.getElementById("view");
+  v.querySelectorAll(".bcard").forEach(el => {
+    el.onclick = (e) => {
+      if (e.target.classList.contains("chip")) return;
+      openTab(c.key, el.dataset.blk, el.dataset.id, false);
+    };
+  });
+  v.querySelectorAll(".chip").forEach(el => {
+    el.onclick = (e) => { e.stopPropagation(); openTab(c.key, el.dataset.blk, el.dataset.id, e.ctrlKey || e.metaKey); };
+  });
+  const first = c.blocks[0].items[0];
+  document.getElementById("startBtn").onclick = () => openTab(c.key, c.blocks[0].key, first.id, false);
+  document.getElementById("origBtn").onclick = () => window.open(c.dir + c.home, "_blank");
+}
+
+function overviewHTML(){
+  const cards = COURSES.map(c => {
+    const pct = Math.round(c.builtCount / c.total * 100);
+    return `<div class="ovc" data-k="${c.key}" style="--cl:${c.accent}">
+      <div class="tag">${c.role} · ${c.total} ${c.unit}</div>
+      <h2>${c.name}</h2>
+      <div class="p">${c.tagline}</div>
+      <div class="m"><span>已上线 <b>${c.builtCount}</b> / ${c.total}</span><span>${c.key === "c1" ? "6 层" : c.blocks.length + " 板块"}</span></div>
+      <div class="bar"><i style="width:${pct}%;background:${c.accent}"></i></div>
+      <div class="act"><span class="go">进入课程 →</span><button class="cbtn2" data-orig="${c.key}">原始主页</button></div>
+    </div>`;
+  }).join("");
+  return `<div class="ovw">
+    <div class="lead">
+      <div class="role">两门课 · 一条认知递进</div>
+      <h1>先看懂世界怎么运转，再给资产定价</h1>
+      <div class="tl">基础课建立对全球经济与金融运行底层逻辑的理解；进阶课把这份理解变成能落到每一类资产上的分析与投资能力。两课递进，但各自独立——任何一门都可以单独读，也都有独立主页入口。</div>
+    </div>
+    <div class="ovg">${cards}</div>
+    <div class="tips">左侧目录随顶部课程切换；章节可中键或 Ctrl+点击在新标签打开；Ctrl+K 搜章节、Alt+←/→ 翻章、Ctrl+B 收放左栏；标签可拖动排序、双击固定、点 ▾ 看全部；打开的章节常驻不重载，状态自动记忆。</div>
+  </div>`;
+}
+
+function bindOverview(){
+  const v = document.getElementById("view");
+  v.querySelectorAll(".ovc").forEach(el => {
+    el.onclick = (e) => {
+      if (e.target.hasAttribute("data-orig")) return;
+      openHome(el.dataset.k, false);
+    };
+  });
+  v.querySelectorAll("[data-orig]").forEach(el => {
+    el.onclick = (e) => { e.stopPropagation(); const c = course(el.dataset.orig); window.open(c.dir + c.home, "_blank"); };
+  });
+}
+
+/* ---------- 渲染总控 ---------- */
+function renderAll(){
+  prunePanes();
+  const at = S.tabs[S.active];
+  if (at && at.course && S.course !== at.course) S.course = at.course;
+  renderCourses(); renderTree(); renderTabs(); renderCrumb(); renderView();
+}
+
+function switchCourse(k){
+  S.course = k;
+  const idx = S.tabs.findIndex(t => !t.ov && t.course === k && t.home);
+  if (idx >= 0) { activate(idx); return; }
+  const t = mkTab({ course: k, home: true });
+  S.tabs.splice(S.active + 1, 0, t);
+  S.active = S.active + 1;
+  renderAll(); save();
+}
+
+function save(){
+  try {
+    localStorage.setItem(LS, JSON.stringify({ course: S.course, tabs: S.tabs, active: S.active, zoom: S.zoom, sideW: S.sideW, seen: S.seen, closed: S.closed, scroll: SCROLL }));
+  } catch (e) {}
+}
+
+function load(){
+  try {
+    const d = JSON.parse(localStorage.getItem(LS) || "null");
+    if (!d || !Array.isArray(d.tabs) || !d.tabs.length) return false;
+    const ok = d.tabs.filter(t => t.ov || COURSES.some(c => c.key === t.course));
+    if (!ok.length) return false;
+    S.tabs = ok.map(t => t.uid ? t : mkTab(Object.assign({}, t)));
+    S.zoom = d.zoom || "fit";
+    S.closed = d.closed || {};
+    S.sideW = d.sideW || 286;
+    S.seen = d.seen || {};
+    if (d.scroll) Object.keys(d.scroll).forEach(k => { SCROLL[k] = d.scroll[k]; });
+    ensureOv();
+    normTabs();
+    S.active = Math.min(Math.max(d.active || 0, 0), S.tabs.length - 1);
+    const at = S.tabs[S.active];
+    S.course = (at && at.course) || d.course || "c2";
+    return true;
+  } catch (e) { return false; }
+}
+
+document.getElementById("tabAdd").onclick = () => openHome(S.course, true);
+
+document.getElementById("tabList").onclick = (e) => {
+  e.stopPropagation();
+  hideCtx();
+  const box = document.createElement("div");
+  box.className = "ctx";
+  S.tabs.forEach((t, i) => {
+    const btn = document.createElement("button");
+    btn.innerHTML = `<span>${i === S.active ? "● " : ""}${tabLabel(t)}</span><span class="kk">${t.ov ? "固定" : t.pin ? "固定" : ""}</span>`;
+    btn.onclick = () => { hideCtx(); activate(i); };
+    box.appendChild(btn);
+  });
+  document.body.appendChild(box);
+  ctxEl = box;
+  const r = box.getBoundingClientRect();
+  box.style.left = Math.min(e.clientX - r.width + 34, window.innerWidth - r.width - 8) + "px";
+  box.style.top = (document.querySelector(".tabs").getBoundingClientRect().bottom + 4) + "px";
+};
+
+document.getElementById("sideSearch").onclick = () => palToggle();
+
+document.getElementById("toggleAll").onclick = () => {
+  const c = course(S.course);
+  const anyOpen = c.blocks.some(b => !S.closed[c.key + ":" + b.key]);
+  c.blocks.forEach(b => S.closed[c.key + ":" + b.key] = anyOpen);
+  document.getElementById("toggleAll").textContent = anyOpen ? "展开" : "收起";
+  renderTree(); save();
+};
+
+/* 标签栏滚轮横向滚动 */
+document.getElementById("tabs").addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.currentTarget.scrollLeft += e.deltaY; e.preventDefault(); }
+}, { passive: false });
+
+/* 快捷键 + 关闭菜单 */
+document.addEventListener("click", (e) => { if (!e.target.closest(".ctx")) hideCtx(); });
+document.addEventListener("contextmenu", (e) => { if (!e.target.closest(".tab") && !e.target.closest(".ctx")) hideCtx(); });
+function stepChapter(dir){
+  const t = S.tabs[S.active];
+  if (!t || t.ov || t.home) return;
+  const c = course(t.course);
+  let bi = c.blocks.findIndex(b => b.key === t.block);
+  if (bi < 0) return;
+  let nb = c.blocks[bi], ii = nb.items.findIndex(x => x.id === t.chapter);
+  let ni = ii + dir;
+  while (ni < 0 || ni >= nb.items.length) {
+    bi += dir;
+    if (bi < 0 || bi >= c.blocks.length) return;
+    nb = c.blocks[bi];
+    ni = dir > 0 ? 0 : nb.items.length - 1;
+  }
+  openTab(c.key, nb.key, nb.items[ni].id, false);
+}
+
+function toggleSide(){
+  document.querySelector(".app").classList.toggle("sidehide");
+  refitActive(); setTimeout(refitActive, 240);
+}
+
+/* 命令面板 */
+let palRows = [], palIdx = 0;
+function palItems(){
+  const out = [];
+  COURSES.forEach(c => {
+    out.push({ ck: c.key, home: true, key: c.short, title: c.name, meta: c.role + " · 课程介绍" });
+    (c.blocks || []).forEach(b => b.items.forEach(it => {
+      out.push({ ck: c.key, block: b.key, chapter: it.id, key: it.id, title: it.title,
+                 meta: c.short + " · " + b.name, built: it.built });
+    }));
+  });
+  return out;
+}
+function palOpen(){
+  document.getElementById("pal").hidden = false;
+  const i = document.getElementById("palInput");
+  i.value = ""; i.focus(); palRender("");
+}
+function palClose(){ document.getElementById("pal").hidden = true; }
+function palToggle(){ document.getElementById("pal").hidden ? palOpen() : palClose(); }
+function palRender(q){
+  const list = document.getElementById("palList");
+  q = (q || "").trim().toLowerCase();
+  palRows = palItems().filter(x => !q || (x.key + " " + x.title + " " + x.meta).toLowerCase().indexOf(q) >= 0).slice(0, 60);
+  palIdx = 0;
+  if (!palRows.length) { list.innerHTML = '<div class="palempty">没有匹配的章节</div>'; return; }
+  list.innerHTML = palRows.map((x, i) => `<div class="palrow${i === 0 ? " sel" : ""}" data-i="${i}">
+      <span class="pk">${x.key}</span><span class="pnm">${x.title}</span>
+      <span class="pmt">${x.meta}</span>${x.built === false ? '<span class="pwt">待建</span>' : ""}
+    </div>`).join("");
+  list.querySelectorAll(".palrow").forEach(el => {
+    el.onmouseenter = () => { palIdx = +el.dataset.i; palMark(); };
+    el.onclick = () => palGo(+el.dataset.i);
+  });
+  list.scrollTop = 0;
+}
+function palMark(){
+  const list = document.getElementById("palList");
+  list.querySelectorAll(".palrow").forEach((el, i) => el.classList.toggle("sel", i === palIdx));
+  const cur = list.querySelectorAll(".palrow")[palIdx];
+  if (cur) cur.scrollIntoView({ block: "nearest" });
+}
+function palGo(i){
+  const x = palRows[i];
+  if (!x) return;
+  palClose();
+  if (x.home) openHome(x.ck, false);
+  else openTab(x.ck, x.block, x.chapter, false);
+}
+document.getElementById("palInput").addEventListener("input", (e) => palRender(e.target.value));
+document.getElementById("palInput").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") { e.preventDefault(); palIdx = Math.min(palIdx + 1, palRows.length - 1); palMark(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); palIdx = Math.max(palIdx - 1, 0); palMark(); }
+  else if (e.key === "Enter") { e.preventDefault(); palGo(palIdx); }
+  else if (e.key === "Escape") { e.preventDefault(); palClose(); }
+  e.stopPropagation();
+});
+document.getElementById("pal").addEventListener("click", (e) => { if (e.target.id === "pal") palClose(); });
+
+/* 嵌入页 → 外壳：高度上报 / 站内跳转 */
+window.addEventListener("message", (e) => {
+  const d = e.data;
+  if (!d) return;
+  if (d.type === "jj-size") {
+    for (const k in PANES) {
+      const p = PANES[k];
+      if (p.iframe.contentWindow === e.source) {
+        const first = !p.h;
+        if (Math.abs((p.h || 0) - d.h) > 2) { p.h = d.h; layoutPane(p); }
+        if (!p.ready && p.h) {
+          if (d.fonts === "loaded" || Date.now() - (p.t0 || 0) > 700) {
+            revealPane(p);
+          }
+        }
+        return;
+      }
+    }
+    return;
+  }
+  if (d.type !== "jj-nav" || !d.href) return;
+  const file = decodeURIComponent(String(d.href).split("#")[0].split("?")[0].split("/").pop());
+  for (const c of COURSES) {
+    for (const b of (c.blocks || [])) {
+      for (const it of b.items) {
+        if (it.file === file) { openTab(c.key, b.key, it.id, false); return; }
+      }
+    }
+  }
+  for (const c of COURSES) { if (c.home === file) { openHome(c.key, false); return; } }
+  window.open(d.href, "_blank");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { hideCtx(); palClose(); return; }
+  const mod = e.ctrlKey || e.metaKey;
+  const k = (e.key || "").toLowerCase();
+  if (mod && k === "k") { e.preventDefault(); palToggle(); return; }
+  if (mod && k === "w") { e.preventDefault(); closeTab(S.active); return; }
+  if (mod && k === "b") { e.preventDefault(); toggleSide(); return; }
+  if (mod && (e.key === "1" || e.key === "2")) { e.preventDefault(); switchCourse("c" + e.key); return; }
+  if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); stepChapter(-1); return; }
+  if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); stepChapter(1); return; }
+});
+
+window.addEventListener("blur", hideCtx);
+
+/* 左栏宽度：拖动调整，双击复位 */
+function applySide(){
+  const w = S.sideW || 286;
+  document.querySelector(".body").style.gridTemplateColumns = w + "px 1fr";
+  refitActive();
+  applyNativeScale();
+}
+(function(){
+  const g = document.getElementById("grip");
+  let drag = false;
+  g.addEventListener("mousedown", (e) => { drag = true; e.preventDefault(); document.body.style.cursor = "col-resize"; });
+  g.addEventListener("dblclick", () => { S.sideW = 286; applySide(); save(); });
+  window.addEventListener("mousemove", (e) => {
+    if (!drag) return;
+    S.sideW = Math.min(460, Math.max(220, Math.round(e.clientX)));
+    document.querySelector(".body").style.gridTemplateColumns = S.sideW + "px 1fr";
+    refitActive(); applyNativeScale();
+  });
+  window.addEventListener("mouseup", () => {
+    if (!drag) return;
+    drag = false; document.body.style.cursor = "";
+    refitActive(); save();
+  });
+})();
+
+if (!load()) {
+  S.tabs = [mkTab({ ov: true, pin: true }), mkTab({ course: "c2", home: true })];
+  S.active = 0;
+  S.course = "c2";
+}
+renderAll();
+applySide();
+</script>
+</body>
+</html>

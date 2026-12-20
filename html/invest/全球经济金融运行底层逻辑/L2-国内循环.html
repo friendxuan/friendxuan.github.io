@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="6429" style="width:1440px;height:6429px;">
+<head>
+<meta charset="UTF-8">
+<title>L2 国内循环 · 钱在经济体里怎么转起来</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:6429px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:6429px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 三概念对比 */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+/* 角色四卡 */
+.factors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.fc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 18px;}
+.fc .n{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:10px;}
+.fc h3{font-size:18px;margin-bottom:8px;}
+.fc p{font-size:14.5px;line-height:1.65;color:#a9b8c9;}
+
+/* 循环表 */
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:180px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+
+/* 双栏/多卡 */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.reasons.three-col{grid-template-columns:1fr 1fr 1fr;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.rs .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.tc .eg{margin-top:12px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+
+/* 流向 / 闭环图 */
+.flow{position:relative;margin-top:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px 30px 22px;}
+.flow-stage{position:relative;height:408px;}
+.flow-stage svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.fnode{position:absolute;width:264px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 20px;}
+.fnode .fn{font-size:18px;font-weight:600;margin-bottom:6px;}
+.fnode .fd{font-size:15px;line-height:1.6;color:#a9b8c9;}
+.fnode.a{border-top:3px solid #7fd4e8;}
+.fnode.a .fn{color:#7fd4e8;}
+.fnode.b{border-top:3px solid #e8a05f;}
+.fnode.b .fn{color:#e8a05f;}
+.fnode.c{border-top:3px solid #5fb878;}
+.fnode.c .fn{color:#5fb878;}
+.flow-legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#9fb0c2;}
+.flow-legend .li{display:flex;align-items:center;gap:9px;}
+.flow-legend .sw{width:30px;height:0;border-top:2px solid #7fd4e8;}
+.flow-legend .sw.dash{border-top:2px dashed #7fd4e8;}
+.flow-legend .sw.orange{border-top-color:#e8a05f;}
+.flow-legend .sw.green{border-top-color:#5fb878;}
+.flow-note{margin-top:12px;font-size:14px;color:#71839a;line-height:1.7;}
+
+/* 闭环条 */
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:6429px;">
+<main data-canvas-root style="width:1440px;height:6429px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L2 国内循环</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 2 · 国内循环 · 从概念到运转</div>
+    <h1>国内循环：<span class="accent">钱在一个经济体里怎么转起来</span></h1>
+    <div class="sub">生产、收入、消费、储蓄、投资怎样周而复始；各部门在循环里扮演什么角色</div>
+    <p class="lead">L1 把货币、利率、通胀、汇率、债务和资产价格这些“积木”讲清了。L2 把积木装进一个经济体内部，看一笔钱怎样从企业变成家庭收入，再经过消费和储蓄回流，带动投资与生产，一圈圈转下去。循环转得顺不顺，直接关系到就业、收入和景气冷热。</p>
+    <div class="track">
+      <span class="tk on">① 生产</span>
+      <span class="tk on">② 收入</span>
+      <span class="tk on">③ 消费</span>
+      <span class="tk on">④ 储蓄</span>
+      <span class="tk on">⑤ 投资</span>
+    </div>
+  </header>
+
+  <!-- 01 先直觉 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：一笔钱的旅行</h2>
+      <span class="sec-tag">A MONEY JOURNEY</span>
+    </div>
+    <p class="sec-desc">循环流里最朴素的一条道理：一个人的支出，就是另一个人的收入。总支出转起来，才会形成总收入。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">企业花钱，变成别人的收入</div>
+        <p>企业买原料、发工资、付利息租金，这笔支出流到家庭和供应商手里，就成了他们的工资、货款和经营所得。</p>
+        <div class="eg">工厂发的工资，到工人手里就是可花的收入；工厂付给钢材厂的货款，就是钢材厂的营收。</div>
+      </div>
+      <div class="tc b">
+        <div class="t">收入分两路：消费与储蓄</div>
+        <p>家庭拿到收入，一部分当下买商品和服务，支出直接回流成企业营收；剩下没有花掉的部分，就储蓄下来。</p>
+        <div class="eg">工资到手，一部分用于吃饭购物，直接回到商家；剩下存进银行，当期没有变成消费支出。</div>
+      </div>
+      <div class="tc c">
+        <div class="t">储蓄再变成下一轮生产</div>
+        <p>储蓄经银行和金融市场变成投资，企业拿钱买设备、扩产能、备库存，创造新的就业和收入，循环进入下一圈。</p>
+        <div class="eg">银行把存款贷给企业买新设备，企业扩产又招人，新工人拿到收入，循环就转动了下一圈。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 五步循环 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>循环五步：生产 → 收入 → 消费 → 储蓄 → 投资</h2>
+      <span class="sec-tag">THE CIRCULAR FLOW</span>
+    </div>
+    <p class="sec-desc">把上面的直觉拆成五个环节，看清每一步发生了什么，又怎样接回循环的下一环。</p>
+    <div class="flow">
+      <div class="flow-stage">
+        <svg class="links" viewBox="0 0 1236 408" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arr-c" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#7fd4e8"/></marker>
+            <marker id="arr-o" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#e8a05f"/></marker>
+            <marker id="arr-g" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#5fb878"/></marker>
+          </defs>
+          <path d="M375,98 L480,98" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr-c)"/>
+          <path d="M750,98 L855,98" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr-c)"/>
+          <path d="M993,152 L993,294" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr-o)"/>
+          <path d="M861,354 L381,354" stroke="#7fd4e8" stroke-width="2.5" stroke-dasharray="8 7" fill="none" marker-end="url(#arr-c)"/>
+          <path d="M243,300 L243,158" stroke="#5fb878" stroke-width="2.5" fill="none" marker-end="url(#arr-g)"/>
+          <text x="427" y="86" font-size="14" fill="#9fb0c2" text-anchor="middle">分配所得</text>
+          <text x="802" y="86" font-size="14" fill="#9fb0c2" text-anchor="middle">当期支出</text>
+          <text x="1005" y="230" font-size="14" fill="#e8a05f">未花掉</text>
+          <text x="618" y="374" font-size="14" fill="#9fb0c2" text-anchor="middle">经金融体系转化</text>
+          <text x="231" y="230" font-size="14" fill="#5fb878" text-anchor="end">形成新产能</text>
+        </svg>
+        <div class="fnode a" style="left:111px;top:44px;">
+          <div class="fn">① 生产</div>
+          <div class="fd">组织要素，造出商品和服务</div>
+        </div>
+        <div class="fnode a" style="left:486px;top:44px;">
+          <div class="fn">② 收入</div>
+          <div class="fd">形成工资、利息、租金和利润</div>
+        </div>
+        <div class="fnode a" style="left:861px;top:44px;">
+          <div class="fn">③ 消费</div>
+          <div class="fd">支出购买商品服务，回流成营收</div>
+        </div>
+        <div class="fnode b" style="left:861px;top:300px;">
+          <div class="fn">④ 储蓄</div>
+          <div class="fd">当期漏出，沉淀入金融体系</div>
+        </div>
+        <div class="fnode c" style="left:111px;top:300px;">
+          <div class="fn">⑤ 投资</div>
+          <div class="fd">注入循环，形成下一轮产能</div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="li"><span class="sw"></span>循环主流（支出与收入流转）</span>
+        <span class="li"><span class="sw orange"></span>漏出（储蓄）</span>
+        <span class="li"><span class="sw green"></span>注入（投资）</span>
+        <span class="li"><span class="sw dash"></span>经金融体系转化</span>
+      </div>
+      <div class="flow-note">箭头表示资金与支出的流转方向；储蓄经金融体系转化为投资后，循环回到生产，进入下一圈。</div>
+    </div>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>环节</div>
+        <div>这一步发生了什么</div>
+        <div>在循环中的位置</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">生产</div>
+        <div>企业组织劳动、资本和原料，造出商品和服务，供给到市场。</div>
+        <div>循环的起点：产出形成可供分配和交易的成果。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">收入</div>
+        <div>产出以工资、利息、租金、利润等形式分配给家庭和资本所有者。</div>
+        <div>形成家庭和部门手里的购买力。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">消费</div>
+        <div>家庭把一部分收入用于购买商品和服务，满足当下需求。</div>
+        <div>支出直接回流企业，变成企业的营收。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">储蓄</div>
+        <div>没有用于消费的收入沉淀下来，进入银行和金融体系。</div>
+        <div>循环的“漏出”：当期没有即时回流到本地消费。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">投资</div>
+        <div>储蓄转化为企业建厂、购置设备、增加库存等资本支出。</div>
+        <div>注入循环，形成下一轮的生产能力和就业岗位。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>首尾相接的一圈</h3>
+      <p>消费回流企业形成营收，储蓄经金融体系转化为投资，投资再形成产能、就业和新收入；五步首尾相接、周而复始，收入与产出就在这一圈圈流转中被创造出来。</p>
+    </div>
+  </section>
+
+  <!-- 03 四个角色 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>循环里的四个角色</h2>
+      <span class="sec-tag">WHO DOES WHAT</span>
+    </div>
+    <p class="sec-desc">循环不是抽象的流水，背后是四类部门在分工协作。海外部门的角色留到 L3 国际网络再展开，本章先看国内闭环。</p>
+    <div class="factors">
+      <div class="fc">
+        <div class="n">角色一</div>
+        <h3>家庭</h3>
+        <p>供给劳动和储蓄资金，同时提出消费需求；既是要素的供给方，也是最终需求的来源。</p>
+      </div>
+      <div class="fc">
+        <div class="n">角色二</div>
+        <h3>企业</h3>
+        <p>组织生产、承担投资决策，是商品服务的供给方，也是设备、产能等投资需求的主要提出方。</p>
+      </div>
+      <div class="fc">
+        <div class="n">角色三</div>
+        <h3>银行与金融体系</h3>
+        <p>把分散的储蓄集中起来，贷给需要资金的企业和项目，是储蓄转化为投资的中介，也承担信用派生。</p>
+      </div>
+      <div class="fc">
+        <div class="n">角色四</div>
+        <h3>政府与央行</h3>
+        <p>政府通过税收、支出和转移支付参与循环、调节再分配与景气；央行把控货币与信用的总闸门（L1 已讲）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 漏出与注入 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>漏出与注入：循环为什么收缩或扩张</h2>
+      <span class="sec-tag">LEAKAGE &amp; INJECTION</span>
+    </div>
+    <p class="sec-desc">循环里的收入不会全部即时回流：一部分暂时漏出，一部分被新的支出补回。两者的对比，决定循环流量是收缩还是扩大。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">漏出：离开当期本地循环的部分</div>
+        <p>储蓄、缴纳税收，以及（L3 展开的）进口，都是收入没有即时回流到本地消费的部分；漏出增多，当期循环流量会暂时减少。</p>
+        <div class="eg">居民倾向多存少花、企业推迟扩产，当期需求减少，就是漏出变多；钱暂时停在体系里，没有变成新的支出。</div>
+      </div>
+      <div class="rs">
+        <div class="t">注入：补回循环的新增支出</div>
+        <p>企业投资、政府支出，以及（L3 展开的）出口，是新增进循环的支出；注入增加，推动循环流量扩大、带动就业和收入。</p>
+        <div class="eg">企业贷款建新厂房、政府上马公共项目，都是新增加进循环的支出，会带动上下游订单和用工。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>关键不在储蓄多少，而在有没有变成投资</h3>
+      <p>储蓄本身不是坏事，真正要紧的是储蓄能不能顺畅转化为投资。如果钱沉淀在体系内、没有变成企业的资本支出，循环就容易卡在“漏出”这一端，当期收入和需求随之承压。</p>
+    </div>
+  </section>
+
+  <!-- 05 储蓄转投资 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>储蓄怎样变成投资：利率是这条链的价格</h2>
+      <span class="sec-tag">SAVING TO INVESTMENT</span>
+    </div>
+    <p class="sec-desc">储蓄并不会自动变成厂房和设备，需要经过金融体系把资金从储蓄方送到融资方，利率正是这条链条上的价格信号。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">银行渠道</div>
+        <p>存款汇聚成可贷资金，银行把钱贷给企业，用于生产周转、购置设备和扩产，信用派生随之发生。</p>
+      </div>
+      <div class="rs">
+        <div class="t">市场渠道</div>
+        <p>借助债券、股票等工具，资金从储蓄方流向融资方，完成跨期资金调配。</p>
+      </div>
+      <div class="rs">
+        <div class="t">利率的角色</div>
+        <p>可贷资金的供求决定利率（接概念二）：利率调节储蓄意愿和借款投资意愿，是储蓄转投资链条上的价格信号。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>链条回到起点</h3>
+      <p>投资形成产能和就业，带来新的收入；收入再分成消费与储蓄，链条回到循环起点。储蓄—投资—收入这条链转得顺，国内循环就有持续转动的资金基础。</p>
+    </div>
+  </section>
+
+  <!-- 06 信用扩张收缩 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>信用扩张与收缩：循环的加速器与刹车</h2>
+      <span class="sec-tag">CREDIT EXPANSION &amp; CONTRACTION</span>
+    </div>
+    <p class="sec-desc">国内循环不是匀速转动的。信用松紧顺着债权债务链条放大景气波动，像加速器，也像刹车（接概念五，为 L5 周期与危机铺垫）。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">信用扩张：循环加速</div>
+        <p>银行放贷增加，企业和家庭的购买力上升，投资和消费随之增加，循环转快，收入、就业和景气预期改善。</p>
+        <div class="eg">企业更容易拿到贷款扩产，家庭贷款买房买车，订单、用工和收入随之改善。</div>
+      </div>
+      <div class="rs">
+        <div class="t">信用收缩：循环放缓</div>
+        <p>放贷收紧，购买力下降，投资和消费意愿转弱，循环转速放慢，收入和资产预期承压，前期累积的债务压力开始暴露。</p>
+        <div class="eg">贷款审批变难、新增借钱减少，企业推迟投资、家庭削减大额开支，前期借的债开始还本付息，压力沿链条显现。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>放大机制贯穿全程</h3>
+      <p>信用顺着债权债务关系放大景气：扩张期累积债务和乐观预期，收缩期压力沿链条传导。理解这一加速与刹车机制，后面看周期轮转和危机传导才不会只看表面涨跌。</p>
+    </div>
+  </section>
+
+  <!-- 07 两条调节线 -->
+  <section class="wrap" id="s7b">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>两条调节线：货币与财政怎么分工</h2>
+      <span class="sec-tag">MONETARY &amp; FISCAL</span>
+    </div>
+    <p class="sec-desc">循环转得偏冷或偏热时，有两条政策线出手调节：一条由央行把控货币与信用，一条由政府通过收支和国债直接调节需求。两者工具、节奏和约束不同，常常配合使用。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">货币政策：调节货币与信用条件</div>
+        <p>央行通过政策利率、流动性投放和信贷松紧，影响融资成本和借钱意愿，从而作用于投资、消费和资产价格。</p>
+        <div class="eg">利率偏低、资金宽裕时企业和家庭更容易借钱支出；利率上调、收水则反过来抑制需求（接概念二、概念五）。</div>
+      </div>
+      <div class="rs">
+        <div class="t">财政政策：收支与国债直接调节需求</div>
+        <p>政府用税收、公共支出和转移支付直接形成需求、调节再分配；收入不抵支出的差额靠发行国债弥补，形成财政赤字。</p>
+        <div class="eg">经济偏冷时上马公共项目、减税或加大补贴，直接把支出注入循环；国债同时是金融市场上重要的定价基准之一。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>两条线配合，也各有约束</h3>
+      <p>偏冷时通常货币偏松、财政加码托底；偏热时两者同时回收降温。货币政策反应快、便于微调，财政政策直接形成需求但有立项与执行时滞；财政还要受债务规模、付息压力和可持续性约束，不能无限扩张。两条线方向可以一致，也会受各自条件制约而不完全同步。</p>
+    </div>
+  </section>
+
+  <!-- 08 回到资产 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <h2>回到资产：循环景气怎样影响报价</h2>
+      <span class="sec-tag">BACK TO ASSETS</span>
+    </div>
+    <p class="sec-desc">国内循环的冷热，会通过盈利预期和风险偏好传导到各类资产，这正是 L1 资产价格框架在国内环境里的具体落地。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">循环上行阶段</div>
+        <p>收入与盈利预期改善，企业现金流预期增强，风险偏好回升，股票等风险资产更容易获得支撑。</p>
+        <div class="eg">订单和利润预期向好时，资金更愿意买入股票等风险资产，对盈利改善的定价更积极。</div>
+      </div>
+      <div class="rs">
+        <div class="t">循环下行阶段</div>
+        <p>收入盈利预期走弱，避险诉求上升，现金、债券等防御资产相对占优，风险资产估值承压。</p>
+        <div class="eg">盈利预期转差时，资金更偏向现金和债券等防御资产，股票等风险资产的估值容易被压缩。</div>
+      </div>
+      <div class="rs">
+        <div class="t">叠加其他宏观力量</div>
+        <p>循环位置只是增长与风险偏好的背景，还要再叠加利率、通胀、信用和汇率资本流动等力量，共同形成资产报价（接概念六）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 误区 -->
+  <section class="wrap" id="s8">
+    <div class="sec-head">
+      <span class="sec-no">09</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">误区一：储蓄越多越好</div>
+        <p>储蓄若没转化为投资，漏出过多反而压制当期收入和需求；储蓄的意义要靠顺畅的投资支出才能回到循环里。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：循环转一圈就结束</div>
+        <p>循环是持续流转的流量：当期支出变成下一期收入，投资又形成未来产能；它一圈圈延续，而不是一次性交易。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：政府支出只添负担</div>
+        <p>政府支出是循环的注入项，承担托底需求、调节波动的作用；其效率、规模与可持续性需要结合具体财政状况另行评估。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s9">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>国内循环是生产 → 收入 → 消费 → 储蓄 → 投资首尾相接的流转；一个人的支出，就是另一个人的收入。</li>
+        <li>家庭、企业、银行金融体系、政府在循环中分工不同，金融体系是储蓄转化为投资的中介。</li>
+        <li>储蓄是漏出，投资与政府支出是注入；两者匹配则循环平稳，储蓄能否顺畅变成投资是关键。</li>
+        <li>信用扩张加速循环、收缩踩刹车；循环景气通过盈利预期和风险偏好，传导到各类资产价格。</li>
+        <li>货币政策调节货币与信用条件，财政政策通过收支与国债直接调节需求，两条线分工配合、共同托底或降温。</li>
+      </ul>
+      <div class="next">L2 国内循环到此。下一层 L3 国际网络：<b>把循环打开到境外，看贸易与资本怎样跨境流动，美元体系与汇率怎样把各国的循环连在一起。</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s10">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态循环机制与部门分工逻辑，不代表任何时点的实际走势；循环景气受政策、外部环境、市场预期等综合影响，常出现与单一逻辑背离的情况，具体数据以官方公告与权威信源为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L1-概念六-资产价格.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">概念六 · 资产价格</span>
+</a>
+  <a class="next" href="L3-国际网络.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">L3 · 国际网络</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L2 国内循环 · 生产收入消费储蓄投资闭环 · 后续进入 L3 国际网络</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

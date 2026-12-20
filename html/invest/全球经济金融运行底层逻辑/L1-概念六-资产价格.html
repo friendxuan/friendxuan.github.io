@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4638" style="width:1440px;height:4638px;">
+<head>
+<meta charset="UTF-8">
+<title>L1 概念六 · 资产价格</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:4638px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:4638px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 三概念对比 */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+/* 五股力量 */
+.factors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.fc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 18px;}
+.fc .n{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:10px;}
+.fc h3{font-size:18px;margin-bottom:8px;}
+.fc p{font-size:14.5px;line-height:1.65;color:#a9b8c9;}
+
+/* 资产表 */
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+
+/* 四卡 */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+/* 闭环条 */
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:4638px;">
+<main data-canvas-root style="width:1440px;height:4638px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L1 概念层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 1 · 概念层 · 概念六（收官）</div>
+    <h1>资产价格：<span class="accent">所有概念的汇合点</span></h1>
+    <div class="sub">股票、债券、房产、大宗商品、黄金的价格由什么决定，各类资产之间如何此消彼长</div>
+    <p class="lead">前五章分别讲了货币、利率、通胀、汇率和债务。这一章把它们汇合到资产价格上：任何一类资产的价格，本质都是对其未来现金流或稀缺性的当前定价，而利率、通胀、增长、风险偏好和流动性共同决定这个定价。看懂资产价格，L1 概念层就闭环了，后面的国内循环、国际网络和大类资产配置都在此基础上展开。</p>
+    <div class="track">
+      <span class="tk on">① 货币</span>
+      <span class="tk on">② 利率</span>
+      <span class="tk on">③ 通胀与物价</span>
+      <span class="tk on">④ 汇率</span>
+      <span class="tk on">⑤ 债务与信用</span>
+      <span class="tk on">⑥ 资产价格</span>
+    </div>
+  </header>
+
+  <!-- 01 定价本质 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看透：资产价格到底在定什么价</h2>
+      <span class="sec-tag">WHAT PRICE MEANS</span>
+    </div>
+    <p class="sec-desc">多数金融资产是对未来收益的索取权，价格就是把未来能拿到的东西折算成今天的价钱；再叠加稀缺性和市场情绪，形成你看到的报价。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">未来现金流的索取权</div>
+        <p>股票对应未来利润和分红，债券对应票息和还本，房产对应租金与增值。资产值多少钱，首先看它未来能带来多少现金流。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">两把定价尺子</div>
+        <p>一是未来现金流有多少（盈利、租金、票息），二是用什么折现率折回今天；利率是折现率的核心，利率一变，折算出来的今天价值就变。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">稀缺性与情绪</div>
+        <p>供给有限、避险需求、风险偏好和预期，会让价格围绕合理价值上下波动；短期价格常常由资金和情绪主导，而不是当下的现金流。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 共同驱动 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>定价的共同驱动：前五章在这里汇合</h2>
+      <span class="sec-tag">COMMON DRIVERS</span>
+    </div>
+    <p class="sec-desc">没有哪类资产只受单一因素影响。利率、通胀增长、汇率资本流动、信用债务和风险偏好，是贯穿所有资产价格的五股共同力量。</p>
+    <div class="factors">
+      <div class="fc">
+        <div class="n">力量一</div>
+        <h3>利率</h3>
+        <p>折现率上行，未来现金流折回今天的价值下降；利率下行，估值更容易抬升（接概念二）。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量二</div>
+        <h3>通胀与增长</h3>
+        <p>增长决定现金流大小，通胀影响成本、收入和实际利率；物价环境改变各类资产的相对吸引力（接概念三）。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量三</div>
+        <h3>汇率与资本流动</h3>
+        <p>跨境资金按汇率换算收益，本币强弱和外资进出影响本币资产定价（接概念四）。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量四</div>
+        <h3>信用与债务</h3>
+        <p>信用扩张提供流动性和购买力，债务周期影响抵押品价值和整体风险偏好（接概念五）。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量五</div>
+        <h3>风险偏好与预期</h3>
+        <p>乐观时愿意给更高估值，避险时要求更高安全边际；预期变化往往先于基本面数据出现。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 五类资产 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>五大类资产：各自靠什么定价</h2>
+      <span class="sec-tag">MAJOR ASSET CLASSES</span>
+    </div>
+    <p class="sec-desc">大类资产的收益来源不同，对同一宏观因素的敏感度也不同。先建立每一类的定价主线，L4 资产层再展开细分品种。</p>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>资产类别</div>
+        <div>收益来源与定价主线</div>
+        <div>主要敏感点</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">股票</div>
+        <div>未来利润与分红，价格取决于盈利增长和估值水平。</div>
+        <div>盈利周期、利率折现、风险偏好；成长股对利率更敏感。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">债券</div>
+        <div>固定票息与到期还本，价格由市场利率和信用利差决定。</div>
+        <div>价格与利率反向，剩余期限越长越敏感；信用风险影响利差大小。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">房产</div>
+        <div>租金现金流加长期增值，兼具消费、投资和抵押品属性。</div>
+        <div>人口与收入、按揭利率、供需库存、信贷松紧；是重要的债务抵押品。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">大宗商品</div>
+        <div>由实物供需和稀缺性定价，本身就是物价篮子的组成部分。</div>
+        <div>经济周期、通胀预期、美元强弱；工业金属偏周期，能源农产品各有供需逻辑。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">黄金</div>
+        <div>不产生票息的信用对冲与避险资产，价值来自币值和信用的信任对冲。</div>
+        <div>实际利率、美元走势、避险需求和信用担忧；持有它的机会成本随利率变化。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 此消彼长 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>资产之间：常见的跷跷板关系</h2>
+      <span class="sec-tag">RELATIVE STRENGTH</span>
+    </div>
+    <p class="sec-desc">资金在不同资产间切换，形成一些常见的相对强弱关系。这些是常态规律，在特定宏观组合下也会同时失效，不能当成机械公式。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">股债跷跷板</div>
+        <p>利率下行或避险升温时债券常受益，风险偏好回升时股票占优；但在通胀上行、加息冲击阶段，股债可能同时承压。</p>
+      </div>
+      <div class="rs">
+        <div class="t">商品与通胀</div>
+        <p>大宗商品既是通胀的来源，也常被当作抗通胀工具；通胀上行阶段，实物商品相对现金和债券更容易占优。</p>
+      </div>
+      <div class="rs">
+        <div class="t">黄金与实际利率、美元</div>
+        <p>实际利率上行、美元走强会压制黄金；实际利率回落或美元走弱，叠加避险需求时，黄金更容易获得支撑。</p>
+      </div>
+      <div class="rs">
+        <div class="t">现金的参照位置</div>
+        <p>现金是其他资产的机会成本参照：利率越高，持有现金的代价越低、风险资产吸引力相对下降；利率越低，现金的机会成本越突出。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 价值与价格 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>价格围绕价值：估值、情绪与回归</h2>
+      <span class="sec-tag">VALUE &amp; PRICE</span>
+    </div>
+    <p class="sec-desc">长期看资产价格有内在价值作为锚，但短期可以被资金和情绪推离锚点很远，理解两者的区别是投资分析的基础。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">内在价值是长期锚</div>
+        <p>由未来现金流和合理折现率推算出的价值区间，是资产长期回归的参照；脱离这个区间越远，后续修正的压力通常越大。</p>
+      </div>
+      <div class="rs">
+        <div class="t">市场价格受资金与情绪推动</div>
+        <p>短期报价由供求、资金流向和预期情绪决定，可以在乐观时形成泡沫，在恐慌时过度折价，价格短期偏离价值是常态。</p>
+      </div>
+      <div class="rs">
+        <div class="t">长期均值回归，但时点难测</div>
+        <p>价格长期倾向向价值回归，但回归的时点和路径难以预测；泡沫与恐慌是偏离的极端形态，也是风险和机会的来源。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 闭环 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>把前五章串成一条传导链</h2>
+      <span class="sec-tag">THE CHAIN</span>
+    </div>
+    <p class="sec-desc">把概念层的环节连起来，就能看到宏观力量是怎样一步步走到资产报价上的。</p>
+    <div class="bond">
+      <h3>从货币信用到资产价格</h3>
+      <p>货币与信用的松紧，决定资金的价格（利率）和流动性；利率与流动性叠加通胀和增长预期，影响汇率与跨境资本流动；债务周期贯穿全程，放大或收缩购买力；最终所有力量在某一时点汇合，报出各类资产的价格，风险偏好则调节这条链条的弹性和波动幅度。</p>
+      <div class="formula">一句话收拢：资产价格，是宏观所有力量在某一时点的共同报价；分析资产，就是回溯是哪几股力量在当前占主导。</div>
+    </div>
+  </section>
+
+  <!-- 07 误区 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">误区一：价格只看涨跌消息</div>
+        <p>短期价格由资金和情绪驱动，长期回到现金流和利率；只追新闻热点，容易把情绪波动当成价值判断。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：某类资产永远保值</div>
+        <p>没有只涨不跌的资产，黄金、房产同样有周期和回撤；所谓抗通胀也是相对的，要看买入价格和所处宏观环境。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：跷跷板可以机械套用</div>
+        <p>股债、商品黄金的相对强弱会随增长、政策和通胀组合变化而背离；常态关系用于建立框架，不用于预测单一时点。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s8">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>资产价格是对未来现金流或稀缺性的当前定价，一把尺子看未来收益，一把尺子看折现率（利率），再叠加稀缺性与情绪。</li>
+        <li>利率、通胀增长、汇率资本流动、信用债务、风险偏好，是贯穿所有资产的五股共同驱动。</li>
+        <li>股票看盈利与估值，债券看利率与利差，房产看收入利率供需与抵押属性，大宗看周期与供需，黄金看实际利率、美元与避险。</li>
+        <li>价格长期围绕内在价值回归，短期受资金情绪推动；资产价格是宏观所有力量在某一时点的共同报价。</li>
+      </ul>
+      <div class="next">L1 概念层到此收官。下一层 L2 国内循环：<b>把这些概念放进一个经济体内部，看生产、收入、消费、储蓄和投资怎样周而复始地运转。</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s9">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态定价逻辑与相对强弱关系，不代表任何时点的实际走势；资产价格受增长、政策、流动性和市场预期综合影响，常出现与单一逻辑背离的情况，具体数据以官方公告与权威信源为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L1-概念五-债务与信用.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">概念五 · 债务与信用</span>
+</a>
+  <a class="next" href="L2-国内循环.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">L2 · 国内循环</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L1 概念层 · 概念六 资产价格 · L1 六层概念全部完成，后续进入 L2 国内循环</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>C3 收益率曲线：形态、预期与骑乘</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:11721px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;
+  background:radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+             radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+             #0b1220;}
+main{width:1440px;height:11721px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+p,li,.cd,.ld,.sd,.fn,.fm-note,.bq p,.obs p{text-wrap:pretty;}
+
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#e6b566;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#e6b566;text-decoration:none;border:1px solid rgba(230,181,102,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(230,181,102,.12);}
+
+.hero{padding:70px 72px 34px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#e6b566;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#e6b566;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:52px;line-height:1.2;margin-top:24px;}
+.hero h1 .accent{color:#e6b566;}
+.hero .sub{font-size:23px;color:#b9c7d8;margin-top:14px;}
+.hero .lead{margin-top:20px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1150px;}
+.track{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(230,181,102,.35);border-radius:999px;padding:9px 18px;font-size:15.5px;color:#e6b566;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#e6b566;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:31px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1170px;margin-bottom:24px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;}
+.tc .t{font-size:19px;font-weight:600;margin-bottom:9px;}
+.tc p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.tc.a{border-top:3px solid #e6b566;} .tc.a .t{color:#e6b566;}
+.tc.b{border-top:3px solid #e8a05f;} .tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;} .tc.c .t{color:#5fb878;}
+
+.keyline{margin-top:22px;background:rgba(230,181,102,.07);border:1px solid rgba(230,181,102,.25);border-radius:16px;padding:20px 26px;font-size:17.5px;line-height:1.8;color:#d6e2ee;}
+.keyline b{color:#e6b566;}
+
+/* 流程级联 */
+.cas-wrap{display:grid;grid-template-columns:1fr 366px;gap:24px;align-items:start;}
+.cas{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 28px;position:relative;}
+.crow{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:14px 0;position:relative;}
+.crow:not(:last-child)::after{content:"";position:absolute;left:26px;top:52px;bottom:-14px;width:1px;background:rgba(230,181,102,.35);}
+.cnum{width:52px;height:52px;border-radius:50%;background:rgba(230,181,102,.12);border:1px solid rgba(230,181,102,.45);color:#e6b566;display:flex;align-items:center;justify-content:center;font-family:"Source Han Serif CN",serif;font-size:20px;font-weight:600;}
+.cbody .ct{font-size:19px;font-weight:600;margin-bottom:4px;}
+.cbody .cd{font-size:15.5px;line-height:1.7;color:#9fb0c2;}
+.cbody .cf{margin-top:7px;font-size:16.5px;color:#e6edf6;letter-spacing:.01em;}
+.cbody .cf i{font-style:normal;color:#e6b566;}
+
+.knobs{background:rgba(232,160,95,.06);border:1px solid rgba(232,160,95,.28);border-radius:20px;padding:24px 26px;}
+.knobs h3{font-size:19px;color:#e8a05f;margin-bottom:6px;}
+.knobs .kh{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:16px;}
+.krow{padding:13px 0;border-top:1px solid rgba(255,255,255,.08);}
+.krow .kn{font-size:16.5px;font-weight:600;color:#e6edf6;}
+.krow .kd{font-size:15px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+/* 公式 */
+.fml{background:rgba(230,181,102,.07);border-left:3px solid #e6b566;border-radius:12px;padding:18px 24px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#e6edf6;}
+.fml sub{font-size:12.5px;vertical-align:-3px;}
+.fml sup{font-size:12.5px;vertical-align:6px;}
+.fml .op{color:#e6b566;}
+.fml .com{display:block;margin-top:8px;font-size:14.5px;color:#71839a;letter-spacing:.02em;}
+.fbox{display:flex;flex-direction:column;gap:14px;}
+
+/* 符号表 */
+.sym{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;margin-top:6px;}
+.srow{display:grid;grid-template-columns:200px 1fr 292px;border-bottom:1px solid rgba(255,255,255,.07);}
+.srow:last-child{border-bottom:none;}
+.srow>div{padding:15px 22px;font-size:15.5px;line-height:1.65;}
+.srow.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15.5px;}
+.srow .sm{font-weight:600;color:#e6edf6;font-size:16px;}
+.srow .sd{color:#a9b8c9;}
+.srow .sw{color:#9fb0c2;border-left:1px solid rgba(255,255,255,.07);}
+
+/* 假设与计算表 */
+.two{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start;}
+.assume{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.assume h3{font-size:18px;color:#e6b566;margin-bottom:12px;}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:15.5px;color:#a9b8c9;}
+.arow:last-child{border-bottom:none;}
+.arow b{color:#e6edf6;font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tbl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.tr{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.tr:last-child{border-bottom:none;}
+.tr>div{padding:13px 20px;font-size:15.5px;color:#a9b8c9;font-variant-numeric:tabular-nums;}
+.tr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15px;}
+.tr.total{background:rgba(230,181,102,.06);}
+.tr.total>div{color:#e6edf6;font-weight:600;}
+
+/* 结果条 */
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;}
+.res{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px 20px;}
+.res .rl{font-size:14px;color:#71839a;letter-spacing:.06em;}
+.res .rv{font-size:26px;font-weight:600;color:#e6b566;margin-top:6px;font-variant-numeric:tabular-nums;}
+.res .rn{font-size:14px;color:#9fb0c2;margin-top:4px;line-height:1.6;}
+.res.warn .rv{color:#e8a05f;}
+
+/* 敏感性矩阵 */
+.mx{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:172px 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.mrow:last-child{border-bottom:none;}
+.mrow>div{padding:14px 20px;font-size:15.5px;color:#a9b8c9;text-align:center;font-variant-numeric:tabular-nums;}
+.mrow>div:first-child{text-align:left;font-weight:600;color:#d6e2ee;background:rgba(255,255,255,.02);}
+.mrow.head{background:rgba(230,181,102,.08);}
+.mrow.head>div{color:#e6b566;font-weight:600;font-size:15px;}
+.mrow>div.base{background:rgba(230,181,102,.14);color:#e6edf6;font-weight:600;}
+
+/* 观察 */
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;}
+.ob{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.ob .on{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.ob .ot{font-size:18px;font-weight:600;color:#e8a05f;margin:7px 0 8px;}
+.ob p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+
+/* 误区 */
+.myth{display:flex;flex-direction:column;gap:14px;}
+.my{display:grid;grid-template-columns:44px 1fr;gap:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 24px;}
+.my .mn{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e8a05f;}
+.my .mt{font-size:17px;font-weight:600;margin-bottom:6px;}
+.my .md{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.my .md b{color:#e6edf6;font-weight:600;}
+
+/* 自检 */
+.chk{display:flex;flex-direction:column;gap:13px;}
+.ck{display:grid;grid-template-columns:46px 1fr;gap:16px;background:rgba(230,181,102,.05);border:1px solid rgba(230,181,102,.18);border-radius:15px;padding:18px 22px;}
+.ck .k{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e6b566;}
+.ck .q{font-size:16.5px;line-height:1.7;color:#d6e2ee;}
+.ck .q span{display:block;font-size:14.5px;color:#9fb0c2;margin-top:4px;}
+
+.bq{margin-top:26px;background:rgba(232,160,95,.07);border:1px solid rgba(232,160,95,.28);border-radius:18px;padding:24px 28px;}
+.bq h3{font-size:19px;color:#e8a05f;margin-bottom:10px;}
+.bq p{font-size:16px;line-height:1.8;color:#c3cfdd;}
+.bq p + p{margin-top:8px;}
+
+.note{margin-top:34px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:22px 26px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.78;}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a:hover{border-color:rgba(230,181,102,.4);background:rgba(230,181,102,.07);}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.foot{padding:26px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+.mrow .warn{color:#e08b7a;font-weight:600;}.mrow .base{background:rgba(230,181,102,.10);}
+.terms{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 30px 20px;}
+.terms .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.terms .tt{font-size:16px;font-weight:600;color:#e6b566;letter-spacing:.02em;}
+.terms .tn{font-size:12px;color:#71839a;letter-spacing:.14em;}
+.terms .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 36px;}
+.terms .trow{display:flex;gap:12px;font-size:14.5px;line-height:1.62;color:#a9b8c9;}
+.terms .trow b{flex:0 0 104px;color:#d6e2ee;font-weight:600;}
+.terms .trow span{color:#8f96a1;}
+/* ===== 02 节：倍数名录 ===== */
+.ax{display:grid;grid-template-columns:152px repeat(5,1fr);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.ax>div{padding:12px 10px;font-size:13.5px;line-height:1.45;color:#a9b8c9;text-align:center;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);}
+.ax>div:nth-child(6n){border-right:none;}
+.ax>div:nth-last-child(-n+6){border-bottom:none;}
+.ax .hd{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:13.5px;}
+.ax .rh{text-align:left;background:rgba(255,255,255,.02);color:#e6edf6;font-weight:600;font-size:15px;line-height:1.35;}
+.ax .rh span{display:block;font-weight:400;font-size:12px;color:#71839a;margin-top:3px;}
+.ax .cell b{display:block;font-size:14.5px;font-weight:600;color:#e6edf6;letter-spacing:.01em;}
+.ax .cell span{display:block;font-size:12px;color:#71839a;margin-top:3px;line-height:1.3;}
+.ax .hot{background:rgba(230,181,102,.10);}
+.ax .hot b{color:#e6b566;}
+.ax .na b{color:#4d5b6e;font-weight:500;}
+.ax .na span{color:#465162;}
+
+.bhead{margin:36px 0 16px;font-size:18px;font-weight:600;color:#e6b566;letter-spacing:.01em;display:flex;align-items:center;gap:12px;}
+.bhead::before{content:"";width:20px;height:2px;background:rgba(230,181,102,.6);}
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 24px 18px;}
+.mcard .mh{display:flex;align-items:baseline;gap:12px;}
+.mcard .ab{font-family:"Source Han Serif CN",serif;font-size:26px;font-weight:600;color:#e6b566;line-height:1;}
+.mcard .cn{font-size:17px;font-weight:600;color:#e6edf6;}
+.mcard .en{margin-left:auto;font-size:11.5px;line-height:1.4;color:#71839a;letter-spacing:.04em;text-align:right;}
+.mcard .eq{margin-top:12px;background:rgba(230,181,102,.08);border-left:3px solid rgba(230,181,102,.55);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.6;color:#e6edf6;}
+.mcard .eq i{font-style:normal;display:block;margin-top:5px;font-size:13px;line-height:1.5;color:#8f96a1;}
+.mcard .md{margin-top:11px;font-size:15px;line-height:1.72;color:#a9b8c9;}
+.mcard .md b{color:#e6edf6;font-weight:600;}
+.mcard .mfoot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);}
+.mcard .mf .k{font-size:11.5px;letter-spacing:.16em;color:#5fb878;font-weight:600;}
+.mcard .mf.trap .k{color:#e8a05f;}
+.mcard .mf .v{font-size:14px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+.rt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.rr{display:grid;grid-template-columns:196px 1.05fr 1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.06);}
+.rr:last-child{border-bottom:none;}
+.rr>div{padding:12px 18px;font-size:14px;line-height:1.6;color:#a9b8c9;}
+.rr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:13px;letter-spacing:.08em;}
+.rr .rn{color:#e6edf6;font-weight:600;font-size:14.5px;line-height:1.4;}
+.rr .rn span{display:block;font-weight:400;font-size:12px;color:#71839a;margin-top:3px;}
+
+/* 术语表扩容后标签更宽 */
+.terms .tgrid{gap:9px 32px;}
+.terms .trow{font-size:14px;}
+.terms .trow b{flex:0 0 120px;font-size:14px;}
+
+</style>
+<style id="bc-extra">.tr.n3{grid-template-columns:1.15fr 1fr 1fr;}.tr.n5{grid-template-columns:1fr 1fr 1fr 1fr 1fr;}.tr.n6{grid-template-columns:1.05fr 1fr 1fr 1fr 1fr 1fr;}.tr.n5>div,.tr.n6>div{font-size:14.5px;padding:12px 14px;}</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:6145px;">
+<main data-canvas-root style="width:1440px;height:6145px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="全球资产分析与投资-课程主页.html"><span class="dot"></span>全球资产分析与投资</a>
+    <div class="nav-right">
+      <span class="layer-tag">进阶课程 · 板块 C · C3</span>
+      <a class="nav-home" href="全球资产分析与投资-课程主页.html">课程主页</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">BLOCK C · CHAPTER 03 · 债券</div>
+    <h1>收益率曲线：形态、<span class="accent">预期</span>与骑乘</h1>
+    <div class="sub">正常、陡峭、平坦、倒挂——四种形态背后是三种理论在打架</div>
+    <p class="lead">把不同期限的国债收益率连成线，就得到收益率曲线。它是债券市场最重要的单一图形：形态里装着增长预期、通胀预期、期限溢价与资金供需。这一章讲四件事：怎么读形态、三种理论怎么解释、远期利率怎么反推、以及骑乘收益从哪来。</p>
+    <div class="track"><span class="tk">① 直觉先行</span><span class="tk">② 形态与理论</span><span class="tk">③ 式子</span><span class="tk">④ 手算算例</span><span class="tk">⑤ 常见误区</span><span class="tk">⑥ 自检清单</span></div>
+  </header>
+  <section class="wrap">
+    <div class="terms">
+      <div class="th"><span class="tt">本章术语</span><span class="tn">GLOSSARY · 缩写先给全称，再给一句话</span></div>
+      <div class="tgrid"><div class="trow"><b>收益率曲线</b><span>Yield Curve：同一信用等级下，收益率与剩余期限的关系</span></div><div class="trow"><b>期限结构</b><span>Term Structure：曲线的数学描述，含水平、斜率、曲度三个维度</span></div><div class="trow"><b>倒挂</b><span>Inverted：短端收益率高于长端，历史上常领先衰退</span></div><div class="trow"><b>期限溢价</b><span>长债相对滚短债的额外补偿，可为负</span></div><div class="trow"><b>远期利率</b><span>Forward Rate：由两个即期利率推出的、未来某段的隐含利率</span></div><div class="trow"><b>预期假说</b><span>长端利率 = 未来短端利率的预期均值，不含溢价</span></div><div class="trow"><b>期限偏好理论</b><span>长端 = 预期 + 期限溢价，溢价随期限递增</span></div><div class="trow"><b>市场分割理论</b><span>不同期限由各自的供需决定，资金不自由流动</span></div><div class="trow"><b>骑乘</b><span>Roll-down：曲线向上时，持有债券随时间获得价格增益</span></div><div class="trow"><b>蝶式</b><span>Butterfly：曲度交易，2×5Y − 2Y − 10Y</span></div><div class="trow"><b>关键期限</b><span>1Y / 2Y / 5Y / 10Y / 30Y，流动性与基准意义最强</span></div><div class="trow"><b>主成分</b><span>PCA：曲线变动可拆为水平、斜率、曲度三个因子</span></div></div>
+    </div>
+  </section>
+
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">01</span><h2>先看直觉：曲线是预期的价格</h2><span class="sec-tag">INTUITION</span></div>
+<p class="sec-desc">买十年债而不是滚十次一年债，你要承担“未来短端利率可能变化”的风险。所以长端利率里，装的是预期加补偿。</p>
+<div class="three"><div class="tc a"><div class="t">正常（向上倾斜）</div><p>长端高于短端，因为期限溢价为正、且市场预期未来增长与通胀更高。这是最常见的形态。</p></div><div class="tc b"><div class="t">倒挂（向下倾斜）</div><p>短端高于长端。通常发生在央行大幅加息、市场预期未来降息与衰退时。历史样本里，倒挂领先衰退 6–18 个月，但不是每次都灵。</p></div><div class="tc c"><div class="t">平坦与陡峭</div><p>平坦 = 预期转向；陡峭分两种：短端下（牛陡，宽松）与长端上（熊陡，通胀或供给冲击）。方向一样，含义相反。</p></div></div>
+<div class="keyline">读曲线的第一步不是判断“正常不正常”，而是<b>拆开它</b>：这一段变动是预期在动，还是期限溢价在动？两者对资产价格的含义完全不同。</div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">02</span><h2>形态与三种理论</h2><span class="sec-tag">STRUCTURE</span></div>
+<p class="sec-desc">三种理论不是互斥的，而是各自解释曲线的一段。实务里通常三个都用一点。</p>
+<p class="bhead">四种形态：成因与后续</p>
+<div class="rt"><div class="rr head"><div>形态</div><div>成因</div><div>对增长的含义</div><div>常见误读</div></div><div class="rr"><div class="rn">正常向上<span>期限溢价为正 + 增长预期平稳</span></div><div>中性</div><div>把它当“必然”，其实曲线随时会变</div></div><div class="rr"><div class="rn">牛陡（短端下）<span>降息、流动性宽松</span></div><div>宽松初期，利好风险资产</div><div>误读为衰退确认</div></div><div class="rr"><div class="rn">熊陡（长端上）<span>通胀预期或供给冲击</span></div><div>对长久期资产不利</div><div>误读为增长强劲</div></div><div class="rr"><div class="rn">倒挂<span>加息到高位 + 预期未来降息</span></div><div>领先衰退 6–18 个月（样本均值）</div><div>误读为“马上衰退”，或“这次不一样”</div></div></div>
+<p class="bhead">三种理论：各自解释哪一段</p>
+<div class="three"><div class="tc a"><div class="t">预期假说</div><p>长端 = 未来短端的预期均值。它解释了曲线的“方向”，但解释不了为什么长端通常还有额外溢价。</p></div><div class="tc b"><div class="t">期限偏好理论</div><p>长端 = 预期 + 期限溢价（随期限递增）。它解释了“向上倾斜是常态”，也是利率风险管理的主流框架。</p></div><div class="tc c"><div class="t">市场分割理论</div><p>各期限由各自供需决定（养老金买长端、银行买短端）。它解释了“为什么曲线会出现局部凸起”。</p></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">03</span><h2>式子：远期利率、斜率、曲度</h2><span class="sec-tag">FORMULA</span></div>
+<p class="sec-desc">三条式子分别对应曲线的三个维度：水平、斜率、曲度。</p>
+<div class="fbox"><div class="fml">远期利率 f(1,2) = (1 + y₂)² ÷ (1 + y₁) − 1<span class="com">把两年即期拆成“一年即期 + 第二年远期”。它是市场对未来一年利率的隐含定价，不含溢价。</span></div><div class="fml">斜率 = y(10Y) − y(2Y)；常用还有 y(10Y) − y(3M)<span class="com">两个斜率含义不同：10Y−2Y 反映预期，10Y−3M 反映当下政策立场。倒挂的判断标准要写清用哪一个。</span></div><div class="fml">曲度 = 2 × y(5Y) − y(2Y) − y(10Y)<span class="com">大于 0 是“凸起”（中段高），小于 0 是“凹陷”。曲度交易对水平与斜率中性，只看中段相对位置。</span></div></div>
+<div class="sym"><div class="srow head"><div>符号</div><div>含义</div><div>实操里要注意</div></div><div class="srow"><div class="sm">y₁ / y₂</div><div class="sd">1 年 / 2 年即期利率</div><div class="sw">同一信用等级、同一付息频率</div></div><div class="srow"><div class="sm">f(1,2)</div><div class="sd">第 2 年的远期利率</div><div class="sw">由即期推出，不是预测</div></div><div class="srow"><div class="sm">曲度</div><div class="sd">蝶式价差</div><div class="sw">单位是 bp，正值表示中段相对高</div></div><div class="srow"><div class="sm">主成分</div><div class="sd">水平/斜率/曲度</div><div class="sw">水平通常解释 80% 以上方差</div></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">04</span><h2>手算算例：远期利率、倒挂幅度与骑乘收益</h2><span class="sec-tag">WORKED EXAMPLE</span></div>
+<p class="sec-desc">三组数：先反推远期，再量倒挂，最后算骑乘能赚多少。</p>
+<div class="result"><div class="res"><div class="rl">1Y 即期</div><div class="rv">3.00%</div><div class="rn">给定</div></div><div class="res"><div class="rl">2Y 即期</div><div class="rv">3.50%</div><div class="rn">给定</div></div><div class="res"><div class="rl">隐含第 2 年远期</div><div class="rv">4.00%</div><div class="rn">(1.035² ÷ 1.03) − 1</div></div><div class="res"><div class="rl">解读</div><div class="rv">市场定价加息</div><div class="rn">第 2 年利率要高于 3.5% 才自洽</div></div></div>
+<div class="keyline">远期利率 <b>4.00% 高于 2Y 即期 3.50%</b>，说明曲线在这个位置定价的是“未来还会加息”。如果实际路径低于 4%，持有 2 年债就会跑赢“滚两次 1 年”。</div>
+<p class="bhead">倒挂：幅度与时滞</p>
+<div class="tbl"><div class="tr n3 head"><div>指标</div><div>数值</div><div>含义</div></div><div class="tr n3"><div>2Y</div><div>4.50%</div><div>加息高位</div></div><div class="tr n3"><div>10Y</div><div>3.90%</div><div>市场预期未来降息</div></div><div class="tr n3"><div>10Y − 2Y</div><div>−60bp</div><div>中度倒挂</div></div><div class="tr n3"><div>历史经验</div><div>6–18 个月</div><div>倒挂到衰退的时滞区间，样本均值约 12 个月</div></div></div>
+<div class="keyline">倒挂是<b>概率信号，不是时点信号</b>。它说的是“未来一两年增长下行概率上升”，不是“下个季度就衰退”。把时点当结论，是最常见的误用。</div>
+<p class="bhead">骑乘：不动收益率也能赚</p>
+<div class="tbl"><div class="tr head"><div>情形</div><div>持有 1 年后的剩余期限</div><div>对应收益率</div><div>价格增益</div></div><div class="tr"><div>曲线不变，买 5Y</div><div>4Y</div><div>2.60%（低于 5Y 的 3.00%）</div><div>约 +1.5%</div></div><div class="tr"><div>曲线不变，买 10Y</div><div>9Y</div><div>3.70%（低于 10Y 的 3.80%）</div><div>约 +0.9%</div></div><div class="tr"><div>曲线变平 20bp</div><div>4Y</div><div>2.50%</div><div>约 +1.9%</div></div><div class="tr"><div>曲线变陡 20bp</div><div>4Y</div><div>2.70%</div><div>约 +1.1%</div></div></div>
+<div class="obs"><div class="ob"><div class="on">观察 01</div><div class="ot">先拆维度</div><p>水平、斜率、曲度——三个维度对应三种交易，别混在一个判断里。</p></div><div class="ob"><div class="on">观察 02</div><div class="ot">远期不是预测</div><p>它是当前定价的自洽结果。你的超额收益来自“实际路径与远期不同”。</p></div><div class="ob"><div class="on">观察 03</div><div class="ot">骑乘靠形态</div><p>曲线越陡、持有期越长，骑乘收益越大；曲线平坦时它基本消失。</p></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">05</span><h2>常见误区：曲线的五个坑</h2><span class="sec-tag">PITFALLS</span></div>
+<p class="sec-desc">第一条是关于“信号”的误读，后四条是关于“度量”的误读。</p>
+<div class="myth"><div class="my"><div class="mn">01</div><div><div class="mt">倒挂就等于衰退</div><div class="md">它是概率信号。样本里也有倒挂后软着陆的情形，且时滞 6–18 个月，交易上很难直接使用。</div></div></div><div class="my"><div class="mn">02</div><div><div class="mt">用一条曲线解释所有国家</div><div class="md">美国曲线的期限溢价受 QE 与全球美元需求影响，中国受配置盘与政策利率体系影响，形态机制不同。</div></div></div><div class="my"><div class="mn">03</div><div><div class="mt">忽视期限溢价为负</div><div class="md">QE 期间长端被大量买入，期限溢价可为负，此时曲线形态不能按“预期”单独解读。</div></div></div><div class="my"><div class="mn">04</div><div><div class="mt">只盯 10Y−2Y</div><div class="md">10Y−3M 对政策立场更敏感，两者给出的信号常不同。判断前先写清用的是哪一个。</div></div></div><div class="my"><div class="mn">05</div><div><div class="mt">把骑乘当无风险</div><div class="md">骑乘假设曲线形态不变。曲线变陡 20bp，骑乘收益会被吃掉一半。</div></div></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">06</span><h2>自检清单：读曲线之前</h2><span class="sec-tag">CHECKLIST</span></div>
+<p class="sec-desc">五问让“曲线在说什么”变成可验证的陈述。</p>
+<div class="chk"><div class="ck"><div class="k">01</div><div class="q">我用的是哪两个期限的斜率？<span>10Y−2Y 与 10Y−3M 含义不同，必须写明。</span></div></div><div class="ck"><div class="k">02</div><div class="q">期限溢价是多少？<span>用模型估计或从通胀挂钩债反推，别把长端全当预期。</span></div></div><div class="ck"><div class="k">03</div><div class="q">远期利率隐含了什么路径？<span>把 1Y、2Y、3Y 远期都算出来，看市场定价的加息/降息节奏。</span></div></div><div class="ck"><div class="k">04</div><div class="q">曲度在什么位置？<span>蝶式价差为正还是负，中段相对贵还是便宜。</span></div></div><div class="ck"><div class="k">05</div><div class="q">如果形态不变，我持有一年赚多少？<span>这就是骑乘收益，也是“静态持有”的基准。</span></div></div></div>
+<div class="bq"><h3>落到中国市场的三句补充</h3><p>第一，中国曲线的短端受资金面与监管考核影响大，DR007 的季末冲高会在曲线上留下“局部凸起”，读形态时要看月度均值而非单日。</p><p>第二，中国长端的配置盘（银行、保险）占比高，期限溢价长期偏低，倒挂的“衰退信号”含义弱于美国。判断时叠加信用与地产数据一起看。</p><p>第三，中国国债的骑乘策略在 3–5 年段最有效，因为该段曲线最陡；10 年以上段常因流动性不足而出现“骑乘不成立”的情况。</p></div>
+</section>
+
+  <section class="wrap">
+    <div class="note"><p>口径说明：本页利率与收益均为说明方法所用的示意数值，不指向任何真实市场或时点，不构成投资建议。远期利率是当前定价的隐含值，不是预测；历史时滞是样本统计，不是规律。下一章 C4 从无风险曲线转向信用：同一期限上，多出来的那部分收益在补偿什么。</p></div>
+    <div class="pager">
+      <a href="C2-定价久期与凸性.html">
+        <span class="pa-dir">← 上一站 · C2</span>
+        <span class="pa-title">定价、久期与凸性：一把尺子的三档精度</span>
+      </a>
+      <a href="C4-信用利差与信用分析.html">
+        <span class="pa-dir">下一站 → C4</span>
+        <span class="pa-title">信用利差与信用分析：多出来的收益在补偿什么</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">全球资产分析与投资 · 板块 C 债券 · C3 收益率曲线</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

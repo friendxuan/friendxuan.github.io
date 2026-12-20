@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="7687" style="width:1440px;height:7687px;">
+<head>
+<meta charset="UTF-8">
+<title>L6 投资配置框架 · 从环境判断到风险纪律的决策流程</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:7687px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:7687px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+/* 闭环流程 */
+.loop{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:18px;align-items:stretch;}
+.lnode{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;}
+.lnode .ln{font-size:18px;font-weight:600;margin-bottom:8px;}
+.lnode .ld{font-size:15px;line-height:1.6;color:#a9b8c9;}
+.lnode.a{border-top:3px solid #7fd4e8;}
+.lnode.a .ln{color:#7fd4e8;}
+.lnode.b{border-top:3px solid #e8a05f;}
+.lnode.b .ln{color:#e8a05f;}
+.lnode.c{border-top:3px solid #5fb878;}
+.lnode.c .ln{color:#5fb878;}
+.lnode.d{border-top:3px solid #c79be8;}
+.lnode.d .ln{color:#c79be8;}
+.loop-arrow{display:flex;align-items:center;color:#7fd4e8;font-size:26px;}
+.loop-back{margin-top:18px;background:rgba(127,212,232,.07);border:1px dashed rgba(127,212,232,.3);border-radius:16px;padding:18 24px;font-size:16px;line-height:1.7;color:#c3cfdd;}
+.loop-back b{color:#7fd4e8;}
+
+/* 四象限矩阵 */
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.qgrid{display:grid;grid-template-columns:180px 1fr 1fr;}
+.qgrid>div{padding:20px 24px;font-size:16px;line-height:1.7;border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);}
+.qgrid>div:nth-child(3n){border-right:none;}
+.qgrid .q-head{background:rgba(127,212,232,.08);color:#7fd4e8;font-weight:600;font-size:16px;text-align:center;}
+.qgrid .q-rowhead{font-weight:600;font-size:17px;color:#d6e2ee;background:rgba(255,255,255,.02);}
+.qcell .q-name{font-weight:600;font-size:18px;margin-bottom:6px;}
+.qcell .q-good{color:#5fb878;font-size:15.5px;line-height:1.7;}
+.qcell .c-bad{color:#e8a05f;font-size:15.5px;line-height:1.7;}
+.qcell .q-note{margin-top:8px;font-size:15px;color:#9fb0c2;line-height:1.7;}
+
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.reasons.three-col{grid-template-columns:1fr 1fr 1fr;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.rs .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+
+.matrix-tbl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:160px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .st{font-weight:600;font-size:17px;}
+.tbl-2col .mrow{grid-template-columns:220px 1fr;}
+
+.checklist{margin-top:8px;display:flex;flex-direction:column;gap:16px;}
+.chk{display:grid;grid-template-columns:52px 1fr;gap:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;}
+.chk .cn{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#7fd4e8;}
+.chk .ct{font-size:17px;font-weight:600;margin-bottom:6px;}
+.chk .cd{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:7687px;">
+<main data-canvas-root style="width:1440px;height:7687px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+    <div class="nav-right">
+      <span class="layer-tag">L6 投资配置框架</span>
+      <a class="nav-home" href="index.html">目录</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 6 · 收口层 · 投资配置框架</div>
+    <h1>投资配置框架：<span class="accent">把前面的概念串成一套决策流程</span></h1>
+    <div class="sub">环境判断 → 驱动识别 → 资产选择 → 风险仓位控制 → 复盘修正</div>
+    <p class="lead">前面几层分别认识了货币与价格、国内循环、国际网络、各类资产和周期危机。本章不教买什么具体标的，而是给一套可复用的思考顺序：先判断处在什么宏观环境，再分清谁是主导驱动，然后在各类资产之间做攻守搭配，最后用仓位和纪律约束自己。框架的作用是提高决策的一致性、减少情绪化判断，而不是预测顶底。</p>
+    <div class="track">
+      <span class="tk on">① 决策闭环</span>
+      <span class="tk on">② 环境判断</span>
+      <span class="tk on">③ 主导驱动</span>
+      <span class="tk on">④ 资产选择</span>
+      <span class="tk on">⑤ 风险纪律</span>
+      <span class="tk on">⑥ 决策清单</span>
+    </div>
+  </header>
+
+  <!-- 01 先直觉 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：为什么懂了概念仍然落不了手</h2>
+    </div>
+    <p class="sec-desc">很多人学完一堆名词，真到要做判断时仍然没头绪。问题往往不在概念不够，而在于概念之间缺少一条串起来的流水线，也缺少把判断落到行动上的纪律。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">信息不等于判断</div>
+        <p>零散地知道利率、通胀、汇率、资产价格，并不会自动变成结论。需要一条先后有序的流程，把这些信息组织成对当前局面的认识。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">判断不等于行动</div>
+        <p>哪怕方向判断对了，没有事先定好的仓位和纪律，也容易在波动中被情绪带走，追涨或者割肉。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">框架不是预测机器</div>
+        <p>它的作用是让每次决策走同样的步骤、保持前后一致，而不是保证每一次都看对。市场永远有不确定性，框架只能把不确定性管住。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 决策闭环 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>决策总闭环：四步加复盘</h2>
+      <span class="sec-tag">OVERVIEW</span>
+    </div>
+    <p class="sec-desc">整套框架可以概括成一个循环：先看清环境，再识别驱动，然后做资产选择，最后用仓位和风险纪律收尾；走完一轮再复盘，反过来修正下一轮的判断。</p>
+    <div class="loop">
+      <div class="lnode a">
+        <div class="ln">① 判断环境</div>
+        <div class="ld">增长往哪走、通胀往哪走，各处在什么位置。承接 L2/L3/L5。</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="lnode b">
+        <div class="ln">② 识别驱动</div>
+        <div class="ld">分清当前是宽松、盈利、通胀预期、风险偏好还是汇率在主导。承接 L2/L5。</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="lnode c">
+        <div class="ln">③ 选择资产</div>
+        <div class="ld">在攻守与缓冲之间搭配，让组合匹配当前环境。承接 L4。</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="lnode d">
+        <div class="ln">④ 控制风险</div>
+        <div class="ld">设定单一方向上限、再平衡纪律与纠错规则。承接 L4/L5。</div>
+      </div>
+    </div>
+    <div class="loop-back">走完这一轮不是结束。<b>复盘修正</b>：回看当时的判断哪些被验证、哪些被证伪，把经验带回下一轮的环境判断。决策不是一次性的结论，而是一个不断校准的循环。</div>
+  </section>
+
+  <!-- 03 判断环境 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>第一步：判断宏观环境</h2>
+      <span class="sec-tag">GROWTH × INFLATION</span>
+    </div>
+    <p class="sec-desc">把局面先按两个方向切分：增长在上行还是下行，通胀在上行还是下行。两个方向交叉，得到四种常态剧本；不同剧本里，各大类资产的相对强弱有比较稳定的倾向。</p>
+    <div class="matrix">
+      <div class="qgrid">
+        <div class="q-head"></div>
+        <div class="q-head">通胀下行（通缩压力）</div>
+        <div class="q-head">通胀上行（通胀压力）</div>
+
+        <div class="q-rowhead">增长上行</div>
+        <div class="qcell">
+          <div class="q-name">复苏</div>
+          <div class="q-good">占优：股票弹性最大；债券中性偏多。</div>
+          <div class="c-bad">承压：现金、商品相对偏弱。</div>
+          <div class="q-note">宽松货币托底，盈利开始修复，风险偏好回升。</div>
+        </div>
+        <div class="qcell">
+          <div class="q-name">过热</div>
+          <div class="q-good">占优：商品走强，股票尚可。</div>
+          <div class="c-bad">承压：债券受利率上行压制；现金偏弱。</div>
+          <div class="q-note">需求旺盛推升物价，政策转向防范过热。</div>
+        </div>
+
+        <div class="q-rowhead">增长下行</div>
+        <div class="qcell">
+          <div class="q-name">衰退</div>
+          <div class="q-good">占优：债券受益于利率下行；现金作为防守。</div>
+          <div class="c-bad">承压：股票、商品偏弱。</div>
+          <div class="q-note">需求走弱，盈利下修，市场等待宽松对冲。</div>
+        </div>
+        <div class="qcell">
+          <div class="q-name">滞胀</div>
+          <div class="q-good">相对抗跌：现金、黄金与商品。</div>
+          <div class="c-bad">承压：股票与债券两头受压。</div>
+          <div class="q-note">成本推动推高物价，增长却乏力，是最难配置的组合之一。</div>
+        </div>
+      </div>
+    </div>
+    <div class="reasons" style="margin-top:22px;">
+      <div class="rs">
+        <div class="t">环境怎么读：看领先指标先行</div>
+        <p>先看领先一步的信号：PMI、社融与货币增速、库存、利率、盈利预期；再用产出、消费、就业等同步指标验证。领先指标先动，同步指标后确认。</p>
+        <div class="eg">别只盯单一指标：单月数据扰动大，多个信号同向时判断才更可靠。</div>
+      </div>
+      <div class="rs">
+        <div class="t">环境判断的边界</div>
+        <p>环境判断只给资产<b>相对强弱排序</b>提供背景，不是用来精准抄底逃顶。它回答"哪种环境下哪类资产更占优"，而不是"明天涨还是跌"。</p>
+        <div class="eg">同一种环境里，资产表现也会受政策力度、外部冲击和预期影响而背离剧本，需要随时修正。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 识别驱动 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>第二步：识别当前的主导驱动</h2>
+      <span class="sec-tag">DRIVERS</span>
+    </div>
+    <p class="sec-desc">同一套宏观环境里，拉动市场的力量可能不同。先看清六股常见驱动分别是什么，再判断在当前阶段谁在起主导作用。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">货币松紧</div>
+        <p>央行宽松或收紧，直接改变资金成本和市场估值预期，是风险偏好的重要来源。</p>
+      </div>
+      <div class="rs">
+        <div class="t">企业盈利</div>
+        <p>利润和现金流预期决定股票的中期方向，是资产价格的基本面支撑。</p>
+      </div>
+      <div class="rs">
+        <div class="t">通胀预期</div>
+        <p>预期物价上行会推升名义利率，对久期较长的资产形成压制。</p>
+      </div>
+      <div class="rs">
+        <div class="t">风险偏好</div>
+        <p>资金在进攻资产与防守资产之间切换，是市场情绪的直接反映。</p>
+      </div>
+      <div class="rs">
+        <div class="t">汇率与资本流动</div>
+        <p>跨境资金趋利而动，本币相对强弱影响本币资产的吸引力。</p>
+      </div>
+      <div class="rs">
+        <div class="t">供给冲击</div>
+        <p>商品短缺、供应链中断等成本推动，会独立于需求改变价格和利润。</p>
+      </div>
+    </div>
+
+    <div class="matrix-tbl" style="margin-top:22px;">
+      <div class="mrow head">
+        <div>所处阶段</div>
+        <div>主导驱动</div>
+        <div>观察信号</div>
+      </div>
+      <div class="mrow">
+        <div class="st">复苏</div>
+        <div>宽松货币 + 盈利修复</div>
+        <div>社融增速回升、利率处于低位、股市企稳并逐渐走强。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">过热</div>
+        <div>通胀上行 + 政策收紧</div>
+        <div>CPI/PPI 抬升、利率逐步上调、工业品商品价格走强。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">滞胀</div>
+        <div>成本推动 + 盈利承压</div>
+        <div>商品价格高企、企业盈利下修、股市震荡偏弱。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">衰退</div>
+        <div>避险情绪 + 宽松预期</div>
+        <div>利率趋于下行、信用利差走阔、黄金等避险资产走强。</div>
+      </div>
+    </div>
+
+    <div class="bond" style="margin-top:22px;">
+      <h3>一条关键原则：分清流动性驱动还是盈利驱动</h3>
+      <p>由<b>流动性驱动</b>的行情主要看资金面和情绪，来得快、持续性通常偏短；由<b>盈利驱动</b>的行情看企业现金流和利润，持续性更长。两者的应对方式不同：前者更看重资金何时转向，后者更看重盈利何时兑现。识别驱动类型，比单纯判断涨跌更重要。</p>
+    </div>
+  </section>
+
+  <!-- 05 资产选择 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>第三步：在环境框架内选择大类资产</h2>
+      <span class="sec-tag">ASSET ROLES</span>
+    </div>
+    <p class="sec-desc">L4 已经拆解过各大类资产赚什么钱。这里把它们放回环境里看角色：谁负责进攻弹性，谁负责压舱防守，谁用来保留再平衡的余地。</p>
+    <div class="matrix-tbl">
+      <div class="mrow head">
+        <div>角色</div>
+        <div>在组合中的作用</div>
+        <div>常态下更适配的环境</div>
+      </div>
+      <div class="mrow">
+        <div class="st">现金</div>
+        <div>缓冲与期权：保持流动性，等待再平衡和新机会的余地。</div>
+        <div>不确定性高、方向不明时增厚；下跌时才有资金承接。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">债券</div>
+        <div>压舱石：票息打底，并在利率下行时获得价格收益。</div>
+        <div>衰退、宽松阶段相对占优，用来对冲股票波动。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">股票</div>
+        <div>成长进攻：赚企业盈利增长和估值提升的钱，弹性最大。</div>
+        <div>复苏、扩张阶段弹性最足；过热后期需警惕估值回撤。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">大宗商品</div>
+        <div>对冲通胀：在需求过热或供给冲击中价格走强。</div>
+        <div>过热、滞胀阶段相对受益，与股债走势常互补。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">黄金</div>
+        <div>避险与实际利率对冲：不生息，但在不确定性升温时抗跌。</div>
+        <div>滞胀、衰退或地缘不确定性升温时作为防守卫星仓。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">外汇</div>
+        <div>币种分散：海外资产要同时看标的本身和本币汇率两端。</div>
+        <div>本币趋势性贬值时，币种选择会直接影响购买力和实际收益。</div>
+      </div>
+    </div>
+    <div class="reasons" style="margin-top:22px;">
+      <div class="rs">
+        <div class="t">搭配逻辑：攻守缓冲分层</div>
+        <p>进攻资产博取弹性，防守资产稳住波动，现金留下周旋余地。各类角色的比例随环境调整，但应当在事先想好、按规则执行，而不是盘中情绪性切换。</p>
+      </div>
+      <div class="rs">
+        <div class="t">守住边界：只讲角色，不给具体比例</div>
+        <p>本章提供的是资产搭配的逻辑框架，不给适合所有人的固定仓位比例。比例要结合个人的风险承受能力、期限和资金性质另行确定。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 风险纪律 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>第四步：风险与仓位纪律</h2>
+      <span class="sec-tag">RISK &amp; DISCIPLINE</span>
+    </div>
+    <p class="sec-desc">再好的选择也要落在风险控制上。先看清风险来自哪里，再用事先定好的纪律约束自己，而等真正下跌时再补救往往已经被动。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">估值回撤风险</div>
+        <p>价格涨过头后，终要向现金流能支撑的位置回归；高估值资产对利率和情绪变化更敏感。</p>
+      </div>
+      <div class="rs">
+        <div class="t">流动性风险</div>
+        <p>市场承压时，想卖未必卖得掉，或者只能折价成交；期限越长、越难变现的资产越要预留余地。</p>
+      </div>
+      <div class="rs">
+        <div class="t">杠杆与相关性突变</div>
+        <p>下跌时原本不相关的资产可能一起下跌；杠杆会把这种同步损失放大，是最需要主动控制的风险。</p>
+      </div>
+    </div>
+    <div class="three" style="margin-top:22px;">
+      <div class="tc a">
+        <div class="t">分散看相关性，不看数量</div>
+        <p>堆一堆同涨同跌的资产不算分散。真正降低风险的，是买入走势和驱动因素相关性低的资产，让单一冲击不至于打倒全部仓位。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">事先定区间，按规则再平衡</div>
+        <p>事先定好各大类的仓位区间，当某类偏离到区间外，按规则调回到目标区间，而不是凭一时情绪加减仓。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">设上限，留纠错预案</div>
+        <p>单一方向、单一标的事先设好上限；动手前先想好"如果错了怎么办"。杠杆只用于有限的套保安排，不用来赌方向。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>纪律在过热时最考验人</h3>
+      <p>承接 L5：当观察到估值偏高、情绪过热、杠杆快速堆积等信号时，主动降低进攻敞口、加厚防守和现金，是事先写好的纪律，而不是预测市场马上见顶。纪律的意义，是在风险真正到来之前就留出安全垫。</p>
+    </div>
+  </section>
+
+  <!-- 07 决策清单 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>一张可复用的决策清单</h2>
+      <span class="sec-tag">CHECKLIST</span>
+    </div>
+    <p class="sec-desc">把前面的步骤压缩成一张可以反复使用的检查表。每次面对一个新的局面，按顺序过一遍，再落到自己的决策上。</p>
+    <div class="checklist">
+      <div class="chk">
+        <div class="cn">1</div>
+        <div>
+          <div class="ct">增长往哪走？</div>
+          <div class="cd">看 PMI、工业产出、就业和库存，判断是在上行还是下行。</div>
+        </div>
+      </div>
+      <div class="chk">
+        <div class="cn">2</div>
+        <div>
+          <div class="ct">通胀往哪走？</div>
+          <div class="cd">看 CPI/PPI、商品价格和工资走势，判断物价压力是上行还是回落。</div>
+        </div>
+      </div>
+      <div class="chk">
+        <div class="cn">3</div>
+        <div>
+          <div class="ct">政策是什么方向？</div>
+          <div class="cd">看央行利率方向、准备金与流动性投放，判断是在托底还是在降温。</div>
+        </div>
+      </div>
+      <div class="chk">
+        <div class="cn">4</div>
+        <div>
+          <div class="ct">谁是当前主导驱动？</div>
+          <div class="cd">在宽松、盈利、通胀预期、风险偏好、汇率与供给冲击之间，分清哪一股力量在主导。</div>
+        </div>
+      </div>
+      <div class="chk">
+        <div class="cn">5</div>
+        <div>
+          <div class="ct">各类资产相对强弱如何？</div>
+          <div class="cd">观察股、债、商品、黄金、现金谁在走强、谁在走弱，和环境判断是否一致。</div>
+        </div>
+      </div>
+      <div class="chk">
+        <div class="cn">6</div>
+        <div>
+          <div class="ct">我的风险敞口可控吗？</div>
+          <div class="cd">核对单一方向集中度、杠杆水平和变现能力，确认在波动中能扛得住、退得出。</div>
+        </div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>决策前三问</h3>
+      <p>动手前先问自己三件事：<b>我的判断依据是什么？</b>是哪些指标和逻辑推出的；<b>如果错了会怎样？</b>最大回撤和承受能力是否匹配；<b>事先定好的纪律是什么？</b>在什么条件下认错、什么条件下加仓或减仓。答得清楚，再进入操作。</p>
+    </div>
+  </section>
+
+  <!-- 08 常见误区 -->
+  <section class="wrap" id="s8">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <h2>常见误区与纠偏</h2>
+      <span class="sec-tag">PITFALLS</span>
+    </div>
+    <p class="sec-desc">框架用不好，往往不是框架本身的问题，而是落在了下面这些常见偏差上。认清它们，比多记几个指标更重要。</p>
+    <div class="matrix-tbl tbl-2col">
+      <div class="mrow head">
+        <div>常见误区</div>
+        <div>纠偏做法</div>
+      </div>
+      <div class="mrow">
+        <div class="st">把宏观判断当精准择时</div>
+        <div>框架只给倾向和背景，不猜精确的顶和底；接受判断会出错，用仓位和纪律兜底。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">追涨杀跌、趋势外推</div>
+        <div>涨了只看得到利好、跌了只看得到利空，是情绪在代替判断。回到清单和事先规则上重新核对。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">单一方向重仓、加杠杆抄底</div>
+        <div>先设集中度上限和纠错预案；杠杆不用于赌方向，尤其不在趋势未明时被动扛单。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">把相关当因果</div>
+        <div>两件事同涨同跌不等于互为因果。回到传导链条上：谁影响谁、通过什么机制，而不是只看历史相关。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">忽视流动性与交易制度</div>
+        <div>不同市场有涨跌停、T+1、两融等制度安排，会改变进出节奏；计划仓位时要把这些约束算进去。</div>
+      </div>
+      <div class="mrow">
+        <div class="st">频繁交易磨损成本</div>
+        <div>来回操作的手续费、买卖价差和滑点会慢慢吃掉收益。没有新的信息或判断变化，不轻易出手。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 收口 -->
+  <section class="wrap" id="s9">
+    <div class="summary">
+      <h3>全课程收口：六层各自解决了什么</h3>
+      <ul>
+        <li><b>L1 概念层</b>：货币、利率、通胀、汇率、债务与价格六块基础积木，是后面一切讨论的语言。</li>
+        <li><b>L2 / L3 循环层</b>：国内生产—收入—消费—储蓄—投资五步循环，以及全球贸易与资本的国际网络。</li>
+        <li><b>L4 资产层</b>：各大类资产的细分品种、收益来源、风险特征与在组合中的角色。</li>
+        <li><b>L5 周期危机层</b>：周期怎样轮转、泡沫怎样起落，风险怎样沿链条从局部传到全局。</li>
+        <li><b>L6 框架层</b>：把以上内容串成"环境判断 → 驱动识别 → 资产选择 → 风险纪律"的决策流程。</li>
+      </ul>
+    </div>
+    <div class="summary" style="margin-top:22px;">
+      <h3>带走这四句话</h3>
+      <ul>
+        <li>先看增长与通胀处在什么组合，再判断哪类资产在这种环境下常态占优。</li>
+        <li>分清当前是流动性驱动还是盈利驱动；驱动会轮动，各类信号要合起来看。</li>
+        <li>资产按攻守缓冲分工搭配，分散看相关性，仓位纪律和事先规则比预测更重要。</li>
+        <li>框架给的是思考顺序，市场永远有不确定性；长期靠复盘和纪律持续修正自己的判断。</li>
+      </ul>
+    </div>
+    <div class="next">本课程主线到此收口。后续进阶阶段再展开估值定价、财报排雷、行业产业链研究、组合理论与衍生品等更深入的专题。</div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章用到的贴现、复利、风险收益、供求定价等底层原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="note">
+      <p>口径说明：本课程为宏观认知入门讲义合集，所列为常态机制与分析框架，不代表任何时点的实际走势，也不构成投资建议；四象限与驱动剧本是常态倾向，不保证重演。具体经济数据以官方公告与权威信源为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="L5-周期与危机.html">
+      <span class="pa-dir">← 上一章</span>
+      <span class="pa-title">L5 · 周期与危机</span>
+    </a>
+    <div></div>
+  </nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L6 投资配置框架 · 环境判断—驱动识别—资产选择—风险纪律 · 课程主线收口</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

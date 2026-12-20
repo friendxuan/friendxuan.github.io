@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4024" style="width:1440px;height:4024px;">
+<head>
+<meta charset="UTF-8">
+<title>L1 概念二 · 利率：钱的价格</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:4024px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:4024px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 利息补偿 */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+/* 租金类比 */
+.rent{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:center;}
+.rent .box{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:30px;}
+.rent .box h3{font-size:22px;margin-bottom:12px;}
+.rent .box p{font-size:16.5px;line-height:1.8;color:#a9b8c9;}
+.rent .mid{text-align:center;font-size:30px;color:#7fd4e8;}
+
+/* 对比卡片 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.vs .col{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.vs .col h3{font-size:21px;margin-bottom:8px;}
+.vs .col .en{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:14px;}
+.vs .col p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.vs .col .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.vs .col.a{border-top:3px solid #7fd4e8;}
+.vs .col.b{border-top:3px solid #e8b35f;}
+
+/* 决定因素 */
+.factors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.fc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 18px;}
+.fc .n{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:10px;}
+.fc h3{font-size:18px;margin-bottom:8px;}
+.fc p{font-size:14.5px;line-height:1.65;color:#a9b8c9;}
+
+/* 资产传导表 */
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:220px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+.mrow .up{color:#c3cfdd;}
+.mrow .down{color:#c3cfdd;}
+.tag{display:inline-block;border-radius:8px;padding:3px 10px;font-size:14px;margin-right:8px;}
+.tag.hi{background:rgba(232,160,95,.16);color:#e8a05f;}
+.tag.lo{background:rgba(95,184,120,.16);color:#5fb878;}
+
+/* 债券例子 */
+.bond{margin-top:24px;background:rgba(232,179,95,.07);border:1px solid rgba(232,179,95,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#e8b35f;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:4024px;">
+<main data-canvas-root style="width:1440px;height:4024px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L1 概念层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 1 · 概念层 · 概念二</div>
+    <h1>利率：<span class="accent">钱的价格</span></h1>
+    <div class="sub">为什么借钱要付利息？利率又怎样一步步影响存款、贷款、债券和股票的价格</div>
+    <p class="lead">上一章讲了货币是购买力。这一章回答一个紧接着的问题：这笔购买力被别人借用一段时间，凭什么要多还一部分？这多还的部分就是利息，利息占本金的比例就是利率。理解了利率，就握住了连接货币与所有资产价格的那根杠杆。</p>
+    <div class="track">
+      <span class="tk on">① 货币</span>
+      <span class="tk on">② 利率</span>
+      <span class="tk">③ 通胀与物价</span>
+      <span class="tk">④ 汇率</span>
+      <span class="tk">⑤ 债务与信用</span>
+      <span class="tk">⑥ 资产价格</span>
+    </div>
+  </header>
+
+  <!-- 01 利息补偿什么 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>利息到底在补偿什么</h2>
+      <span class="sec-tag">WHY INTEREST</span>
+    </div>
+    <p class="sec-desc">把钱借出去，意味着放弃现在的支配权，还要承担各种不确定性。利息就是对这几件事的补偿，拆开看一共四类。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">补偿一 · 延迟消费</div>
+        <p>钱的主人本来可以现在花掉享受，借给别人就推迟了自己的消费。人通常更看重当下，需要一笔额外回报才愿意等待。</p>
+      </div>
+      <div class="rs">
+        <div class="t">补偿二 · 机会成本</div>
+        <p>这笔钱不借出去，原本可以拿去投资、做生意或买其他资产获得回报。利息要至少弥补"放弃的其他出路"。</p>
+      </div>
+      <div class="rs">
+        <div class="t">补偿三 · 违约风险</div>
+        <p>借钱的人可能还不上。借款人信用越弱、越不确定，要求的风险补偿就越高，这部分叫风险溢价。</p>
+      </div>
+      <div class="rs">
+        <div class="t">补偿四 · 购买力侵蚀</div>
+        <p>借钱期间物价可能上涨，未来还回的钱购买力下降。利息里要包含对通胀的补偿，这一点在第三节展开。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 利率是租金 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>最直观的类比：利率就是钱的租金</h2>
+      <span class="sec-tag">PRICE OF MONEY</span>
+    </div>
+    <p class="sec-desc">把"钱"想象成一间房子：你租房子，按期付租金；你租钱用，按期付利息。利率就是"租一笔钱、用一段时间"的价格。</p>
+    <div class="rent">
+      <div class="box">
+        <h3>租房子</h3>
+        <p>房子是别人的，你获得一段时间的使用权，按月付租金；租金高低取决于房源供求、地段和租期长短。</p>
+      </div>
+      <div class="mid">⇄</div>
+      <div class="box">
+        <h3>租钱用</h3>
+        <p>本金是别人的，你获得一段时间的购买力使用权，按利率付利息；利率高低取决于资金供求、期限长短和借款人风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 几组利率概念 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>先分清几组容易混的利率</h2>
+      <span class="sec-tag">KEY DISTINCTIONS</span>
+    </div>
+    <p class="sec-desc">新闻里"加息降息"说的是政策利率，而你存款、贷款、买债券面对的是市场利率；报价上看到的是名义利率，真正赚到的还要扣掉通胀。</p>
+    <div class="vs">
+      <div class="col a">
+        <h3>政策利率 vs 市场利率</h3>
+        <div class="en">POLICY RATE · MARKET RATE</div>
+        <p>政策利率由中央银行设定，是整个资金价格的锚（如央行的基准利率、隔夜拆借利率）；市场利率是存贷款利率、债券收益率等在市场上形成的价格，随政策利率和供求上下浮动。</p>
+      </div>
+      <div class="col b">
+        <h3>名义利率 vs 实际利率</h3>
+        <div class="en">NOMINAL · REAL</div>
+        <p>名义利率是合同上写的数字；实际利率剔除物价上涨，衡量购买力的真实增长。</p>
+        <div class="eg">简化关系：实际利率 ≈ 名义利率 − 通胀率。例：名义 3%、通胀 2%，实际约 1%；若通胀 4%，名义 3%，实际约 −1%，存款购买力反而在缩水。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 利率由什么决定 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>利率由什么决定：五股力量</h2>
+      <span class="sec-tag">WHAT MOVES RATES</span>
+    </div>
+    <p class="sec-desc">利率不是哪个人拍脑袋定的，而是资金供求、政策取向、通胀预期、风险和期限共同作用的结果。</p>
+    <div class="factors">
+      <div class="fc">
+        <div class="n">力量一</div>
+        <h3>资金供求</h3>
+        <p>想借钱的人多、可贷资金少，利率趋升；资金充裕、借款需求弱，利率趋降。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量二</div>
+        <h3>央行政策</h3>
+        <p>央行通过政策利率和流动性投放，调节资金的松紧，是短期利率最重要的主导力量。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量三</div>
+        <h3>通胀预期</h3>
+        <p>预期物价上涨越快，出借者要求的补偿越高，利率倾向抬升。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量四</div>
+        <h3>风险溢价</h3>
+        <p>借款人或债券违约风险越高，在基准之上加收的风险补偿越多，利率越高。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量五</div>
+        <h3>期限长短</h3>
+        <p>钱借得越久，不确定性越多，长期利率通常包含期限补偿；短长期利率的关系叫收益率曲线。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 传导到资产 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>利率如何传导到各类资产</h2>
+      <span class="sec-tag">TRANSMISSION</span>
+    </div>
+    <p class="sec-desc">利率是资金的价格，价格一变，持有各类资产的成本和吸引力就跟着变。下表按"利率上行 / 下行"两种方向，梳理最常见的常态关系；具体阶段仍要结合增长、通胀和风险偏好判断。</p>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>资产 / 类别</div>
+        <div>利率上行（钱变贵）</div>
+        <div>利率下行（钱变便宜）</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">存款 / 现金类</div>
+        <div class="up"><span class="tag hi">受益</span>存款利息回报提高，资金更愿意留在存款和现金类资产。</div>
+        <div class="down"><span class="tag lo">承压</span>存款收益变薄，资金倾向于离开存款去寻找更高回报。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">贷款 / 负债方</div>
+        <div class="up"><span class="tag hi">承压</span>借钱成本上升，企业和家庭借贷、扩张意愿受抑制。</div>
+        <div class="down"><span class="tag lo">受益</span>还贷成本下降，借贷和投资意愿更容易回升。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">债券</div>
+        <div class="up"><span class="tag hi">承压</span>新发债券票息更高，存量债券吸引力下降，价格下跌；久期越长波动越大。</div>
+        <div class="down"><span class="tag lo">受益</span>存量高票息债券更抢手，价格上涨。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">股票</div>
+        <div class="up"><span class="tag hi">承压</span>未来盈利折回今天的价值被压低，远期盈利占比高的成长股更敏感。</div>
+        <div class="down"><span class="tag lo">受益</span>折现成本下降，盈利预期更容易支撑估值。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">黄金 / 不生息资产</div>
+        <div class="up"><span class="tag hi">承压</span>黄金本身不产生利息，利率越高，持有它放弃的利息越多，机会成本上升。</div>
+        <div class="down"><span class="tag lo">受益</span>持有的机会成本下降，叠加信用对冲需求时更受青睐。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">房产 / 大宗商品</div>
+        <div class="up"><span class="tag hi">承压</span>按揭和融资成本抬高，需求与估值更容易受抑制。</div>
+        <div class="down"><span class="tag lo">受益</span>融资成本降低，叠加需求回暖时价格更容易获得支撑。</div>
+      </div>
+    </div>
+
+    <div class="bond">
+      <h3>重点理解：债券价格和利率为什么反向走</h3>
+      <p>一张旧债券每年固定付一笔票息。当市场利率上升，新发行的债券能给出更高票息，旧债券若不降价，就没人愿意买；只有把价格降下来，它固定的票息折算到新价格上，才能追上市场收益率。</p>
+      <div class="formula">一句话记住：市场利率 ↑ → 存量债券价格 ↓；剩余期限越长，价格对利率变动越敏感。</div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s6">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>利息补偿的是延迟消费、机会成本、违约风险和通胀侵蚀；利率就是"租用一段时间钱"的价格。</li>
+        <li>政策利率是央行定下的锚，市场利率在此基础上随供求、风险和期限浮动；判断实际负担要看实际利率（名义利率减通胀）。</li>
+        <li>利率上行时，存款类受益、贷款与债券股票等承压；利率下行时方向大致相反，不同资产敏感度不同。</li>
+        <li>债券价格与市场利率反向变动，期限越长越敏感；股票估值对利率的反应，取决于盈利在远期还是近期。</li>
+      </ul>
+      <div class="next">下一节概念三：<b>通胀与物价 —— 钱的购买力为什么会变？物价上涨到底是东西变贵了，还是钱变"毛"了？</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s7">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态传导关系，不代表任何时点的实际走势；利率与资产的关系会受增长、风险偏好和市场预期影响而出现背离，具体数据以官方公告与权威信源为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L1-概念一-货币是什么.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">概念一 · 货币是什么</span>
+</a>
+  <a class="next" href="L1-概念三-通胀与物价.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念三 · 通胀与通缩</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L1 概念层 · 概念二 利率 · 后续按 通胀 → 汇率 → 债务 → 资产价格 逐层推进</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

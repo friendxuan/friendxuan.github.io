@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4680" style="width:1440px;height:4680px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><!--<base href="https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/1c416789cb774f2a94742c7a0758a696~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202611201629253A0F121FE60D2A854E6F&amp;rrcfp=935dee89&amp;x-expires=1795768381&amp;x-signature=4DyNul6RkJBnT44spc1%2BIfUaK7w%3D">--><base href=".">
+
+<meta name="viewport" content="width=1440">
+<title>全球资产价格联动逻辑图谱 · 通胀·利率·汇率·油价·股债·黄金·BTC</title>
+<style>
+  @font-face{
+    font-family:"Source Han Sans SC VF";
+    src:url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype");
+    font-weight:250 900; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Source Han Serif CN";
+    src:url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-serif-cn/source-han-serif-cn-semi-bold.otf") format("opentype");
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  :root{
+    --bg:#0b1020; --panel:#141d33; --panel2:#1a2440; --line:#273352; --line2:#334166;
+    --text:#e8edf7; --sub:#aab6cf; --muted:#7c89a6;
+    --cyan:#39c2d7; --blue:#4f8ff7; --amber:#f5b942; --red:#ef6363;
+    --green:#3ecf9a; --violet:#9a86f0; --gold:#e6c876;
+  }
+  html,body{ background:var(--bg); }
+  body{
+    font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  main{ width:1440px; }
+  .wrap{ padding:0 72px; }
+  .nb{ white-space:nowrap; }
+
+  /* hero */
+  .hero{ position:relative; padding:72px 72px 46px; background:linear-gradient(160deg,#0c1428 0%,#101a34 55%,#0b1020 100%); border-bottom:1px solid var(--line); overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:0; background:
+    radial-gradient(900px 380px at 80% 10%, rgba(79,143,247,.16), transparent 60%),
+    radial-gradient(700px 320px at 10% 90%, rgba(57,194,215,.12), transparent 60%); }
+  .hero-inner{ position:relative; }
+  .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:15px; letter-spacing:.22em; color:var(--cyan); font-weight:600; }
+  .kicker .dot{ width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+  .hero h1{ font-family:"Source Han Serif CN",serif; font-size:50px; font-weight:600; line-height:1.25; margin:22px 0 18px; }
+  .hero h1 .hl{ background:linear-gradient(92deg,#39c2d7,#4f8ff7 60%,#9a86f0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.lead{ font-size:19px; color:var(--sub); max-width:1020px; }
+  .hero-meta{ display:flex; gap:34px; margin-top:28px; flex-wrap:wrap; }
+  .hero-meta .m{ font-size:15px; color:var(--muted); }
+  .hero-meta .m b{ color:var(--text); font-weight:600; }
+  .asset-chips{ display:flex; gap:12px; margin-top:30px; flex-wrap:wrap; }
+  .chip{ font-size:15px; font-weight:600; padding:8px 16px; border-radius:10px; border:1px solid var(--line2); background:var(--panel2); color:var(--sub); }
+  .chip b{ color:var(--text); }
+
+  /* section */
+  section{ padding:50px 0 6px; }
+  .sec-head{ display:flex; align-items:baseline; gap:22px; margin-bottom:24px; }
+  .sec-no{ font-family:"Source Han Serif CN",serif; font-size:15px; font-weight:600; color:var(--bg); background:var(--cyan); border-radius:8px; padding:4px 12px; }
+  .sec-head h2{ font-size:29px; font-weight:700; }
+  .sec-head .en{ font-size:14px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; margin-left:auto; }
+  .sec-sub{ font-size:17px; color:var(--sub); max-width:1100px; margin:-12px 0 24px; }
+
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px 28px; }
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+  /* core map svg panel */
+  .map-panel{ background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .map-panel svg{ width:100%; height:auto; display:block; }
+  .map-legend{ display:flex; gap:26px; margin-top:16px; flex-wrap:wrap; }
+  .map-legend .lg{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--sub); }
+  .map-legend .sw{ width:26px; height:4px; border-radius:2px; }
+
+  /* chain cards */
+  .chain{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .chain .step{ border:1px solid var(--line2); border-radius:14px; padding:20px; background:var(--panel); position:relative; }
+  .chain .step .n{ font-size:13px; font-weight:700; color:var(--cyan); letter-spacing:.06em; margin-bottom:8px; }
+  .chain .step h3{ font-size:17px; font-weight:700; margin-bottom:8px; }
+  .chain .step p{ font-size:14.5px; color:var(--sub); }
+  .chain .step .arrow{ position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:var(--line2); font-size:20px; z-index:2; }
+
+  /* asset role matrix */
+  table.matrix{ width:100%; border-collapse:collapse; }
+  table.matrix th{ font-size:14px; color:var(--muted); font-weight:600; text-align:left; padding:14px 16px; border-bottom:1px solid var(--line2); }
+  table.matrix td{ padding:16px; border-bottom:1px solid var(--line); font-size:14.5px; color:var(--sub); vertical-align:top; }
+  table.matrix tr:last-child td{ border-bottom:none; }
+  table.matrix td.a{ color:var(--text); font-weight:700; white-space:nowrap; }
+  .tag{ display:inline-block; font-size:12.5px; font-weight:600; border-radius:7px; padding:2px 9px; }
+  .t-up{ background:rgba(63,207,154,.14); color:var(--green); }
+  .t-down{ background:rgba(239,99,99,.14); color:var(--red); }
+  .t-mid{ background:rgba(245,185,66,.14); color:var(--amber); }
+
+  /* quadrant */
+  .quad{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .quad .q{ border:1px solid var(--line); border-radius:16px; padding:24px 26px; }
+  .quad .q h3{ font-size:19px; font-weight:700; margin-bottom:6px; }
+  .quad .q .cond{ font-size:14px; color:var(--muted); margin-bottom:14px; }
+  .quad .q ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .quad .q li{ font-size:15px; color:var(--sub); padding-left:18px; position:relative; }
+  .quad .q li::before{ content:""; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:50%; background:var(--cyan); }
+  .q1{ background:linear-gradient(150deg,rgba(63,207,154,.1),transparent 60%),var(--panel); }
+  .q1 h3{ color:var(--green); }
+  .q2{ background:linear-gradient(150deg,rgba(79,143,247,.1),transparent 60%),var(--panel); }
+  .q2 h3{ color:var(--blue); }
+  .q3{ background:linear-gradient(150deg,rgba(239,99,99,.1),transparent 60%),var(--panel); }
+  .q3 h3{ color:var(--red); }
+  .q4{ background:linear-gradient(150deg,rgba(245,185,66,.1),transparent 60%),var(--panel); }
+  .q4 h3{ color:var(--amber); }
+
+  /* pairs */
+  .pairs{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .pair{ border:1px solid var(--line); border-radius:16px; padding:22px 24px; background:var(--panel); }
+  .pair h3{ font-size:17px; font-weight:700; margin-bottom:10px; color:var(--cyan); }
+  .pair .rel{ font-size:15px; color:var(--sub); margin-bottom:10px; }
+  .pair .rel b{ color:var(--text); }
+  .pair .div{ font-size:14px; color:var(--muted); border-left:2px solid var(--line2); padding-left:14px; }
+
+  /* note / callout */
+  .note{ margin-top:20px; border:1px dashed var(--line2); border-radius:14px; padding:22px 24px; background:rgba(154,134,240,.06); }
+  .note .nt{ font-size:15px; font-weight:700; color:var(--violet); margin-bottom:10px; }
+  .note p{ font-size:15px; color:var(--sub); }
+  .note ul{ list-style:none; margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .note li{ font-size:14.5px; color:var(--sub); padding-left:18px; position:relative; }
+  .note li::before{ content:"—"; position:absolute; left:0; color:var(--violet); }
+
+  /* dashboard checklist */
+  .check{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .check .c{ border:1px solid var(--line2); border-radius:14px; padding:20px 22px; background:var(--panel2); }
+  .check .c h4{ font-size:16px; font-weight:700; margin-bottom:6px; color:var(--text); }
+  .check .c p{ font-size:14px; color:var(--sub); }
+
+  footer.disclaimer{ margin:44px 72px 0; padding:26px 0 0; border-top:1px solid var(--line); }
+  footer.disclaimer p{ font-size:13.5px; color:var(--muted); margin-bottom:8px; }
+  footer.disclaimer .src{ color:var(--sub); }
+</style>
+<style data-canvas-artwork-boundary="">html{overflow-x:hidden!important;overflow-y:auto!important;clip-path:inset(0)!important;width:1440px!important;max-width:1440px!important;max-height:4680px!important}html body{overflow:clip!important;max-width:1440px!important;max-height:4680px!important}</style></head>
+<body style="width:1440px;height:4680px;">
+<main data-canvas-root="" style="width:1440px;height:4680px;">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker"><span class="dot"></span>Global Asset Price Map · Macro Transmission</div>
+      <h1>全球资产价格<span class="hl">联动逻辑图谱</span><br>通胀 · 利率 · 汇率 · 油价 · 股债 · 黄金 · BTC</h1>
+      <p class="lead">各类资产并非各自独立涨跌，而是被同一条宏观链条串联：<b style="color:var(--text)">通胀预期 → 央行政策利率 → 无风险利率（债券收益率）→ 美元汇率 → 估值与现金流 → 风险偏好</b>。理解传导方向、时滞与背离条件，才能在不同宏观阶段判断谁涨谁跌、谁是真避险、谁只是流动性提款机。</p>
+      <div class="hero-meta">
+        <div class="m">图谱版本 · <b>v1.0</b></div>
+        <div class="m">分析主线 · <b>实际利率 / 美元 / 风险偏好</b></div>
+        <div class="m">适用 · <b>宏观定位、资产轮动、避险与对冲判断</b></div>
+      </div>
+      <div class="asset-chips">
+        <span class="chip"><b>通胀 / CPI / 物价</b></span>
+        <span class="chip"><b>政策利率 · 美债收益率</b></span>
+        <span class="chip"><b>美元指数 DXY</b></span>
+        <span class="chip"><b>原油 / 大宗</b></span>
+        <span class="chip"><b>股票 / 成长股</b></span>
+        <span class="chip"><b>黄金</b></span>
+        <span class="chip"><b>BTC / 加密</b></span>
+        <span class="chip"><b>信用债 / 信贷</b></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 01 总览因果网络 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <h2>总览：一张图看清谁驱动谁</h2>
+      <div class="en">Causal Network</div>
+    </div>
+    <p class="sec-sub">链条的源头是<b style="color:var(--text)">通胀与增长</b>，中枢是<b style="color:var(--text)">央行政策与实际利率</b>，向外传导到美元、债券、大宗商品与风险资产。箭头方向代表主要因果路径；现实中存在反馈回路与时滞，并非单向线性。</p>
+
+    <div class="map-panel">
+      <svg viewBox="0 0 1296 560" role="img" aria-label="全球资产价格因果网络">
+        <defs>
+          <marker id="aC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#39c2d7"></path></marker>
+          <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f8ff7"></path></marker>
+          <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ef6363"></path></marker>
+          <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6c876"></path></marker>
+        </defs>
+
+        <!-- source: inflation / growth -->
+        <rect x="40" y="40" width="250" height="92" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="165" y="74" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">通胀 / 物价 · 增长</text>
+        <text x="165" y="102" text-anchor="middle" fill="#aab6cf" font-size="13">CPI · PCE · 油价传导 · 就业与需求</text>
+
+        <!-- central: fed / real rate -->
+        <rect x="470" y="30" width="356" height="112" rx="16" fill="#14264a" stroke="#4f8ff7" stroke-opacity=".55"></rect>
+        <text x="648" y="66" text-anchor="middle" fill="#e8edf7" font-size="19" font-weight="700">央行政策利率 · 实际利率中枢</text>
+        <text x="648" y="94" text-anchor="middle" fill="#aab6cf" font-size="13">名义利率 − 通胀预期 = 实际利率（全球资产定价之锚）</text>
+        <text x="648" y="118" text-anchor="middle" fill="#7c89a6" font-size="12.5">加息 / 缩表 QT · 降息 / 扩表 QE</text>
+
+        <!-- bonds -->
+        <rect x="990" y="30" width="266" height="92" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="1123" y="66" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">债券 / 无风险利率</text>
+        <text x="1123" y="94" text-anchor="middle" fill="#aab6cf" font-size="13">美债收益率 2Y / 10Y · 信用利差</text>
+
+        <!-- dollar -->
+        <rect x="470" y="200" width="356" height="86" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="648" y="234" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">美元汇率 · DXY</text>
+        <text x="648" y="262" text-anchor="middle" fill="#aab6cf" font-size="13">利差驱动强弱 · 美元荒与避险回流</text>
+
+        <!-- commodities -->
+        <rect x="40" y="210" width="250" height="86" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="165" y="244" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">原油 / 大宗商品</text>
+        <text x="165" y="272" text-anchor="middle" fill="#aab6cf" font-size="13">通胀之母 · 现金流再分配开关</text>
+
+        <!-- stocks -->
+        <rect x="990" y="200" width="266" height="86" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="1123" y="234" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">股票 / 成长资产</text>
+        <text x="1123" y="262" text-anchor="middle" fill="#aab6cf" font-size="13">估值折现 · 盈利预期 · 风险偏好</text>
+
+        <!-- gold -->
+        <rect x="250" y="380" width="290" height="92" rx="14" fill="#1a2440" stroke="#e6c876" stroke-opacity=".5"></rect>
+        <text x="395" y="416" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">黄金</text>
+        <text x="395" y="444" text-anchor="middle" fill="#aab6cf" font-size="13">实际利率反向 · 法币信用对冲 · 避险</text>
+
+        <!-- btc -->
+        <rect x="610" y="380" width="290" height="92" rx="14" fill="#1a2440" stroke="#9a86f0" stroke-opacity=".5"></rect>
+        <text x="755" y="416" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">BTC / 加密资产</text>
+        <text x="755" y="444" text-anchor="middle" fill="#aab6cf" font-size="13">风险偏好 + 流动性 + 美元周期的高弹性载体</text>
+
+        <!-- credit -->
+        <rect x="970" y="380" width="286" height="92" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="1113" y="416" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">信用债 / 私人信贷</text>
+        <text x="1113" y="444" text-anchor="middle" fill="#aab6cf" font-size="13">利差反映违约预期 · 信用收缩实体冲击</text>
+
+        <!-- arrows top row -->
+        <line x1="290" y1="86" x2="460" y2="86" stroke="#39c2d7" stroke-width="2.5" marker-end="url(#aC)"></line>
+        <line x1="826" y1="86" x2="980" y2="86" stroke="#4f8ff7" stroke-width="2.5" marker-end="url(#aB)"></line>
+        <!-- policy to dollar -->
+        <line x1="648" y1="142" x2="648" y2="190" stroke="#4f8ff7" stroke-width="2.5" marker-end="url(#aB)"></line>
+        <!-- oil to inflation -->
+        <line x1="165" y1="210" stroke="#ef6363" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#aR)"></line>
+        <text x="205" y="176" fill="#ef6363" font-size="12.5">成本推升通胀</text>
+        <!-- dollar to commodities -->
+        <line x1="470" y1="243" x2="290" y2="253" stroke="#39c2d7" stroke-width="2" marker-end="url(#aC)"></line>
+        <text x="330" y="236" fill="#7c89a6" font-size="12.5">美元强 → 大宗承压（计价反向）</text>
+        <!-- bonds to stocks valuation -->
+        <line x1="1123" y1="122" x2="1123" y2="190" stroke="#4f8ff7" stroke-width="2.2" marker-end="url(#aB)"></line>
+        <!-- dollar to stocks -->
+        <line x1="826" y1="243" x2="980" y2="243" stroke="#4f8ff7" stroke-width="2" marker-end="url(#aB)"></line>
+        <!-- real rate to gold (reverse) -->
+        <line x1="560" y1="142" x2="420" y2="370" stroke="#e6c876" stroke-width="2.2" marker-end="url(#aG)"></line>
+        <text x="430" y="300" fill="#e6c876" font-size="12.5">实际利率↓ → 黄金↑</text>
+        <!-- liquidity/risk to btc -->
+        <line x1="700" y1="286" x2="740" y2="370" stroke="#9a86f0" stroke-width="2.2" marker-end="url(#aB)"></line>
+        <!-- stocks to credit -->
+        <line x1="1123" y1="286" x2="1113" y2="370" stroke="#334166" stroke-width="2" stroke-dasharray="5 5"></line>
+        <!-- feedback: commodities growth back -->
+        <line x1="290" y1="278" x2="460" y2="120" stroke="#7c89a6" stroke-width="1.5" stroke-dasharray="4 6" marker-end="url(#aR)"></line>
+        <text x="300" y="330" fill="#7c89a6" font-size="12">反馈回路：需求强弱再作用于通胀与政策</text>
+      </svg>
+      <div class="map-legend">
+        <div class="lg"><span class="sw" style="background:#39c2d7"></span>政策 / 流动性传导</div>
+        <div class="lg"><span class="sw" style="background:#4f8ff7"></span>利率 · 估值 · 美元传导</div>
+        <div class="lg"><span class="sw" style="background:#ef6363"></span>成本 / 通胀反馈</div>
+        <div class="lg"><span class="sw" style="background:#e6c876"></span>反向对冲关系</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 核心传导链条 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <h2>主链条：从通胀到资产价格的四步传导</h2>
+      <div class="en">Transmission Chain</div>
+    </div>
+    <p class="sec-sub">这是全球宏观最核心的因果路径。理解每一步"谁先动、谁后跟、时滞多久"，是判断资产轮动顺序的基础。</p>
+    <div class="chain">
+      <div class="step">
+        <div class="n">STEP 1 · 源头</div>
+        <h3>通胀 / 物价抬升</h3>
+        <p>油价、工资、供应链与需求拉动推高 CPI/PCE。通胀是所有价格的起点：它改变央行的政策取向，也抬升未来现金流的贴现压力。</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="n">STEP 2 · 中枢</div>
+        <h3>央行调整政策利率</h3>
+        <p>通胀超预期 → 加息/缩表偏鹰；通胀回落 → 降息/扩表偏鸽。政策利率是短端锚，并通过预期曲线拉动长端美债收益率。</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="n">STEP 3 · 定价锚</div>
+        <h3>实际利率与债券收益率变动</h3>
+        <p>名义利率减通胀预期得到实际利率，是全球资产定价之锚。利率↑ → 债券价格↓、未来现金流折现更狠；利率↓ 则反向。</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="n">STEP 4 · 外溢</div>
+        <h3>美元强弱与风险偏好定价</h3>
+        <p>利差支撑美元；美元与利率共同压制或抬升大宗、成长股、黄金与加密。信用利差随之扩张或收敛，最终传导到实体融资与就业。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="nt">关键概念：名义利率 ≠ 实际利率</div>
+      <p>真正决定黄金、成长股等"长久期资产"估值的是<b>实际利率</b>（名义利率 − 通胀预期）。同样是利率上行：如果是通胀预期回落带动的名义下行，资产可能上涨；如果是通胀粘性迫使实际利率走高，风险资产承压更明显。</p>
+    </div>
+  </section>
+
+  <!-- 03 各资产角色矩阵 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <h2>各类资产的定价锚与宏观角色</h2>
+      <div class="en">Asset Role Matrix</div>
+    </div>
+    <p class="sec-sub">下表按"上涨受益 / 承压"方向，梳理每类资产最核心的驱动因子。方向为常态规律，具体阶段需结合风险偏好与背离条件判断。</p>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="matrix">
+        <thead>
+          <tr><th>资产类别</th><th>核心定价锚</th><th>利率 / 实际利率上行</th><th>美元走强</th><th>风险偏好上升</th><th>典型宏观角色</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="a">原油 / 大宗</td>
+            <td>供需 + 美元计价 + 增长预期</td>
+            <td><span class="tag t-down">需求承压</span></td>
+            <td><span class="tag t-down">价格承压</span></td>
+            <td><span class="tag t-up">随增长上行</span></td>
+            <td>通胀之母；既顺周期又反向作用于央行政策</td>
+          </tr>
+          <tr>
+            <td class="a">国债（美债）</td>
+            <td>政策利率 + 通胀预期 + 期限溢价</td>
+            <td><span class="tag t-down">价格↓ 收益率↑</span></td>
+            <td><span class="tag t-mid">避险买盘支撑</span></td>
+            <td><span class="tag t-down">资金流出</span></td>
+            <td>全球无风险利率锚；抵押品与杠杆基座</td>
+          </tr>
+          <tr>
+            <td class="a">信用债 / 私人信贷</td>
+            <td>无风险利率 + 违约预期 + 利差</td>
+            <td><span class="tag t-down">价格承压</span></td>
+            <td><span class="tag t-down">再融资变难</span></td>
+            <td><span class="tag t-up">利差收窄</span></td>
+            <td>风险与实体信用的温度计；周期尾部最先暴露</td>
+          </tr>
+          <tr>
+            <td class="a">股票（成长 vs 价值）</td>
+            <td>盈利预期 + 折现率（实际利率）+ 风险偏好</td>
+            <td><span class="tag t-down nb">长久期成长股承压</span></td>
+            <td><span class="tag t-mid">外资流向分化</span></td>
+            <td><span class="tag t-up">估值扩张</span></td>
+            <td>顺周期风险资产；对利率与流动性最敏感的权益载体</td>
+          </tr>
+          <tr>
+            <td class="a">黄金</td>
+            <td>实际利率（反向）+ 美元 + 信用避险</td>
+            <td><span class="tag t-down">实际利率↑ → 金价↓</span></td>
+            <td><span class="tag t-down nb">美元强 → 金价弱</span></td>
+            <td><span class="tag t-mid">偏中性</span></td>
+            <td>法币信用与尾部风险对冲；非生息资产，机会成本敏感</td>
+          </tr>
+          <tr>
+            <td class="a">BTC / 加密</td>
+            <td>全球流动性 + 美元周期 + 风险偏好</td>
+            <td><span class="tag t-down">流动性收紧承压</span></td>
+            <td><span class="tag t-down">强美元压制估值</span></td>
+            <td><span class="tag t-up">高弹性上行</span></td>
+            <td>风险偏好的高杠杆前沿；加息周期中波动被放大</td>
+          </tr>
+          <tr>
+            <td class="a">美元 DXY</td>
+            <td>美欧日利差 + 避险需求 + 资本回流</td>
+            <td><span class="tag t-up">利差扩大 → 美元强</span></td>
+            <td>—</td>
+            <td><span class="tag t-down nb">风险升温回流避险</span></td>
+            <td>全球流动性的计价中枢；强美元抽水、弱美元放水</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 四象限阶段图谱 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <h2>宏观四象限：增长 × 通胀下的资产轮动</h2>
+      <div class="en">Growth × Inflation</div>
+    </div>
+    <p class="sec-sub">把宏观环境拆成"增长强弱 × 通胀高低"四个象限，不同组合下占优资产完全不同。同一资产在不同象限角色会切换，切忌用一套规律套所有阶段。</p>
+    <div class="quad">
+      <div class="q q1">
+        <h3>复苏 · 增长强 + 通胀低</h3>
+        <div class="cond">央行偏宽松，实际利率下行，风险偏好修复</div>
+        <ul>
+          <li>股票（尤其成长股）占优，盈利与估值双击</li>
+          <li>信用利差收窄，信用债与周期品回暖</li>
+          <li>债券处于牛尾，黄金表现中性，BTC 随流动性上行</li>
+          <li>美元通常偏弱，资金流向风险资产与新兴市场</li>
+        </ul>
+      </div>
+      <div class="q q2">
+        <h3>过热 · 增长强 + 通胀高</h3>
+        <div class="cond">需求旺盛推升物价，央行转向偏鹰</div>
+        <ul>
+          <li>大宗、能源、价值股与实物资产占优</li>
+          <li>长债承压，收益率上行；黄金受通胀支撑但受高实际利率牵制</li>
+          <li>成长股估值受折现率压制，加密波动加大</li>
+          <li>美元随利差走强，强美元开始抽水海外</li>
+        </ul>
+      </div>
+      <div class="q q3">
+        <h3>滞胀 · 增长弱 + 通胀高</h3>
+        <div class="cond">经济走弱但物价粘性，政策两头为难</div>
+        <ul>
+          <li>现金、短债、能源与黄金相对抗跌</li>
+          <li>股票整体承压，盈利下修与估值压缩并存</li>
+          <li>信用利差走阔，高收益债与私人信贷风险上升</li>
+          <li>美元避险走强；BTC 等高风险资产被抛售换现金</li>
+        </ul>
+      </div>
+      <div class="q q4">
+        <h3>衰退 · 增长弱 + 通胀低</h3>
+        <div class="cond">需求坍塌，央行转向降息放水预期</div>
+        <ul>
+          <li>长债率先反弹，久期资产受益于利率下行</li>
+          <li>降息预期升温后，黄金与成长股逐步企稳回升</li>
+          <li>顺周期大宗与价值股继续承压，信用风险待出清</li>
+          <li>美元先因避险走强，宽松交易后转入弱美元</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 关键两两关系与背离 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <h2>关键配对关系：同向、反向与常见背离</h2>
+      <div class="en">Pairs &amp; Divergence</div>
+    </div>
+    <p class="sec-sub">下表拆解最常被引用的几组资产关系。"常态关系"之外，必须记住背离发生的条件——背离往往是风险预警或预期差所在。</p>
+    <div class="pairs">
+      <div class="pair">
+        <h3>美债收益率 ↔ 债券价格</h3>
+        <div class="rel"><b>常态：严格反向。</b>收益率上行 = 债券价格下跌，久期越长波动越大；2Y 跟随政策利率，10Y 更多反映增长与通胀预期。</div>
+        <div class="div">背离信号：收益率上行但价格不跌，通常代表有强买盘（避险或央行承接）；需结合拍卖需求与期限溢价判断。</div>
+      </div>
+      <div class="pair">
+        <h3>实际利率 ↔ 黄金</h3>
+        <div class="rel"><b>常态：反向。</b>实际利率是持有黄金的机会成本——利率越高，不生息的黄金越不划算；实际利率下行，黄金估值支撑增强。</div>
+        <div class="div">背离信号：实际利率上行而黄金不跌，常反映央行购金、去美元化或信用避险需求，属于结构性支撑。</div>
+      </div>
+      <div class="pair">
+        <h3>美元 ↔ 大宗商品 / 新兴市场</h3>
+        <div class="rel"><b>常态：反向。</b>大宗以美元计价，强美元抬高非美国家进口成本、抽走全球流动性，压制大宗与新兴市场资产；弱美元则反向放水。</div>
+        <div class="div">背离信号：美元与大宗同涨，多由供给冲击（地缘减产）驱动，而非需求拉动，性质更偏<span class="nb">滞胀</span>。</div>
+      </div>
+      <div class="pair">
+        <h3>利率 ↔ 成长股估值</h3>
+        <div class="rel"><b>常态：反向。</b>成长股价值集中在远期现金流，折现率（实际利率）上行时估值压缩更狠；价值股与短久期资产对利率相对不敏感。</div>
+        <div class="div">背离信号：利率上行但成长股不跌，需盈利爆发（AI 生产率兑现）盖过折现压力，即分支 B 的乐观情形。</div>
+      </div>
+      <div class="pair">
+        <h3>风险偏好 ↔ BTC / 加密</h3>
+        <div class="rel"><b>常态：高同向。</b>BTC 被当作风险偏好与流动性的高弹性载体，风险情绪回升时涨幅领先，恐慌去杠杆时回撤也最剧烈。</div>
+        <div class="div">背离信号：股债企稳而加密续跌，常是局部杠杆出清或监管/流动性事件；不能简单等同于股票避险。</div>
+      </div>
+      <div class="pair">
+        <h3>油价 ↔ 通胀 ↔ 政策</h3>
+        <div class="rel"><b>链条：油价↑ → 短期通胀↑ → 央行被锁高利率。</b>但长期高油价摧毁终端需求，最终走向需求坍塌式通缩，反而打开降息空间（先通胀、后通缩）。</div>
+        <div class="div">不对称性：净进口国被抽血，能源出口国获得现金流回血；油价对美国选民的通胀痛苦也是白宫政治约束。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 避险资产的阶段切换 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <h2>避险身份的切换：流动性踩踏 vs 信用对冲</h2>
+      <div class="en">Safe-Haven Regime</div>
+    </div>
+    <p class="sec-sub">最容易被误判的一点：避险身份会随危机阶段切换。黄金和 BTC 在去杠杆初期往往不是避险资产，而是被抛售换取美元现金的"流动性提款机"。</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:18px;font-weight:700;color:var(--red);margin-bottom:10px;">阶段一 · 流动性踩踏（短痛版）</h3>
+        <p style="font-size:15px;color:var(--sub);">机构收到追保通知，优先抛售 7×24 交易、流动性充裕且仍有浮盈的资产换取美元现金。此时黄金、BTC、股票可能<b style="color:var(--text)">无差别同步下跌</b>，美元、美债短端与现金才是真正的避风港。</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;font-weight:700;color:var(--green);margin-bottom:10px;">阶段二 · 信用对冲（放水后）</h3>
+        <p style="font-size:15px;color:var(--sub);">当危机倒逼央行降息扩表、法币信用受质疑时，黄金与 BTC 才完成从"风险资产 / ATM"向<b style="color:var(--text)">法币贬值对冲 / 终极避险</b>的身份切换。顺序错配，是散户在第一阶段抄底被套的主因。</p>
+      </div>
+    </div>
+    <div class="note">
+      <div class="nt">读数提醒：不要只看指数 K 线</div>
+      <p>美股指数与 BTC 价格往往滞后或情绪化。判断阶段应优先跟踪底层流动性信号：日元套息货币对、美债拍卖与回购利率、信用利差、美元指数与离岸人民币汇率。</p>
+    </div>
+  </section>
+
+  <!-- 07 观测清单 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <h2>落地观测清单：先看什么指标判断阶段</h2>
+      <div class="en">Watchlist</div>
+    </div>
+    <p class="sec-sub">把宏观框架转成可定期跟踪的指标组合，用来校准当前处于四象限的哪一格、危机传导到哪一阶段。</p>
+    <div class="check">
+      <div class="c"><h4>通胀与物价</h4><p>CPI / PCE 同比与核心环比、油价与天然气价格、工资增速、通胀预期盈亏平衡率（10Y breakeven）。</p></div>
+      <div class="c"><h4>利率与债券</h4><p>政策利率、美债 2Y/10Y 收益率与曲线斜率、拍卖尾部与认购倍数、高收益债信用利差。</p></div>
+      <div class="c"><h4>美元与汇率</h4><p>美元指数 DXY、美欧日利差、USD/JPY 与套息货币对、离岸人民币 USD/CNH、新兴市场<span class="nb">资金流向</span>。</p></div>
+      <div class="c"><h4>风险偏好与流动性</h4><p>股指趋势与波动率、BTC 与加密资金费率、回购利率（SOFR-IORB 利差）、银行惜贷与私人信贷违约信号。</p></div>
+    </div>
+  </section>
+
+  <footer class="disclaimer">
+    <p class="src"><b>资料口径：</b>本图谱基于公开宏观经济学一般原理整理，用于理解资产价格的传导机制；所列方向为常态规律，不代表任何时点的实际走势。具体数据（利率、利差、价格）须以官方公告与权威行情源为准。</p>
+    <p>风险提示：本内容仅为宏观研究与认知参考，不构成投资建议。宏观环境存在多重分支与突变，历史规律不代表未来表现；交易决策须结合个人风险承受能力、仓位管理与最新市场数据独立判断。</p>
+  </footer>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+
+</main>
+
+
+</body></html>

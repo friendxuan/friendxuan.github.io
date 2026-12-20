@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4415" style="width:1440px;height:4415px;">
+<head>
+<meta charset="UTF-8">
+<title>L1 概念四 · 汇率</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:4415px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:4415px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 三概念对比 */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+/* 五股力量 */
+.factors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.fc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 18px;}
+.fc .n{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:10px;}
+.fc h3{font-size:18px;margin-bottom:8px;}
+.fc p{font-size:14.5px;line-height:1.65;color:#a9b8c9;}
+
+/* 对比卡片 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.vs .col{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.vs .col h3{font-size:21px;margin-bottom:8px;}
+.vs .col .en{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:14px;}
+.vs .col p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.vs .col.a{border-top:3px solid #7fd4e8;}
+.vs .col.b{border-top:3px solid #e8b35f;}
+
+/* 闭环条 */
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+
+/* 资产传导表 */
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:220px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+.tag{display:inline-block;border-radius:8px;padding:3px 10px;font-size:14px;margin-right:8px;}
+.tag.hi{background:rgba(232,160,95,.16);color:#e8a05f;}
+.tag.lo{background:rgba(95,184,120,.16);color:#5fb878;}
+
+/* 四卡 */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:4415px;">
+<main data-canvas-root style="width:1440px;height:4415px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L1 概念层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 1 · 概念层 · 概念四</div>
+    <h1>汇率：<span class="accent">钱的外国价格</span></h1>
+    <div class="sub">一种货币用另一种货币标价，它由什么决定，又怎样连接各国贸易、资本流动和资产价格</div>
+    <p class="lead">前三章讲了一国之内的货币、利率和物价。这一章走出国门：同样一笔钱换成外币是多是少，就是汇率。汇率是连接国内经济与国际网络的价格枢纽——看懂利率、通胀怎样影响汇率，汇率又怎样反过来影响物价和资产，才能理解各国市场为什么会联动。</p>
+    <div class="track">
+      <span class="tk on">① 货币</span>
+      <span class="tk on">② 利率</span>
+      <span class="tk on">③ 通胀与物价</span>
+      <span class="tk on">④ 汇率</span>
+      <span class="tk">⑤ 债务与信用</span>
+      <span class="tk">⑥ 资产价格</span>
+    </div>
+  </header>
+
+  <!-- 01 什么是汇率 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看懂：汇率、升值与贬值</h2>
+      <span class="sec-tag">WHAT IS EXCHANGE RATE</span>
+    </div>
+    <p class="sec-desc">汇率就是两种货币之间的兑换比例。报价方式、升贬值方向和参照的货币篮子，是读汇率新闻时先要分清的三件事。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">汇率怎么标价</div>
+        <p>常见的直接标价，是 1 单位外币值多少本币（如 1 美元兑若干元人民币）。报价数字上升，意味着外币更贵、本币相对更便宜。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">升值与贬值</div>
+        <p>本币升值，是同样的本币能换到更多外币，外币变便宜；本币贬值，是同样的本币换得外币变少。二者是同一汇率变动的两个方向。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">双边与有效汇率</div>
+        <p>只看一对货币是双边汇率；对一篮子主要货币的综合强弱叫有效汇率，更能反映本币整体购买力和对外竞争力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 五股力量 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>汇率由什么决定：五股力量</h2>
+      <span class="sec-tag">WHAT MOVES FX</span>
+    </div>
+    <p class="sec-desc">汇率不是哪一方定出来的，而是利差、贸易、通胀差异、资本流动和政策共同作用的结果；短期还会受预期和情绪明显影响。</p>
+    <div class="factors">
+      <div class="fc">
+        <div class="n">力量一</div>
+        <h3>利率差</h3>
+        <p>本国利率相对他国更高，资金为追求高息流入，推升本币需求与汇率；利差收窄则资金流出，本币承压。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量二</div>
+        <h3>贸易与经常账户</h3>
+        <p>出口旺盛、外汇流入多，本币需求强；进口大于出口，对外币需求更高，本币容易走弱。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量三</div>
+        <h3>通胀差异</h3>
+        <p>本国通胀持续低于他国，商品更有价格竞争力，本币购买力相对更强，长期倾向升值。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量四</div>
+        <h3>资本流动与风险偏好</h3>
+        <p>外资买入本国股票、债券、房产带来本币需求；避险情绪升温时，资金流向美元等避险货币。</p>
+      </div>
+      <div class="fc">
+        <div class="n">力量五</div>
+        <h3>政策与干预</h3>
+        <p>央行利率政策、外汇储备买卖、资本账户管制，都会在短期或中期影响汇率走势。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 联动闭环 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>利率、通胀与汇率：互相牵引的闭环</h2>
+      <span class="sec-tag">RATES · INFLATION · FX</span>
+    </div>
+    <p class="sec-desc">前三章的概念在这里接上：利率差和通胀差异是汇率最核心的两条驱动线，而汇率又会反过来影响国内物价。</p>
+    <div class="vs">
+      <div class="col a">
+        <h3>利率 → 汇率</h3>
+        <div class="en">RATE DIFFERENTIAL</div>
+        <p>本国利率相对上行，追求高息的资金流入，本币需求上升，汇率倾向升值；本国利率下行，资金流出寻找更高收益，本币倾向贬值。</p>
+      </div>
+      <div class="col b">
+        <h3>通胀 → 汇率</h3>
+        <div class="en">INFLATION DIFFERENTIAL</div>
+        <p>本国通胀持续高于他国，本币购买力相对下降，长期倾向贬值；物价更稳定、通胀更低的经济体，货币长期更容易获得支撑。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>闭环：汇率反过来影响物价</h3>
+      <p>本币贬值，进口商品和原材料折算成本币后变贵，形成输入型通胀压力；本币升值，进口成本下降，有助压制国内物价。于是利率、通胀、汇率三者互相牵引，形成一个闭环。</p>
+      <div class="formula">一条主线：利率差与通胀差异决定资金和商品的流向 → 资金与商品供求改变汇率 → 汇率再回流影响国内物价和利率政策。</div>
+    </div>
+  </section>
+
+  <!-- 04 升贬值对称影响 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>升值与贬值：对各方的对称影响</h2>
+      <span class="sec-tag">WINNERS &amp; LOSERS</span>
+    </div>
+    <p class="sec-desc">汇率变动没有绝对的好坏，出口商、进口商、出境消费者、外币负债者受到的影响方向相反。下表梳理常见的常态关系。</p>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>对象 / 领域</div>
+        <div>本币升值</div>
+        <div>本币贬值</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">进出口贸易</div>
+        <div><span class="tag lo">进口受益</span>出口商品在海外变贵、出口承压；进口商品变便宜，消费者和进口商受益。</div>
+        <div><span class="tag hi">出口受益</span>出口变便宜、利好出口企业；进口变贵，抬高进口成本。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">旅游 / 留学</div>
+        <div><span class="tag lo">受益</span>出境旅游、留学换汇更划算；入境游对外国游客变贵。</div>
+        <div><span class="tag hi">承压</span>出境成本上升；入境游相对便宜，有利吸引外国游客。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">外币资产 / 负债</div>
+        <div><span class="tag hi">资产缩水</span>持有外币资产换回本币缩水；负有外币债务者，偿债负担减轻。</div>
+        <div><span class="tag lo">资产增值</span>外币资产换回本币增值；外币债务偿债负担加重。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">国内物价</div>
+        <div><span class="tag lo">压制物价</span>进口成本下降，有助缓解通胀压力。</div>
+        <div><span class="tag hi">输入通胀</span>进口品涨价，带来输入型通胀压力。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">本币计价资产</div>
+        <div><span class="tag lo">吸引外资</span>升值预期吸引外资流入，利好股票、房产等本币资产。</div>
+        <div><span class="tag hi">资金外流</span>贬值预期下资金外流，资产价格承压；仍要叠加利率与增长判断。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 美元枢纽 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>先建立直觉：为什么美元是全球枢纽</h2>
+      <span class="sec-tag">THE DOLLAR HUB</span>
+    </div>
+    <p class="sec-desc">在主要货币中，美元的地位超出一般双边汇率关系。这里先建立四条直觉，完整的美元环流放到 L3 国际网络展开。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">计价与结算</div>
+        <p>大量国际贸易和大宗商品以美元计价结算，跨境交易往往先要换成美元，美元供求直接影响全球贸易成本。</p>
+      </div>
+      <div class="rs">
+        <div class="t">储备货币</div>
+        <p>各国央行把美元和美元资产作为外汇储备的主要组成，其他经济体的汇率政策常常要参照美元走势。</p>
+      </div>
+      <div class="rs">
+        <div class="t">避险地位</div>
+        <p>全球风险动荡时，资金倾向流向美元和美债，美元常被当作避风港，与风险偏好高度联动。</p>
+      </div>
+      <div class="rs">
+        <div class="t">美元周期外溢</div>
+        <p>美联储利率与美元强弱影响全球资本流动，牵动其他经济体的汇率、融资成本和资产价格，这一外溢效应在 L3 详细展开。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 常见误区 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <p class="sec-desc">入门阶段对汇率最常见的误判，是把升贬值简单等同于好坏，或用单一因素解释全部走势。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">误区一：升值一定好、贬值一定坏</div>
+        <p>对出口商、外币负债者未必有利，对进口商、出境消费者和外币资产持有者则相反。判断影响要先看自己站在哪一方。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：由单一因素决定</div>
+        <p>汇率是利差、贸易、通胀、资本流动和政策合力的结果，短期还受预期和情绪主导；单看一条线索很容易判断偏差。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：平价决定短期走势</div>
+        <p>按同一篮子商品价格推算的购买力平价，只解释长期趋势；短期汇率可长期偏离平价，主要受资本流动和预期主导。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s7">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>汇率是两种货币的兑换比例；本币升值意味着换得更多外币，贬值则相反，二者是同一变动的两个方向。</li>
+        <li>汇率由利率差、贸易收支、通胀差异、资本流动与风险偏好、政策干预五股力量共同决定，短期受预期影响大。</li>
+        <li>利率差和通胀差异驱动资金与商品流向，改变汇率；汇率又通过进口价格回流影响国内物价，三者形成闭环。</li>
+        <li>升贬值对进出口、旅游留学、外币资产负债、物价和本币资产的影响方向相反；美元凭借计价、储备、避险地位成为全球汇率枢纽。</li>
+      </ul>
+      <div class="next">下一节概念五：<b>债务与信用 —— 钱不仅被持有，还被借出和欠着；信用怎么创造出债务，债务又怎样连接增长、周期和风险？</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s8">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态传导关系，不代表任何时点的实际走势；汇率受利差、贸易、资本流动、政策和市场预期综合影响，常出现与单一逻辑背离的情况，具体数据以官方公告与权威信源为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L1-概念三-通胀与物价.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">概念三 · 通胀与通缩</span>
+</a>
+  <a class="next" href="L1-概念五-债务与信用.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念五 · 债务与信用</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L1 概念层 · 概念四 汇率 · 后续按 债务与信用 → 资产价格 逐层推进</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

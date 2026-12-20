@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="7641" style="width:1440px;height:7641px;">
+<head>
+<meta charset="UTF-8">
+<title>L5 周期与危机 · 经济为什么有冷热，风险怎样传导</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:7641px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:7641px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.reasons.three-col{grid-template-columns:1fr 1fr 1fr;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.rs .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.tc .eg{margin-top:12px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+
+/* 流向 / 闭环 / 链条图 */
+.flow{position:relative;margin-top:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px 30px 22px;}
+.flow-stage{position:relative;height:408px;}
+.flow-stage svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.fnode{position:absolute;width:264px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 20px;}
+.fnode .fn{font-size:18px;font-weight:600;margin-bottom:6px;}
+.fnode .fd{font-size:15px;line-height:1.6;color:#a9b8c9;}
+.fnode.a{border-top:3px solid #7fd4e8;}
+.fnode.a .fn{color:#7fd4e8;}
+.fnode.b{border-top:3px solid #e8a05f;}
+.fnode.b .fn{color:#e8a05f;}
+.fnode.c{border-top:3px solid #5fb878;}
+.fnode.c .fn{color:#5fb878;}
+.fnode.center{background:rgba(127,212,232,.1);border:1px solid rgba(127,212,232,.35);}
+.fnode.center .fn{color:#7fd4e8;}
+.flow-legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#9fb0c2;}
+.flow-legend .li{display:flex;align-items:center;gap:9px;}
+.flow-legend .sw{width:30px;height:0;border-top:2px solid #7fd4e8;}
+.flow-legend .sw.dash{border-top:2px dashed #7fd4e8;}
+.flow-legend .sw.orange{border-top-color:#e8a05f;}
+.flow-legend .sw.green{border-top-color:#5fb878;}
+.flow-note{margin-top:12px;font-size:14px;color:#71839a;line-height:1.7;}
+
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:7641px;">
+<main data-canvas-root style="width:1440px;height:7641px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L5 周期与危机</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 5 · 动态层 · 周期与危机</div>
+    <h1>周期与危机：<span class="accent">经济为什么有冷热，风险怎样传导</span></h1>
+    <div class="sub">信用、库存与债务周期的轮转；泡沫的形成与破裂；风险沿链条从局部传到全局</div>
+    <p class="lead">前面几层看清了货币、循环、网络和各类资产。这一层把它们放进时间里：经济不会一直向好，信用和债务会周期性扩张收缩，繁荣到极点往往埋下下行种子，风险一旦爆发会沿债权债务和预期链条扩散。本章讲清周期怎样轮转、危机怎样积累与传导，以及可以观察哪些信号判断所处环境——只讲常态机制，不预测具体时点。</p>
+    <div class="track">
+      <span class="tk on">① 周期轮子</span>
+      <span class="tk on">② 信用周期</span>
+      <span class="tk on">③ 泡沫起落</span>
+      <span class="tk on">④ 风险传导</span>
+      <span class="tk on">⑤ 观察信号</span>
+    </div>
+  </header>
+
+  <!-- 01 先直觉 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：经济为什么不是一条直线往上</h2>
+      <span class="sec-tag">CYCLE INTUITION</span>
+    </div>
+    <p class="sec-desc">一个人的收入和支出有松有紧，整个经济体也是一样：景气有扩张有收缩。理解周期，先接受冷热交替是常态。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">景气有起有落</div>
+        <p>需求、生产、就业和收入不会匀速增长，有时一起转快，有时放慢，表现为景气的冷热交替。</p>
+        <div class="eg">一段时间订单多、招人顺、收入改善；另一段时间订单转弱、扩张谨慎，这就是周期在显现。</div>
+      </div>
+      <div class="tc b">
+        <div class="t">繁荣里埋下收缩种子</div>
+        <p>景气好的时候容易借更多钱、把价格看得更乐观，杠杆和风险随之累积；今天的宽松可能是明天承压的来源。</p>
+        <div class="eg">行情好时企业和家庭愿意多借钱扩产、加杠杆，一旦需求转弱，这些债务就变成还款压力。</div>
+      </div>
+      <div class="tc c">
+        <div class="t">危机不是凭空降临</div>
+        <p>大幅动荡往往是前期累积的债务、估值和脆弱性，在某个触发点集中暴露，背后有迹可循。</p>
+        <div class="eg">价格长期脱离盈利、债务持续累积，等到资金转向或信心反转，压力才集中释放出来。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 周期轮子 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>周期是什么：几组一起转的轮子</h2>
+      <span class="sec-tag">SEVERAL WHEELS</span>
+    </div>
+    <p class="sec-desc">周期是扩张、顶峰、收缩、谷底的反复摆动，不是精确到点的钟表。现实里长短不同的几组周期叠加在一起，节奏并不完全同步。</p>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>周期</div>
+        <div>驱动什么</div>
+        <div>典型表现</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">库存周期（短）</div>
+        <div>企业根据订单和需求，调整原材料与产成品库存。</div>
+        <div>补库存时订单与生产上行，去库存时主动减产、消化积压。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">信用周期（中）</div>
+        <div>信贷松紧、资金面宽裕程度起落，机构间融资难易随政策与情绪变化。</div>
+        <div>放贷扩张、资金宽松时需求与行情升温；信用收紧、资金趋紧时融资和支出转弱。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">债务周期（长）</div>
+        <div>长期债务逐步累积，直到付息还本压力难以承受。</div>
+        <div>之后进入还债、债务重组或出清修复的较长阶段。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>长短周期叠加在一起</h3>
+      <p>短库存波动、中信用与流动性松紧、长债务消化叠在一起，某一时刻的冷热是几股力量共同作用的结果；它们方向可能一致，也可能互相抵消，不能只用一个周期解释全部现象。信用周期看借贷意愿与杠杆伸缩，流动性周期侧重资金面松紧和融资可得性，两者相伴而行、并不完全等同。</p>
+    </div>
+  </section>
+
+  <!-- 03 信用周期闭环 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>信用与流动性周期：宽松到收紧的一圈</h2>
+      <span class="sec-tag">CREDIT CYCLE</span>
+    </div>
+    <p class="sec-desc">信用是周期里波动最明显的一环：宽松时借钱容易、循环转快，收紧或受冲击时债务压力显现、循环放慢（接 L2 信用扩张收缩与概念五）。</p>
+    <div class="flow">
+      <div class="flow-stage">
+        <svg class="links" viewBox="0 0 1236 408" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arr5c" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#7fd4e8"/></marker>
+            <marker id="arr5o" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#e8a05f"/></marker>
+            <marker id="arr5g" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#5fb878"/></marker>
+          </defs>
+          <path d="M375,98 L480,98" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr5c)"/>
+          <path d="M750,98 L855,98" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr5c)"/>
+          <path d="M993,152 L993,294" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr5o)"/>
+          <path d="M861,354 L381,354" stroke="#e8a05f" stroke-width="2.5" stroke-dasharray="8 7" fill="none" marker-end="url(#arr5o)"/>
+          <path d="M243,300 L243,158" stroke="#5fb878" stroke-width="2.5" fill="none" marker-end="url(#arr5g)"/>
+          <text x="427" y="86" font-size="14" fill="#9fb0c2" text-anchor="middle">信贷支出增加</text>
+          <text x="802" y="86" font-size="14" fill="#9fb0c2" text-anchor="middle">盈利信心改善</text>
+          <text x="1005" y="230" font-size="14" fill="#e8a05f">收紧或冲击</text>
+          <text x="618" y="374" font-size="14" fill="#9fb0c2" text-anchor="middle">违约抛售显现</text>
+          <text x="231" y="230" font-size="14" fill="#5fb878" text-anchor="end">出清后回宽松</text>
+        </svg>
+        <div class="fnode a" style="left:111px;top:44px;">
+          <div class="fn">① 货币宽松</div>
+          <div class="fd">利率偏低，融资环境松</div>
+        </div>
+        <div class="fnode a" style="left:486px;top:44px;">
+          <div class="fn">② 融资升温</div>
+          <div class="fd">借钱投资消费，需求转暖</div>
+        </div>
+        <div class="fnode b" style="left:861px;top:44px;">
+          <div class="fn">③ 乐观加杠杆</div>
+          <div class="fd">行情向好，借钱追收益</div>
+        </div>
+        <div class="fnode b" style="left:861px;top:300px;">
+          <div class="fn">④ 承压去杠杆</div>
+          <div class="fd">偿债承压，主动降负债</div>
+        </div>
+        <div class="fnode c" style="left:111px;top:300px;">
+          <div class="fn">⑤ 收缩出清</div>
+          <div class="fd">风险释放，逐步企稳修复</div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="li"><span class="sw"></span>上行：宽松推动加速</span>
+        <span class="li"><span class="sw orange"></span>下行：承压收缩</span>
+        <span class="li"><span class="sw green"></span>修复：回到宽松起点</span>
+      </div>
+      <div class="flow-note">箭头表示信用与流动性的流转方向；一轮出清修复后，环境重新回到相对宽松，周期进入下一圈。</div>
+    </div>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">上行：宽松推动循环加速</div>
+        <p>货币与信用宽松，融资成本低、借钱容易，企业投资和家庭消费增加，收入与盈利改善，风险偏好上升，愿意进一步加杠杆。</p>
+        <div class="eg">利率偏低、贷款好批，企业扩产、家庭借贷购车，订单用工和收入随之改善。</div>
+      </div>
+      <div class="rs">
+        <div class="t">下行：收紧与承压迫使收缩</div>
+        <p>政策收紧或外部冲击到来，偿债压力上升，主体减少支出和投资，收入盈利走弱，违约增多，信用随之收缩、流动性趋紧。</p>
+        <div class="eg">融资变贵、新增借钱减少，企业推迟投资、家庭削减大额开支，前期债务还本付息压力沿链条显现。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>加息降息是周期的调节阀</h3>
+      <p>央行通过政策利率和流动性投放调节信用松紧：偏松时为循环加油，偏紧时给过热降温。利率的起落顺着信用周期传导到债券、股票、房产和汇率（接概念二、概念六）。</p>
+    </div>
+  </section>
+
+  <!-- 04 泡沫起落 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>泡沫：价格怎样偏离基本面，又怎样回落</h2>
+      <span class="sec-tag">BUBBLE RISE &amp; FALL</span>
+    </div>
+    <p class="sec-desc">泡沫不是一天形成的，而是资金、情绪和杠杆互相强化的结果；价格脱离盈利越远，回落时的调整往往越剧烈。</p>
+    <div class="flow">
+      <div class="flow-stage" style="height:340px;">
+        <svg class="links" viewBox="0 0 1236 340" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arr4c" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#7fd4e8"/></marker>
+            <marker id="arr4o" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#e8a05f"/></marker>
+          </defs>
+          <path d="M301,95 L332,95" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr4c)"/>
+          <path d="M602,95 L633,95" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr4c)"/>
+          <path d="M903,95 L934,95" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr4c)"/>
+          <path d="M1069,150 L1069,220" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr4o)"/>
+          <path d="M934,270 L903,270" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr4o)"/>
+          <path d="M633,270 L602,270" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr4o)"/>
+          <path d="M332,270 L301,270" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr4o)"/>
+          <text x="618" y="56" font-size="14" fill="#7fd4e8" text-anchor="middle">上排：上涨自我强化</text>
+          <text x="618" y="312" font-size="14" fill="#e8a05f" text-anchor="middle">下排：下跌自我强化</text>
+        </svg>
+        <div class="fnode a" style="left:31px;top:40px;width:270px;">
+          <div class="fn">资金宽松</div>
+          <div class="fd">便宜资金寻找资产</div>
+        </div>
+        <div class="fnode a" style="left:332px;top:40px;width:270px;">
+          <div class="fn">上涨·赚钱效应</div>
+          <div class="fd">先进场者账面获利</div>
+        </div>
+        <div class="fnode a" style="left:633px;top:40px;width:270px;">
+          <div class="fn">追涨加杠杆</div>
+          <div class="fd">借钱买入继续推价</div>
+        </div>
+        <div class="fnode b" style="left:934px;top:40px;width:270px;">
+          <div class="fn">价格脱离基本面</div>
+          <div class="fd">估值难以用盈利解释</div>
+        </div>
+        <div class="fnode b" style="left:934px;top:220px;width:270px;">
+          <div class="fn">触发反转</div>
+          <div class="fd">收紧、落空或信心转向</div>
+        </div>
+        <div class="fnode b" style="left:633px;top:220px;width:270px;">
+          <div class="fn">下跌·杠杆平仓</div>
+          <div class="fd">触及平仓线被迫卖出</div>
+        </div>
+        <div class="fnode b" style="left:332px;top:220px;width:270px;">
+          <div class="fn">被迫抛售</div>
+          <div class="fd">卖压进一步压低价格</div>
+        </div>
+        <div class="fnode b" style="left:31px;top:220px;width:270px;">
+          <div class="fn">进一步下跌</div>
+          <div class="fd">下跌预期反过来强化</div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="li"><span class="sw"></span>形成阶段（资金与情绪推升）</span>
+        <span class="li"><span class="sw orange"></span>破裂阶段（平仓与抛售放大）</span>
+      </div>
+      <div class="flow-note">上下两排是同一过程的正反两面：上涨时买盘互相强化，下跌时卖盘互相强化；中间竖线表示触发点出现后方向反转。</div>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">形成：资金与情绪互相强化</div>
+        <p>宽松资金推高资产价格，先涨的人赚到钱，示范效应引来更多追涨，借钱买入进一步推高价格，预期自我强化。</p>
+        <div class="eg">某类资产持续上涨，进场的人账面获利，消息传开后更多人买入，价格在买盘推动下继续抬升。</div>
+      </div>
+      <div class="rs">
+        <div class="t">共同特征：危险信号</div>
+        <p>价格明显脱离盈利和基本面、杠杆快速抬升、靠新进场资金接盘、情绪一致乐观，是泡沫阶段常见的组合。</p>
+        <div class="eg">估值高到难以用盈利解释，买入主要靠借钱和"还会涨"的预期，而不是资产本身能产生的现金流。</div>
+      </div>
+      <div class="rs">
+        <div class="t">破裂：触发后反向强化</div>
+        <p>收紧、利好落空或信心反转成为触发点，价格下跌触及杠杆平仓，被迫卖出又压低价格，下跌预期反过来强化抛售。</p>
+        <div class="eg">价格跌到平仓线，杠杆仓位被迫卖出，卖压使价格进一步走低，更多仓位被卷入平仓。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>价格终要回到现金流能支撑的位置</h3>
+      <p>短期价格由资金和情绪推动可以偏离基本面，但中长期仍要回到盈利、现金流和折现率能支撑的范围；泡沫破裂本质是估值向价值的回归（接概念六、L4 估值部分）。</p>
+    </div>
+  </section>
+
+  <!-- 05 风险传导链 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>风险怎样沿链条传导</h2>
+      <span class="sec-tag">RISK TRANSMISSION</span>
+    </div>
+    <p class="sec-desc">局部的违约或下跌不会停在原地，它沿债权债务、贸易往来、资产价格和信心预期几条链条向外扩散，形成由局部到全局的压力。</p>
+    <div class="flow">
+      <div class="flow-stage" style="height:200px;">
+        <svg class="links" viewBox="0 0 1236 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arr5t" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#7fd4e8"/></marker>
+            <marker id="arr5r" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#e8a05f"/></marker>
+          </defs>
+          <path d="M241,100 L272,100" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr5t)"/>
+          <path d="M482,100 L513,100" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr5t)"/>
+          <path d="M723,100 L754,100" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr5r)"/>
+          <path d="M964,100 L995,100" stroke="#e8a05f" stroke-width="2.5" fill="none" marker-end="url(#arr5r)"/>
+        </svg>
+        <div class="fnode a" style="left:31px;top:50px;width:210px;">
+          <div class="fn">局部违约</div>
+          <div class="fd">个别主体还不上债</div>
+        </div>
+        <div class="fnode a" style="left:272px;top:50px;width:210px;">
+          <div class="fn">债权人缩水</div>
+          <div class="fd">资产与现金流受损</div>
+        </div>
+        <div class="fnode b" style="left:513px;top:50px;width:210px;">
+          <div class="fn">收缩放贷支出</div>
+          <div class="fd">收紧信用、减少花钱</div>
+        </div>
+        <div class="fnode b" style="left:754px;top:50px;width:210px;">
+          <div class="fn">上下游承压</div>
+          <div class="fd">关联方相继受影响</div>
+        </div>
+        <div class="fnode b" style="left:995px;top:50px;width:210px;">
+          <div class="fn">价格就业走弱</div>
+          <div class="fd">资产价格与用工回落</div>
+        </div>
+      </div>
+      <div class="flow-note">单向链表示风险由局部向外扩散的先后顺序；实际中多条链条同时推进、互相强化，并非只沿一条线传导。</div>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">债务链：违约沿债权关系扩散</div>
+        <p>一方违约，债权人的资产和现金流受损，于是缩减放贷、收紧信用并减少支出，压力顺着借贷关系传到上下游和关联方。</p>
+        <div class="eg">某企业还不上债，借钱给它的机构资产缩水，转而收紧对其他客户的放款，融资链条上的主体相继承压。</div>
+      </div>
+      <div class="rs">
+        <div class="t">资产价格与抵押品链</div>
+        <p>价格下跌使抵押品缩水，借款保障下降，迫使补充抵押或平仓；资产抛售压低价格，再波及持有同类资产的其他主体。</p>
+        <div class="eg">房产或股价下跌，抵押物价值下降，贷款人被要求补保证金或还款，被迫变现又进一步压价。</div>
+      </div>
+      <div class="rs">
+        <div class="t">信心与跨境链</div>
+        <p>预期和情绪会跨市场传染，叠加资本流动与汇率变化，一国的压力可能外溢到其他市场（接 L3 国际网络与美元环流）。</p>
+        <div class="eg">风险升温时资金流向安全资产，新兴市场承压资本流出与贬值，外部货币收紧进一步放大压力。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>传导强弱看杠杆与关联</h3>
+      <p>链条上主体杠杆越高、相互债权债务关系越密、流动性越差，风险传导越快、冲击越集中；反之有缓冲垫和外部支撑时，扩散会被削弱。</p>
+    </div>
+    <div class="reasons" style="margin-top:22px;">
+      <div class="rs">
+        <div class="t">风险偏好回升：资金转向进攻</div>
+        <p>预期改善、资金宽裕时，资金愿意持有股票、商品等进攻资产，追求成长和价差，风险资产的估值更容易被抬升。</p>
+        <div class="eg">景气预期向好、赚钱效应出现时，资金从现金和债券流向股票、商品，愿意承担更高波动换取增值。</div>
+      </div>
+      <div class="rs">
+        <div class="t">避险升温：资金退回防守</div>
+        <p>不确定性上升或冲击出现时，资金撤向国债、现金、货币类工具和黄金等安全资产，优先保住本金和流动性，风险资产被抛售。</p>
+        <div class="eg">风险事件爆发后，资金卖出股票和高风险资产，回流高评级债券与现金，黄金等避险资产需求上升（接 L4 攻守分工）。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>身份切换：同一批资金换角色</h3>
+      <p>所谓避险切换，是同一批资金随预期和风险偏好改变持仓角色：进攻时配成长与价差，防守时要本金安全和流动性。股、债、汇、金的相对强弱随之此消彼长，跨境资金流向和汇率也会跟着调整（接 L3 资本流）。这里描述的是常态方向，不判断切换发生在哪个时点。</p>
+    </div>
+  </section>
+
+  <!-- 06 共性剧本 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>危机的共性剧本</h2>
+      <span class="sec-tag">COMMON SCRIPT</span>
+    </div>
+    <p class="sec-desc">把历次大幅动荡抽象出来，机制高度相似：顺风时加杠杆积累脆弱性，触发点出现后集中去杠杆，政策出手对冲，最后逐步出清修复。这里只讲共性阶段，不评判具体时点与个案。</p>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>阶段</div>
+        <div>发生了什么</div>
+        <div>典型表现</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">顺风加杠杆</div>
+        <div>环境友好、信心充足，主体愿意借钱扩张。</div>
+        <div>债务和风险偏好一起抬升，交易活跃。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">脆弱性积累</div>
+        <div>债务负担与估值走高，对利率上升和需求转弱变得敏感。</div>
+        <div>看似平稳，实则缓冲变薄、经不起冲击。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">触发点出现</div>
+        <div>收紧、违约、价格下跌或外部冲击，打破乐观预期。</div>
+        <div>前期累积的压力开始集中暴露。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">去杠杆抛售</div>
+        <div>平仓、还债与卖出集中出现，资产价格和信用快速收缩。</div>
+        <div>流动性趋紧，风险在链条上快速传导。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">政策应对</div>
+        <div>货币与财政出手提供流动性、托底需求、缓释债务压力。</div>
+        <div>稳定预期，阻断风险继续扩散。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">出清修复</div>
+        <div>脆弱主体退出或重组，资产价格回到相对合理位置。</div>
+        <div>循环逐步恢复，进入下一轮周期。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>共性不等于重演</h3>
+      <p>每轮危机的触发行业、政策应对和外部环境不同，但"杠杆累积—触发—去杠杆—修复"的骨架反复出现；了解剧本是为了识别脆弱性，而不是预测下一次危机何时到来。</p>
+    </div>
+  </section>
+
+  <!-- 07 观察信号 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>周期位置看什么：观察信号清单</h2>
+      <span class="sec-tag">WATCH LIST</span>
+    </div>
+    <p class="sec-desc">无法精确预测顶部和底部，但可以通过一组信号判断当前更接近扩张还是收缩、脆弱性在累积还是释放。信号是环境背景，不是择时指令。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">信用松紧</div>
+        <p>看信贷投放、利率高低和融资难易；信用扩张偏暖，收紧则偏冷。</p>
+      </div>
+      <div class="rs">
+        <div class="t">库存方向</div>
+        <p>看企业补库存还是去库存，订单库存往哪边走。</p>
+      </div>
+      <div class="rs">
+        <div class="t">盈利与通胀</div>
+        <p>看盈利、收入增长与物价在升温还是回落。</p>
+      </div>
+      <div class="rs">
+        <div class="t">利率与估值</div>
+        <p>看利率位置与资产估值高低，价格是否已计入乐观预期。</p>
+      </div>
+      <div class="rs">
+        <div class="t">杠杆与偿债</div>
+        <p>看各部门债务率、付息压力与期限结构是否紧绷。</p>
+      </div>
+      <div class="rs">
+        <div class="t">资金流与信心</div>
+        <p>看资金流向、风险偏好与预期情绪，资金是流入还是撤离。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>信号要合起来看</h3>
+      <p>单个信号会失真，要把信用、库存、盈利、估值、杠杆和资金流放在一起对照；信号帮助判断环境位置，具体决策还要结合自身风险承受能力（为 L6 配置框架铺垫）。</p>
+    </div>
+  </section>
+
+  <!-- 08 误区 -->
+  <section class="wrap" id="s8">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">误区一：政策能把周期抹平</div>
+        <p>政策可以对冲波动、缩短下行时间，但无法消除信用和债务的周期性；放松与收紧本身也是周期的一部分。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：这次不一样</div>
+        <p>繁荣中容易相信韧性更强、风险更低，但高杠杆和脱离基本面的价格，规律与过往并无本质不同。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：混淆短期波动与危机</div>
+        <p>普通周期回撤与系统性风险传导程度不同；既不必一有下跌就恐慌，也不能忽视债务链和流动性的持续恶化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s9">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>经济在扩张、顶峰、收缩、谷底间交替，库存、信用、债务几组长短周期叠加，方向并不完全同步。</li>
+        <li>信用与流动性周期宽松时加速、收紧时承压；泡沫由资金、情绪和杠杆互相强化形成，触发后反向强化回落。</li>
+        <li>风险沿债务链、资产价格与抵押品链、贸易链和信心预期链由局部传到全局，杠杆越高、关联越密传导越快。</li>
+        <li>风险偏好回升时资金转向进攻资产，避险升温时退回债券、现金与黄金；身份切换随预期改变，股债汇金相对强弱此消彼长。</li>
+        <li>观察信用、库存、盈利、估值、杠杆和资金流判断环境位置；信号只作背景，不预测顶底、不构成择时建议。</li>
+      </ul>
+      <div class="next">L5 周期与危机到此。下一层 L6 投资配置框架：<b>把环境判断、驱动识别、资产选择和风险仓位控制串成一套可复用的决策流程。</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s10">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态周期机制与传导逻辑，不代表任何时点的实际走势，也不构成投资建议；周期位置受政策、外部环境与市场预期综合影响，常出现与单一逻辑背离的情况，具体数据以官方公告与权威信源为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L4-资产层.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">L4 · 资产层</span>
+</a>
+  <a class="next" href="L6-投资配置框架.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">L6 · 投资配置框架</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L5 周期与危机 · 信用库存债务周期、泡沫起落与风险传导 · 后续进入 L6 投资配置框架</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

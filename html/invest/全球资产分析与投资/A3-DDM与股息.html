@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>A3 DDM 与股息 · DCF 的最简特例</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:7257px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;
+  background:radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+             radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+             #0b1220;}
+main{width:1440px;height:7257px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+p,li,.cd,.ld,.sd,.fn,.fm-note,.bq p,.obs p{text-wrap:pretty;}
+
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#e6b566;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#e6b566;text-decoration:none;border:1px solid rgba(230,181,102,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(230,181,102,.12);}
+
+.hero{padding:70px 72px 34px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#e6b566;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#e6b566;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:52px;line-height:1.2;margin-top:24px;}
+.hero h1 .accent{color:#e6b566;}
+.hero .sub{font-size:23px;color:#b9c7d8;margin-top:14px;}
+.hero .lead{margin-top:20px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1150px;}
+.track{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(230,181,102,.35);border-radius:999px;padding:9px 18px;font-size:15.5px;color:#e6b566;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#e6b566;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:31px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1170px;margin-bottom:24px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;}
+.tc .t{font-size:19px;font-weight:600;margin-bottom:9px;}
+.tc p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.tc.a{border-top:3px solid #e6b566;} .tc.a .t{color:#e6b566;}
+.tc.b{border-top:3px solid #e8a05f;} .tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;} .tc.c .t{color:#5fb878;}
+
+.keyline{margin-top:22px;background:rgba(230,181,102,.07);border:1px solid rgba(230,181,102,.25);border-radius:16px;padding:20px 26px;font-size:17.5px;line-height:1.8;color:#d6e2ee;}
+.keyline b{color:#e6b566;}
+
+/* 流程级联 */
+.cas-wrap{display:grid;grid-template-columns:1fr 366px;gap:24px;align-items:start;}
+.cas{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 28px;position:relative;}
+.crow{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:14px 0;position:relative;}
+.crow:not(:last-child)::after{content:"";position:absolute;left:26px;top:52px;bottom:-14px;width:1px;background:rgba(230,181,102,.35);}
+.cnum{width:52px;height:52px;border-radius:50%;background:rgba(230,181,102,.12);border:1px solid rgba(230,181,102,.45);color:#e6b566;display:flex;align-items:center;justify-content:center;font-family:"Source Han Serif CN",serif;font-size:20px;font-weight:600;}
+.cbody .ct{font-size:19px;font-weight:600;margin-bottom:4px;}
+.cbody .cd{font-size:15.5px;line-height:1.7;color:#9fb0c2;}
+.cbody .cf{margin-top:7px;font-size:16.5px;color:#e6edf6;letter-spacing:.01em;}
+.cbody .cf i{font-style:normal;color:#e6b566;}
+
+.knobs{background:rgba(232,160,95,.06);border:1px solid rgba(232,160,95,.28);border-radius:20px;padding:24px 26px;}
+.knobs h3{font-size:19px;color:#e8a05f;margin-bottom:6px;}
+.knobs .kh{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:16px;}
+.krow{padding:13px 0;border-top:1px solid rgba(255,255,255,.08);}
+.krow .kn{font-size:16.5px;font-weight:600;color:#e6edf6;}
+.krow .kd{font-size:15px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+/* 公式 */
+.fml{background:rgba(230,181,102,.07);border-left:3px solid #e6b566;border-radius:12px;padding:18px 24px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#e6edf6;}
+.fml sub{font-size:12.5px;vertical-align:-3px;}
+.fml sup{font-size:12.5px;vertical-align:6px;}
+.fml .op{color:#e6b566;}
+.fml .com{display:block;margin-top:8px;font-size:14.5px;color:#71839a;letter-spacing:.02em;}
+.fbox{display:flex;flex-direction:column;gap:14px;}
+
+/* 符号表 */
+.sym{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;margin-top:6px;}
+.srow{display:grid;grid-template-columns:200px 1fr 292px;border-bottom:1px solid rgba(255,255,255,.07);}
+.srow:last-child{border-bottom:none;}
+.srow>div{padding:15px 22px;font-size:15.5px;line-height:1.65;}
+.srow.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15.5px;}
+.srow .sm{font-weight:600;color:#e6edf6;font-size:16px;}
+.srow .sd{color:#a9b8c9;}
+.srow .sw{color:#9fb0c2;border-left:1px solid rgba(255,255,255,.07);}
+
+/* 假设与计算表 */
+.two{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start;}
+.assume{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.assume h3{font-size:18px;color:#e6b566;margin-bottom:12px;}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:15.5px;color:#a9b8c9;}
+.arow:last-child{border-bottom:none;}
+.arow b{color:#e6edf6;font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tbl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.tr{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.tr:last-child{border-bottom:none;}
+.tr>div{padding:13px 20px;font-size:15.5px;color:#a9b8c9;font-variant-numeric:tabular-nums;}
+.tr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15px;}
+.tr.total{background:rgba(230,181,102,.06);}
+.tr.total>div{color:#e6edf6;font-weight:600;}
+
+/* 结果条 */
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;}
+.res{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px 20px;}
+.res .rl{font-size:14px;color:#71839a;letter-spacing:.06em;}
+.res .rv{font-size:26px;font-weight:600;color:#e6b566;margin-top:6px;font-variant-numeric:tabular-nums;}
+.res .rn{font-size:14px;color:#9fb0c2;margin-top:4px;line-height:1.6;}
+.res.warn .rv{color:#e8a05f;}
+
+/* 敏感性矩阵 */
+.mx{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:172px 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.mrow:last-child{border-bottom:none;}
+.mrow>div{padding:14px 20px;font-size:15.5px;color:#a9b8c9;text-align:center;font-variant-numeric:tabular-nums;}
+.mrow>div:first-child{text-align:left;font-weight:600;color:#d6e2ee;background:rgba(255,255,255,.02);}
+.mrow.head{background:rgba(230,181,102,.08);}
+.mrow.head>div{color:#e6b566;font-weight:600;font-size:15px;}
+.mrow>div.base{background:rgba(230,181,102,.14);color:#e6edf6;font-weight:600;}
+
+/* 观察 */
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;}
+.ob{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.ob .on{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.ob .ot{font-size:18px;font-weight:600;color:#e8a05f;margin:7px 0 8px;}
+.ob p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+
+/* 误区 */
+.myth{display:flex;flex-direction:column;gap:14px;}
+.my{display:grid;grid-template-columns:44px 1fr;gap:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 24px;}
+.my .mn{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e8a05f;}
+.my .mt{font-size:17px;font-weight:600;margin-bottom:6px;}
+.my .md{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.my .md b{color:#e6edf6;font-weight:600;}
+
+/* 自检 */
+.chk{display:flex;flex-direction:column;gap:13px;}
+.ck{display:grid;grid-template-columns:46px 1fr;gap:16px;background:rgba(230,181,102,.05);border:1px solid rgba(230,181,102,.18);border-radius:15px;padding:18px 22px;}
+.ck .k{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e6b566;}
+.ck .q{font-size:16.5px;line-height:1.7;color:#d6e2ee;}
+.ck .q span{display:block;font-size:14.5px;color:#9fb0c2;margin-top:4px;}
+
+.bq{margin-top:26px;background:rgba(232,160,95,.07);border:1px solid rgba(232,160,95,.28);border-radius:18px;padding:24px 28px;}
+.bq h3{font-size:19px;color:#e8a05f;margin-bottom:10px;}
+.bq p{font-size:16px;line-height:1.8;color:#c3cfdd;}
+.bq p + p{margin-top:8px;}
+
+.note{margin-top:34px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:22px 26px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.78;}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a:hover{border-color:rgba(230,181,102,.4);background:rgba(230,181,102,.07);}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.foot{padding:26px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+.mrow .warn{color:#e08b7a;font-weight:600;}
+.terms{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 30px 20px;}
+.terms .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.terms .tt{font-size:16px;font-weight:600;color:#e6b566;letter-spacing:.02em;}
+.terms .tn{font-size:12px;color:#71839a;letter-spacing:.14em;}
+.terms .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 36px;}
+.terms .trow{display:flex;gap:12px;font-size:14.5px;line-height:1.62;color:#a9b8c9;}
+.terms .trow b{flex:0 0 104px;color:#d6e2ee;font-weight:600;}
+.terms .trow span{color:#8f96a1;}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:7257px;">
+<main data-canvas-root style="width:1440px;height:7257px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="全球资产分析与投资-课程主页.html"><span class="dot"></span>全球资产分析与投资</a>
+    <div class="nav-right">
+      <span class="layer-tag">进阶课程 · 板块 A · A3</span>
+      <a class="nav-home" href="全球资产分析与投资-课程主页.html">课程主页</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">BLOCK A · CHAPTER 03 · 定价总纲</div>
+    <h1>把股息折回来：<span class="accent">DCF 的最简特例</span></h1>
+    <div class="sub">DDM（股息折现模型）与戈登式：可持续增长 g = ROE × 留存，与"多分红到底值不值钱"</div>
+    <p class="lead">A1 的机器是通用的，代价是它需要你预测自由现金流。对一类生意，这个预测可以简化到只剩一个可观察的数：股息。这就是 DDM——它不是另一个模型，而是把 DCF 的输入从"自由现金流"换成"分到手的股息"。简化换来的是可验证性，也带来一个前提：这家公司必须真的把现金分出来。</p>
+    <div class="track">
+      <span class="tk">① 直觉先行</span>
+      <span class="tk">② 结构图</span>
+      <span class="tk">③ 最简式子</span>
+      <span class="tk">④ 手算算例</span>
+      <span class="tk">⑤ 常见误区</span>
+      <span class="tk">⑥ 自检清单</span>
+    </div>
+  </header>
+  <section class="wrap">
+    <div class="terms">
+      <div class="th"><span class="tt">本章术语</span><span class="tn">GLOSSARY · 缩写先给全称，再给一句话</span></div>
+      <div class="tgrid">
+      <div class="trow"><b>DDM</b><span>股息折现模型（Dividend Discount Model）：用股息替代现金流折现</span></div>
+      <div class="trow"><b>戈登模型</b><span>DDM 的永续增长特例：P = D₁ / (r − g)</span></div>
+      <div class="trow"><b>payout</b><span>派息率：股息 ÷ 每股盈利</span></div>
+      <div class="trow"><b>b</b><span>留存率：1 − 派息率，留在公司再投资的比例</span></div>
+      <div class="trow"><b>ROE</b><span>净资产回报率：净利润 ÷ 净资产</span></div>
+      <div class="trow"><b>两阶段模型</b><span>前 n 年高增长，之后降到可持续 g</span></div>
+      <div class="trow"><b>r > g</b><span>模型成立的红线，r ≤ g 时价格无意义</span></div>
+      <div class="trow"><b>EPS</b><span>每股盈利：净利润 ÷ 股本</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 01 直觉 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：能分到手的钱，最容易估值</h2>
+      <span class="sec-tag">INTUITION</span>
+    </div>
+    <p class="sec-desc">自由现金流要算、要判断、要防粉饰；股息不用算，公告里就写着。所以对"业务成熟、现金稳定、政策明确"的公司，用股息替代自由现金流，等于把估值从一道推理题变成一道算术题。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">为什么银行、电力、高速用它</div>
+        <p>它们的现金流可预测、资本开支有边界、分红政策稳定，股息近似等于"能拿出来的全部现金"。此时股息是自由现金流的一个可靠替身。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">为什么成长股不能用它</div>
+        <p>成长股把现金留在公司再投资，分红接近于零。用股息折现，等于把最有价值的那部分（留存再投资）直接当成零，结论必然严重低估。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">为什么"高股息"会变成陷阱</div>
+        <p>股息率高，可能只是因为股价跌了，也可能因为公司在借款分红、透支未来。可持续性看两件事：派息率是否超过盈利、分红是否靠经营现金流支撑。</p>
+      </div>
+    </div>
+    <div class="keyline">所以 DDM 的位置要说清：<b>它是 DCF 的特例，不是替代品</b>。当"分到手的股息"能代表"公司能拿出的现金"时用它，又快又稳；不能代表时，回到 A1 的通用机器。</div>
+  </section>
+
+  <!-- 02 结构 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>结构图：三档简化，从永续年金到两阶段</h2>
+      <span class="sec-tag">STRUCTURE</span>
+    </div>
+    <p class="sec-desc">DDM 的全部内容就是"股息怎么长"的三种假设。越往下越复杂，但对现实的拟合也越好。选择哪一档，取决于你对这家公司增长持续性的判断。</p>
+    <div class="cas-wrap">
+      <div class="cas">
+        <div class="crow">
+          <div class="cnum">1</div>
+          <div class="cbody">
+            <div class="ct">零增长：股息永远不变</div>
+            <div class="cd">最简情形，像永续年金。优先股、永续债、极稳定的公用事业可用。它给出的价格是一个"利率倒数"：r 越低，价格越高。</div>
+            <div class="cf">P = D / r</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">2</div>
+          <div class="cbody">
+            <div class="ct">戈登增长：股息按 g 永续增长</div>
+            <div class="cd">假设股息每年以固定速度增长，且永远如此。这是最常用的一档，也是最容易被滥用的一档——因为 g 在这里没有边界感。</div>
+            <div class="cf">P<sub>0</sub> = D<sub>1</sub> / (r − g)</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">3</div>
+          <div class="cbody">
+            <div class="ct">两阶段：先快后稳</div>
+            <div class="cd">前 n 年按较高增速 g<sub>1</sub>，之后降到可持续的 g<sub>2</sub>。这是对现实最诚实的写法：没有公司能永远高速增长。</div>
+            <div class="cf">P = Σ D<sub>t</sub>/(1+r)<sup>t</sup> + TV/(1+r)<sup>n</sup></div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">4</div>
+          <div class="cbody">
+            <div class="ct">关键：g 从哪里来</div>
+            <div class="cd">不是许愿，是算出来的：留在公司的钱（留存率 b）× 这些钱能赚到的回报（ROE）。这就是可持续增长率。</div>
+            <div class="cf">g = ROE × (1 − 派息率)</div>
+          </div>
+        </div>
+      </div>
+      <div class="knobs">
+        <h3>用 DDM 的三道门槛</h3>
+        <div class="kh">THREE GATES · 过不了就别用</div>
+        <div class="krow">
+          <div class="kn">分红是否稳定</div>
+          <div class="kd">至少五年连续、金额可预期；忽高忽低的分红不适合当折现对象。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">派息是否可持续</div>
+          <div class="kd">派息率显著超过 100%，或用借款分红，说明股息不是"能拿出的现金"。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">增长能否估出</div>
+          <div class="kd">g 要有 ROE 与留存率作支撑，而不是"行业空间大所以给 8%"。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">一条红线</div>
+          <div class="kd">r 必须大于 g。戈登模型里 r≤g 时价格无意义，说明假设已越界。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 式子 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>最简式子：三个式子加一条支撑关系</h2>
+      <span class="sec-tag">FORMULA</span>
+    </div>
+    <p class="sec-desc">第一、二个式子是价格，第三个是增长。真正决定结论质量的是第三个——它把"增长"从想象拉回到可验证的算术。</p>
+    <div class="fbox">
+      <div class="fml">
+        P<sub>0</sub> = D<sub>0</sub> × (1 + g) / (r − g) <span class="op">=</span> D<sub>1</sub> / (r − g)
+        <span class="com">戈登式子：分子用下一年的股息，不是这一年的。用错一年，价格就差一个 (1+g)。</span>
+      </div>
+      <div class="fml">
+        P<sub>0</sub> = Σ<sub>t=1..n</sub> D<sub>t</sub>/(1+r)<sup>t</sup> <span class="op">+</span> [D<sub>n</sub>×(1+g<sub>2</sub>)/(r−g<sub>2</sub>)] / (1+r)<sup>n</sup>
+        <span class="com">两阶段式子：前段高增长，后段永续。n 之后的增长必须降到可持续水平，否则等于假设它永不减速。</span>
+      </div>
+      <div class="fml">
+        g = ROE × (1 − 派息率) <span class="op">=</span> ROE × b
+        <span class="com">可持续增长：留存的钱乘以这些钱的回报率。b 是留存率（1−派息率），ROE 是再投资的回报。</span>
+      </div>
+    </div>
+    <div class="sym">
+      <div class="srow head"><div>符号</div><div>含义</div><div>实操里从哪里来</div></div>
+      <div class="srow"><div class="sm">D<sub>0</sub> / D<sub>1</sub></div><div class="sd">当期 / 下期每股股息</div><div class="sw">公告口径，注意是否含特别股息、是否为税前</div></div>
+      <div class="srow"><div class="sm">派息率</div><div class="sd">股息 ÷ 每股盈利</div><div class="sw">注意分母要用可持续盈利，不用一次性收益</div></div>
+      <div class="srow"><div class="sm">b</div><div class="sd">留存率 = 1 − 派息率</div><div class="sw">留在公司用于再投资的利润比例</div></div>
+      <div class="srow"><div class="sm">ROE</div><div class="sd">净资产回报率</div><div class="sw">用多年平均，剔除高杠杆与一次性项目的影响</div></div>
+      <div class="srow"><div class="sm">g</div><div class="sd">可持续增长率</div><div class="sw">ROE × b，不是行业增速，也不是愿望</div></div>
+      <div class="srow"><div class="sm">r</div><div class="sd">要求回报率</div><div class="sw">按 A2 的四段拆出来，与股息现金流同币种</div></div>
+    </div>
+    <div class="keyline">最容易被忽略的一条：<b>分红政策的估值含义，取决于 ROE 与 r 谁高</b>。ROE 高于 r 时，留在公司更值钱（少分红、高增长）；ROE 低于 r 时，分出来更值钱（多分红、低增长）。这条判断，比"高股息率就是好"精确得多。</div>
+  </section>
+
+  <!-- 04 算例 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>手算算例：同一家公司，三种分红政策值多少</h2>
+      <span class="sec-tag">WORKED EXAMPLE</span>
+    </div>
+    <p class="sec-desc">一家虚拟的公用事业型公司：每股盈利 6.67 元、ROE 10%、要求回报 r=8%。只改"派息率"，看价值怎么变。</p>
+
+    <p class="sec-desc" style="margin-bottom:14px;"><b style="color:#e6b566">第一步 · 先算增长，再算价格</b></p>
+    <div class="two">
+      <div class="assume">
+        <h3>基准情形：派息 60%</h3>
+        <div class="arow"><span>每股盈利 EPS</span><b>6.67</b></div>
+        <div class="arow"><span>派息率</span><b>60%</b></div>
+        <div class="arow"><span>留存率 b</span><b>40%</b></div>
+        <div class="arow"><span>ROE</span><b>10%</b></div>
+        <div class="arow"><span>可持续增长 g</span><b>4.0%</b></div>
+        <div class="arow"><span>当期股息 D<sub>0</sub></span><b>4.00</b></div>
+        <div class="arow"><span>下期股息 D<sub>1</sub></span><b>4.16</b></div>
+        <div class="arow total"><span>要求回报 r</span><b>8.0%</b></div>
+      </div>
+      <div class="tc a">
+        <div class="t">顺序不能反</div>
+        <p>很多人的做法是先给一个 g（比如 6%），再倒推价格。正确的顺序是：先看留存率与 ROE 能支撑多少增长，再把这个 g 放进式子里。<b>g 是算出来的，<span class="nb">不是选出来的。</span></b></p>
+        <p style="margin-top:12px;color:#8f96a1">这一步做完，若算出的 g 让你失望，说明这家公司真实的再投资回报就这么多——这恰恰是有用信息，而不是模型的问题。</p>
+      </div>
+    </div>
+
+    <div class="result" style="margin-top:20px;">
+      <div class="res"><div class="rl">每股价值 P</div><div class="rv">104</div><div class="rn">4.16 / (8% − 4%)</div></div>
+      <div class="res"><div class="rl">股息率</div><div class="rv">3.8%</div><div class="rn">4.00 / 104</div></div>
+      <div class="res"><div class="rl">若市价 120 元</div><div class="rv">−13%</div><div class="rn">市价高估约一成半</div></div>
+      <div class="res"><div class="rl">若市价 86 元</div><div class="rv">+21%</div><div class="rn">安全边际两成，前提是 g 站得住</div></div>
+    </div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第二步 · 只改派息率，价值怎么走</b></p>
+    <div class="mx">
+      <div class="mrow head"><div>派息率 ＼ ROE</div><div>ROE = 6%</div><div>ROE = 10%</div><div>ROE = 14%</div></div>
+      <div class="mrow"><div>派息 40%</div><div>62.8</div><div>141.4</div><div class="warn">无效</div></div>
+      <div class="mrow"><div>派息 60%</div><div>73.2</div><div class="base">104.1</div><div>176.1</div></div>
+      <div class="mrow"><div>派息 80%</div><div>79.4</div><div>90.7</div><div>105.5</div></div>
+    </div>
+    <div class="keyline">读这张表的方法：<b>看同一行（同一派息率）与同一列（同一 ROE）的方向</b>。ROE 6%（低于 r=8%）时，多分红价值更高（62.8→79.4）；ROE 14%（高于 r）时，少分红价值更高（105.5→176.1）。右上角那格"无效"是 g=8.4% 已高于 r=8%，模型直接越界——这也说明"低分红＋高增长"不能无限外推。</div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第三步 · 两阶段：增长会减速</b></p>
+    <div class="two">
+      <div class="assume">
+        <h3>两阶段假设</h3>
+        <div class="arow"><span>每股盈利 EPS</span><b>6.67</b></div>
+        <div class="arow"><span>派息率</span><b>60%</b></div>
+        <div class="arow"><span>前 5 年增长 g<sub>1</sub></span><b>5.6%</b></div>
+        <div class="arow"><span>5 年后增长 g<sub>2</sub></span><b>3.0%</b></div>
+        <div class="arow"><span>要求回报 r</span><b>8.0%</b></div>
+        <div class="arow"><span>ROE</span><b>14% × 留存 40%</b></div>
+        <div class="arow total"><span>股息现值合计</span><b>18.7</b></div>
+      </div>
+      <div class="tc b">
+        <div class="t">为什么两阶段更可信</div>
+        <p>同样的 ROE 14%，永续戈登给出 176 元；把 5 年后的增长降到 3%，价值变成 92 元。<b>差的那 84 元，就是"高速增长永续"<span class="nb">这个假设的价格。</span></b></p>
+        <p style="margin-top:12px;color:#8f96a1">同一个 ROE 若只有 10%（g<sub>1</sub>=4%），两阶段价值 86 元。可见阶段拆分能挤掉大部分"想象力溢价"。</p>
+      </div>
+    </div>
+    <div class="result" style="margin-top:18px;">
+      <div class="res"><div class="rl">股息现值</div><div class="rv">18.7</div><div class="rn">前 5 年逐年折回</div></div>
+      <div class="res"><div class="rl">终值现值</div><div class="rv">73.7</div><div class="rn">第 5 年后按 3% 永续</div></div>
+      <div class="res"><div class="rl">每股价值</div><div class="rv">92.4</div><div class="rn">18.7 + 73.7</div></div>
+      <div class="res warn"><div class="rl">对比永续戈登</div><div class="rv">−47%</div><div class="rn">176 → 92，差在"永远高速"这个假设</div></div>
+    </div>
+
+    <div class="obs">
+      <div class="ob">
+        <div class="on">观察 01</div>
+        <div class="ot">多分红不一定更值钱</div>
+        <p>ROE 高于 r 时，把利润留在公司能创造更多价值。此时提高派息率，账面股息变多、估值反而变低——这正是很多"高股息标的"涨不动的原因。</p>
+      </div>
+      <div class="ob">
+        <div class="on">观察 02</div>
+        <div class="ot">g 的每一格都要 ROE 撑</div>
+        <p>同样派息 40%，ROE 6% 只值 62.8，ROE 10% 值 141.4。差距不在分红政策，而在"留下来的钱能赚多少"。</p>
+      </div>
+      <div class="ob">
+        <div class="on">观察 03</div>
+        <div class="ot">两阶段是诚实的写法</div>
+        <p>永续戈登给出 176、两阶段给出 92；把增长分段，就把"想象力溢价"挤掉了近一半。写研究时，先给两阶段，再讨论要不要给永续。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 误区 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>常见误区：DDM 的五个坑</h2>
+      <span class="sec-tag">PITFALLS</span>
+    </div>
+    <p class="sec-desc">DDM 好算，所以更好骗人。下面五条按踩中概率排序。</p>
+    <div class="myth">
+      <div class="my">
+        <div class="mn">01</div>
+        <div>
+          <div class="mt">把股息率当总回报</div>
+          <div class="md">总回报≈股息率＋股息增长＋估值变化。只盯股息率，等于默认估值不变、增长为零。<b>高股息不等于高回报</b>，还要看增长与估值方向。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">02</div>
+        <div>
+          <div class="mt">g 取高于 ROE × 留存</div>
+          <div class="md">这是"凭空增长"：公司没有相应的再投资回报，却被假设能持续加速。<b>g 超过可持续增长率，只能靠提高 ROE 或加杠杆解释</b>，两者都有边界。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">03</div>
+        <div>
+          <div class="mt">用 DDM 估不分红的成长股</div>
+          <div class="md">股息接近于零，模型给出接近零的价值，然后把结论当成"市场高估"。真正的问题是用错了机器：<b>成长股该用 FCF 或相对估值</b>。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">04</div>
+        <div>
+          <div class="mt">把"派息率高"当成管理层友好</div>
+          <div class="md">派息率超过 100%、靠借款或变卖资产分红，短期股息漂亮、长期在消耗本金。<b>先看分红由什么现金支撑</b>，再看比例。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">05</div>
+        <div>
+          <div class="mt">r 与 g 口径不同源</div>
+          <div class="md">r 用市场 β 拆出来，g 却用公司 ROE 算出来，两者混用时要注意：若 r 里已含高增长预期，g 再取高值就是重复计价。<b>两段必须说同一个未来</b>。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 自检 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>自检清单：用 DDM 之前先问自己五句</h2>
+      <span class="sec-tag">CHECKLIST</span>
+    </div>
+    <p class="sec-desc">这五问决定的是"该不该用这台机器"，而不是"参数调多少"。用错机器，参数再准也没意义。</p>
+    <div class="chk">
+      <div class="ck"><div class="k">01</div><div class="q">这家公司的股息，能代表它真正能拿出的现金吗？<span>看派息率、经营现金流覆盖倍数、是否借款分红。不能代表就别用 DDM。</span></div></div>
+      <div class="ck"><div class="k">02</div><div class="q">我的 g 是 ROE × 留存算出来的，还是许愿给的？<span>算不出来就说明这家公司的增长没有财务支撑，需要重新想。</span></div></div>
+      <div class="ck"><div class="k">03</div><div class="q">ROE 与 r 谁高？这决定了"多分红"还是"多留存"更值钱。<span>这一条直接推翻"高股息一定好"的直觉。</span></div></div>
+      <div class="ck"><div class="k">04</div><div class="q">g 是不是该分阶段？高速增长能给几年？<span>永续戈登只在增长已稳定的公司成立；有阶段性的，用两阶段。</span></div></div>
+      <div class="ck"><div class="k">05</div><div class="q">r 与 g 的口径说的是同一个未来吗？r 是否大于 g？<span>r≤g 直接失效；口径打架会出现"越算越贵"的怪结论。</span></div></div>
+    </div>
+
+    <div class="bq">
+      <h3>落到 A 股的三句补充</h3>
+      <p>第一，A 股最适用 DDM 的是银行、电力、高速、部分公用事业：分红政策相对稳定、资本开支有边界。但银行的 ROE 与不良率高度相关，g 要用正常化 ROE 算，不能用景气高点。</p>
+      <p>第二，分红政策在 A 股带有制度与考核色彩（国企分红比例、再融资与分红挂钩），所以"派息率"不完全由经济性决定；把政策当参数、把政策变化当风险，才不会被一次调整打翻。</p>
+      <p>第三，回购正在替代部分分红：同样的现金，回购减少股本、提高每股价值，税务与信号含义不同。看到"高股息"时，先问它是不是"总股东回报"的一半。这一点在 I 板块与 J 板块再展开。</p>
+    </div>
+
+    <div class="note">
+      <p>口径说明：本页公司、股息与 ROE 均为说明方法所用的虚拟数值，不指向任何真实标的，不构成投资建议。实际使用时请以公告与经审计财报为准，并注明取数年度与口径。A1 讲折现骨架，A2 讲 r 从哪来，本页讲骨架在分红资产上的最简用法，下一章 A4 转向倍数——把折现结果写成更省事的简写。</p>
+    </div>
+
+    <div class="pager">
+      <a href="A2-贴现率从哪来.html">
+        <span class="pa-dir">← 上一站 · A2</span>
+        <span class="pa-title">贴现率从哪来：风险与回报的定价</span>
+      </a>
+      <a href="A4-相对估值.html">
+        <span class="pa-dir">下一章 → A4</span>
+        <span class="pa-title">相对估值：倍数只是简写</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">全球资产分析与投资 · 板块 A 定价总纲 · A3 DDM 与股息</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>
+
+
+
+

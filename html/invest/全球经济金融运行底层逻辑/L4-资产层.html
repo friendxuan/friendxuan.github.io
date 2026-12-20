@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="6533" style="width:1440px;height:6533px;">
+<head>
+<meta charset="UTF-8">
+<title>L4 资产层 · 走进大类资产内部</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:6533px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:6533px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.four{grid-template-columns:170px 1fr 1fr 1fr;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.reasons.three-col{grid-template-columns:1fr 1fr 1fr;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.rs .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.tc .eg{margin-top:12px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.rs ul{margin-top:6px;display:flex;flex-direction:column;gap:8px;}
+.rs li{font-size:16px;line-height:1.7;color:#a9b8c9;padding-left:18px;position:relative;list-style:none;}
+.rs li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:#7fd4e8;}
+
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:6533px;">
+<main data-canvas-root style="width:1440px;height:6533px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L4 资产层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 4 · ASSET LAYER · 走进资产内部</div>
+    <h1>资产层：<span class="accent">每类资产赚什么钱、怕什么风险</span></h1>
+    <div class="sub">股票、债券、房产、大宗商品、黄金，以及现金、外汇与另类资产的收益主线、风险特征与组合角色</div>
+    <p class="lead">前面三层搭好了概念积木、国内循环和国际网络。这一层走进资产本身：把常见的大类资产一个个拆开，看清它们内部有哪些品种、收益从哪里来、主要风险是什么、大致怎么估值，以及在一个组合里分别扮演什么角色。这是从宏观环境走向具体配置的过渡层。</p>
+    <div class="track">
+      <span class="tk on">股票</span>
+      <span class="tk on">债券</span>
+      <span class="tk on">房产</span>
+      <span class="tk on">大宗商品</span>
+      <span class="tk on">黄金</span>
+      <span class="tk on">现金外汇</span>
+      <span class="tk on">组合角色</span>
+    </div>
+  </header>
+
+  <!-- 01 先直觉 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：资产到底在赚什么钱</h2>
+      <span class="sec-tag">WHAT YOU EARN</span>
+    </div>
+    <p class="sec-desc">买一项资产，本质是买入它未来能带来的东西。先把收益的来源拆开，再谈品种和价格，就不容易被单纯的涨跌带着走。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">资产是未来收益的索取权</div>
+        <p>股票对应企业未来利润和分红，债券对应票息和还本，房产对应租金与增值。值多少钱，首先看未来能带来多少现金流。</p>
+        <div class="eg">比如一张公司股票，背后是这家公司未来赚的利润；一套出租房，背后是未来每年收到的租金。</div>
+      </div>
+      <div class="tc b">
+        <div class="t">收益来自三块</div>
+        <p>一是持有期的现金流，二是价格涨跌带来的价差，三是承担风险获得的补偿；不同资产三块的权重差别很大。</p>
+        <div class="eg">存款和债券主要赚现金流；股票里价差占比更高；黄金几乎不产生现金流，回报主要靠价格涨跌。</div>
+      </div>
+      <div class="tc c">
+        <div class="t">价格围绕价值波动</div>
+        <p>内在价值决定长期方向，供需、预期和情绪让价格上下偏离；短期报价常常由资金和风险偏好主导，而不是当下的现金流。</p>
+        <div class="eg">同一家公司盈利没变，只因市场情绪转热，股价也可能被推高；情绪退潮之后，价格又向价值回落。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 大类总览 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>大类资产总览：一张表先看清分工</h2>
+      <span class="sec-tag">ASSET MAP</span>
+    </div>
+    <p class="sec-desc">五类常见大类资产，收益来源、核心风险和组合角色各不相同。先看全貌，后面三节再逐个展开。</p>
+    <div class="matrix">
+      <div class="mrow four head">
+        <div>大类资产</div>
+        <div>主要收益来源</div>
+        <div>核心风险</div>
+        <div>组合角色</div>
+      </div>
+      <div class="mrow four">
+        <div class="asset">股票</div>
+        <div>企业盈利增长、分红，加上估值倍数变动带来的价差。</div>
+        <div>盈利不及预期、估值收缩、情绪资金波动。</div>
+        <div>组合进攻端，长期增长的主要引擎。</div>
+      </div>
+      <div class="mrow four">
+        <div class="asset">债券</div>
+        <div>持有期票息，加上利率变动带来的价格涨跌。</div>
+        <div>利率风险、发行人违约、通胀侵蚀购买力。</div>
+        <div>防守端，提供稳定现金流并分散波动。</div>
+      </div>
+      <div class="mrow four">
+        <div class="asset">房产</div>
+        <div>租金收入、价格增值，叠加杠杆放大效应。</div>
+        <div>周期与供需波动、变现慢、政策与信贷杠杆。</div>
+        <div>实物长期资产，兼顾抗通胀与抵押属性。</div>
+      </div>
+      <div class="mrow four">
+        <div class="asset">大宗商品</div>
+        <div>供需偏紧带来的涨价，以及周期价差收益。</div>
+        <div>价格高波动、仓储运输成本、周期时点错配。</div>
+        <div>通胀对冲与周期弹性来源。</div>
+      </div>
+      <div class="mrow four">
+        <div class="asset">黄金</div>
+        <div>避险需求与实际利率、美元走势共同驱动。</div>
+        <div>本身不生息的机会成本，以及价格波动。</div>
+        <div>避险与分散工具，对冲尾部风险。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>先分清主要靠哪一块赚钱</h3>
+      <p>同样是资产，现金流、价差、风险补偿的权重差别很大：债券以现金流票息为主，股票是成长收益与估值价差并重，黄金几乎不产生现金流，回报主要来自价格涨跌。判断一类资产，先看清它主要靠哪一块赚钱，再对应看怕什么风险。</p>
+    </div>
+  </section>
+
+  <!-- 03 股票 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>股票：赚企业成长和估值变化的钱</h2>
+      <span class="sec-tag">EQUITY</span>
+    </div>
+    <p class="sec-desc">股票是对企业剩余利润的索取权，长期回报主要来自企业成长，短期价格则受估值和情绪影响很大。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">细分品种</div>
+        <ul>
+          <li>个股：单一公司的股份。</li>
+          <li>指数与 ETF：一篮子股票的组合。</li>
+          <li>成长股与价值股、大盘与中小盘。</li>
+          <li>行业板块与主题方向。</li>
+        </ul>
+        <div class="eg">成长股看未来盈利高速扩张，价值股看当前盈利和分红较稳；指数 ETF 买的是一篮子，单一个股暴雷的影响被分散。</div>
+      </div>
+      <div class="rs">
+        <div class="t">收益与定价</div>
+        <p>赚企业盈利增长和分红的钱，价格还受估值倍数（如市盈率）变动影响；股价大体由盈利和估值共同决定。</p>
+        <div class="eg">盈利增长抬高内在价值；估值倍数是市场愿意为每股盈利付的价钱。盈利没变，情绪把倍数抬高股价也会涨，倍数收缩时则下跌。</div>
+      </div>
+      <div class="rs">
+        <div class="t">主要风险</div>
+        <p>盈利不及预期、估值收缩、市场情绪与流动性转向；个股还叠加经营、竞争与治理层面的风险。</p>
+        <div class="eg">业绩超预期可能抬升股价，不及预期会杀盈利；估值在乐观时扩张、悲观时收缩，两者叠加会放大波动。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>定价主线：盈利 × 估值</h3>
+      <p>增长改善利好企业盈利，利率下行更容易抬升估值倍数；情绪冷热会把估值进一步放大或压缩。股票对增长预期和利率变化最敏感，波动也通常高于债券。</p>
+      <div class="eg" style="margin-top:14px;">例子：行业景气改善、企业盈利逐年增长，是股价长期向上的底气；若盈利没怎么涨、股价却靠估值抬升冲上去，一旦情绪转向，回撤往往更明显。</div>
+    </div>
+  </section>
+
+  <!-- 04 债券 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>债券：赚票息和利率变动的钱</h2>
+      <span class="sec-tag">BOND</span>
+    </div>
+    <p class="sec-desc">债券是一张借钱的借条：发行人按约定付息、到期还本。它的收益更确定，但价格会随市场利率和信用状况变化。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">细分品种</div>
+        <ul>
+          <li>利率债：国债、政策性金融债等。</li>
+          <li>信用债：企业债、公司债等。</li>
+          <li>可转债：附带转股选择的债券。</li>
+          <li>按期限分为短中长期。</li>
+        </ul>
+        <div class="eg">利率债由国家或政策性主体背书，信用风险低；信用债由企业发行，要多看还债能力，票息通常也更高一些作为补偿。</div>
+      </div>
+      <div class="rs">
+        <div class="t">收益与定价</div>
+        <p>票息是基础收益；市场利率下行时存量债券价格上涨，利率上行则下跌。信用债用利差补偿更高的违约风险。</p>
+        <div class="eg">新发债券按当前利率定票息；利率上行后，旧债券票息偏低，转手就得降价才有人要；利率下行时旧票息更吃香，价格上涨。</div>
+      </div>
+      <div class="rs">
+        <div class="t">主要风险</div>
+        <p>利率风险：期限越长对利率越敏感；信用风险：发行人可能违约；通胀会侵蚀票息的实际购买力。</p>
+        <div class="eg">久期越长，现金流收回得越慢，对利率变动越敏感；短期债波动小，长期债价格涨跌幅度通常更大。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>定价主线：价格与利率反向</h3>
+      <p>市场利率上行，旧债券的固定票息显得不划算，价格下跌；利率下行则价格上涨。期限越长、票息越低，对利率变动越敏感。利率债主要看利率走势，信用债还要额外看发行人的还债能力。</p>
+      <div class="eg" style="margin-top:14px;">例子：持有的债券票息固定，若市场利率从低位走高，手里这张旧债券不如新发行的划算，市价就会下跌；一直持有到期仍能拿回约定本金和票息，但中途卖出要承受价差。</div>
+    </div>
+  </section>
+
+  <!-- 05 房产与大宗 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>房产与大宗商品：两类实物资产</h2>
+      <span class="sec-tag">REAL ASSETS</span>
+    </div>
+    <p class="sec-desc">房产和大宗都有实物属性，价格受供需、周期和通胀影响，与生息的金融资产逻辑不太一样。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">房产</div>
+        <ul>
+          <li>细分：住宅、商业、工业物业与土地。</li>
+          <li>收益：租金现金流、价格增值与杠杆放大。</li>
+          <li>风险：周期与供需、变现较慢、政策与信贷杠杆。</li>
+          <li>定价：看租金收入、利率、供需与抵押属性。</li>
+        </ul>
+        <div class="eg">出租房每月收租金是现金流，房价上涨是价差；贷款买房用杠杆，房价涨时增值被放大，下跌时亏损同样被放大。</div>
+      </div>
+      <div class="rs">
+        <div class="t">大宗商品</div>
+        <ul>
+          <li>细分：能源、工业金属、农产品等（黄金单列）。</li>
+          <li>收益：供需偏紧带来的涨价与周期价差。</li>
+          <li>风险：价格高波动、仓储运输成本、时点难把握。</li>
+          <li>敏感点：与通胀预期和美元走势关系密切。</li>
+        </ul>
+        <div class="eg">天气、减产或需求回暖让供需偏紧，价格容易上行；大宗商品大多不产生利息，回报主要来自周期涨价。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 黄金 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>黄金：不生息的避险与对冲资产</h2>
+      <span class="sec-tag">GOLD</span>
+    </div>
+    <p class="sec-desc">黄金不产生利息和分红，价值不来自现金流，而来自稀缺性、避险需求和对货币信用的对冲。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">定价逻辑</div>
+        <p>价值来自稀缺、避险与信用对冲；主要参考实际利率高低和美元强弱，风险偏好回落时需求常上升。</p>
+        <div class="eg">黄金不能生息，更像一份对纸币信用和不确定性的保险；市场越动荡，愿意为这份保险付费的人越多。</div>
+      </div>
+      <div class="rs">
+        <div class="t">收益来源</div>
+        <p>避险升温、实际利率回落或美元走弱时，黄金价格更容易获得支撑并上涨。</p>
+        <div class="eg">实际利率是持有黄金的机会成本：实际利率回落，拿着不生息黄金的代价变低，资金更愿意买入；美元走弱时，以美元计价的黄金也更容易抬升。</div>
+      </div>
+      <div class="rs">
+        <div class="t">风险与角色</div>
+        <p>持有黄金不生息，有机会成本；主要用于避险、分散组合和对冲尾部风险，不靠稳定票息。</p>
+        <div class="eg">它不靠分红赚钱，长期持有要承担不生息代价；用于股债受挫、风险低迷时的分散与对冲。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 现金外汇与另类 -->
+  <section class="wrap" id="s6b">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>现金、外汇与其他另类资产</h2>
+      <span class="sec-tag">CASH, FX &amp; ALTS</span>
+    </div>
+    <p class="sec-desc">除股债房金之外，现金是最基础的流动性资产，外币资产承担汇率折算，加密等另类资产则属于高波动的卫星仓位。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">现金与存款</div>
+        <p>最基础的流动性资产，收益低、价格波动小，是衡量其他资产机会成本的参照；持有现金等于用潜在高收益换取安全和随时可用的灵活性。</p>
+        <div class="eg">存款和货币类工具本金波动小，但长期跑不赢通胀的部分由购买力缩水承担；组合里留现金，是为回撤时有余地补仓、应对支出。</div>
+      </div>
+      <div class="rs">
+        <div class="t">外汇与外币资产</div>
+        <p>持有外币或外币计价资产，回报包含外币利息与汇率折算两部分；本币升贬值会直接改变折算回本币后的实际盈亏（接概念四、L3 国际网络）。</p>
+        <div class="eg">外币利率更高或本币贬值时，折算回报可能增厚；若外币走弱，即使外币资产本身没亏，折回本币也可能缩水。外汇既可是分散工具，也带来汇率风险。</div>
+      </div>
+      <div class="rs">
+        <div class="t">加密等另类资产</div>
+        <p>一类高波动另类资产，价格主要由资金、情绪和预期驱动，缺乏稳定现金流作为估值锚；入门阶段先了解其存在与高风险属性，不展开具体估值方法。</p>
+        <div class="eg">这类资产价格涨跌剧烈、受资金流动和消息影响大，与传统资产的相关性不稳定；定位上通常只适合小比例、能承受大幅波动的卫星仓位。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>另类仓位宜小而明确</h3>
+      <p>现金、外汇和另类资产在组合中各司其职：现金提供缓冲与灵活性，外汇用于币种分散与汇率敞口管理，另类资产多为小比例高风险卫星。它们一般不承担组合的核心增值职责，仓位要与自身风险承受能力匹配。</p>
+    </div>
+  </section>
+
+  <!-- 08 组合角色 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <h2>资产之间：跷跷板、分散与攻守分工</h2>
+      <span class="sec-tag">PORTFOLIO ROLES</span>
+    </div>
+    <p class="sec-desc">单独看懂一类资产还不够，组合层面更要看清它们之间此消彼长的关系，以及各自在组合里承担的职责。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">股债跷跷板</div>
+        <p>经济改善、盈利回升时股票往往占优；增长走弱、利率下行时债券常受益。加息与通胀冲击阶段，股债也可能同时承压。</p>
+        <div class="eg">复苏期盈利改善，股票弹性更大；衰退避险时资金回流债券，债券价格往往更稳。</div>
+      </div>
+      <div class="tc b">
+        <div class="t">分散搭配</div>
+        <p>选取相关性较低的资产组合，单一资产回撤时由其他资产平滑波动；分散能降低集中风险，但并不等于保本。</p>
+        <div class="eg">股票回撤时，债券或黄金可能表现平稳，组合整体波动被平滑；但分散不能保证不亏钱。</div>
+      </div>
+      <div class="tc c">
+        <div class="t">攻守分工</div>
+        <p>股票、大宗偏进攻；债券、黄金偏防守；房产与实物类侧重对冲通胀。现金是衡量其他资产机会成本的参照。</p>
+        <div class="eg">进攻端追求长期增值、波动大；防守端提供稳定票息和缓冲；实物资产用于对冲通胀和货币贬值。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>环境决定各类资产的相对强弱</h3>
+      <p>增长、通胀、利率、流动性等同一宏观环境，对不同资产的作用方向并不相同。先判断当前处在什么环境，再看哪类资产更占优——这正是后面 L5 周期与 L6 配置框架要展开的内容。</p>
+    </div>
+  </section>
+
+  <!-- 09 误区 -->
+  <section class="wrap" id="s8">
+    <div class="sec-head">
+      <span class="sec-no">09</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">误区一：只看收益不看风险来源</div>
+        <p>预期收益高低要对应承担的风险；看似高收益的背后，往往是更高波动、信用风险或更差的流动性。</p>
+        <div class="eg">高息债或过高的收益承诺背后，常对应更高违约可能，或资金难以随时取出。</div>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：把涨价当成价值增长</div>
+        <p>资金和题材推动的涨价可能偏离内在价值，需要区分是企业盈利真的改善，还是情绪与炒作带来的估值抬升。</p>
+        <div class="eg">题材炒作下股价短期大涨，若没有盈利跟上，潮水退去后价格容易向价值回归。</div>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：任何资产都能无脑长拿</div>
+        <p>买入价格、估值位置和宏观环境不同，长期持有的体验差别很大；没有只涨不跌的资产，黄金、房产同样有周期回撤。</p>
+        <div class="eg">同一种资产在低位买入和在高位追涨，长期结果可能完全不同；买入位置和环境不能忽略。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s9">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>大类资产按收益来源可分：生息成长的股票、固定票息的债券、实物类的房产与大宗、避险对冲的黄金；现金提供流动性，外汇承担汇率折算，另类资产为小比例高波动卫星仓位。</li>
+        <li>每类资产都有细分品种、收益主线、核心风险和组合角色，先看清赚什么钱、怕什么风险，再谈买卖。</li>
+        <li>估值由现金流与折现率决定，再叠加供需、预期和情绪；宏观环境决定各类资产的相对强弱。</li>
+        <li>组合通过攻守分工与分散搭配平滑波动，具体选择要回到环境判断和自身风险承受能力。</li>
+      </ul>
+      <div class="next">L4 资产层到此。下一层 L5 周期与危机：<b>信用、库存与债务周期如何轮转，泡沫怎样形成与破裂，风险如何沿债权债务链条传导。</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s10">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为各类资产的常态机制、风险特征与分析框架，不代表任何时点的实际走势，也不构成投资建议；各类资产的估值方法与适用环境随市场变化，具体数据以官方公告与权威信源为准。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L3-国际网络.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">L3 · 国际网络</span>
+</a>
+  <a class="next" href="L5-周期与危机.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">L5 · 周期与危机</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L4 资产层 · 五类大类资产的收益、风险、估值与组合角色 · 后续进入 L5 周期与危机</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

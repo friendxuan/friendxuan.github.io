@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>A4 相对估值 · 倍数只是简写</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:11721px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;
+  background:radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+             radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+             #0b1220;}
+main{width:1440px;height:11721px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+p,li,.cd,.ld,.sd,.fn,.fm-note,.bq p,.obs p{text-wrap:pretty;}
+
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#e6b566;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#e6b566;text-decoration:none;border:1px solid rgba(230,181,102,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(230,181,102,.12);}
+
+.hero{padding:70px 72px 34px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#e6b566;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#e6b566;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:52px;line-height:1.2;margin-top:24px;}
+.hero h1 .accent{color:#e6b566;}
+.hero .sub{font-size:23px;color:#b9c7d8;margin-top:14px;}
+.hero .lead{margin-top:20px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1150px;}
+.track{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(230,181,102,.35);border-radius:999px;padding:9px 18px;font-size:15.5px;color:#e6b566;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#e6b566;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:31px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1170px;margin-bottom:24px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;}
+.tc .t{font-size:19px;font-weight:600;margin-bottom:9px;}
+.tc p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.tc.a{border-top:3px solid #e6b566;} .tc.a .t{color:#e6b566;}
+.tc.b{border-top:3px solid #e8a05f;} .tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;} .tc.c .t{color:#5fb878;}
+
+.keyline{margin-top:22px;background:rgba(230,181,102,.07);border:1px solid rgba(230,181,102,.25);border-radius:16px;padding:20px 26px;font-size:17.5px;line-height:1.8;color:#d6e2ee;}
+.keyline b{color:#e6b566;}
+
+/* 流程级联 */
+.cas-wrap{display:grid;grid-template-columns:1fr 366px;gap:24px;align-items:start;}
+.cas{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 28px;position:relative;}
+.crow{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:14px 0;position:relative;}
+.crow:not(:last-child)::after{content:"";position:absolute;left:26px;top:52px;bottom:-14px;width:1px;background:rgba(230,181,102,.35);}
+.cnum{width:52px;height:52px;border-radius:50%;background:rgba(230,181,102,.12);border:1px solid rgba(230,181,102,.45);color:#e6b566;display:flex;align-items:center;justify-content:center;font-family:"Source Han Serif CN",serif;font-size:20px;font-weight:600;}
+.cbody .ct{font-size:19px;font-weight:600;margin-bottom:4px;}
+.cbody .cd{font-size:15.5px;line-height:1.7;color:#9fb0c2;}
+.cbody .cf{margin-top:7px;font-size:16.5px;color:#e6edf6;letter-spacing:.01em;}
+.cbody .cf i{font-style:normal;color:#e6b566;}
+
+.knobs{background:rgba(232,160,95,.06);border:1px solid rgba(232,160,95,.28);border-radius:20px;padding:24px 26px;}
+.knobs h3{font-size:19px;color:#e8a05f;margin-bottom:6px;}
+.knobs .kh{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:16px;}
+.krow{padding:13px 0;border-top:1px solid rgba(255,255,255,.08);}
+.krow .kn{font-size:16.5px;font-weight:600;color:#e6edf6;}
+.krow .kd{font-size:15px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+/* 公式 */
+.fml{background:rgba(230,181,102,.07);border-left:3px solid #e6b566;border-radius:12px;padding:18px 24px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#e6edf6;}
+.fml sub{font-size:12.5px;vertical-align:-3px;}
+.fml sup{font-size:12.5px;vertical-align:6px;}
+.fml .op{color:#e6b566;}
+.fml .com{display:block;margin-top:8px;font-size:14.5px;color:#71839a;letter-spacing:.02em;}
+.fbox{display:flex;flex-direction:column;gap:14px;}
+
+/* 符号表 */
+.sym{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;margin-top:6px;}
+.srow{display:grid;grid-template-columns:200px 1fr 292px;border-bottom:1px solid rgba(255,255,255,.07);}
+.srow:last-child{border-bottom:none;}
+.srow>div{padding:15px 22px;font-size:15.5px;line-height:1.65;}
+.srow.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15.5px;}
+.srow .sm{font-weight:600;color:#e6edf6;font-size:16px;}
+.srow .sd{color:#a9b8c9;}
+.srow .sw{color:#9fb0c2;border-left:1px solid rgba(255,255,255,.07);}
+
+/* 假设与计算表 */
+.two{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start;}
+.assume{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.assume h3{font-size:18px;color:#e6b566;margin-bottom:12px;}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:15.5px;color:#a9b8c9;}
+.arow:last-child{border-bottom:none;}
+.arow b{color:#e6edf6;font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tbl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.tr{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.tr:last-child{border-bottom:none;}
+.tr>div{padding:13px 20px;font-size:15.5px;color:#a9b8c9;font-variant-numeric:tabular-nums;}
+.tr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15px;}
+.tr.total{background:rgba(230,181,102,.06);}
+.tr.total>div{color:#e6edf6;font-weight:600;}
+
+/* 结果条 */
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;}
+.res{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px 20px;}
+.res .rl{font-size:14px;color:#71839a;letter-spacing:.06em;}
+.res .rv{font-size:26px;font-weight:600;color:#e6b566;margin-top:6px;font-variant-numeric:tabular-nums;}
+.res .rn{font-size:14px;color:#9fb0c2;margin-top:4px;line-height:1.6;}
+.res.warn .rv{color:#e8a05f;}
+
+/* 敏感性矩阵 */
+.mx{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:172px 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.mrow:last-child{border-bottom:none;}
+.mrow>div{padding:14px 20px;font-size:15.5px;color:#a9b8c9;text-align:center;font-variant-numeric:tabular-nums;}
+.mrow>div:first-child{text-align:left;font-weight:600;color:#d6e2ee;background:rgba(255,255,255,.02);}
+.mrow.head{background:rgba(230,181,102,.08);}
+.mrow.head>div{color:#e6b566;font-weight:600;font-size:15px;}
+.mrow>div.base{background:rgba(230,181,102,.14);color:#e6edf6;font-weight:600;}
+
+/* 观察 */
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;}
+.ob{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.ob .on{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.ob .ot{font-size:18px;font-weight:600;color:#e8a05f;margin:7px 0 8px;}
+.ob p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+
+/* 误区 */
+.myth{display:flex;flex-direction:column;gap:14px;}
+.my{display:grid;grid-template-columns:44px 1fr;gap:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 24px;}
+.my .mn{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e8a05f;}
+.my .mt{font-size:17px;font-weight:600;margin-bottom:6px;}
+.my .md{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.my .md b{color:#e6edf6;font-weight:600;}
+
+/* 自检 */
+.chk{display:flex;flex-direction:column;gap:13px;}
+.ck{display:grid;grid-template-columns:46px 1fr;gap:16px;background:rgba(230,181,102,.05);border:1px solid rgba(230,181,102,.18);border-radius:15px;padding:18px 22px;}
+.ck .k{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e6b566;}
+.ck .q{font-size:16.5px;line-height:1.7;color:#d6e2ee;}
+.ck .q span{display:block;font-size:14.5px;color:#9fb0c2;margin-top:4px;}
+
+.bq{margin-top:26px;background:rgba(232,160,95,.07);border:1px solid rgba(232,160,95,.28);border-radius:18px;padding:24px 28px;}
+.bq h3{font-size:19px;color:#e8a05f;margin-bottom:10px;}
+.bq p{font-size:16px;line-height:1.8;color:#c3cfdd;}
+.bq p + p{margin-top:8px;}
+
+.note{margin-top:34px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:22px 26px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.78;}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a:hover{border-color:rgba(230,181,102,.4);background:rgba(230,181,102,.07);}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.foot{padding:26px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+.mrow .warn{color:#e08b7a;font-weight:600;}.mrow .base{background:rgba(230,181,102,.10);}
+.terms{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 30px 20px;}
+.terms .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.terms .tt{font-size:16px;font-weight:600;color:#e6b566;letter-spacing:.02em;}
+.terms .tn{font-size:12px;color:#71839a;letter-spacing:.14em;}
+.terms .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 36px;}
+.terms .trow{display:flex;gap:12px;font-size:14.5px;line-height:1.62;color:#a9b8c9;}
+.terms .trow b{flex:0 0 104px;color:#d6e2ee;font-weight:600;}
+.terms .trow span{color:#8f96a1;}
+/* ===== 02 节：倍数名录 ===== */
+.ax{display:grid;grid-template-columns:152px repeat(5,1fr);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.ax>div{padding:12px 10px;font-size:13.5px;line-height:1.45;color:#a9b8c9;text-align:center;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);}
+.ax>div:nth-child(6n){border-right:none;}
+.ax>div:nth-last-child(-n+6){border-bottom:none;}
+.ax .hd{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:13.5px;}
+.ax .rh{text-align:left;background:rgba(255,255,255,.02);color:#e6edf6;font-weight:600;font-size:15px;line-height:1.35;}
+.ax .rh span{display:block;font-weight:400;font-size:12px;color:#71839a;margin-top:3px;}
+.ax .cell b{display:block;font-size:14.5px;font-weight:600;color:#e6edf6;letter-spacing:.01em;}
+.ax .cell span{display:block;font-size:12px;color:#71839a;margin-top:3px;line-height:1.3;}
+.ax .hot{background:rgba(230,181,102,.10);}
+.ax .hot b{color:#e6b566;}
+.ax .na b{color:#4d5b6e;font-weight:500;}
+.ax .na span{color:#465162;}
+
+.bhead{margin:36px 0 16px;font-size:18px;font-weight:600;color:#e6b566;letter-spacing:.01em;display:flex;align-items:center;gap:12px;}
+.bhead::before{content:"";width:20px;height:2px;background:rgba(230,181,102,.6);}
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 24px 18px;}
+.mcard .mh{display:flex;align-items:baseline;gap:12px;}
+.mcard .ab{font-family:"Source Han Serif CN",serif;font-size:26px;font-weight:600;color:#e6b566;line-height:1;}
+.mcard .cn{font-size:17px;font-weight:600;color:#e6edf6;}
+.mcard .en{margin-left:auto;font-size:11.5px;line-height:1.4;color:#71839a;letter-spacing:.04em;text-align:right;}
+.mcard .eq{margin-top:12px;background:rgba(230,181,102,.08);border-left:3px solid rgba(230,181,102,.55);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.6;color:#e6edf6;}
+.mcard .eq i{font-style:normal;display:block;margin-top:5px;font-size:13px;line-height:1.5;color:#8f96a1;}
+.mcard .md{margin-top:11px;font-size:15px;line-height:1.72;color:#a9b8c9;}
+.mcard .md b{color:#e6edf6;font-weight:600;}
+.mcard .mfoot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);}
+.mcard .mf .k{font-size:11.5px;letter-spacing:.16em;color:#5fb878;font-weight:600;}
+.mcard .mf.trap .k{color:#e8a05f;}
+.mcard .mf .v{font-size:14px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+.rt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.rr{display:grid;grid-template-columns:196px 1.05fr 1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.06);}
+.rr:last-child{border-bottom:none;}
+.rr>div{padding:12px 18px;font-size:14px;line-height:1.6;color:#a9b8c9;}
+.rr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:13px;letter-spacing:.08em;}
+.rr .rn{color:#e6edf6;font-weight:600;font-size:14.5px;line-height:1.4;}
+.rr .rn span{display:block;font-weight:400;font-size:12px;color:#71839a;margin-top:3px;}
+
+/* 术语表扩容后标签更宽 */
+.terms .tgrid{gap:9px 32px;}
+.terms .trow{font-size:14px;}
+.terms .trow b{flex:0 0 120px;font-size:14px;}
+
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:11721px;">
+<main data-canvas-root style="width:1440px;height:11721px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="全球资产分析与投资-课程主页.html"><span class="dot"></span>全球资产分析与投资</a>
+    <div class="nav-right">
+      <span class="layer-tag">进阶课程 · 板块 A · A4</span>
+      <a class="nav-home" href="全球资产分析与投资-课程主页.html">课程主页</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">BLOCK A · CHAPTER 04 · 定价总纲</div>
+    <h1>倍数只是<span class="accent">简写</span>：四把尺子的边界</h1>
+    <div class="sub">十六把尺子的全称、算式、适用与陷阱；同一个 PE 的四种口径；以及"便宜"的两个前提</div>
+    <p class="lead">A1 到 A3 走的是"算出来"的路：现金流、贴现率、股息。这一条路严谨，但慢，而且每次都要重算假设。市场上的多数判断不走这条路，它们用倍数——P/E 20 倍、PB 1.5 倍、EV/EBITDA 7 倍。倍数不是另一种真理，它是把折现模型压缩成一个数之后的简写。这一章要做的，是把这个简写还原回去：它省略了什么，什么时候可以省，什么时候一省就错。</p>
+    <div class="track">
+      <span class="tk">① 直觉先行</span>
+      <span class="tk">② 名词与口径</span>
+      <span class="tk">③ 结构图</span>
+      <span class="tk">④ 式子与反推</span>
+      <span class="tk">⑤ 手算算例</span>
+      <span class="tk">⑥ 常见误区</span>
+      <span class="tk">⑦ 自检清单</span>
+    </div>
+  </header>
+  <section class="wrap">
+    <div class="terms">
+      <div class="th"><span class="tt">本章术语</span><span class="tn">GLOSSARY · 缩写先给全称，再给一句话</span></div>
+      <div class="tgrid">
+      <div class="trow"><b>PE</b><span>市盈率 Price-to-Earnings：股价 ÷ 每股盈利</span></div>
+      <div class="trow"><b>PB</b><span>市净率 Price-to-Book：股价 ÷ 每股净资产</span></div>
+      <div class="trow"><b>PS</b><span>市销率 Price-to-Sales：市值 ÷ 营业收入</span></div>
+      <div class="trow"><b>PCF</b><span>市现率 Price-to-Cash Flow：市值 ÷ 经营现金流</span></div>
+      <div class="trow"><b>PEG</b><span>市盈率相对盈利增长：PE ÷ 盈利增速（%）</span></div>
+      <div class="trow"><b>EV</b><span>企业价值 Enterprise Value：市值 + 净负债</span></div>
+      <div class="trow"><b>EBIT</b><span>息税前利润：未扣利息与税的营业利润</span></div>
+      <div class="trow"><b>EBITDA</b><span>息税折旧摊销前利润：EBIT + 折旧与摊销</span></div>
+      <div class="trow"><b>D&amp;A</b><span>折旧与摊销 Depreciation &amp; Amortization</span></div>
+      <div class="trow"><b>BVPS</b><span>每股净资产 Book Value per Share：净资产 ÷ 股本</span></div>
+      <div class="trow"><b>净负债</b><span>有息负债 − 现金及等价物（不含经营性负债）</span></div>
+      <div class="trow"><b>TTM</b><span>滚动十二个月：最近四个季度之和</span></div>
+      <div class="trow"><b>FY1 / NTM</b><span>下一财年 / 未来十二个月（一致预期口径）</span></div>
+      <div class="trow"><b>NAV</b><span>净资产价值 Net Asset Value：资产重估后的净值</span></div>
+      <div class="trow"><b>扣非</b><span>扣除非经常性损益后的归母净利润</span></div>
+      <div class="trow"><b>三同原则</b><span>同行业、同周期位置、同会计口径</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 01 直觉 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：一个倍数里藏了三件事</h2>
+      <span class="sec-tag">INTUITION</span>
+    </div>
+    <p class="sec-desc">倍数的好处是可比：不同的公司、不同的年份、不同的市场，都能放进同一张表。代价是它把三个变量压成了一个数字，你看见结果，看不见假设。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">为什么研报几乎都用它</div>
+        <p>因为它能在同一时点横向排出一整条产业链，也能把"贵不贵"变成一句可核对的话。折现模型做不到这一点——每家公司都要单独建模，一年只能算几家。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">倍数的本质是隐含报价</div>
+        <p>PE 20 倍，说的是"我愿意为 1 元利润付 20 元"。这 20 元背后一定有某个 r 和某个 g。倍数从不是市场随便给的，它是市场在报自己对未来的假设。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">为什么它会骗人</div>
+        <p>因为分母可以被换掉：利润、净资产、收入、EBITDA 都能当分母，每一把尺子量出来的"便宜"都不是一回事。分母还会被周期、会计、杠杆扭曲。</p>
+      </div>
+    </div>
+    <div class="keyline">所以用倍数之前先问一句：<b>我在用哪把尺子量什么</b>。同一家公司，用峰值利润算 PE 是 13 倍（看着便宜），用正常化利润算就是 21 倍（并不便宜）。尺子没换，分母换了，结论就反转。</div>
+  </section>
+
+  <!-- 02 名录 -->
+  <section class="wrap" id="s02">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>先把缩写拆开：一张表认完常见倍数</h2>
+      <span class="sec-tag">NAMES &amp; DEFINITIONS</span>
+    </div>
+    <p class="sec-desc">这一节不谈贵贱，只做一件基础工作：把每个缩写读全、把算式写清、把"它到底在买什么"说明白。所有倍数都是同一个句型——<b style="color:#e6b566">分子是你付的价格，分母是你买到的东西</b>。分子只有两种：P（市值，只买股权）与 EV（企业价值，股权加债权）；分母只有五种：E 利润、B 净资产、S 收入、CF 现金流、EBITDA。两两组合，就是市面上九成的估值指标。</p>
+
+    <div class="ax">
+      <div class="hd">分子 ＼ 分母</div>
+      <div class="hd">E · 净利润</div>
+      <div class="hd">B · 净资产</div>
+      <div class="hd">S · 营业收入</div>
+      <div class="hd">CF · 经营现金流</div>
+      <div class="hd">EBITDA</div>
+
+      <div class="rh">P · 市值<span>只买股权</span></div>
+      <div class="cell hot"><b>P/E 市盈率</b><span>最通用</span></div>
+      <div class="cell hot"><b>P/B 市净率</b><span>金融、重资产</span></div>
+      <div class="cell hot"><b>P/S 市销率</b><span>亏损期、早期</span></div>
+      <div class="cell"><b>P/CF 市现率</b><span>利润与现金背离</span></div>
+      <div class="cell na"><b>P/EBITDA</b><span>几乎不用：分子不含债</span></div>
+
+      <div class="rh">EV · 企业价值<span>股权 + 债权</span></div>
+      <div class="cell"><b>EV/E</b><span>少用，PE 已够</span></div>
+      <div class="cell na"><b>EV/B</b><span>几乎不用</span></div>
+      <div class="cell hot"><b>EV/S 企业价值收入比</b><span>有杠杆的成长股</span></div>
+      <div class="cell"><b>EV/CF</b><span>少用</span></div>
+      <div class="cell hot"><b>EV/EBITDA</b><span>跨杠杆、并购</span></div>
+    </div>
+
+    <div class="keyline">这张表里有两条不对称，值得单独记住：<b>分子换成 EV，等于把"借来的钱"也算进你买的东西</b>，所以分母必须是不含利息的利润（EBIT、EBITDA、营业收入）；<b>分母换成 EBITDA，等于先把折旧与摊销拿掉</b>，所以它只能用来比经营效率，不能当现金流花。</div>
+
+    <p class="bhead">四大件 · 每个都写全：全称、算式、含义、什么时候用、什么时候骗人</p>
+    <div class="mgrid">
+      <div class="mcard">
+        <div class="mh"><span class="ab">PE</span><span class="cn">市盈率</span><span class="en">Price-to-Earnings Ratio<br>P / E</span></div>
+        <div class="eq">PE = 股价 ÷ 每股收益（EPS）= 总市值 ÷ 归母净利润<i>EPS = Earnings Per Share，每股收益 = 归母净利润 ÷ 总股本</i></div>
+        <div class="md">含义是"为 1 元利润付多少钱"，换成白话就是<b>按当前盈利水平回本要几年</b>。倒过来 E/P 叫盈利收益率：PE 20 倍对应 5%，可以直接和十年期国债收益率放在一起比。</div>
+        <div class="mfoot">
+          <div class="mf"><div class="k">用它</div><div class="v">盈利为正、可持续、波动小的公司：消费、公用事业、成熟制造、部分金融。</div></div>
+          <div class="mf trap"><div class="k">它会骗人</div><div class="v">亏损（分母为负，PE 无意义）、周期峰值（分母虚高，PE 假低）、一次性损益、没扣非。</div></div>
+        </div>
+      </div>
+
+      <div class="mcard">
+        <div class="mh"><span class="ab">PB</span><span class="cn">市净率</span><span class="en">Price-to-Book Ratio<br>P / B</span></div>
+        <div class="eq">PB = 股价 ÷ 每股净资产（BVPS）= 总市值 ÷ 归母净资产<i>BVPS = Book Value per Share，每股净资产 = 归母净资产 ÷ 总股本</i></div>
+        <div class="md">含义是"账面 1 元净资产，市场愿意给多少钱"。它的内核不是资产，是 <b>ROE</b>：ROE 等于 r 时 PB 贴近 1；ROE 长期低于 r，破净就是数学结果，不是错杀。</div>
+        <div class="mfoot">
+          <div class="mf"><div class="k">用它</div><div class="v">银行、券商、保险；钢铁、电力、航运等重资产；周期底部；清算与控股平台。</div></div>
+          <div class="mf trap"><div class="k">它会骗人</div><div class="v">轻资产公司（品牌、研发、客户不入账，净资产极小，PB 高得无意义）、商誉虚增账面、资产按历史成本计价。</div></div>
+        </div>
+      </div>
+
+      <div class="mcard">
+        <div class="mh"><span class="ab">PS</span><span class="cn">市销率</span><span class="en">Price-to-Sales Ratio<br>P / S</span></div>
+        <div class="eq">PS = 总市值 ÷ 营业收入　→　PS = 净利率 × PE<i>恒等式：市值 ÷ 收入 =（市值 ÷ 净利）×（净利 ÷ 收入），所以 PS 从来不是独立指标</i></div>
+        <div class="md">含义是"为 1 元收入付多少钱"。它绕过利润，亏损公司也能比；但正因为绕过利润，<b>比 PS 之前必须先比净利率</b>——同一个 PS，净利率 5% 与 25% 是两家完全不同的公司。</div>
+        <div class="mfoot">
+          <div class="mf"><div class="k">用它</div><div class="v">亏损期的成长公司（SaaS、创新药、新能源车早期），以及毛利率结构稳定、收入质量干净的公司。</div></div>
+          <div class="mf trap"><div class="k">它会骗人</div><div class="v">低毛利的贸易、代采收入会放大分母、把 PS 做低；并表与关联交易虚增收入；完全看不出费用与现金流。</div></div>
+        </div>
+      </div>
+
+      <div class="mcard">
+        <div class="mh"><span class="ab">EV/EBITDA</span><span class="cn">企业价值倍数</span><span class="en">Enterprise Value /<br>EBITDA</span></div>
+        <div class="eq">EV = 市值 + 有息负债 − 现金 + 少数股东权益 ≈ 市值 + 净负债<br>EBITDA = EBIT + 折旧 + 摊销（近似 = 营业利润 + D&amp;A）</div>
+        <div class="md">分子是"买下整个企业要付的钱"（股权加债权），分母是"付利息、交税、扣折旧之前赚到的钱"。两边都剔除了资本结构，所以<b>可以跨杠杆、跨国、跨折旧政策比较</b>，这是并购与杠杆收购的默认语言。</div>
+        <div class="mfoot">
+          <div class="mf"><div class="k">用它</div><div class="v">重资产、高杠杆、跨国比较：公用事业、电信、传媒、航运、矿业，以及一切并购定价。</div></div>
+          <div class="mf trap"><div class="k">它会骗人</div><div class="v">不扣资本开支、不扣营运资金、不扣税。重资产行业 EBITDA 越漂亮，越说明资本开支（capex，Capital Expenditure）被移出了分母（见 05 的算例：6.9 倍与 12.8 倍）。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="bhead">把 EV 与 EBITDA 拆到底：它们不是一个词，是一条账</p>
+    <div class="fbox">
+      <div class="fml">
+        营业收入 − 营业成本 − 期间费用 = EBIT（息税前利润）
+        <span class="com">EBIT = Earnings Before Interest and Taxes。它已经扣过折旧与摊销——折旧摊销是费用，就藏在营业成本与期间费用里。这一步决定了后面所有的口径之争。</span>
+      </div>
+      <div class="fml">
+        EBIT + 折旧 + 摊销（D&amp;A）= EBITDA
+        <span class="com">所以 EBITDA 的本质是"把折旧摊销加回去的营业利润"：衡量经营层面的现金创造能力。<b>但它不是现金流</b>——资本开支、营运资金、利息、税，一样都没扣。</span>
+      </div>
+      <div class="fml">
+        EV（企业价值）= 市值 + 有息负债 − 现金及等价物 + 少数股东权益 + 优先股
+        <span class="com">为什么加债减现金：买下整个企业，你要承接它的债，也顺手拿到它的现金。只算有息负债，应付账款、预收款这类经营性负债不进 EV；净负债 = 有息负债 − 现金。</span>
+      </div>
+    </div>
+
+    <p class="bhead">同一个 PE，四种口径：为什么两个网站能给出两个数</p>
+    <div class="tbl">
+      <div class="tr head"><div>口径</div><div>分母取哪一段利润</div><div>常见叫法 / 在哪见</div><div>什么时候会误导</div></div>
+      <div class="tr"><div>静态 PE</div><div>上一完整会计年度的归母净利润</div><div>LYR（Last Year Ratio），年报口径</div><div>每年 1–4 月年报披露前，用的还是前一年的利润：最旧时是十五个月前的事</div></div>
+      <div class="tr"><div>滚动 PE</div><div>最近四个季度归母净利润之和</div><div>TTM（Trailing Twelve Months），研报默认</div><div>季度间有季节性计提（Q4 减值、Q1 费用集中）时，TTM 也会阶段性失真</div></div>
+      <div class="tr"><div>动态 PE</div><div>当期利润年化（如中报 × 2），或当年预测利润</div><div>软件里的"动态"，两种算法混用最乱</div><div>强季节性行业直接年化会大幅失真；用预测利润时，它已经是预期而非事实</div></div>
+      <div class="tr"><div>前瞻 PE</div><div>未来 12 个月（NTM）或下一财年（FY1）的一致预期利润</div><div>Forward P/E，海外研报默认</div><div>预测本身可能集体偏乐观，还会被下调——这正是 A5 的题目</div></div>
+    </div>
+    <div class="keyline">所以看到"PE 18 倍"，先问三句：<b>哪段利润</b>（静态／TTM／年化／预期）、<b>扣没扣非</b>、<b>总市值还是流通市值</b>。三句都不交代，这个数字就没法放进任何表里比。</div>
+
+    <p class="bhead">另外十二把尺子：四大件之外，市场真正在用的其余口径</p>
+    <div class="rt">
+      <div class="rr head"><div>缩写 · 全称</div><div>算式</div><div>什么时候非它不可</div><div>坑在哪</div></div>
+      <div class="rr"><div class="rn">PEG<span>市盈率相对盈利增长 Price/Earnings-to-Growth</span></div><div>PE ÷ 预期盈利增速（%）</div><div>成长股：把增长折进 PE，PEG ≈ 1 是经验中枢</div><div>g 必须可持续，用 3 年一致预期而非单年；g 越激进，PEG 越好看</div></div>
+      <div class="rr"><div class="rn">P/CF<span>市现率 Price-to-Cash Flow</span></div><div>市值 ÷ 经营活动现金流净额</div><div>利润与现金长期背离的行业：建筑、贸易、部分医药</div><div>经营现金流受票据贴现与应付占款扰动，单季数字没有意义</div></div>
+      <div class="rr"><div class="rn">P/FCF<span>市价 / 自由现金流</span></div><div>市值 ÷（经营现金流 − 资本开支）</div><div>重资产、资本开支（capex）刚性：比 PE 更接近股东真实能拿到的钱</div><div>单年资本开支波动极大，必须看三年均值</div></div>
+      <div class="rr"><div class="rn">FCF 收益率<span>自由现金流收益率 Free Cash Flow Yield</span></div><div>FCF ÷ 市值（= 1 ÷ P/FCF）</div><div>与债券收益率直接对标，判断"贵不贵"最硬的一把尺子</div><div>别和股息率混：分红只是 FCF 的一部分，留存也是股东的钱</div></div>
+      <div class="rr"><div class="rn">股息率<span>Dividend Yield</span></div><div>每股股息 ÷ 股价（或 年度分红 ÷ 市值）</div><div>红利策略、公用事业、银行、成熟消费</div><div>高股息可能来自特别分红或股价下跌；可持续性要看派息率与 FCF</div></div>
+      <div class="rr"><div class="rn">EV/S<span>企业价值收入比 EV-to-Sales</span></div><div>EV ÷ 营业收入</div><div>有杠杆的亏损成长公司：比 PS 更公平，不被负债结构误导</div><div>仍然不反映利润率与资本开支</div></div>
+      <div class="rr"><div class="rn">EV/EBIT<span>企业价值倍数（息税前口径）</span></div><div>EV ÷ EBIT</div><div>折旧政策差异大、跨国税率差异大；EBITDA 明显失真时用它</div><div>仍不扣资本开支，EBIT 也受会计政策影响</div></div>
+      <div class="rr"><div class="rn">EV/IC 与 ROIC<span>企业价值 / 投入资本；投入资本回报率</span></div><div>EV ÷（有息负债 + 权益）；ROIC = NOPAT ÷ IC（NOPAT 为税后经营利润）</div><div>判断"到底创不创造价值"：ROIC 高于 WACC（加权平均资本成本）才创造，低于就是毁灭</div><div>IC 口径（含不含商誉）差异极大，横比必须同口径</div></div>
+      <div class="rr"><div class="rn">P/NAV<span>市价 / 净资产价值 Net Asset Value</span></div><div>市值 ÷ 重估后的净资产价值</div><div>地产、资源、REITs、控股平台：看资产价值而非当期利润</div><div>NAV 依赖重估假设与折现率；折价多少，是市场对管理层与去化能力的定价</div></div>
+      <div class="rr"><div class="rn">P/EV<span>市价 / 内含价值（保险专用）</span></div><div>市值 ÷ 内含价值（Embedded Value）</div><div>寿险：利润被准备金计提扭曲，只有 EV 能度量负债端</div><div>EV 的关键假设（投资收益率、折现率）由公司自己定，要先看假设表</div></div>
+      <div class="rr"><div class="rn">P/PPOP<span>市价 / 拨备前营业利润</span></div><div>市值 ÷ 拨备前营业利润（Pre-Provision Operating Profit）</div><div>银行跨周期比较：把拨备这个"调节阀"先拿掉</div><div>不反映资产质量，必须配不良率、拨备覆盖率、关注类贷款一起看</div></div>
+      <div class="rr"><div class="rn">单位指标<span>市值或 EV ÷ 物理量</span></div><div>EV/装机（元每瓦）、EV/吨产能、市值/用户、市值/在手订单</div><div>资源、电力、互联网、军工：财务口径全失效时的替代</div><div>单位口径极不统一，只能同口径横比，绝不能跨行业排序</div></div>
+    </div>
+
+    <p class="bhead">行业倍数地图：同一把尺子，在不同行业里刻度不同</p>
+    <p class="sec-desc" style="margin-bottom:16px">区间只给数量级参考（常态区间，非买卖阈值）。看这张表要看的不是数字，是<b style="color:#e6b566">为什么这个行业非得用这把尺子</b>。</p>
+    <div class="rt">
+      <div class="rr head"><div>行业</div><div>主用尺子 · 常态区间</div><div>辅助尺子</div><div>为什么是它</div></div>
+      <div class="rr"><div class="rn">银行</div><div>PB 0.4–1.0 倍</div><div>PE、股息率、P/PPOP</div><div>利润被拨备调节，PB 由 ROE 决定；不良周期决定折价深浅</div></div>
+      <div class="rr"><div class="rn">保险</div><div>P/EV 0.4–1.2 倍</div><div>PB、新业务价值增速</div><div>利润被准备金假设扭曲，只有内含价值能度量负债端</div></div>
+      <div class="rr"><div class="rn">券商</div><div>PB 1.0–2.5 倍，PE 辅助</div><div>成交额、两融余额</div><div>盈利与市场成交量同步：牛市峰值时 PE 反而最低</div></div>
+      <div class="rr"><div class="rn">消费（白酒 / 食品）</div><div>PE 15–35 倍</div><div>PEG、股息率</div><div>盈利稳定、有定价权，PE 的差异主要由 g 与品牌久期解释</div></div>
+      <div class="rr"><div class="rn">医药</div><div>PE；创新药用 PS 或 rNPV（风险调整后净现值）</div><div>EV/S、研发管线折现</div><div>研发费用化压低 PE，管线价值不在利润表里</div></div>
+      <div class="rr"><div class="rn">科技 / 半导体</div><div>PS 3–10 倍、EV/S</div><div>PE（仅周期底部）、EV/EBITDA</div><div>周期性强：亏损期无 PE，景气峰值时 PE 又假低</div></div>
+      <div class="rr"><div class="rn">周期（钢铁 / 煤炭 / 化工）</div><div>PB 0.5–1.5 倍</div><div>中周期 PE、EV/吨产能</div><div>峰值利润让 PE 最低——那是陷阱，不是机会</div></div>
+      <div class="rr"><div class="rn">地产</div><div>P/NAV 0.3–0.8 倍</div><div>PB、合同销售、去化率</div><div>利润结算滞后两三年，NAV 看土储重估与去化速度</div></div>
+      <div class="rr"><div class="rn">公用事业 / 电力</div><div>EV/EBITDA 6–10 倍</div><div>股息率、P/FCF</div><div>折旧重、杠杆高，只有 EBITDA 能跨杠杆比较</div></div>
+      <div class="rr"><div class="rn">互联网 / 软件</div><div>PS、EV/S 2–10 倍</div><div>Rule of 40（增速 + 利润率 ≥ 40%）、FCF 收益率</div><div>先亏损换规模，利润口径失效；进入成熟期后回归 FCF</div></div>
+      <div class="rr"><div class="rn">资源（油 / 铜 / 金）</div><div>EV/EBITDA 3–7 倍</div><div>P/NAV、EV/储量</div><div>商品价格决定利润，必须用中周期价格而不是现货价</div></div>
+    </div>
+
+    <div class="keyline">"超过 30 倍就要谨慎"这类固定阈值，只在<b>同一行业、同一利率环境、同一盈利口径</b>下有一点点参考价值。行业之间的倍数差不是"贵贱"，是<b>久期与风险的差</b>：银行 6 倍对应"利润可能一夜归零"，消费 30 倍对应"十年后大概率还在提价"。跨行业比倍数，等于拿活期存款的利率去比三十年国债的到期收益率。</div>
+  </section>
+
+  <!-- 03 结构 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>结构图：四把尺子，各有各的适用面</h2>
+      <span class="sec-tag">STRUCTURE</span>
+    </div>
+    <p class="sec-desc">02 讲的是每把尺子"是什么、怎么算"；这一节讲"怎么选、怎么配"。没有最好的倍数，只有量得准的那把——判断标准只有一条：这个分母，能不能稳定地代表这家公司的经济实质。</p>
+    <div class="cas-wrap">
+      <div class="cas">
+        <div class="crow">
+          <div class="cnum">1</div>
+          <div class="cbody">
+            <div class="ct">PE 市盈率 · 分母是净利润</div>
+            <div class="cd">最通用的一把。适用于盈利稳定、资产较轻、增长与分红政策可判断的公司。它在三处会失灵：亏损、周期利润峰值、一次性损益。</div>
+            <div class="cf">P/E（市盈率）= 派息率 × (1+g) / (r − g)</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">2</div>
+          <div class="cbody">
+            <div class="ct">PB 市净率 · 分母是净资产</div>
+            <div class="cd">金融、重资产、周期底部的常用尺子。它的内核不是"资产打几折"，而是净资产能赚多少——PB 高低由 ROE 决定。</div>
+            <div class="cf">P/B（市净率）= (ROE − g) / (r − g)</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">3</div>
+          <div class="cbody">
+            <div class="ct">PS 市销率 · 分母是营业收入</div>
+            <div class="cd">亏损期、高增长、毛利率结构稳定的公司用它。它绕过利润，但绕不过毛利率：同样的 PS，净利率 5% 与 25% 是两家完全不同的公司。</div>
+            <div class="cf">P/S（市销率）= 净利率 × P/E</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">4</div>
+          <div class="cbody">
+            <div class="ct">EV/EBITDA 企业价值倍数 · 分母是经营利润的粗口径</div>
+            <div class="cd">跨资本结构、跨杠杆、跨国比较时用它：EV 含净负债，分子分母都不受"借了多少钱"干扰。代价是它没扣资本开支，不能当现金流。</div>
+            <div class="cf">EV（企业价值）= 市值 + 净负债</div>
+          </div>
+        </div>
+      </div>
+      <div class="knobs">
+        <h3>可比的三同原则</h3>
+        <div class="kh">THREE SAMENESS · 差一条就不可比</div>
+        <div class="krow">
+          <div class="kn">同行业 / 同商业模式</div>
+          <div class="kd">银行 PE 6 倍与消费 PE 30 倍不可比：ROE、风险、增长来源全不同。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">同周期位置</div>
+          <div class="kd">两家公司都在盈利高点，PE 都低，这种"便宜"是同一种幻觉。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">同会计口径</div>
+          <div class="kd">扣非与否、摊销政策、少数股东权益、汇兑损益，都会让分母变形。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">分母要正常化</div>
+          <div class="kd">用三年均值或中周期利润，而不是最近一个季度。这是倍数分析的第一动作。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 式子 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>式子与反推：把简写还原成假设</h2>
+      <span class="sec-tag">FORMULA</span>
+    </div>
+    <p class="sec-desc">定义与算式在 02，这一节只做一件事：反推。给定市场倍数，倒推市场在假设什么 r、什么 g、什么 ROE——反推出来的东西，往往比结论更有信息量。</p>
+    <div class="fbox">
+      <div class="fml">
+        P/E（市盈率）= 派息率 × (1 + g) / (r − g)
+        <span class="com">PE 的三个旋钮：分多少（派息率）、长多快（g）、要求多高（r）。零增长、全额分红时退化成 1/r，也就是"市盈率是利率的倒数"。</span>
+      </div>
+      <div class="fml">
+        P/B（市净率）= (ROE − g) / (r − g)
+        <span class="com">PB 只由 ROE 与 r、g 决定。ROE = r 时 PB 正好等于 1；ROE 低于 r 时，破净是数学结果，不是市场错杀。</span>
+      </div>
+      <div class="fml">
+        P/S（市销率）= 净利率 × P/E　｜　EV/EBITDA = (市值 + 净负债) / EBITDA　｜　PEG（市盈率相对增长）= PE / g(%)
+        <span class="com">PS 是"利润率 × PE"的连乘；EV/EBITDA 的关键在分子含负债；PEG 把增长折进 PE，但只在增长可持续时成立。</span>
+      </div>
+    </div>
+    <div class="sym">
+      <div class="srow head"><div>符号</div><div>含义</div><div>实操里要注意</div></div>
+      <div class="srow"><div class="sm">派息率</div><div class="sd">股息 ÷ 净利润</div><div class="sw">留存越多，PE 的分母效应越明显</div></div>
+      <div class="srow"><div class="sm">g</div><div class="sd">可持续增长率</div><div class="sw">同 A3：ROE × 留存，不是行业空间</div></div>
+      <div class="srow"><div class="sm">r</div><div class="sd">要求回报率</div><div class="sw">同 A2 的四段拆解，与现金流同币种</div></div>
+      <div class="srow"><div class="sm">ROE</div><div class="sd">净资产回报率</div><div class="sw">用正常化 ROE，剔除杠杆抬高的部分</div></div>
+      <div class="srow"><div class="sm">净利率</div><div class="sd">净利润 ÷ 收入</div><div class="sw">PS 用它换算；毛利率结构不同则不可比</div></div>
+      <div class="srow"><div class="sm">EBITDA</div><div class="sd">息税折旧摊销前利润</div><div class="sw">未扣资本开支与营运资金，不等于现金流</div></div>
+    </div>
+    <div class="keyline">一条容易被忽略的推论：<b>PE 对 r − g 是分母敏感</b>。g 从 4% 提到 6%，r 不变，PE 从 15.6 倍跳到 31.8 倍。所以"同行业 PE 差不多"这件事本身没有意义——两家的 g 差两个点，合理 PE 就能差一倍。</div>
+  </section>
+
+  <!-- 05 算例 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>手算算例：同一家公司，四把尺子量出四个答案</h2>
+      <span class="sec-tag">WORKED EXAMPLE</span>
+    </div>
+    <p class="sec-desc">还是 A1–A3 那家公司：EPS 6.67 元、派息 60%、ROE 10%、r=8%、g=4%。先验证倍数与折现能不能对上，再逐步换分母。</p>
+
+    <p class="sec-desc" style="margin-bottom:14px;"><b style="color:#e6b566">第一步 · 倍数与折现必须对得上</b></p>
+    <div class="two">
+      <div class="assume">
+        <h3>理论 PE 的还原</h3>
+        <div class="arow"><span>派息率</span><b>60%</b></div>
+        <div class="arow"><span>增长率 g</span><b>4.0%</b></div>
+        <div class="arow"><span>要求回报 r</span><b>8.0%</b></div>
+        <div class="arow"><span>理论 PE</span><b>15.6</b></div>
+        <div class="arow"><span>EPS</span><b>6.67</b></div>
+        <div class="arow total"><span>对应股价</span><b>104.1</b></div>
+      </div>
+      <div class="tc a">
+        <div class="t">两个模型必须收敛</div>
+        <p>用 A3 的戈登式算出 104.1 元，用倍数算 15.6 × 6.67 也是 104.1 元。<b>这不是巧合，是同一件事的两种写法</b>。如果你算出的倍数价格与折现价格差很远，先怀疑参数，不要怀疑市场。</p>
+        <p style="margin-top:12px;color:#8f96a1">这条自检很实用：任何一个"目标价"，都应该能用两种方法互相验证。只能用一种方法得到的结论，多半是把假设藏起来了。</p>
+        <p style="margin-top:12px;color:#8f96a1">反过来的用法更有价值：已知价格与利润，就能倒推市场隐含的增长率。15.6 倍里藏着 g=4% 这个假设——把假设读出来，才知道自己是在买公司还是在买预期。这正是 A5 的入口。</p>
+      </div>
+    </div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第二步 · 只动 g 与 r，看 PE 的分母效应</b></p>
+    <div class="mx">
+      <div class="mrow head"><div>PE ＼ r</div><div>r = 8%</div><div>r = 10%</div><div>r = 12%</div></div>
+      <div class="mrow"><div>g = 2%</div><div>10.2</div><div>7.7</div><div>6.1</div></div>
+      <div class="mrow"><div>g = 4%</div><div class="base">15.6</div><div>10.4</div><div>7.8</div></div>
+      <div class="mrow"><div>g = 6%</div><div class="warn">31.8</div><div>15.9</div><div>10.6</div></div>
+    </div>
+    <div class="keyline">读法：<b>沿同一行往右，PE 塌下去；沿同一列往下，PE 翻起来</b>。g 两个点、或 r 两个点，PE 就能差一倍。这就是为什么"20 倍算贵还是便宜"这个问题本身没有答案——它取决于你相信的 g 与 r。</div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第三步 · 换分母：PB 只认 ROE</b></p>
+    <div class="mx">
+      <div class="mrow head"><div>ROE</div><div>g = ROE×40%</div><div>PB</div><div>每股净资产 → 股价</div></div>
+      <div class="mrow"><div>ROE 6%</div><div>2.4%</div><div class="warn">0.64</div><div>111.2 → 71.5</div></div>
+      <div class="mrow"><div>ROE 10%</div><div>4.0%</div><div class="base">1.50</div><div>66.7 → 100.0</div></div>
+      <div class="mrow"><div>ROE 14%</div><div>5.6%</div><div>3.50</div><div>47.6 → 166.8</div></div>
+    </div>
+    <div class="keyline">这张表最有用的一格是 <b>ROE 6% 时的 PB 0.64</b>：净资产 111 元、市价 71 元，"破净"了。但这不是市场错杀——当 ROE 低于 r，资产在这家公司手里赚不到要求回报，折价是数学结论。反过来，ROE 14% 的公司给到 3.5 倍 PB 也不算贵。<br>一个容易被追问的细节：按 15.6 倍 PE、10% ROE 推，PB 应是 1.56，而表里是 1.50——差的正好是一个 g。PE 用的是当年 EPS（记作 E0），PB 的式子从期初净资产起算，桥接式是 <b>PB = PE × ROE ÷ (1+g)</b>。两条近似式各有 3%–4% 的舍入级误差，不影响任何结论，但别拿两种算法的小数去互相验算。</div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第四步 · 分母被扭曲的两种情形</b></p>
+    <div class="two">
+      <div class="tc b">
+        <div class="t">周期：峰值利润让 PE 说谎</div>
+        <p>同一只股票、同一个价格 104.1 元：按周期峰值 EPS 8 元算，PE 只有 <b>13.0 倍</b>，看起来便宜；按正常化 EPS 5 元算，PE 是 <b>20.8 倍</b>，一点都不便宜。</p>
+        <p style="margin-top:12px;color:#8f96a1">周期品在盈利最好的时候 PE 最低，这不是买点信号，而是分母最膨胀的时刻——这是周期股最经典的陷阱。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">EBITDA：没扣资本开支的"利润"</div>
+        <p>同一家公司 EV 1794、EBITDA 260，EV/EBITDA 是 <b>6.9 倍</b>，看着很便宜。但每年资本开支 120，扣掉之后 EV/(EBITDA−capex) 变成 <b><span class="nb">12.8 倍。</span></b></p>
+        <p style="margin-top:12px;color:#8f96a1">重资产行业尤其要警惕：EBITDA 越"漂亮"，越说明折旧与资本开支被移到了分母之外。</p>
+      </div>
+    </div>
+
+    <div class="obs">
+      <div class="ob">
+        <div class="on">观察 01</div>
+        <div class="ot">倍数与折现是同一件事</div>
+        <p>15.6 倍 × 6.67 = 104.1，与戈登式的结论一致。两者不该打架；打架说明有一边的假设没写清。</p>
+      </div>
+      <div class="ob">
+        <div class="on">观察 02</div>
+        <div class="ot">"便宜"要先问分母</div>
+        <p>13 倍与 21 倍是同一只股票。这不是计算错误，是分母选择不同。倍数分析的第一步，永远是选分母。</p>
+      </div>
+      <div class="ob">
+        <div class="on">观察 03</div>
+        <div class="ot">PB 的内核是 ROE，不是资产</div>
+        <p>破净 0.64 不是因为资产没人要，而是 ROE 6% 低于 r 8%。买破净资产之前，先问它的 ROE 能不能修回 r 之上。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 误区 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>常见误区：倍数的六个坑</h2>
+      <span class="sec-tag">PITFALLS</span>
+    </div>
+    <p class="sec-desc">按踩中概率排序。前三条几乎每个做基本面的人都踩过。</p>
+    <div class="myth">
+      <div class="my">
+        <div class="mn">01</div>
+        <div>
+          <div class="mt">用峰值利润算 PE</div>
+          <div class="md">周期品在景气高点 PE 最低，正好是最危险的时候。<b>先做正常化利润</b>（三年均值或中周期），再算倍数；否则你测的是周期位置，不是估值。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">02</div>
+        <div>
+          <div class="mt">跨行业比倍数</div>
+          <div class="md">银行 6 倍、消费 30 倍、算力 60 倍，放在一张表里排序毫无意义。<b>ROE、风险、增长来源、会计口径全不同</b>，三同原则先过一遍，再谈贵贱。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">03</div>
+        <div>
+          <div class="mt">把 PEG 当便宜指标</div>
+          <div class="md">PEG = 1 只是经验阈值，前提是 g 可持续。g 取 30% 时 PEG 0.7 看着诱人，但多数高增长只有两三年。<b>g 越激进，PEG 越像在给乐观打折</b>。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">04</div>
+        <div>
+          <div class="mt">认为破净就是便宜</div>
+          <div class="md">PB 由 ROE 与 r 的关系决定。ROE 长期低于 r 的公司，破净是合理定价。<b>要看的是 ROE 能否修复</b>（剥离亏损、去杠杆、提价），而不是净资产的账面数字。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">05</div>
+        <div>
+          <div class="mt">把 EBITDA 当现金流</div>
+          <div class="md">EBITDA 不扣资本开支、不扣营运资金、不扣利息税。<b>重资产、高应收的行业，用它等于系统性高估</b>。要么换成 EV/EBIT，要么按 capex 调整。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">06</div>
+        <div>
+          <div class="mt">口径不清就开始比</div>
+          <div class="md">扣非与否、少数股东权益、汇兑、政府补助、一次性处置收益——同一个"净利润"能差三成。<b>比之前先把口径对齐并写下取数规则</b>。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 自检 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>自检清单：给出一个倍数结论之前</h2>
+      <span class="sec-tag">CHECKLIST</span>
+    </div>
+    <p class="sec-desc">这五问的作用是把"贵/便宜"从形容词变成可核对的判断。答不上来，就先别给结论。</p>
+    <div class="chk">
+      <div class="ck"><div class="k">01</div><div class="q">我用的是哪把尺子，它的分母能被扭曲吗？<span>盈利稳定用 PE；金融重资产看 PB 与 ROE；亏损期用 PS；跨杠杆比 EV/EBITDA 并按 capex 调整。</span></div></div>
+      <div class="ck"><div class="k">02</div><div class="q">分母正常化了吗？<span>周期股用三年均值或中周期；剔除一次性损益；确认口径为扣非。</span></div></div>
+      <div class="ck"><div class="k">03</div><div class="q">比较对象满足三同吗？<span>同行业、同周期位置、同会计口径。少一条，结论就要打折。</span></div></div>
+      <div class="ck"><div class="k">04</div><div class="q">这个倍数倒推出来的 g 和 r，我信吗？<span>PE 15.6 隐含 g=4%、r=8%。如果市场价对应 g=7%，那就是在赌增速，不是赌估值。</span></div></div>
+      <div class="ck"><div class="k">05</div><div class="q">倍数结论与折现结论对得上吗？<span>两条路应该收敛。差太多，说明有一边的假设没有说出来。</span></div></div>
+    </div>
+
+    <div class="bq">
+      <h3>落到 A 股的三句补充</h3>
+      <p>第一，A 股的 PE 结构高度分层：同一行业里，龙头与小市值、盈利与亏损、内需与出口的倍数量级都不同。用"行业平均 PE"当锚，往往先把结构差异抹掉了；更实用的是同业可比公司列表 + 历史分位。</p>
+      <p>第二，A 股的特殊分母问题更多：政府补助、投资收益、处置资产、并表口径变化，都会让当期净利润偏离经营实质。用扣非净利润，并在备注里写明取数年度——这一点比多算一个指标重要。</p>
+      <p>第三，估值要放回制度环境：涨跌停、流动性、指数纳入、再融资与减持节奏，都会影响倍数的可持续区间。同一套倍数在 A 股与港股、美股的合理位置不同，I 板块会专章处理这个"估值适配"问题。</p>
+    </div>
+
+    <div class="note">
+      <p>口径说明：本页公司、倍数与财务数据均为说明方法所用的虚拟数值，不指向任何真实标的，不构成投资建议。实际使用时以公告与经审计财报为准，并注明分母口径（扣非/未扣非、是否年化）。本章与 A1–A3 共用同一家公司，便于对照；A5 已把这一步展开成单独一章——把倍数倒推成市场在赌什么。</p>
+    </div>
+
+    <div class="pager">
+      <a href="A3-DDM与股息.html">
+        <span class="pa-dir">← 上一站 · A3</span>
+        <span class="pa-title">DDM 与股息：DCF 的最简特例</span>
+      </a>
+      <a href="A5-隐含预期与预期差.html">
+        <span class="pa-dir">下一站 → A5</span>
+        <span class="pa-title">隐含预期与预期差</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">全球资产分析与投资 · 板块 A 定价总纲 · A4 相对估值</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>
+
+

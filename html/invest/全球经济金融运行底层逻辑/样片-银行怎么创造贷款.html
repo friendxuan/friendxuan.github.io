@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1920" data-canvas-height="1080" style="width:1920px;height:1080px;">
+<head>
+<meta charset="UTF-8">
+<title>样片 · 银行是怎么把钱创造出来的</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#070d18;}
+body{width:1920px;height:1080px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{display:flex;flex-direction:column;width:1920px;height:1080px;padding:40px 64px 24px;overflow:hidden;
+  background:
+  radial-gradient(1400px 800px at 75% 20%, rgba(38,99,150,.30), transparent 60%),
+  radial-gradient(1100px 700px at 15% 80%, rgba(64,60,140,.18), transparent 55%),
+  #070d18;}
+
+/* ---------- 顶部栏 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;}
+.brand{display:flex;align-items:center;gap:16px;color:#7fd4e8;font-size:18px;letter-spacing:.22em;font-weight:500;}
+.brand::before{content:"";width:30px;height:2px;background:#7fd4e8;}
+.tools{display:flex;gap:14px;}
+.tool{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:12px;padding:10px 18px;font-size:15px;color:#c3cfdd;cursor:pointer;letter-spacing:.05em;font-family:inherit;}
+.tool:hover{background:rgba(127,212,232,.12);}
+
+/* ---------- 镜头舞台 ---------- */
+.stage{position:relative;flex:1 1 auto;margin-top:24px;min-height:0;}
+.scene{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease;pointer-events:none;}
+.scene.active{opacity:1;transform:translateY(0);pointer-events:auto;}
+.scene .eyebrow{font-size:17px;color:#7fd4e8;letter-spacing:.2em;margin-bottom:26px;}
+.scene h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:60px;line-height:1.22;}
+.scene h2 .hl{color:#7fd4e8;}
+.scene .lead{font-size:25px;line-height:1.8;color:#b9c7d8;margin-top:28px;max-width:1200px;}
+.reveal{opacity:0;transform:translateY(20px);}
+.scene.active .reveal{animation:rise .7s ease forwards;}
+.scene.active .reveal.d1{animation-delay:.25s;}
+.scene.active .reveal.d2{animation-delay:.5s;}
+.scene.active .reveal.d3{animation-delay:.75s;}
+.scene.active .reveal.d4{animation-delay:1s;}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+/* ---------- 镜头2：存贷结构 ---------- */
+.flow-row{display:flex;align-items:center;gap:40px;margin-top:56px;}
+.role{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:34px 40px;min-width:300px;}
+.role .rt{font-size:22px;font-weight:600;margin-bottom:10px;}
+.role .rd{font-size:18px;color:#a9b8c9;line-height:1.7;}
+.arrow{font-size:40px;color:#7fd4e8;}
+.bank-box{background:rgba(127,212,232,.08);border:1px solid rgba(127,212,232,.3);border-radius:20px;padding:30px 36px;}
+.bank-box .bt{font-size:22px;font-weight:600;color:#7fd4e8;margin-bottom:16px;}
+.reserve{display:flex;gap:18px;}
+.chip{border-radius:14px;padding:20px 26px;font-size:20px;}
+.chip.r{background:rgba(255,255,255,.07);color:#c3cfdd;}
+.chip.l{background:rgba(127,212,232,.16);color:#7fd4e8;}
+
+/* ---------- 镜头3：派生链条 ---------- */
+.chain{display:flex;align-items:stretch;gap:26px;margin-top:52px;}
+.round{flex:1;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 26px;}
+.round .rh{font-size:18px;color:#9fb0c2;margin-bottom:18px;letter-spacing:.08em;}
+.round .dep{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:40px;color:#e6edf6;}
+.round .split{margin-top:20px;display:flex;flex-direction:column;gap:12px;}
+.round .split div{border-radius:12px;padding:14px 18px;font-size:18px;}
+.round .res{background:rgba(255,255,255,.07);color:#a9b8c9;}
+.round .loan{background:rgba(127,212,232,.16);color:#7fd4e8;}
+.mult{margin-top:32px;display:flex;align-items:center;gap:22px;font-size:22px;color:#c3cfdd;}
+.mult b{color:#7fd4e8;font-size:26px;}
+.mult .formula{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 24px;}
+
+/* ---------- 镜头4：转折 ---------- */
+.twist{display:flex;gap:40px;margin-top:52px;}
+.twist .card{flex:1;border-radius:20px;padding:34px 36px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);}
+.twist .card h3{font-size:24px;margin-bottom:14px;}
+.twist .card p{font-size:19px;line-height:1.8;color:#a9b8c9;}
+.twist .card.key{background:rgba(232,179,95,.08);border-color:rgba(232,179,95,.3);}
+.twist .card.key h3{color:#e8b35f;}
+
+/* ---------- 镜头5：水龙头 ---------- */
+.taps{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:52px;}
+.tap{border-radius:20px;padding:36px 38px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);}
+.tap h3{font-size:26px;margin-bottom:16px;}
+.tap .meta{font-size:18px;color:#9fb0c2;margin-bottom:22px;line-height:1.7;}
+.tap ul{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.tap li{font-size:19px;line-height:1.7;color:#c3cfdd;padding-left:26px;position:relative;}
+.tap li::before{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.tap.easy{border-left:3px solid #5fb878;}
+.tap.tight{border-left:3px solid #e8a05f;}
+
+/* ---------- 镜头6：结尾 ---------- */
+.end{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.end h2{font-size:64px;}
+.end .next{margin-top:34px;font-size:24px;color:#9fb0c2;}
+.end .next b{color:#7fd4e8;}
+
+/* ---------- 底部字幕与进度 ---------- */
+.caption{flex:0 0 auto;margin-top:20px;}
+.caption .ct{font-size:26px;line-height:1.7;color:#e6edf6;max-width:1300px;}
+.caption .ct b{color:#7fd4e8;}
+.progress{flex:0 0 auto;margin-top:16px;height:3px;background:rgba(255,255,255,.12);border-radius:3px;}
+.progress .bar{height:100%;width:0;background:#7fd4e8;border-radius:3px;}
+.safe{height:24px;flex:0 0 auto;}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1920px;height:1080px;">
+<main data-canvas-root style="width:1920px;height:1080px;">
+
+  <div class="topbar">
+    <div class="brand">VIBE KNOWLEDGE · L1 概念预习</div>
+    <div class="tools">
+      <button class="tool" id="musicBtn">BGM 占位 · 接入无版权氛围曲</button>
+      <button class="tool" id="replayBtn">播放</button>
+    </div>
+  </div>
+
+  <div class="stage">
+
+    <!-- 镜头 1 · 钩子 -->
+    <section class="scene active" data-dur="8">
+      <div class="eyebrow">01 · 一个反常识的问题</div>
+      <h2>你存进银行的钱，<br>真的<span class="hl">躺在金库里</span>吗？</h2>
+      <p class="lead reveal d1">大多数人以为：银行只是一个保管箱，把你的钱搬进搬出。但现代银行真正做的事，和这个直觉完全不同。</p>
+    </section>
+
+    <!-- 镜头 2 · 锚点 -->
+    <section class="scene" data-dur="12">
+      <div class="eyebrow">02 · 银行收到存款之后</div>
+      <h2>它不会把钱<span class="hl">全部锁住</span></h2>
+      <div class="flow-row">
+        <div class="role reveal d1">
+          <div class="rt">储户</div>
+          <div class="rd">把 100 元存入银行，拥有一笔存款债权。</div>
+        </div>
+        <div class="arrow reveal d1">→</div>
+        <div class="bank-box reveal d2">
+          <div class="bt">商业银行</div>
+          <div class="reserve">
+            <div class="chip r">留下一部分准备金</div>
+            <div class="chip l">其余可以贷给需要钱的人</div>
+          </div>
+        </div>
+      </div>
+      <p class="lead reveal d3">银行把吸收来的存款，再以贷款的方式放出去——这一步，就是信用循环的起点。</p>
+    </section>
+
+    <!-- 镜头 3 · 机制：派生 -->
+    <section class="scene" data-dur="22">
+      <div class="eyebrow">03 · 机制：贷款如何一轮轮放大存款</div>
+      <h2>贷出去的钱，<span class="hl">又变成新的存款</span></h2>
+      <div class="chain">
+        <div class="round reveal d1">
+          <div class="rh">第一轮 · 初始存款</div>
+          <div class="dep">100 元</div>
+          <div class="split">
+            <div class="res">准备金 20（示例 20%）</div>
+            <div class="loan">贷出 80</div>
+          </div>
+        </div>
+        <div class="round reveal d2">
+          <div class="rh">第二轮 · 80 进入新账户</div>
+          <div class="dep">80 元</div>
+          <div class="split">
+            <div class="res">准备金 16</div>
+            <div class="loan">贷出 64</div>
+          </div>
+        </div>
+        <div class="round reveal d3">
+          <div class="rh">第三轮 · 64 再流转</div>
+          <div class="dep">64 元</div>
+          <div class="split">
+            <div class="res">准备金 12.8</div>
+            <div class="loan">贷出 51.2</div>
+          </div>
+        </div>
+      </div>
+      <div class="mult reveal d4">
+        <span>每一轮贷出的钱，都会成为下一个人的存款</span>
+        <span class="formula">简化直觉：存款放大倍数 ≈ 1 ÷ 准备金率</span>
+      </div>
+    </section>
+
+    <!-- 镜头 4 · 转折 -->
+    <section class="scene" data-dur="14">
+      <div class="eyebrow">04 · 反直觉的一步</div>
+      <h2>不是钱在搬运，是<span class="hl">信用在扩张</span></h2>
+      <div class="twist">
+        <div class="card key reveal d1">
+          <h3>关键事实</h3>
+          <p>贷款一旦放出，借款人花出去或转存后，又形成新的存款。银行体系就在这个过程中，把信用一轮轮放大。</p>
+        </div>
+        <div class="card reveal d2">
+          <h3>但不是无限放大</h3>
+          <p>现实中还要受借款人还款意愿、银行风险偏好、资本与流动性约束等限制；准备金率只是理解这个过程的一把简化钥匙。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 镜头 5 · 现实落点 -->
+    <section class="scene" data-dur="16">
+      <div class="eyebrow">05 · 现实：谁在拧这个水龙头</div>
+      <h2>央行调节信用的<span class="hl">松紧阀门</span></h2>
+      <div class="taps">
+        <div class="tap easy reveal d1">
+          <h3>宽松 · 放水</h3>
+          <div class="meta">降息、降低准备金约束，流动性更充裕</div>
+          <ul>
+            <li>贷款更容易获得，信用扩张</li>
+            <li>需求与投资意愿回升，资产价格获得支撑</li>
+          </ul>
+        </div>
+        <div class="tap tight reveal d2">
+          <h3>紧缩 · 收水</h3>
+          <div class="meta">加息、提高资金成本，流动性收紧</div>
+          <ul>
+            <li>贷款意愿下降，信用收缩</li>
+            <li>需求降温，部分资产价格承压</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 镜头 6 · 结尾 -->
+    <section class="scene" data-dur="12">
+      <div class="end">
+        <div class="eyebrow">06 · 一句话记住</div>
+        <h2>银行不是搬运钱的中介，<br>而是<span class="hl">信用扩张的阀门</span>。</h2>
+        <div class="next reveal d1">下一节概念：<b>利率 —— 钱的价格，决定这道阀门松还是紧</b></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="caption">
+    <div class="ct" id="caption">你存进银行的钱，真的躺在金库里吗？</div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="safe" data-canvas-bottom-safe-area="24"></div>
+</main>
+
+<script>
+(function(){
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  var captions = [
+    "你存进银行的钱，真的躺在金库里吗？",
+    "银行收到存款后，只会留下一部分准备金，其余可以贷给需要钱的人。",
+    "贷出去的钱又变成别人的存款，一轮一轮派生，存款总量被放大。",
+    "这不是简单搬运钱，而是信用在扩张；但扩张受多重现实约束，并非无限。",
+    "央行通过利率和流动性调节这个阀门：宽松则信用扩张，紧缩则信用收缩。",
+    "记住：银行是信用扩张的阀门。下一节讲利率——钱的价格。"
+  ];
+  var total = scenes.reduce(function(s,el){return s + Number(el.dataset.dur);},0);
+  var capEl = document.getElementById("caption");
+  var barEl = document.getElementById("bar");
+  var replay = document.getElementById("replayBtn");
+  var music = document.getElementById("musicBtn");
+  var idx = 0, raf = null, start = null, playing = false;
+
+  function show(i){
+    scenes.forEach(function(el,k){el.classList.toggle("active", k===i);});
+    capEl.innerHTML = captions[i];
+    idx = i;
+  }
+  function tick(ts){
+    if(start===null) start=ts;
+    var el=(ts-start)/1000;
+    barEl.style.width = Math.min(100, el/total*100)+"%";
+    var acc=0, i=0;
+    for(;i<scenes.length;i++){
+      acc+=Number(scenes[i].dataset.dur);
+      if(el<acc){break;}
+    }
+    if(i>=scenes.length){ finish(); return; }
+    if(i!==idx){ show(i); }
+    raf=requestAnimationFrame(tick);
+  }
+  function play(){
+    cancelAnimationFrame(raf);
+    start=null; playing=true; replay.textContent="重播";
+    show(0);
+    raf=requestAnimationFrame(tick);
+  }
+  function finish(){
+    cancelAnimationFrame(raf); playing=false;
+    show(scenes.length-1);
+    barEl.style.width="100%";
+    replay.textContent="重播";
+  }
+  replay.addEventListener("click", play);
+  music.addEventListener("click", function(){
+    music.textContent = "BGM：当前为占位，成片请接入无版权氛围曲";
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

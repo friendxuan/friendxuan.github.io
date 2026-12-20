@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4712" style="width:1440px;height:4712px;">
+<head>
+<meta charset="UTF-8">
+<title>L1 概念五 · 债务与信用</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:4712px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:4712px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 三概念对比 */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+/* 四卡 */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+/* 三类主体 */
+.factors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.fc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 20px;}
+.fc .n{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:10px;}
+.fc h3{font-size:18px;margin-bottom:8px;}
+.fc p{font-size:15px;line-height:1.7;color:#a9b8c9;}
+.metric-note{margin-top:16px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+
+/* 指标条 */
+.bond{margin-top:24px;background:rgba(232,179,95,.07);border:1px solid rgba(232,179,95,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#e8b35f;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px;}
+.metric{background:rgba(255,255,255,.04);border-radius:14px;padding:20px;}
+.metric .big{font-size:17px;font-weight:600;color:#e8b35f;margin-bottom:8px;}
+.metric .lab{font-size:14.5px;color:#a9b8c9;line-height:1.6;}
+
+/* 对比卡片 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.vs .col{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.vs .col h3{font-size:21px;margin-bottom:8px;}
+.vs .col .en{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:14px;}
+.vs .col p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.vs .col.a{border-top:3px solid #5fb878;}
+.vs .col.b{border-top:3px solid #e8a05f;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:4712px;">
+<main data-canvas-root style="width:1440px;height:4712px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L1 概念层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 1 · 概念层 · 概念五</div>
+    <h1>债务与信用：<span class="accent">钱是怎么被借出来的</span></h1>
+    <div class="sub">信用如何创造债务，政府、企业、家庭债务各有什么特点，债务怎样连接增长、周期与风险</div>
+    <p class="lead">前面讲了货币、利率、物价和汇率。这一章补上信用这条线：货币不仅被持有，还被借出和欠着。信用是对未来还款的信任，债务是这种信任形成的还本付息承诺。理解债务怎么形成、由谁欠下、负担重不重，才能看懂经济为什么会周期轮转，风险又在哪里一步步累积。</p>
+    <div class="track">
+      <span class="tk on">① 货币</span>
+      <span class="tk on">② 利率</span>
+      <span class="tk on">③ 通胀与物价</span>
+      <span class="tk on">④ 汇率</span>
+      <span class="tk on">⑤ 债务与信用</span>
+      <span class="tk">⑥ 资产价格</span>
+    </div>
+  </header>
+
+  <!-- 01 信用与债务 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先分清：信用、债务与利率</h2>
+      <span class="sec-tag">CREDIT &amp; DEBT</span>
+    </div>
+    <p class="sec-desc">信用是"相信你以后能还"，债务是这份信任落到纸面上的还款义务，利率则是借用这笔钱的价格。三者一步扣一步。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">信用：对未来还款的信任</div>
+        <p>有了信用，现在就可以动用未来的购买力。信用建立在未来收入预期、抵押物价值、历史还款记录和制度保障之上；信心强弱直接决定信用愿不愿意放出去。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">债务：还本付息的义务</div>
+        <p>获得资金时承诺未来还本付息，是一项法律义务。同一笔债务，对债权人是一项资产，对债务人是一项负债，是资产负债表的两面。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">利率：债务的价格</div>
+        <p>借多久、借给谁、风险多高，决定利率高低（接概念二）。债务到期要还本，持有期间要付息；利率上行会加重浮动利率债务的付息压力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 信用如何被创造 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>信用是怎么被创造出来的</h2>
+      <span class="sec-tag">HOW CREDIT IS CREATED</span>
+    </div>
+    <p class="sec-desc">信用不是把已存的钱简单转手，而是基于对未来的判断被放出来；它随信心和抵押品价值扩张，也会在预期转弱时收缩。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">银行信贷派生资金</div>
+        <p>银行放出贷款时，同时在借款人账户记上一笔可用存款，信用扩张与存款派生相伴发生；这也是经济体中大部分购买力的来源之一。</p>
+      </div>
+      <div class="rs">
+        <div class="t">信用基于什么</div>
+        <p>看借款人未来收入是否稳定、有没有可抵押的资产、历史信用记录如何，以及金融机构对整体经济的风险判断；任一条件转弱，放款就会收紧。</p>
+      </div>
+      <div class="rs">
+        <div class="t">信用扩张</div>
+        <p>信心充足、抵押品升值、经营预期向好时，机构愿意放贷，企业和家庭愿意借钱，信用规模扩大，投资和消费随之增加。</p>
+      </div>
+      <div class="rs">
+        <div class="t">信用收缩</div>
+        <p>预期转弱、抵押品贬值、还款出现困难时，机构收紧放贷，债务人优先还债，信用规模收缩，需求和资产价格随之走弱。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 三类主体债务 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>谁在欠债：政府、企业与家庭</h2>
+      <span class="sec-tag">SECTOR DEBT</span>
+    </div>
+    <p class="sec-desc">不同部门借债的用途、还款来源和约束条件不同，分析债务风险时要先分清楚是哪一类主体欠的债。</p>
+    <div class="factors">
+      <div class="fc">
+        <div class="n">公共部门</div>
+        <h3>政府债务</h3>
+        <p>用于财政支出、基建投资和逆周期调节；还款主要靠税收和未来经济增长。关注点是债务率、利息占财政收入比重，以及债务是本币还是外币。</p>
+      </div>
+      <div class="fc">
+        <div class="n">私人部门</div>
+        <h3>企业债务</h3>
+        <p>用于扩产、投资、并购和日常周转；还款靠经营利润和现金流。关注点是杠杆率、现金流能否覆盖本息、所处行业周期和抵押品价值。</p>
+      </div>
+      <div class="fc">
+        <div class="n">私人部门</div>
+        <h3>家庭债务</h3>
+        <p>主要是房贷和消费贷；还款靠工资等可支配收入。关注点是收入负债比、房价这一主要抵押品，以及就业稳定性。</p>
+      </div>
+    </div>
+    <div class="metric-note">此外还有金融部门内部债务，如银行间拆借和机构间杠杆，主要起资金周转和放大杠杆的作用；分析系统性风险时需要一并观察。</div>
+  </section>
+
+  <!-- 04 债务负担怎么衡量 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>债务重不重：看四个维度，不只看余额</h2>
+      <span class="sec-tag">DEBT BURDEN</span>
+    </div>
+    <p class="sec-desc">判断债务风险，光看欠了多少不够，还要看相对体量、每年现金流、期限结构和币种。规模相同，负担可能完全不同。</p>
+    <div class="bond">
+      <h3>四个常用观察维度</h3>
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="big">债务率</div>
+          <div class="lab">债务余额相对 GDP 的比例，看债务在整个经济体量中的规模。</div>
+        </div>
+        <div class="metric">
+          <div class="big">付息压力</div>
+          <div class="lab">利息支出占财政收入或可支配收入的比重，看每年现金流被占用多少。</div>
+        </div>
+        <div class="metric">
+          <div class="big">期限结构</div>
+          <div class="lab">短期债务滚动压力大，到期要不断再借；长期债务摊还压力相对分散。</div>
+        </div>
+        <div class="metric">
+          <div class="big">本币 / 外币</div>
+          <div class="lab">本币债务可由流动性政策缓冲；外币债务受汇率和外汇储备约束（接概念四）。</div>
+        </div>
+      </div>
+      <div class="formula">直觉例子：家庭月薪 1 万元，房贷月供 6 千元，收入负债比过高，一旦失业或收入下降，抗风险能力就很弱。</div>
+    </div>
+  </section>
+
+  <!-- 05 债务与周期 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>债务怎样连接增长与周期</h2>
+      <span class="sec-tag">DEBT &amp; CYCLE</span>
+    </div>
+    <p class="sec-desc">债务是把未来收入提前到今天使用：适度扩张支撑增长，过度累积则在未来形成还本付息的枷锁。上行和下行是同一套机制的两个方向。</p>
+    <div class="vs">
+      <div class="col a">
+        <h3>上行：债务扩张推动增长</h3>
+        <div class="en">EXPANSION</div>
+        <p>信用扩张 → 投资和消费增加 → 需求上升、资产价格上涨 → 抵押品升值、信心增强 → 进一步借贷。债务在这一阶段放大了增长，也抬高了整体杠杆。</p>
+      </div>
+      <div class="col b">
+        <h3>下行：债务累积埋下风险</h3>
+        <div class="en">DELEVERAGING</div>
+        <p>债务超过收入增长 → 还本付息挤压消费和投资 → 抵押品贬值、信心转弱 → 信贷收缩、资产抛售。还债压力集中释放时，就从增长问题转为风险问题。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>债务的两面性</h3>
+      <p>合理债务把未来收入提前配置到今天，支持投资和跨期消费；过度债务让未来收入被利息和还本锁死，一旦还款不畅，就可能演变为违约、重组乃至危机。判断关键不是有没有债务，而是还债来源是否稳定、杠杆是否可持续。</p>
+    </div>
+  </section>
+
+  <!-- 06 违约与传导 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>还不上钱：违约、重组与风险传导</h2>
+      <span class="sec-tag">DEFAULT &amp; CONTAGION</span>
+    </div>
+    <p class="sec-desc">单个债务人还不上是信用事件；当违约沿债权债务链条扩散开来，就会演变成系统性风险。完整的危机剧本在 L5 周期与危机章节展开。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">违约</div>
+        <p>债务人到期无力还本付息。单个违约影响局部信用；大面积、跨部门违约，说明偿债能力出现系统性问题。</p>
+      </div>
+      <div class="rs">
+        <div class="t">债务重组</div>
+        <p>通过展期、降息、减免等方式重新安排还款条件，债权人承担部分损失，换取债务人避免彻底崩盘，是违约前后常见的缓冲手段。</p>
+      </div>
+      <div class="rs">
+        <div class="t">链条传导</div>
+        <p>违约使债权人资产缩水 → 债权人收缩放贷 → 需求和资产价格进一步下跌 → 更多债务人还款困难，链条自我强化。</p>
+      </div>
+      <div class="rs">
+        <div class="t">政策介入的位置</div>
+        <p>央行提供流动性、财政承担损失或推动重组，目的是打断传导链条、稳住信心；介入时机和力度，决定下行是温和调整还是深度危机。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 误区 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <p class="sec-desc">入门阶段谈债务，最容易把规模当成唯一标准，或把不同部门的债务混为一谈。</p>
+    <div class="reasons">
+      <div class="rs">
+        <div class="t">误区一：债务越少越好</div>
+        <p>合理债务支持投资和跨期配置，关键是还债来源和可持续性，而不是规模本身；零债务也可能意味着错失发展机会。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：政府债务等同家庭债务</div>
+        <p>政府掌握税收和本币发行的主权，约束条件与家庭不同；不能直接用家庭账本的逻辑判断政府债务，要看币种、增长和融资能力。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：只看债务余额</div>
+        <p>更要看现金流能否覆盖本息、期限长短、本币还是外币、抵押品价值，以及所处的利率和增长环境。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s8">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>信用是对未来还款的信任，债务是还本付息的义务，利率是债务的价格；同一笔债务既是债权人的资产，也是债务人的负债。</li>
+        <li>信用基于收入预期、抵押品和制度保障被创造出来，随信心和抵押品价值扩张，也会在预期转弱时收缩。</li>
+        <li>债务分政府、企业、家庭三类，用途和还款来源不同；衡量负担要看债务率、付息压力、期限结构和币种，不能只看余额。</li>
+        <li>适度债务把未来收入提前使用、支撑增长，过度债务挤压未来现金流；违约沿债权债务链条传导，就从增长问题演变为风险问题。</li>
+      </ul>
+      <div class="next">下一节概念六：<b>资产价格 —— 把货币、利率、通胀、汇率和债务串到一起，股票、债券、房产、大宗商品和黄金的价格究竟由什么决定？</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s9">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态机制与分析框架，不代表任何时点的债务水平或走势；不同经济体的债务口径、统计范围和政策约束存在差异，具体数据以官方公告与权威信源为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L1-概念四-汇率.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">概念四 · 汇率</span>
+</a>
+  <a class="next" href="L1-概念六-资产价格.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念六 · 资产价格</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L1 概念层 · 概念五 债务与信用 · 下一节进入概念六 资产价格</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

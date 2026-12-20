@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="系统化财务分析与股票选股实战手册：财务指标、行业差异、选股流程、估值方法、案例与检查清单。">
+<title>系统化财务分析与股票选股实战手册</title>
+<style>
+:root{
+ --bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#5d687c;--line:#e2e7f0;
+ --blue:#2457c5;--blue-soft:#edf3ff;--green:#147d55;--green-soft:#eaf7f0;
+ --amber:#9a6100;--amber-soft:#fff5df;--red:#b42332;--red-soft:#fff0f1;
+ --shadow:0 8px 28px rgba(20,35,65,.07);--radius:16px;--max:1180px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header.hero{background:linear-gradient(125deg,#142b55,#2457a6 62%,#3976bb);color:#fff;padding:54px 24px 46px}
+.hero-inner{max-width:var(--max);margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c8d9ff;font-weight:800}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.2;margin:12px 0 16px;letter-spacing:-.03em}
+.hero p{max-width:850px;color:#e5edff;font-size:17px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero-meta span{border:1px solid #ffffff55;background:#ffffff14;border-radius:99px;padding:5px 12px;font-size:13px}
+.layout{max-width:var(--max);margin:28px auto;padding:0 20px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;align-items:start}
+nav{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+nav strong{display:block;font-size:14px;margin:0 0 10px}
+nav a{display:block;color:#46536a;font-size:13px;padding:5px 8px;border-radius:7px;line-height:1.45}
+nav a:hover{background:var(--blue-soft);color:var(--blue);text-decoration:none}
+main{min-width:0}
+section,.intro-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:20px;box-shadow:var(--shadow)}
+h2{font-size:25px;line-height:1.35;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);letter-spacing:-.02em}
+h3{font-size:19px;margin:26px 0 10px;line-height:1.4}
+h4{font-size:16px;margin:18px 0 7px}
+p{margin:9px 0}
+.lead{font-size:17px;color:#354158}
+.small{font-size:13px;color:var(--muted)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.callout{padding:15px 17px;border-radius:12px;margin:16px 0;border-left:4px solid var(--blue);background:var(--blue-soft)}
+.callout.good{border-color:var(--green);background:var(--green-soft)}
+.callout.warn{border-color:#d18a16;background:var(--amber-soft)}
+.callout.danger{border-color:var(--red);background:var(--red-soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.tile h4{margin:0 0 6px}
+table{border-collapse:collapse;width:100%;margin:13px 0 18px;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+th{background:#f0f4fa;color:#29364c;font-weight:750}
+tr:nth-child(even) td{background:#fbfcfe}
+.formula{background:#f5f7fb;border:1px solid var(--line);padding:12px 14px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;margin:9px 0}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:750;background:var(--blue-soft);color:var(--blue);margin:2px 3px 2px 0}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.red{background:var(--red-soft);color:var(--red)}
+ul,ol{padding-left:23px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:11px 14px}
+summary{font-weight:750;cursor:pointer}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.checklist input{margin-top:6px;accent-color:var(--green)}
+.progress{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+footer{max-width:var(--max);margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+button{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+button:hover{background:var(--blue-soft)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:330px}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){header.hero{padding:36px 18px}.layout{padding:0 12px;margin:14px auto}section,.intro-card{padding:19px}h2{font-size:22px}table{display:block;overflow-x:auto;white-space:normal}td,th{min-width:115px}}
+@media print{body{background:#fff;font-size:11pt}.hero{background:#fff!important;color:#111!important;padding:20px 0!important}.hero p,.eyebrow{color:#333!important}.layout{display:block;margin:0;padding:0}nav{display:none}section,.intro-card{box-shadow:none;break-inside:avoid;border:0;padding:12px 0}a{color:#111}button{display:none}footer{padding:10px 0}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">INVESTING · FINANCIAL ANALYSIS · PRACTICAL WORKBOOK</div>
+  <h1>系统化财务分析与股票选股实战手册</h1>
+  <p>从理解商业模式，到读懂三张财务报表；从关键指标的计算与交叉验证，到行业化估值、情景分析和投资决策。目标不是机械寻找“低 PE”，而是建立一套可重复、可解释、能识别风险的研究流程。</p>
+  <div class="hero-meta"><span>完整学习路径</span><span>指标公式与用法</span><span>行业差异</span><span>案例演练</span><span>可打印检查清单</span></div>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="目录">
+ <strong>内容导航</strong>
+ <a href="#start">如何使用本手册</a>
+ <a href="#framework">一、选股总框架</a>
+ <a href="#business">二、先理解生意</a>
+ <a href="#statements">三、读懂三张报表</a>
+ <a href="#metrics-growth">四、成长指标</a>
+ <a href="#metrics-profit">五、盈利与资本回报</a>
+ <a href="#metrics-cash">六、现金流与盈利质量</a>
+ <a href="#metrics-balance">七、资产负债与偿债</a>
+ <a href="#metrics-efficiency">八、营运效率</a>
+ <a href="#valuation">九、估值指标与方法</a>
+ <a href="#industry">十、行业指标体系</a>
+ <a href="#combinations">十一、指标组合选股：五种策略</a>
+ <a href="#crosscheck">十二、指标交叉验证：从数字找真相</a>
+ <a href="#workflow">十三、实战选股流程</a>
+ <a href="#screen">十四、初筛规则与评分卡</a>
+ <a href="#case">十五、完整案例演练</a>
+ <a href="#redflags">十六、财务红旗与常见误区</a>
+ <a href="#portfolio">十七、买入后如何跟踪</a>
+ <a href="#checklist">十八、研究检查清单</a>
+ <a href="#glossary">附录：指标速查表</a>
+</nav>
+<main>
+<div class="intro-card" id="start">
+ <div class="kicker">先读这里</div>
+ <h2>如何使用本手册</h2>
+ <p class="lead">不要试图一次记住所有指标。正确顺序是：先理解公司如何赚钱，再用财务数据验证商业模式，最后才做估值。</p>
+ <div class="grid">
+  <div class="tile"><h4>初学者</h4><p>按章节顺序阅读，先掌握三张报表、收入增长、利润率、ROIC、现金流和 PE/PB/EV 倍数。</p></div>
+  <div class="tile"><h4>有经验的投资者</h4><p>直接跳到行业指标、估值方法、评分卡和案例，检查自己是否忽略了行业口径与财务质量。</p></div>
+  <div class="tile"><h4>分析单一公司</h4><p>使用第 11、16 章的流程与清单；每个结论都记录数据来源、期间、计算口径和反例。</p></div>
+  <div class="tile"><h4>比较多家公司</h4><p>统一财报期间、币种、会计口径和指标定义。先同行比较，再与公司自身历史比较。</p></div>
+ </div>
+ <div class="callout warn"><b>重要边界：</b>指标没有跨行业通用的“神奇及格线”。参考阈值只能作为调查起点；必须结合商业模式、周期位置、会计政策、国家和行业特征判断。历史表现也不保证未来回报。</div>
+</div>
+
+<section id="framework">
+<h2>一、选股总框架：五个问题，五道关</h2>
+<p>选股不是寻找某个数字最漂亮的股票，而是判断企业未来能够创造多少可分配给资本提供者的现金，以及你为这份未来现金流支付了什么价格。</p>
+<table><thead><tr><th>关卡</th><th>核心问题</th><th>主要证据</th><th>常见淘汰原因</th></tr></thead><tbody>
+<tr><td>1. 商业模式</td><td>公司如何创造价值、向谁收费？</td><td>产品、客户、定价权、市场空间、竞争格局</td><td>需求萎缩、产品可替代、商业模式不清</td></tr>
+<tr><td>2. 成长与盈利</td><td>业务能否扩大并产生回报？</td><td>收入 CAGR、利润率、ROIC、增量 ROIC</td><td>增长靠低价促销、并购或持续烧钱</td></tr>
+<tr><td>3. 财务质量</td><td>账面利润能否变成现金？</td><td>CFO、FCF、应收、存货、会计政策</td><td>利润与现金长期背离、频繁调整口径</td></tr>
+<tr><td>4. 财务韧性</td><td>企业能否承受逆风？</td><td>净债务、利息保障、到期结构、流动性</td><td>短债压力、再融资依赖、契约风险</td></tr>
+<tr><td>5. 估值与回报</td><td>当前价格是否提供足够回报？</td><td>PE、EV/EBIT、FCF Yield、DCF、情景分析</td><td>价格已反映过度乐观预期、安全边际不足</td></tr>
+</tbody></table>
+<div class="callout good"><b>研究原则：</b>先判断“公司好不好”，再判断“股票贵不贵”。好公司可能是坏投资（买得太贵）；便宜股票也可能是价值陷阱（基本面持续恶化）。</div>
+<h3>三种不同的“好”</h3>
+<ul><li><b>好生意：</b>客户愿意持续付费，公司有定价权或成本优势，资本回报高。</li><li><b>好公司：</b>管理层配置资本理性、治理可信、财务稳健，能把好生意经营好。</li><li><b>好股票：</b>在合理甚至有吸引力的价格买入，未来风险调整后回报有吸引力。</li></ul>
+</section>
+
+<section id="business">
+<h2>二、先理解生意：财务指标之前的功课</h2>
+<h3>1. 用一句话说清楚公司如何赚钱</h3>
+<p>尝试写出：“公司向谁提供什么产品或服务，按什么方式收费，主要成本是什么，客户为什么选择它。”如果无法说清楚，就先不要急着看估值。</p>
+<h3>2. 拆解收入来源</h3>
+<ul><li>按产品、地区、客户类型、渠道拆分收入。</li><li>区分一次性收入、订阅收入、交易佣金、项目收入和经常性服务收入。</li><li>观察客户集中度、续约率、流失率、客单价和销量/价格贡献。</li><li>区分内生增长与收购并表带来的增长。</li></ul>
+<h3>3. 判断竞争优势（护城河）</h3>
+<table><tr><th>优势类型</th><th>可观察证据</th><th>需要追问</th></tr>
+<tr><td>品牌与信任</td><td>溢价能力、复购率、低获客成本</td><td>品牌溢价是否在削弱？</td></tr>
+<tr><td>网络效应</td><td>用户/商户增加后产品价值提高</td><td>用户是否多归属？迁移成本高吗？</td></tr>
+<tr><td>转换成本</td><td>客户留存、续约率、实施成本</td><td>客户是否有替代方案？</td></tr>
+<tr><td>成本优势</td><td>单位成本低、规模经济、稳定毛利</td><td>优势来自技术、采购还是周期红利？</td></tr>
+<tr><td>无形资产/牌照</td><td>专利、监管许可、稀缺资源</td><td>保护期限和监管环境如何？</td></tr>
+</table>
+<h3>4. 市场空间与增长跑道</h3>
+<p>不要只引用庞大的 TAM（总潜在市场）。应自下而上估算：可服务客户数 × 渗透率 × 单客户收入，并考虑竞争者、价格下降、渠道容量和公司执行能力。市场很大，不代表这家公司一定能取得份额。</p>
+<h3>5. 管理层与资本配置</h3>
+<ul><li>利润留存后投向哪里：扩产、研发、收购、还债、分红还是回购？</li><li>收购价格是否合理，商誉是否不断堆积？</li><li>回购是否在低估时进行，还是高估时回购并抵消股权激励？</li><li>管理层是否兑现过去指引？是否频繁调整“经调整利润”？</li><li>关联交易、股权质押、少数股东利益和治理结构是否清晰？</li></ul>
+</section>
+
+<section id="statements">
+<h2>三、读懂三张财务报表：指标的原材料</h2>
+<h3>1. 利润表：一个期间赚了多少</h3>
+<p>典型链条：营业收入 − 销售成本 = 毛利润；毛利润 − 经营费用 = 营业利润；再考虑利息、税项及非经营项目，得到净利润。</p>
+<table><tr><th>项目</th><th>要回答的问题</th><th>注意事项</th></tr>
+<tr><td>Revenue</td><td>卖了多少？增长来自价格还是销量？</td><td>识别总额/净额确认、退货、合同负债</td></tr>
+<tr><td>COGS</td><td>交付产品/服务花了多少？</td><td>成本分类会影响毛利率可比性</td></tr>
+<tr><td>Gross Profit</td><td>扣除直接成本后剩多少？</td><td>关注产品组合和价格变化</td></tr>
+<tr><td>Operating Expenses</td><td>销售、研发、管理花费多少？</td><td>费用资本化可能使当期利润偏高</td></tr>
+<tr><td>Operating Income / EBIT</td><td>核心经营赚了多少？</td><td>留意重组、减值等一次性项目</td></tr>
+<tr><td>Net Income</td><td>归属股东的会计利润多少？</td><td>检查少数股东、税率、非经常项目</td></tr>
+<tr><td>EPS</td><td>每股对应多少利润？</td><td>使用稀释后加权平均股数</td></tr></table>
+<h3>2. 资产负债表：某一时点拥有什么、欠什么</h3>
+<p>资产 = 负债 + 股东权益。看资产质量，不只看资产总额：现金能否自由使用？应收账款能否收回？存货是否过时？商誉是否可能减值？债务何时到期？</p>
+<h3>3. 现金流量表：现金实际如何流动</h3>
+<ul><li><b>经营活动现金流 CFO：</b>主营经营及营运资本变化带来的现金。</li><li><b>投资活动现金流：</b>资本开支、收购、处置资产和投资。</li><li><b>融资活动现金流：</b>借款、还债、发行股份、分红和回购。</li></ul>
+<h3>4. 统一口径，避免“算对公式却比错数字”</h3>
+<table><tr><th>口径问题</th><th>建议做法</th></tr>
+<tr><td>FY 与 TTM</td><td>FY 是完整财年；TTM 是最近连续 12 个月。周期性企业要看多个年度。</td></tr>
+<tr><td>期末余额与平均余额</td><td>ROE、ROA、周转率通常用期间平均余额；不要随意用期末值。</td></tr>
+<tr><td>基本股数与稀释股数</td><td>EPS 和每股估值优先核对稀释后加权平均股数。</td></tr>
+<tr><td>持续经营与一次性项目</td><td>将经常性经营利润与资产出售、重组、减值、税务收益分开。</td></tr>
+<tr><td>币种与会计准则</td><td>同行比较需统一币种、期间、IFRS/US GAAP 及重要分类差异。</td></tr>
+<tr><td>并购与有机增长</td><td>拆出收购贡献、汇率影响和内生增长。</td></tr></table>
+<div class="callout warn"><b>实用习惯：</b>每个指标旁边记录“数值 + 期间 + 来源 + 口径”。例如：ROIC 14%，FY2025，采用税后经营利润/平均投入资本，商誉是否计入需注明。</div>
+</section>
+
+<section id="metrics-growth">
+<h2>四、成长指标：增长是否真实、可持续、有价值</h2>
+<table><tr><th>指标</th><th>公式/含义</th><th>怎么用</th><th>陷阱</th></tr>
+<tr><td>Revenue Growth</td><td>(本期收入/上期收入)−1</td><td>看 3–5 年趋势、同行和市场份额</td><td>并购、汇率、低基数、提前确认收入</td></tr>
+<tr><td>Revenue CAGR</td><td>(期末/期初)^(1/n)−1</td><td>平滑多年的复合增长</td><td>掩盖中间年度剧烈波动</td></tr>
+<tr><td>Gross Profit Growth</td><td>毛利润同比增长</td><td>判断增长是否带来更多毛利</td><td>收入涨但毛利额/率下降</td></tr>
+<tr><td>EBIT Growth</td><td>营业利润增长</td><td>观察核心经营利润扩张</td><td>一次性费用导致基数失真</td></tr>
+<tr><td>EPS Growth</td><td>每股收益增长</td><td>关注股东每股盈利的变化</td><td>回购减少股数也能推高 EPS</td></tr>
+<tr><td>FCF Growth</td><td>自由现金流增长</td><td>验证增长是否变成现金</td><td>资本开支周期导致年度波动</td></tr>
+<tr><td>Organic Growth</td><td>剔除收购及汇率后的增长</td><td>看原有业务是否真正扩张</td><td>公司披露口径可能不统一</td></tr>
+<tr><td>订单/积压订单</td><td>未来待交付订单</td><td>适合工程、设备等项目型业务</td><td>订单可取消、毛利率可能很低</td></tr>
+<tr><td>ARR / MRR</td><td>年度/月度经常性收入</td><td>适合订阅业务，跟踪经常性收入规模</td><td>不等于已实现收入或现金</td></tr>
+<tr><td>NRR / GRR</td><td>客户收入留存率</td><td>观察现有客户扩张与流失</td><td>注意计算是否含价格上涨、交叉销售</td></tr>
+</table>
+<h3>复合增长率计算示例</h3>
+<div class="formula">CAGR = (第 5 年收入 ÷ 第 1 年收入) ^ (1 ÷ 4) − 1</div>
+<p>假设收入从 100 增至 200，历时 4 年，CAGR 约为 18.9%。但仍需查看逐年增长，避免起点或终点异常。</p>
+<h3>增长质量的四个追问</h3>
+<ol><li>增长来自销量、价格、产品组合、市场扩张还是并购？</li><li>增长是否带来毛利润和经营利润同步增加？</li><li>为了增长投入了多少新增资本？新增资本回报如何？</li><li>增长是否需要持续稀释股东、借债或补贴客户？</li></ol>
+<div class="callout good"><b>关键概念：增量 ROIC</b><div class="formula">增量 ROIC ≈ 新增税后经营利润 ÷ 新增投入资本</div>公司过去 ROIC 很高不代表新增项目也优秀。若增长需要大量资本，但新增回报低于资本成本，规模越大未必越创造价值。</div>
+</section>
+
+<section id="metrics-profit">
+<h2>五、盈利能力与资本回报：公司是否创造经济价值</h2>
+<table><tr><th>指标</th><th>公式</th><th>主要用途与解读</th></tr>
+<tr><td>Gross Margin 毛利率</td><td>毛利润 ÷ 收入</td><td>反映产品/服务直接成本后的空间；结合价格、产品组合和竞争看。</td></tr>
+<tr><td>Operating Margin 营业利润率</td><td>EBIT ÷ 收入</td><td>观察核心经营扣除运营费用后的盈利能力。</td></tr>
+<tr><td>EBITDA Margin</td><td>EBITDA ÷ 收入</td><td>常用于资本密集或并购比较；不能忽略维护性资本开支。</td></tr>
+<tr><td>Net Margin 净利率</td><td>净利润 ÷ 收入</td><td>受利息、税率、非经营项目影响，需拆解。</td></tr>
+<tr><td>R&D / Sales</td><td>研发费用 ÷ 收入</td><td>观察研发投入强度；资本化研发会影响可比性。</td></tr>
+<tr><td>SG&A / Sales</td><td>销售及管理费用 ÷ 收入</td><td>判断规模效应和费用纪律。</td></tr>
+<tr><td>ROE</td><td>净利润 ÷ 平均股东权益</td><td>股东账面资本回报；需检查杠杆和回购影响。</td></tr>
+<tr><td>ROA</td><td>净利润 ÷ 平均总资产</td><td>资产整体盈利效率；金融机构与非金融企业不可简单横比。</td></tr>
+<tr><td>ROIC</td><td>NOPAT ÷ 平均投入资本</td><td>衡量经营资本回报，适合判断价值创造。</td></tr>
+<tr><td>ROCE</td><td>EBIT ÷ 平均资本占用</td><td>资本密集企业常用，需统一资本定义。</td></tr>
+<tr><td>EVA</td><td>NOPAT − 投入资本×WACC</td><td>估算扣除资本成本后的经济利润。</td></tr></table>
+<h3>ROE：不要只看数字，要拆解来源</h3>
+<div class="formula">ROE = 净利率 × 总资产周转率 × 权益乘数</div>
+<p>这就是杜邦分析。ROE 上升可能来自利润率改善、资产效率提高，也可能只是负债增加、权益基数缩小。</p>
+<h3>ROIC：核心计算逻辑</h3>
+<div class="formula">NOPAT = EBIT × (1 − 正常化税率)</div>
+<div class="formula">投入资本 ≈ 有息债务 + 股东权益 − 超额现金（按分析口径调整）</div>
+<div class="formula">ROIC = NOPAT ÷ 平均投入资本</div>
+<p>不同研究者对租赁负债、商誉、超额现金、少数股东权益和研发资本化的处理可能不同。关键不是追求唯一标准，而是保持口径一致，并解释调整。</p>
+<h3>资本成本与价值创造</h3>
+<p>若 ROIC 长期高于 WACC（加权平均资本成本），企业通常在创造经济价值；若低于 WACC，增长可能在毁损价值。WACC 估算本身存在不确定性，应做区间而不是假装精确。</p>
+<div class="callout warn"><b>警惕：</b>极高 ROE 可能来自负权益、巨额回购、一次性收益或高杠杆。遇到异常 ROE，先看权益基数、负债、现金流和杜邦拆解。</div>
+</section>
+
+<section id="metrics-cash">
+<h2>六、现金流与盈利质量：利润有没有变成现金</h2>
+<table><tr><th>指标</th><th>公式</th><th>如何解读</th></tr>
+<tr><td>CFO</td><td>经营活动现金流净额</td><td>观察核心业务现金生成能力及营运资本变化。</td></tr>
+<tr><td>FCF</td><td>CFO − CapEx</td><td>常用简化自由现金流；需区分维护性与扩张性资本开支。</td></tr>
+<tr><td>CFO / Net Income</td><td>CFO ÷ 净利润</td><td>多年累计接近或高于 1 通常较健康，但行业和营运资本周期会影响。</td></tr>
+<tr><td>FCF Margin</td><td>FCF ÷ 收入</td><td>收入转化为自由现金流的比例。</td></tr>
+<tr><td>FCF Yield</td><td>FCF ÷ 市值</td><td>股权市值对应的自由现金流收益率；定义需确认使用股权 FCF。</td></tr>
+<tr><td>CapEx Intensity</td><td>CapEx ÷ 收入</td><td>资本投入强度；需与行业和增长阶段比较。</td></tr>
+<tr><td>Cash Conversion</td><td>现金流/利润相关比率</td><td>用多年趋势判断利润质量，明确具体分子分母。</td></tr></table>
+<h3>FCF 不是一个完全统一的口径</h3>
+<ul><li><b>简化 FCF：</b>CFO − 资本开支，常用于快速分析。</li><li><b>FCFF：</b>面向全部资本提供者的自由现金流，通常用于 EV 估值。</li><li><b>FCFE：</b>扣除债务净偿还等项目后，面向普通股股东的现金流。</li></ul>
+<div class="formula">FCFF ≈ EBIT×(1−税率) + D&amp;A − CapEx − ΔNWC</div>
+<div class="formula">FCFE ≈ 净利润 + 非现金费用 − CapEx − ΔNWC + 净借款</div>
+<h3>现金流背离的排查顺序</h3>
+<ol><li>应收账款、合同资产是否增长过快？</li><li>存货是否堆积，是否存在跌价风险？</li><li>应付账款增加是否暂时推高 CFO？</li><li>是否存在客户预付款、递延收入等时点效应？</li><li>资本开支是否被费用化/资本化处理改变？</li><li>是否存在保理、供应链融资或其他表外安排？</li></ol>
+</section>
+
+<section id="metrics-balance">
+<h2>七、资产负债表与偿债能力：公司能否熬过逆风</h2>
+<table><tr><th>指标</th><th>公式/含义</th><th>使用提醒</th></tr>
+<tr><td>Debt / Equity</td><td>债务 ÷ 股东权益</td><td>需明确债务只含有息债务还是全部负债；负权益时失去意义。</td></tr>
+<tr><td>Net Debt</td><td>有息债务 − 可动用现金</td><td>受受限现金、租赁负债和金融子公司影响。</td></tr>
+<tr><td>Net Debt / EBITDA</td><td>净债务 ÷ EBITDA</td><td>粗略杠杆指标；EBITDA 不等于可用于还债的现金。</td></tr>
+<tr><td>Interest Coverage</td><td>EBIT ÷ 利息费用</td><td>检查利息负担；浮息债务和资本化利息也要看。</td></tr>
+<tr><td>Current Ratio</td><td>流动资产 ÷ 流动负债</td><td>存货难变现时可能高估短期偿债能力。</td></tr>
+<tr><td>Quick Ratio</td><td>(现金+短期投资+应收) ÷ 流动负债</td><td>更严格，但应收质量仍重要。</td></tr>
+<tr><td>Cash Ratio</td><td>现金及等价物 ÷ 流动负债</td><td>观察最即时的流动性缓冲。</td></tr>
+<tr><td>Debt Maturity</td><td>债务到期结构</td><td>关注未来 12–24 个月集中到期与再融资环境。</td></tr>
+</table>
+<h3>分析债务不能只看一个倍数</h3>
+<ul><li>债务利率是固定还是浮动？利率上升会怎样？</li><li>债务以什么币种计价？收入币种是否匹配？</li><li>有无抵押、担保、财务契约和潜在违约条款？</li><li>现金是否受限制，是否位于无法自由上划的子公司？</li><li>企业是否依赖持续发债或增发来维持运营？</li></ul>
+<div class="callout danger"><b>压力测试：</b>假设收入下降 15%、EBITDA 利润率下降 3 个百分点、利率上升 2 个百分点，企业是否仍能支付利息、到期债务和必要资本开支？</div>
+</section>
+
+<section id="metrics-efficiency">
+<h2>八、营运效率：资金是否被卡在经营环节</h2>
+<table><tr><th>指标</th><th>公式</th><th>解释</th></tr>
+<tr><td>Asset Turnover</td><td>收入 ÷ 平均总资产</td><td>每单位资产产生多少收入。</td></tr>
+<tr><td>Inventory Turnover</td><td>销售成本 ÷ 平均存货</td><td>存货周转速度；需留意季节性。</td></tr>
+<tr><td>DIO</td><td>平均存货 ÷ 销售成本 × 天数</td><td>存货在手天数。</td></tr>
+<tr><td>DSO</td><td>平均应收账款 ÷ 收入 × 天数</td><td>平均收款天数；与信用政策、客户结构有关。</td></tr>
+<tr><td>DPO</td><td>平均应付账款 ÷ 销售成本 × 天数</td><td>平均付款天数；过度延长可能损害供应链。</td></tr>
+<tr><td>CCC</td><td>DIO + DSO − DPO</td><td>现金转换周期；越短通常越省营运资金，但行业差异很大。</td></tr>
+</table>
+<p>例如 DSO 从 45 天升至 75 天，可能意味着客户付款变慢，也可能是客户结构、季节性或业务模式变化。需要结合逾期账龄、坏账准备、合同条款和同行判断。</p>
+</section>
+
+<section id="valuation">
+<h2>九、估值：从相对倍数到内在价值</h2>
+<p>估值不是给股票贴上“便宜/贵”的标签，而是将价格与企业未来现金流、盈利能力和风险联系起来。至少用两种方法交叉验证，并做悲观、基准、乐观情景。</p>
+<h3>1. 股权估值倍数</h3>
+<table><tr><th>指标</th><th>公式</th><th>适用与限制</th></tr>
+<tr><td>PE</td><td>股价 ÷ EPS；或市值 ÷ 净利润</td><td>适合有稳定正利润企业；亏损、周期高峰利润会误导。</td></tr>
+<tr><td>Forward PE</td><td>当前价格 ÷ 预期未来 EPS</td><td>依赖预测；检查预测来源、修订趋势和实现风险。</td></tr>
+<tr><td>PB</td><td>市值 ÷ 普通股账面权益</td><td>适合资产负债表有意义的行业；无形资产和 ROE 影响很大。</td></tr>
+<tr><td>PS</td><td>市值 ÷ 收入</td><td>适合尚未稳定盈利的成长公司；必须结合毛利率和未来利润率。</td></tr>
+<tr><td>PEG</td><td>PE ÷ EPS 增长率（通常以百分数数值输入）</td><td>增长预测误差会放大；不同增长阶段不可机械比较。</td></tr>
+<tr><td>E/P</td><td>EPS ÷ 股价 = 1/PE</td><td>盈利收益率，不等于现金分红收益率。</td></tr>
+<tr><td>Dividend Yield</td><td>每股年度股息 ÷ 股价</td><td>检查派息可持续性、特别股息和除息影响。</td></tr>
+<tr><td>Buyback Yield</td><td>净回购金额 ÷ 市值</td><td>需扣除股权激励稀释，回购价格也重要。</td></tr>
+</table>
+<div class="callout warn"><b>PEG 口径提醒：</b>若 PE=20，预期 EPS 增长率为 20%，常见简化 PEG=1。这里增长率以“20”而不是“0.20”代入。不同数据平台可能采用不同定义，比较前必须确认。</div>
+<h3>2. 企业价值（EV）倍数</h3>
+<div class="formula">EV ≈ 市值 + 有息债务 + 优先股 + 少数股东权益 − 现金及现金等价物</div>
+<table><tr><th>指标</th><th>公式</th><th>使用场景</th></tr>
+<tr><td>EV / Sales</td><td>EV ÷ 收入</td><td>不同资本结构企业的收入估值；需看利润率路径。</td></tr>
+<tr><td>EV / EBITDA</td><td>EV ÷ EBITDA</td><td>资本结构中性比较；忽略资本开支、营运资本和税。</td></tr>
+<tr><td>EV / EBIT</td><td>EV ÷ EBIT</td><td>计入折旧摊销影响，适合比较经营盈利。</td></tr>
+<tr><td>EV / FCF</td><td>EV ÷ FCFF（口径需匹配）</td><td>企业价值与全资本自由现金流匹配。</td></tr>
+<tr><td>FCF Yield</td><td>FCF ÷ 对应价值基数</td><td>必须说明是 FCFE/市值还是 FCFF/EV，不能混用。</td></tr>
+</table>
+<h3>3. DCF：现金流折现</h3>
+<p>DCF 的核心是估计未来自由现金流，再按风险调整后的折现率折回今天。它不是精确预测机器，而是检验当前价格隐含了怎样的增长和利润率假设。</p>
+<div class="formula">企业价值 EV = Σ[FCFFₜ ÷ (1+WACC)ᵗ] + 终值 ÷ (1+WACC)ⁿ</div>
+<div class="formula">终值（永续增长法）= FCFFₙ₊₁ ÷ (WACC − g)</div>
+<p>其中 WACC 必须大于长期增长率 g。终值占估值比例过高时，结果对假设极其敏感。</p>
+<h4>DCF 的实际操作步骤</h4>
+<ol><li>从正常化收入基数开始，预测 5–10 年收入增长。</li><li>预测 EBIT 利润率，解释规模效应、竞争和成本变化。</li><li>估计现金税率、折旧摊销、资本开支和营运资本需求。</li><li>计算 FCFF，并明确租赁、研发资本化等口径。</li><li>估计 WACC 和长期增长率，设置合理区间。</li><li>折现显性预测期与终值，得到 EV。</li><li>EV 扣除净债务及其他优先索取权，得到股权价值；再除以稀释股数。</li><li>做敏感性表：WACC、长期增长率、利润率、增长率分别变化时估值如何变化。</li></ol>
+<h3>4. 其他内在价值方法</h3>
+<table><tr><th>方法</th><th>主要适用对象</th><th>核心思想</th></tr>
+<tr><td>DDM 股利折现</td><td>股息政策稳定、派息可预测企业</td><td>折现未来股利；不适合不派息或派息剧烈波动企业。</td></tr>
+<tr><td>FCFE 折现</td><td>可预测股东自由现金流企业</td><td>直接折现股东可得现金流，使用股权成本。</td></tr>
+<tr><td>剩余收益模型</td><td>银行等账面价值较重要的公司</td><td>账面权益加未来超额收益现值。</td></tr>
+<tr><td>NAV</td><td>房地产、投资控股、资源资产</td><td>资产价值减负债；需对资产估值打折并考虑税费。</td></tr>
+<tr><td>反向 DCF</td><td>任何有可估现金流的企业</td><td>从当前股价倒推市场隐含增长/利润率，检验预期是否苛刻。</td></tr>
+</table>
+<h3>5. 估值时常见的四个错误</h3>
+<ul><li>把历史平均 PE 当作合理价值，不考虑业务质量和利率环境变化。</li><li>使用高峰周期利润计算低 PE，忽视盈利正常化。</li><li>用 EBITDA 倍数忽略维护性资本开支和营运资本需求。</li><li>只给单点目标价，不展示假设区间、下行情景和安全边际。</li></ul>
+</section>
+
+<section id="industry">
+<h2>十、行业不同，指标体系必须不同</h2>
+<p>行业差异不是小细节。不同商业模式的资产、负债、现金流和监管结构不同，直接横比可能得出错误结论。</p>
+<table><tr><th>行业</th><th>优先指标</th><th>特别要看</th><th>不宜机械套用</th></tr>
+<tr><td>银行</td><td>PB、ROE、ROA、NIM、成本收入比、NPL、不良覆盖率、CET1</td><td>净息差、存款成本、贷款质量、拨备、资本充足</td><td>普通工业公司的 EV/EBITDA、FCF</td></tr>
+<tr><td>保险</td><td>内含价值/新业务价值（适用市场）、综合成本率、偿付能力、投资收益</td><td>承保质量、准备金、资产负债久期匹配、资本要求</td><td>仅凭 PE 或账面 PB 下结论</td></tr>
+<tr><td>券商</td><td>PB、ROE、净资本、杠杆、经纪/投行/资管收入结构</td><td>市场周期、风险敞口、自营投资波动</td><td>把周期高峰利润永久化</td></tr>
+<tr><td>房地产开发</td><td>净负债、现金短债比、合同销售、回款率、土地储备、NAV</td><td>交付、预售资金、融资渠道、库存去化</td><td>只看 PE；利润确认具有周期与会计时点差</td></tr>
+<tr><td>REITs</td><td>FFO、AFFO、P/FFO、NAV、出租率、同店 NOI、债务期限</td><td>租约到期、租户集中、利率、维护性资本开支</td><td>把会计净利润和普通企业 PE 当核心</td></tr>
+<tr><td>SaaS</td><td>ARR、收入增长、NRR、GRR、毛利率、CAC Payback、Rule of 40、FCF Margin</td><td>客户留存、获客成本、股权激励稀释、规模化路径</td><td>只看 EV/Sales，不看未来利润率</td></tr>
+<tr><td>电商/平台</td><td>GMV、Take Rate、活跃用户、留存、贡献利润、订单频次</td><td>补贴强度、商家质量、履约成本、监管和竞争</td><td>把 GMV 当收入或利润</td></tr>
+<tr><td>零售</td><td>同店销售、客流、客单价、库存周转、毛利率、租金成本</td><td>门店回报、闭店率、存货折价、线上线下协同</td><td>只看收入增长，不看同店与库存</td></tr>
+<tr><td>制造业</td><td>ROIC、产能利用率、订单、毛利率、存货周转、CapEx</td><td>扩产回报、客户集中、原材料价格、折旧负担</td><td>忽略周期位置和维护性资本开支</td></tr>
+<tr><td>半导体</td><td>库存天数、产能利用率、毛利率、研发强度、CapEx、周期库存</td><td>制程/产品竞争力、客户验证、资本周期、出口管制</td><td>用单一年度 PE 判断周期底部或顶部</td></tr>
+<tr><td>能源/矿业</td><td>单位成本、储量寿命、产量、实现价格、净债务、维护性 CapEx</td><td>商品价格曲线、储量质量、许可、环境与关闭成本</td><td>把现货高价永久外推</td></tr>
+<tr><td>医药/生物科技</td><td>研发管线、临床阶段、成功概率、现金跑道、专利期限</td><td>临床失败风险、审批、医保定价、专利悬崖</td><td>早期亏损企业只看 PE</td></tr>
+<tr><td>电信/公用事业</td><td>EV/EBITDA、FCF、净债务、资本开支、监管回报率</td><td>资本密集、牌照、价格监管、利率和再融资</td><td>忽略折旧、CapEx 与债务</td></tr>
+</table>
+<h3>几个行业专属指标说明</h3>
+<ul><li><b>银行 NIM：</b>净利息收入 ÷ 平均生息资产。反映资产收益率与资金成本之间的利差。</li><li><b>银行 NPL Ratio：</b>不良贷款 ÷ 贷款总额。要结合逾期、重组贷款和拨备覆盖率。</li><li><b>保险 Combined Ratio：</b>赔付率 + 费用率。低于 100% 通常意味着承保业务本身盈利，但投资收益另行分析。</li><li><b>REIT FFO：</b>常从净利润调整房地产折旧摊销及资产出售损益；AFFO 再考虑经常性维护资本开支等调整。定义可能因发行人而异。</li><li><b>SaaS NRR：</b>同一客户群本期经常性收入 ÷ 该客户群上期经常性收入，通常不含新客户；确认公司口径。</li><li><b>Rule of 40：</b>收入增长率 + FCF 或利润率（按采用口径）约达 40% 可作为 SaaS 经营平衡的观察框架，不是硬性定律。</li><li><b>CAC Payback：</b>获客成本回收期；应结合毛利后的经常性收入计算，而不是直接用总收入。</li></ul>
+</section>
+
+
+<section id="combinations">
+<h2>十一、指标组合选股：不要单看一个数字</h2>
+<p class="lead">真正有效的选股不是“PE 低于 15 就买”或“ROE 高于 20% 就买”，而是把一组指标放在一起，回答一个明确的投资问题。每组指标都有分工：有的衡量质量，有的验证质量，有的识别风险，有的判断价格。</p>
+<div class="callout good"><b>使用顺序：</b>先明确你要找哪一类公司 → 选取 4–8 个核心指标 → 用其他指标验证 → 查找反例和风险 → 最后才进入估值。组合指标是研究框架，不是机械买入信号。</div>
+
+<h3>组合 A：高质量成长股（Quality Growth）</h3>
+<p>目标：寻找收入仍有增长空间、增长能够转化为利润和现金、且新增资本回报良好的公司。</p>
+<table><tr><th>观察层</th><th>核心指标</th><th>希望看到什么</th><th>交叉验证</th></tr>
+<tr><td>增长</td><td>3–5 年 Revenue CAGR、Organic Growth、EPS Growth</td><td>收入和每股盈利持续增长，内生增长占主导</td><td>拆分并购、汇率、销量与价格；查看稀释股数</td></tr>
+<tr><td>盈利</td><td>Gross Margin、Operating Margin</td><td>毛利率稳定，规模扩大后营业利润率改善</td><td>检查促销、产品组合、研发和销售费用变化</td></tr>
+<tr><td>资本效率</td><td>ROIC、Incremental ROIC</td><td>ROIC 高于资本成本，新增投资仍有较好回报</td><td>检查扩产、并购、资本化研发和商誉</td></tr>
+<tr><td>现金质量</td><td>CFO/Net Income、FCF Margin、FCF Growth</td><td>利润能持续转化为现金</td><td>检查应收、存货、合同资产和 CapEx</td></tr>
+<tr><td>估值</td><td>Forward PE、EV/EBIT、DCF、反向 DCF</td><td>价格没有要求公司实现不现实的增长</td><td>用悲观情景检查估值下行空间</td></tr></table>
+<div class="tile"><h4>示例判断</h4><p>某软件公司收入增长 25%，毛利率 80%，看起来很吸引人。但若 NRR 从 125% 降至 105%、获客成本回收期延长、股权激励稀释加快，增长质量可能正在下降。不能只凭收入增长和毛利率给高分。</p></div>
+
+<h3>组合 B：价值股（Value）——低估值还是价值陷阱？</h3>
+<p>目标：找出市场价格低于正常化经营价值的公司，而不是单纯找倍数最低的股票。</p>
+<table><tr><th>观察层</th><th>核心指标</th><th>希望看到什么</th><th>必须排除的陷阱</th></tr>
+<tr><td>价格</td><td>PE、PB、EV/EBIT、FCF Yield</td><td>相对自身历史、同行和现金流价值有折价</td><td>周期高峰利润造成虚假低 PE</td></tr>
+<tr><td>经营</td><td>ROIC、Operating Margin、Revenue Trend</td><td>经营质量稳定，没有结构性恶化</td><td>收入下滑、利润率持续收缩</td></tr>
+<tr><td>现金</td><td>FCF、CFO/Net Income、CapEx</td><td>低估值有真实现金流支撑</td><td>削减必要维护资本开支制造短期 FCF</td></tr>
+<tr><td>资产负债</td><td>Net Debt/EBITDA、Interest Coverage、流动性</td><td>有能力穿越低谷，不依赖紧急融资</td><td>债务到期集中、契约风险、受限现金</td></tr>
+<tr><td>催化剂</td><td>成本改善、资产处置、产品周期、治理变化</td><td>有合理路径让价值逐步释放</td><td>“便宜”长期没有催化剂且基本面继续恶化</td></tr></table>
+<div class="callout warn"><b>价值陷阱测试：</b>如果未来 3 年收入继续下降、利润率回到更低水平、债务成本上升，这只股票还便宜吗？如果答案是否定的，当前低倍数可能只是市场对衰退风险的定价。</div>
+
+<h3>组合 C：稳定现金流与股息股（Income / Defensive）</h3>
+<table><tr><th>维度</th><th>指标组合</th><th>判断逻辑</th></tr>
+<tr><td>现金来源</td><td>CFO、FCF、FCF Margin</td><td>派息应由可持续现金流支持，而非靠借款或出售资产。</td></tr>
+<tr><td>派息安全</td><td>Dividend Payout Ratio、FCF Payout Ratio</td><td>同时看净利润派息率和自由现金流派息率；两者分母含义不同。</td></tr>
+<tr><td>债务风险</td><td>Net Debt/EBITDA、Interest Coverage、Debt Maturity</td><td>利率上升和再融资时，股息是否仍能维持？</td></tr>
+<tr><td>业务稳定</td><td>Revenue Volatility、Margin Stability、客户集中度</td><td>观察需求是否防御、合同是否长期、监管是否变化。</td></tr>
+<tr><td>价格</td><td>Dividend Yield、FCF Yield、估值区间</td><td>高股息率可能来自股价暴跌和市场预期削减股息。</td></tr></table>
+<p><b>重要区别：</b>股息率是股东收到现金分红相对于股价的比例；FCF Yield 是公司产生自由现金流相对于价值的比例。公司可以有高 FCF Yield 但不分红，也可能以借款维持股息。</p>
+
+<h3>组合 D：资本回报与股东价值（Capital Allocation）</h3>
+<p>目标：判断企业赚到的利润是否通过再投资、分红、回购或偿债有效增加每股内在价值。</p>
+<table><tr><th>指标</th><th>要回答的问题</th><th>常见误判</th></tr>
+<tr><td>ROIC 与增量 ROIC</td><td>留存利润再投资是否创造高回报？</td><td>高历史 ROIC 不代表新项目也高回报</td></tr>
+<tr><td>Retained Earnings Growth</td><td>留存收益是否转化为经营资产和盈利？</td><td>账面留存增加不等于价值增加</td></tr>
+<tr><td>Net Buyback Yield</td><td>回购是否超过股权激励造成的稀释？</td><td>只看回购总额，不看发行新股和回购价格</td></tr>
+<tr><td>Dividend Payout</td><td>分红是否兼顾投资需求和资产负债表？</td><td>高派息可能牺牲必要投资</td></tr>
+<tr><td>Shareholder Yield</td><td>分红、净回购与净债务变化综合如何？</td><td>不同数据源定义不一致，比较前先统一口径</td></tr></table>
+
+<h3>组合 E：周期股与反转股（Cyclical / Turnaround）</h3>
+<p>目标：避免在周期盈利高峰买入“看起来很便宜”的公司，或把短暂反弹误认为长期复苏。</p>
+<table><tr><th>指标组</th><th>观察重点</th><th>解读方式</th></tr>
+<tr><td>盈利正常化</td><td>中周期收入、EBIT、单位成本、商品价格</td><td>用跨周期平均或情景假设，不直接外推峰值利润。</td></tr>
+<tr><td>资产负债</td><td>净债务、现金、债务到期、利息保障</td><td>低谷时能否生存，比高峰时利润更重要。</td></tr>
+<tr><td>运营</td><td>库存、产能利用率、订单、售价与成本差</td><td>区分领先指标和滞后财务结果。</td></tr>
+<tr><td>估值</td><td>EV/中周期 EBIT、资产价值、压力情景 DCF</td><td>不要用峰值 EBITDA 作分母得出虚假低倍数。</td></tr></table>
+
+<h3>把组合变成实际筛选器</h3>
+<ol><li><b>先选策略：</b>成长、价值、股息、资本回报或周期反转，不要把所有公司放进同一个筛选器。</li><li><b>设置核心指标：</b>每个策略选择少数真正关键的指标，避免指标越多越好。</li><li><b>设置否决条件：</b>例如持续经营风险、财务披露可信度问题、严重流动性风险。</li><li><b>建立观察名单：</b>初筛只负责减少研究对象，不负责直接生成买入名单。</li><li><b>人工复核：</b>阅读年报，确认指标背后的业务原因，并寻找反证。</li></ol>
+</section>
+
+<section id="crosscheck">
+<h2>十二、指标之间的交叉验证：让数字彼此“对答案”</h2>
+<p class="lead">交叉验证的核心，是不接受一个孤立的漂亮数字。每个重要结论至少找另一组独立证据支持，并主动寻找可能推翻结论的数据。</p>
+<div class="callout good"><b>分析范式：</b>提出假设 → 找到主指标 → 找到验证指标 → 检查反向证据 → 解释差异 → 再形成判断。</div>
+
+<h3>1. 增长是否有质量？</h3>
+<table><tr><th>观察到的现象</th><th>需要搭配的指标</th><th>可能结论与下一步</th></tr>
+<tr><td>收入高速增长</td><td>毛利润增长、毛利率、应收增速、合同负债、客户数量</td><td>若收入增而毛利不增，可能是降价或低毛利业务占比上升；若应收更快，查回款与收入确认。</td></tr>
+<tr><td>EPS 快速增长</td><td>净利润增长、稀释股数、回购金额、一次性收益</td><td>区分经营改善、股数减少和非经常收益贡献。</td></tr>
+<tr><td>订单大幅增长</td><td>订单取消率、订单毛利、交付周期、现金预收</td><td>订单不等于收入，更不等于利润或现金。</td></tr>
+<tr><td>ARR 增长很快</td><td>NRR、GRR、客户数、客单价、递延收入、回款</td><td>识别增长来自老客户扩张、新客户增加还是折扣促销。</td></tr></table>
+
+<h3>2. ROE 很高，究竟是经营优秀还是杠杆很高？</h3>
+<div class="formula">ROE = 净利率 × 总资产周转率 × 权益乘数</div>
+<table><tr><th>如果 ROE 上升来自</th><th>应该同时检查</th><th>解读</th></tr>
+<tr><td>净利率提高</td><td>毛利率、费用率、税率、一次性收益</td><td>判断是否来自可持续经营改善，而不是税务收益或资产处置。</td></tr>
+<tr><td>资产周转率提高</td><td>收入、平均资产、应收与存货</td><td>判断资产效率是否改善，还是资产减记/外包造成分母缩小。</td></tr>
+<tr><td>权益乘数提高</td><td>债务、利息保障、净债务、现金流</td><td>ROE 可能由财务杠杆推高，风险同步上升。</td></tr>
+<tr><td>股东权益减少</td><td>回购、累计亏损、负权益</td><td>分母变小会机械推高 ROE，不能据此判断经营变好。</td></tr></table>
+<p><b>实操判断：</b>ROE 高 + ROIC 高 + 杠杆可控，通常比“ROE 高但 ROIC 低、债务高”更有说服力。</p>
+
+<h3>3. 净利润是否真实转化为现金？</h3>
+<table><tr><th>主指标</th><th>验证指标</th><th>背离时的排查方向</th></tr>
+<tr><td>净利润增长</td><td>CFO、CFO/净利润</td><td>营运资本占用、非现金收益、应收回款变慢。</td></tr>
+<tr><td>FCF 改善</td><td>CapEx、维护性 CapEx、资产出售</td><td>是否只是推迟必要投资，或出售资产一次性增加现金？</td></tr>
+<tr><td>应收账款增长</td><td>收入增长、DSO、坏账准备、账龄</td><td>赊销政策放宽、客户质量下降或确认收入过早。</td></tr>
+<tr><td>存货下降</td><td>收入、订单、毛利率、存货跌价</td><td>可能是库存管理改善，也可能是需求萎缩或减值核销。</td></tr></table>
+<div class="callout warn"><b>不要机械使用 CFO/净利润 单年阈值。</b>营运资本季节性、预收款模式和行业结算方式都会影响单年结果。优先看 3–5 年累计表现，并理解年度波动原因。</div>
+
+<h3>4. 高 ROIC 是否真的创造价值？</h3>
+<table><tr><th>主指标</th><th>必须搭配</th><th>需要回答的问题</th></tr>
+<tr><td>ROIC</td><td>WACC、投入资本定义、NOPAT</td><td>回报是否高于资本成本？口径是否一致？</td></tr>
+<tr><td>ROIC 上升</td><td>资本开支、研发投入、资产处置、商誉</td><td>是经营改善，还是资本基数缩小？</td></tr>
+<tr><td>高 ROIC + 高增长</td><td>增量 ROIC、再投资率、市场空间</td><td>公司能否以高回报持续再投资？</td></tr>
+<tr><td>高利润率</td><td>竞争者进入、价格、客户集中、市场份额</td><td>超额利润能否维持，竞争是否会侵蚀利润？</td></tr></table>
+
+<h3>5. 低估值是否真便宜？</h3>
+<table><tr><th>看到的低估值</th><th>交叉验证</th><th>可能是价值陷阱的原因</th></tr>
+<tr><td>低 PE</td><td>正常化 EBIT、利润周期、现金流、债务</td><td>盈利处于周期高峰或即将下滑。</td></tr>
+<tr><td>低 PB</td><td>ROE、资产质量、不良资产、减值</td><td>账面资产无法产生足够回报，或资产价值被高估。</td></tr>
+<tr><td>低 PS</td><td>毛利率、单位经济、未来营业利润率</td><td>收入质量低、长期无法盈利或需要大量补贴。</td></tr>
+<tr><td>高 FCF Yield</td><td>维护性 CapEx、营运资本、周期、一次性现金</td><td>自由现金流不可持续，或业务正在收缩。</td></tr>
+<tr><td>高股息率</td><td>派息率、FCF、净债务、未来盈利</td><td>市场预期削减股息，股价先行下跌。</td></tr></table>
+
+<h3>6. 高增长是否值得高估值？</h3>
+<p>把成长、盈利和估值连起来看：收入增长并不自动产生价值。只有当新增资本回报足够高、增长可以持续、且买入价格没有透支未来时，高增长才可能支持高估值。</p>
+<div class="formula">长期价值创造的关键：再投资率 × 增量资本回报率</div>
+<p>一个企业即使增长很快，如果每增加 1 元收入都需要大量低回报资本投入，股东价值未必增长得快。反过来，成熟公司即使收入增长较低，只要资本回报高、现金流强且估值合理，也可能是不错的投资。</p>
+
+<h3>7. 每个指标都要找“反证”</h3>
+<table><tr><th>你的初步观点</th><th>主动寻找的反证</th></tr>
+<tr><td>公司有定价权</td><td>提价后销量、客户留存、市场份额是否下滑？</td></tr>
+<tr><td>公司有护城河</td><td>竞争者是否以更低成本、更好产品夺走客户？</td></tr>
+<tr><td>利润率会改善</td><td>工资、原材料、获客成本和竞争是否会抵消规模效应？</td></tr>
+<tr><td>资产负债表稳健</td><td>现金是否受限？债务是否短期到期？有无表外义务？</td></tr>
+<tr><td>估值便宜</td><td>市场是否掌握了你忽略的结构性坏消息？</td></tr></table>
+
+<h3>8. 交叉验证实战矩阵：一页看懂</h3>
+<table><tr><th>想验证的结论</th><th>第一指标</th><th>第二指标</th><th>第三指标</th><th>结论可信度提高的条件</th></tr>
+<tr><td>增长质量好</td><td>收入 CAGR</td><td>毛利润/营业利润增长</td><td>应收、FCF、稀释股数</td><td>利润与现金同步改善，非并购驱动</td></tr>
+<tr><td>经营效率高</td><td>ROIC</td><td>营业利润率</td><td>资产周转率、增量 ROIC</td><td>不是靠减记资产或高杠杆制造</td></tr>
+<tr><td>盈利质量好</td><td>净利润</td><td>CFO/净利润</td><td>应收、存货、合同资产</td><td>多年累计现金流支持利润</td></tr>
+<tr><td>财务安全</td><td>净债务/EBITDA</td><td>利息保障</td><td>到期结构、现金可用性</td><td>压力情景下仍可偿债</td></tr>
+<tr><td>估值有吸引力</td><td>PE/EV 倍数</td><td>正常化利润/FCF</td><td>DCF/反向 DCF</td><td>多种方法显示合理回报且假设不苛刻</td></tr></table>
+
+<div class="callout good"><b>最终原则：</b>指标之间不一致时，不要急着取平均或挑自己喜欢的那个。差异本身就是线索。研究者的工作是解释差异：它来自季节性、会计口径、商业模式、周期，还是风险正在恶化？</div>
+</section>
+
+<section id="workflow">
+<h2>十三、实战选股流程：从几千只股票缩小到少数研究对象</h2>
+<h3>阶段 1：设定投资范围</h3>
+<ul><li>确定市场、国家、币种、行业和可投资证券类型。</li><li>明确流动性要求、市值范围、监管和汇率风险。</li><li>先写投资目标和持有期限，不要先看热门股票。</li></ul>
+<h3>阶段 2：定量初筛</h3>
+<p>用筛选器排除明显不符合要求的公司，但不要把筛选条件当作最终结论。初筛指标可包括：正向收入增长、盈利或现金流记录、合理负债、足够流动性、没有持续严重稀释。</p>
+<h3>阶段 3：业务研究</h3>
+<p>阅读年报/10-K、季报、投资者演示、业绩会纪要和竞争者披露。整理收入拆分、市场份额、定价、客户留存、竞争优势与主要风险。</p>
+<h3>阶段 4：五年财务分析</h3>
+<p>建立至少 5 年（周期性行业尽可能覆盖完整周期）的收入、利润率、ROIC、现金流、债务、股数和营运资本趋势表。对重大跳变逐项解释。</p>
+<h3>阶段 5：同行比较</h3>
+<p>挑选商业模式真正相似的 3–5 家公司。统一会计期间和指标定义。不要把高增长轻资产 SaaS 与低增长重资产企业直接比较 PE 或 ROIC。</p>
+<h3>阶段 6：估值与预期分析</h3>
+<p>至少使用一种相对估值和一种现金流/资产估值方法。用反向 DCF 看当前价格隐含的增长和利润率是否现实。</p>
+<h3>阶段 7：形成投资备忘录</h3>
+<p>用一页写清投资逻辑、市场误判、关键假设、催化剂、反证条件、估值区间和风险。若不能清楚解释为什么市场可能错，可能还没有形成投资观点。</p>
+<h3>阶段 8：等待价格与执行纪律</h3>
+<p>设定估值区间、分批规则、最大仓位、风险预算和 thesis break 条件。不要因股价下跌自动加仓，也不要因股价上涨自动卖出。</p>
+</section>
+
+<section id="screen">
+<h2>十四、初筛规则与 100 分评分卡</h2>
+<p>以下评分是研究排序工具，不是预测收益的模型。不同策略可调整权重；行业专属公司应替换指标，而不是硬套同一张表。</p>
+<table><tr><th>维度</th><th>权重</th><th>可观察内容</th><th>评分重点</th></tr>
+<tr><td>商业质量</td><td>15</td><td>竞争优势、定价权、客户粘性、市场空间</td><td>优势是否可持续、有证据支持</td></tr>
+<tr><td>成长能力</td><td>15</td><td>3–5 年收入、EBIT、EPS、FCF 增长</td><td>增长是否内生、稳定且有质量</td></tr>
+<tr><td>盈利与资本回报</td><td>20</td><td>毛利率、营业利润率、ROIC、增量 ROIC</td><td>是否持续超过资本成本</td></tr>
+<tr><td>现金流质量</td><td>15</td><td>CFO/净利润、FCF、营运资本</td><td>利润是否转化为现金</td></tr>
+<tr><td>财务安全</td><td>15</td><td>净债务、利息保障、期限、流动性</td><td>逆风时是否仍有生存空间</td></tr>
+<tr><td>治理与资本配置</td><td>10</td><td>管理层诚信、并购、回购、稀释</td><td>是否尊重股东资本</td></tr>
+<tr><td>估值与预期</td><td>10</td><td>相对估值、DCF、隐含预期、安全边际</td><td>价格是否提供足够回报空间</td></tr>
+<tr><td><b>合计</b></td><td><b>100</b></td><td colspan="2">评分要附证据和理由，不能只填主观数字。</td></tr></table>
+<h3>评分解释建议</h3>
+<ul><li><span class="pill green">80–100</span> 高优先级研究：质量证据充分，进入估值与风险深挖。</li><li><span class="pill amber">65–79</span> 观察名单：存在可接受但需验证的弱点，等待更多证据或价格。</li><li><span class="pill red">低于 65</span> 暂不优先：相对其他机会缺乏吸引力，除非有特殊反转逻辑。</li></ul>
+<div class="callout danger"><b>否决项优先于总分：</b>重大治理疑点、财报可信度不足、持续融资才能存活、流动性危机或商业模式结构性衰退，不能靠其他维度高分抵消。</div>
+<h3>初筛阈值怎样设定？</h3>
+<p>可把“连续多年正 FCF”“ROIC 高于资本成本”“净债务可由正常化现金流覆盖”“收入增长不明显落后行业”等作为初步条件。不要把 ROE 大于 15%、PE 小于 15 或负债率小于某个固定百分比作为通用规则。先按行业建立分位数，再结合公司自身历史和商业周期判断。</p>
+</section>
+
+<section id="case">
+<h2>十五、完整案例演练：从指标到结论</h2>
+<p>以下 A、B 两家公司为虚构示例，数字仅用于演示分析逻辑，不代表任何真实证券或行业基准。</p>
+<table><tr><th>指标</th><th>A 公司</th><th>B 公司</th><th>初步解读</th></tr>
+<tr><td>5 年收入 CAGR</td><td>14%</td><td>5%</td><td>A 增长较快，需查有机增长与市场份额</td></tr>
+<tr><td>营业利润率</td><td>19%</td><td>9%</td><td>A 当前经营盈利能力较强</td></tr>
+<tr><td>ROE</td><td>22%</td><td>20%</td><td>表面相近，必须拆解杠杆</td></tr>
+<tr><td>ROIC</td><td>17%</td><td>7%</td><td>A 的经营资本回报明显较高</td></tr>
+<tr><td>CFO/净利润</td><td>115%</td><td>55%</td><td>B 的利润现金含量需要调查</td></tr>
+<tr><td>净债务/EBITDA</td><td>0.6x</td><td>3.4x</td><td>B 杠杆和再融资风险更高</td></tr>
+<tr><td>PE</td><td>24x</td><td>9x</td><td>B 倍数较低，但可能是风险折价</td></tr>
+</table>
+<h3>分析步骤</h3>
+<ol><li><b>业务：</b>先比较产品、客户、市场和竞争优势；不能仅凭表格确认 A 的优势。</li><li><b>增长：</b>拆解 A 的 14% CAGR 是销量、价格还是并购驱动；验证未来跑道。</li><li><b>盈利：</b>A 的 ROIC 较高，但需要计算正常化资本成本，并判断是否可持续。</li><li><b>现金流：</b>B 的 CFO/净利润只有 55%，检查应收、存货、合同资产和一次性营运资本变化。</li><li><b>债务：</b>对 B 做利率上升、收入下降压力测试，检查债务到期结构。</li><li><b>估值：</b>A 的 PE 较高，反向 DCF 检查市场是否隐含过于乐观的长期增长；B 的低 PE 是否来自盈利即将下滑？</li></ol>
+<div class="callout good"><b>可能的研究结论：</b>A 是更值得优先研究的企业，但未必当前价格值得买；B 可能是价值陷阱，也可能是被市场错杀，必须查清现金流与债务问题。最终结论需要估值和风险回报，不可只凭几项指标。</div>
+<h3>把分析写成投资备忘录</h3>
+<div class="tile">
+ <h4>示例模板</h4>
+ <ol><li><b>投资观点：</b>市场可能低估/高估了什么？</li><li><b>公司质量：</b>商业模式、护城河、管理层证据。</li><li><b>财务证据：</b>增长、ROIC、现金流、资产负债表趋势。</li><li><b>估值：</b>基准、乐观、悲观价值区间及关键假设。</li><li><b>风险：</b>最可能推翻投资逻辑的三件事。</li><li><b>触发条件：</b>什么价格/经营数据出现时买入、继续持有或退出？</li></ol>
+</div>
+</section>
+
+<section id="redflags">
+<h2>十六、财务红旗与常见误区</h2>
+<table><tr><th>信号</th><th>可能原因</th><th>进一步检查</th></tr>
+<tr><td>收入增长，应收增速更快</td><td>放宽信用、客户付款变慢、收入确认激进</td><td>DSO、账龄、坏账准备、客户集中度</td></tr>
+<tr><td>库存大幅增加</td><td>备货扩张、需求走弱、滞销</td><td>DIO、存货跌价、订单和后续销售</td></tr>
+<tr><td>利润增长，CFO 长期下降</td><td>营运资本占用、非现金收益、利润质量下降</td><td>现金流调节项、应收、存货、合同资产</td></tr>
+<tr><td>经调整利润持续高于 GAAP/IFRS 利润</td><td>频繁排除“特殊”成本</td><td>逐年核对调整项是否反复发生</td></tr>
+<tr><td>商誉和无形资产持续膨胀</td><td>高价并购、减值风险</td><td>收购回报、减值测试假设</td></tr>
+<tr><td>股数持续上升</td><td>股权激励、融资、可转债</td><td>稀释 EPS、完全稀释股数、激励成本</td></tr>
+<tr><td>短债高、现金受限</td><td>流动性紧张或资金无法调拨</td><td>债务期限、受限现金、授信条件</td></tr>
+<tr><td>频繁更换审计师/延迟披露</td><td>治理或审计风险信号</td><td>审计意见、内控缺陷、监管公告</td></tr>
+</table>
+<h3>投资者常犯的十个错误</h3>
+<ol><li>把低 PE 等同于低估。</li><li>把高 ROE 等同于优秀经营，忽略杠杆和负权益。</li><li>用一个年度数据代表长期经营质量。</li><li>用 EBITDA 忽略资本开支和营运资本。</li><li>把收入、GMV、订单、ARR 混为一谈。</li><li>忽略稀释股数，误把总利润增长当作每股价值增长。</li><li>只看股息率，不看派息覆盖和债务。</li><li>忽略周期位置，在盈利高峰时买入“低 PE”。</li><li>只挑支持自己观点的数据，忽略反证。</li><li>把目标价当作确定答案，而不是假设集合。</li></ol>
+</section>
+
+<section id="portfolio">
+<h2>十七、买入之后：跟踪、复核与退出</h2>
+<h3>建立季度跟踪表</h3>
+<ul><li>经营：收入、销量/客户、价格、市场份额、订单、留存。</li><li>盈利：毛利率、营业利润率、费用率、ROIC 变化。</li><li>现金：CFO、FCF、应收、存货、资本开支。</li><li>资产负债：净债务、利息成本、到期债务、契约余量。</li><li>每股价值：稀释股数、EPS、回购价格、股权激励。</li><li>估值：当前价格隐含的增长、利润率和资本回报是否改变。</li></ul>
+<h3>三类卖出/减仓理由</h3>
+<ol><li><b>投资逻辑被破坏：</b>护城河消失、产品竞争力下降、治理可信度恶化。</li><li><b>财务风险显著上升：</b>债务偿付、流动性或持续经营风险恶化。</li><li><b>价格远超合理价值：</b>预期回报显著下降，且存在更好的风险调整后机会。</li></ol>
+<p>不要只因为股价下跌就卖出，也不要只因为股价上涨就继续持有。应复核企业价值、风险和预期回报是否发生变化。投资前先确定仓位上限和组合风险，避免单一公司或行业风险过度集中。</p>
+</section>
+
+<section id="checklist">
+<h2>十八、研究检查清单：逐项完成一家公司分析</h2>
+<p>勾选进度可帮助你记录研究完成情况。勾选仅保存在当前页面会话中，刷新页面后会重置。</p>
+<div class="checklist">
+ <div><b>商业模式与行业</b></div>
+ <label><input type="checkbox">我能用几句话解释公司如何赚钱、客户是谁、主要成本是什么。</label>
+ <label><input type="checkbox">我了解行业竞争格局、市场空间和周期位置。</label>
+ <label><input type="checkbox">我找到了护城河证据，而不只是管理层宣传。</label>
+ <label><input type="checkbox">我识别了主要客户、供应商和监管依赖。</label>
+ <hr>
+ <div><b>财务表现与质量</b></div>
+ <label><input type="checkbox">我分析了至少 5 年收入、利润率、EPS 和股数趋势。</label>
+ <label><input type="checkbox">我拆解了 ROE，并计算/评估 ROIC 与资本成本。</label>
+ <label><input type="checkbox">我比较了 CFO、净利润和 FCF 的多年关系。</label>
+ <label><input type="checkbox">我检查了应收、存货、合同资产、商誉和会计调整。</label>
+ <label><input type="checkbox">我分析了债务期限、利率、流动性和压力情景。</label>
+ <hr>
+ <div><b>估值与决策</b></div>
+ <label><input type="checkbox">我选择了适合该行业的估值指标，而非机械套 PE。</label>
+ <label><input type="checkbox">我使用至少两种方法交叉验证估值。</label>
+ <label><input type="checkbox">我做了悲观、基准、乐观情景和敏感性分析。</label>
+ <label><input type="checkbox">我明确写出安全边际、买入条件和不买的理由。</label>
+ <label><input type="checkbox">我写出会推翻投资逻辑的关键反证和退出条件。</label>
+</div>
+<div class="progress"><span id="progressBar"></span></div>
+<p class="small" id="progressText">已完成 0 项</p>
+<button type="button" onclick="document.querySelectorAll('.checklist input').forEach(x=>x.checked=false);updateProgress()">重置勾选</button>
+</section>
+
+<section id="glossary">
+<h2>附录：常用指标速查表</h2>
+<table><tr><th>缩写</th><th>英文全称</th><th>中文</th></tr>
+<tr><td>PE</td><td>Price-to-Earnings</td><td>市盈率</td></tr>
+<tr><td>PB</td><td>Price-to-Book</td><td>市净率</td></tr>
+<tr><td>PS</td><td>Price-to-Sales</td><td>市销率</td></tr>
+<tr><td>PEG</td><td>Price/Earnings-to-Growth</td><td>市盈增长比</td></tr>
+<tr><td>E/P</td><td>Earnings Yield</td><td>盈利收益率</td></tr>
+<tr><td>EV</td><td>Enterprise Value</td><td>企业价值</td></tr>
+<tr><td>EBIT</td><td>Earnings Before Interest and Taxes</td><td>息税前利润</td></tr>
+<tr><td>EBITDA</td><td>Earnings Before Interest, Taxes, Depreciation and Amortization</td><td>息税折旧摊销前利润</td></tr>
+<tr><td>ROE</td><td>Return on Equity</td><td>净资产收益率</td></tr>
+<tr><td>ROA</td><td>Return on Assets</td><td>总资产回报率</td></tr>
+<tr><td>ROIC</td><td>Return on Invested Capital</td><td>投入资本回报率</td></tr>
+<tr><td>ROCE</td><td>Return on Capital Employed</td><td>资本占用回报率</td></tr>
+<tr><td>NOPAT</td><td>Net Operating Profit After Tax</td><td>税后经营利润</td></tr>
+<tr><td>WACC</td><td>Weighted Average Cost of Capital</td><td>加权平均资本成本</td></tr>
+<tr><td>CFO</td><td>Cash Flow from Operations</td><td>经营活动现金流</td></tr>
+<tr><td>FCF</td><td>Free Cash Flow</td><td>自由现金流（需注明口径）</td></tr>
+<tr><td>FCFF / FCFE</td><td>Free Cash Flow to Firm / Equity</td><td>企业自由现金流 / 股权自由现金流</td></tr>
+<tr><td>CapEx</td><td>Capital Expenditure</td><td>资本开支</td></tr>
+<tr><td>DSO / DIO / DPO</td><td>Days Sales / Inventory / Payables Outstanding</td><td>应收 / 存货 / 应付周转天数</td></tr>
+<tr><td>CCC</td><td>Cash Conversion Cycle</td><td>现金转换周期</td></tr>
+<tr><td>ARR / MRR</td><td>Annual / Monthly Recurring Revenue</td><td>年度 / 月度经常性收入</td></tr>
+<tr><td>NRR / GRR</td><td>Net / Gross Revenue Retention</td><td>净收入留存率 / 毛收入留存率</td></tr>
+<tr><td>FFO / AFFO</td><td>Funds From Operations / Adjusted FFO</td><td>运营资金 / 调整后运营资金（REITs）</td></tr>
+<tr><td>NIM / NPL</td><td>Net Interest Margin / Non-Performing Loans</td><td>净息差 / 不良贷款</td></tr>
+</table>
+<div class="callout"><b>最后记住：</b>财务指标是证据，不是答案。优秀的研究需要把数字放回商业模式、行业周期、会计口径、竞争环境和估值预期中解释。先提出假设，再寻找支持与反驳证据，最后才形成投资结论。</div>
+</section>
+</main>
+</div>
+<footer>
+ <p>教育用途资料 · 不构成个别证券的投资建议。数据分析应以公司正式披露、审计财报及可靠市场数据为准。指标定义、会计处理和行业惯例可能因地区与公司而异。</p>
+ <p>建议打印：浏览器菜单 → 打印 → 另存为 PDF。</p>
+</footer>
+<script>
+function updateProgress(){
+ const boxes=[...document.querySelectorAll('.checklist input[type="checkbox"]')];
+ const done=boxes.filter(x=>x.checked).length;
+ document.getElementById('progressBar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+ document.getElementById('progressText').textContent=`已完成 ${done} / ${boxes.length} 项`;
+}
+document.querySelectorAll('.checklist input').forEach(x=>x.addEventListener('change',updateProgress));
+updateProgress();
+</script>
+</body>
+</html>

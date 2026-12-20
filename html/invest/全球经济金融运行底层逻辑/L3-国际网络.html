@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="7043" style="width:1440px;height:7043px;">
+<head>
+<meta charset="UTF-8">
+<title>L3 国际网络 · 循环怎样越过国境连在一起</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:7043px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:7043px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #7fd4e8;}
+.tc.a .t{color:#7fd4e8;}
+.tc.b{border-top:3px solid #e8a05f;}
+.tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;}
+.tc.c .t{color:#5fb878;}
+
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.reasons.three-col{grid-template-columns:1fr 1fr 1fr;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.rs .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.tc .eg{margin-top:12px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+
+/* 流向 / 网络 / 环流图 */
+.flow{position:relative;margin-top:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px 30px 22px;}
+.flow-stage{position:relative;height:440px;}
+.flow-stage svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.fnode{position:absolute;width:240px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 20px;}
+.fnode .fn{font-size:18px;font-weight:600;margin-bottom:6px;}
+.fnode .fd{font-size:15px;line-height:1.6;color:#a9b8c9;}
+.fnode.a{border-top:3px solid #7fd4e8;}
+.fnode.a .fn{color:#7fd4e8;}
+.fnode.b{border-top:3px solid #e8a05f;}
+.fnode.b .fn{color:#e8a05f;}
+.fnode.c{border-top:3px solid #5fb878;}
+.fnode.c .fn{color:#5fb878;}
+.fnode.center{background:rgba(127,212,232,.1);border:1px solid rgba(127,212,232,.35);}
+.fnode.center .fn{color:#7fd4e8;}
+.flow-legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#9fb0c2;}
+.flow-legend .li{display:flex;align-items:center;gap:9px;}
+.flow-legend .sw{width:30px;height:0;border-top:2px solid #7fd4e8;}
+.flow-legend .sw.dash{border-top:2px dashed #7fd4e8;}
+.flow-legend .sw.orange{border-top-color:#e8a05f;}
+.flow-legend .sw.green{border-top-color:#5fb878;}
+.flow-note{margin-top:12px;font-size:14px;color:#71839a;line-height:1.7;}
+
+.bond{margin-top:24px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#7fd4e8;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:7043px;">
+<main data-canvas-root style="width:1440px;height:7043px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L3 国际网络</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 3 · 国际网络 · 从国内到跨境</div>
+    <h1>国际网络：<span class="accent">循环怎样越过国境连在一起</span></h1>
+    <div class="sub">贸易与资本怎样跨境流动，美元体系怎么环流，汇率与国际收支怎样串起各国循环</div>
+    <p class="lead">L2 看的是一个经济体内部的循环。现实中没有封闭的经济体：商品服务在跨国买卖，资金在跨境寻找收益和安全资产，汇率和国际收支把各国的国内循环串成一张网。这一层看懂跨境的货、钱和货币怎么流动，以及它们怎样反过来影响国内景气和资产价格。</p>
+    <div class="track">
+      <span class="tk on">① 贸易流</span>
+      <span class="tk on">② 资本流</span>
+      <span class="tk on">③ 汇率</span>
+      <span class="tk on">④ 美元环流</span>
+      <span class="tk on">⑤ 跨境传导</span>
+    </div>
+  </header>
+
+  <!-- 01 先直觉 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：国内循环为什么会越出国境</h2>
+      <span class="sec-tag">BEYOND BORDERS</span>
+    </div>
+    <p class="sec-desc">一个国家不可能什么都自己造、什么都自己用。缺口要从国外补，多余的要卖给国外，富余的资金也会出境找收益，循环自然就跨出了国境。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">有缺口，也有余地</div>
+        <p>有的商品本国不生产或不够用，需要进口；有的产品本国造得多、成本有优势，要出口卖给别人，供需在国境两边对接。</p>
+        <div class="eg">本国缺的能源、原料从国外买；本国有成本优势的制成品卖给国外，两边的缺口和富余由此对接。</div>
+      </div>
+      <div class="tc b">
+        <div class="t">商品跨境就是贸易</div>
+        <p>出口是国外对本国产品的需求，汇入本国循环；进口是本国对国外产品的需求，需求漏出到境外（接 L2 的漏出与注入）。</p>
+        <div class="eg">国外下单买本国产的商品，订单和收入汇入国内；本国消费者买进口商品，这部分需求流向了境外。</div>
+      </div>
+      <div class="tc c">
+        <div class="t">资金跟着收益和安全走</div>
+        <p>钱跨境去买海外资产、对外建厂、存放境外银行，追求利差、增长和避险，形成资本流动，方向由收益、风险和预期共同决定。</p>
+        <div class="eg">哪里利率更高、增长更稳或更安全，资金就往哪里去；预期反转时，资金也可能反向流出。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 两条跨境流 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>两条跨境流：贸易流与资本流</h2>
+      <span class="sec-tag">TRADE &amp; CAPITAL FLOWS</span>
+    </div>
+    <p class="sec-desc">跨境往来分两条主线：商品服务的流动记在贸易端，资金的流动记在资本端。一进一出，对本国循环的作用方向相反。</p>
+    <div class="flow">
+      <div class="flow-stage">
+        <svg class="links" viewBox="0 0 1236 440" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arr-c2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#7fd4e8"/></marker>
+          </defs>
+          <path d="M280,72 L498,200" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M280,96 L498,224" stroke="#7fd4e8" stroke-width="2.5" stroke-dasharray="8 7" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M956,72 L738,200" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M956,96 L738,224" stroke="#7fd4e8" stroke-width="2.5" stroke-dasharray="8 7" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M280,352 L498,240" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M280,376 L498,258" stroke="#7fd4e8" stroke-width="2.5" stroke-dasharray="8 7" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M956,352 L738,240" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+          <path d="M956,376 L738,258" stroke="#7fd4e8" stroke-width="2.5" stroke-dasharray="8 7" fill="none" marker-start="url(#arr-c2)" marker-end="url(#arr-c2)"/>
+        </svg>
+        <div class="fnode a" style="left:40px;top:30px;">
+          <div class="fn">美国</div>
+          <div class="fd">大宗商品与储备资产市场</div>
+        </div>
+        <div class="fnode a" style="left:956px;top:30px;">
+          <div class="fn">中国</div>
+          <div class="fd">制成品出口与制造产能</div>
+        </div>
+        <div class="fnode a" style="left:40px;top:310px;">
+          <div class="fn">欧洲</div>
+          <div class="fd">发达经济体与资本输出</div>
+        </div>
+        <div class="fnode a" style="left:956px;top:310px;">
+          <div class="fn">其他新兴市场</div>
+          <div class="fd">资源制造与资金往来对象</div>
+        </div>
+        <div class="fnode center" style="left:498px;top:166px;">
+          <div class="fn">汇率 · 全球资金</div>
+          <div class="fd">贸易与资本在这里换算、撮合</div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="li"><span class="sw"></span>贸易流（商品与服务）</span>
+        <span class="li"><span class="sw dash"></span>资本流（资金与投资）</span>
+        <span class="li"><span class="sw"></span>双向箭头：进出两个方向</span>
+      </div>
+      <div class="flow-note">示意拓扑：节点位置不代表真实地理方位，连线不代表贸易与资本流量大小；各国都通过贸易与资本两条线，与全球资金和汇率枢纽相连。</div>
+    </div>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>跨境流</div>
+        <div>这是什么</div>
+        <div>对本国循环的作用</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">出口</div>
+        <div>卖给国外的商品和服务，形成外需订单。</div>
+        <div>外需注入本国循环，带来收入、利润和就业。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">进口</div>
+        <div>从国外购买商品和服务，满足国内需求。</div>
+        <div>需求漏出到境外，减少对本国产出的购买。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">资本流入</div>
+        <div>境外资金买入本币资产、来华直接或间接投资。</div>
+        <div>带来资金与流动性，影响本币汇率和本币资产价格。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">资本流出</div>
+        <div>本国资金买入海外资产、对外投资和放款。</div>
+        <div>资金流向境外，对应本币供给与海外资产需求变化。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>两条流互为镜像</h3>
+      <p>贸易记录在经常账户，资本流动记录在资本与金融账户。一国的顺差往往对应另一国的逆差；出口赚到的外汇，最终又要通过资本流出去购买境外资产或偿还债务，货与钱在国际间是对账平衡的。</p>
+    </div>
+    <div class="reasons three-col" style="margin-top:22px;">
+      <div class="rs">
+        <div class="t">美国</div>
+        <p>储备货币发行国，美元与美元资产是全球资金的计价、结算与避险基准；其利率与流动性条件通过资本流和汇率外溢到各国。</p>
+      </div>
+      <div class="rs">
+        <div class="t">中国</div>
+        <p>大型制成品出口与制造产能经济体，贸易规模大；资本项目逐步开放，在全球供应链和资金往来中占重要位置。</p>
+      </div>
+      <div class="rs">
+        <div class="t">欧洲</div>
+        <p>成熟发达经济体，欧元区内部一体化程度高，是重要的资本输出方与成熟资产市场。</p>
+      </div>
+      <div class="rs">
+        <div class="t">日本</div>
+        <p>发达经济体与传统资本输出大国，长期低利率，海外净资产与套息交易规模大，资金流向对全球利差变化敏感。</p>
+      </div>
+      <div class="rs">
+        <div class="t">资源国</div>
+        <p>原油、金属、农产品等大宗商品出口国，财政与贸易收入随商品价格起伏，贸易和资本流受商品周期影响明显。</p>
+      </div>
+      <div class="rs">
+        <div class="t">其他新兴市场</div>
+        <p>制造与资源供给、全球资金往来的重要对象；对外部利率、资本流动和本币汇率更敏感，外部收紧时承压往往更直接。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>国际机构：协调与缓冲，不改变供求</h3>
+      <p>IMF 等国际机构在成员出现国际收支困难、债务压力或汇率动荡时，提供监测、政策协调与融资安排，充当缓冲和规则协调者。它们缓解极端波动、推动协商，但不改变贸易与资本流动的基本供求方向。</p>
+    </div>
+  </section>
+
+  <!-- 03 汇率转换器 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>汇率：跨境流动的价格转换器</h2>
+      <span class="sec-tag">THE PRICE CONVERTER</span>
+    </div>
+    <p class="sec-desc">不同货币之间做生意、做投资，都要先换算成同一种钱。汇率就是这个转换器，既影响贸易划算与否，也改变跨境投资的实际回报。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">贸易看购买力换算</div>
+        <p>本币升值，外国买本国货变贵、本国买外国货变便宜；本币贬值则相反，出口商品在国外更有价格竞争力（接概念四）。</p>
+      </div>
+      <div class="rs">
+        <div class="t">资本看收益换算</div>
+        <p>跨境投资要把外币或本币收益按汇率折回本国货币，汇率波动会直接改变折算后的实际回报，资本流因此对汇率很敏感。</p>
+      </div>
+      <div class="rs">
+        <div class="t">预期与供求撮合</div>
+        <p>利差、增长预期、避险情绪改变资金流向，供求推动汇率升贬值；汇率变动又反过来影响贸易订单和资本取舍。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>汇率不是孤立价格</h3>
+      <p>汇率是贸易流、资本流和预期三者共同撮合出来的结果。概念四讲过利率差、贸易、通胀差异、资本流动、政策五股力量，这一层把它们放进跨境网络里，看汇率处在货物流和资金流的交汇位置。</p>
+    </div>
+    <div class="reasons three-col" style="margin-top:22px;">
+      <div class="rs">
+        <div class="t">浮动汇率</div>
+        <p>汇率主要由市场供求决定，央行较少直接盯住；外部冲击更多由汇率本身的涨跌来吸收，汇率波动通常更大。</p>
+      </div>
+      <div class="rs">
+        <div class="t">固定汇率</div>
+        <p>本币盯住某种货币或一篮子货币，央行通过外汇买卖维持平价；需要保有外汇储备，货币政策自主性会受到一定约束。</p>
+      </div>
+      <div class="rs">
+        <div class="t">有管理浮动</div>
+        <p>多数经济体介于两者之间：日常价格由供求形成，央行在汇率波动过大、失序时入市干预，把波动平滑在可接受范围。</p>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>制度选择是一组取舍</h3>
+      <p>汇率稳定、货币政策自主性和资本自由流动三者难以同时完全兼得：盯住汇率要让渡部分政策自主性，放开资本流动又会加大汇率波动。各国按自身处境选择不同的中间安排。</p>
+    </div>
+  </section>
+
+  <!-- 04 美元枢纽 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>美元体系：全球循环的枢纽货币</h2>
+      <span class="sec-tag">THE DOLLAR HUB</span>
+    </div>
+    <p class="sec-desc">在众多货币里，美元凭借计价结算、储备和避险地位处在全球网络的中心位置，理解跨境环流绕不开它。</p>
+    <div class="flow">
+      <div class="flow-stage" style="height:420px;">
+        <svg class="links" viewBox="0 0 1236 420" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arr-c3" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#7fd4e8"/></marker>
+          </defs>
+          <path d="M738,78 Q880,92 956,178" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr-c3)"/>
+          <path d="M1076,262 Q1000,332 740,348" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr-c3)"/>
+          <path d="M496,348 Q340,332 280,258" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr-c3)"/>
+          <path d="M160,158 Q340,90 496,82" stroke="#7fd4e8" stroke-width="2.5" fill="none" marker-end="url(#arr-c3)"/>
+          <text x="866" y="128" font-size="14" fill="#9fb0c2" text-anchor="middle">美元付出</text>
+          <text x="900" y="316" font-size="14" fill="#9fb0c2" text-anchor="middle">持有外币</text>
+          <text x="336" y="316" font-size="14" fill="#9fb0c2" text-anchor="middle">购置美元资产</text>
+          <text x="336" y="128" font-size="14" fill="#9fb0c2" text-anchor="middle">资本回流美国</text>
+        </svg>
+        <div class="fnode a" style="left:498px;top:16px;">
+          <div class="fn">① 美国购买外国商品</div>
+          <div class="fd">美国进口商品，付出美元</div>
+        </div>
+        <div class="fnode a" style="left:956px;top:160px;">
+          <div class="fn">② 美元流出至出口国</div>
+          <div class="fd">美元流到出口国手里</div>
+        </div>
+        <div class="fnode a" style="left:498px;top:310px;">
+          <div class="fn">③ 出口国积累美元</div>
+          <div class="fd">出口国积累美元储备</div>
+        </div>
+        <div class="fnode a" style="left:40px;top:160px;">
+          <div class="fn">④ 买入美元资产回流</div>
+          <div class="fd">买入美债等资产回流</div>
+        </div>
+        <div class="fnode center" style="left:508px;top:186px;width:220px;">
+          <div class="fn">闭环环流</div>
+          <div class="fd">贸易逆差 → 资本回流</div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="li"><span class="sw"></span>美元环流方向（顺时针闭环）</span>
+      </div>
+      <div class="flow-note">美国买商品付出美元，出口国攒下美元后再购买美债等美元资产，资本回流美国；计价结算与储备避险地位，支撑这条闭环持续转动。</div>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">计价结算枢纽</div>
+        <p>大量国际贸易和大宗商品以美元计价、结算，买卖双方常常需要先换成美元中转，美元成了跨境交易的公共媒介。</p>
+        <div class="eg">原油等大宗商品多以美元报价，两国之间做生意，也常要先把本币换成美元再完成支付。</div>
+      </div>
+      <div class="rs">
+        <div class="t">储备与避险</div>
+        <p>各国央行持有美元和美债作为储备资产；市场动荡时，资金倾向流向美元资产避险，美元的需求在风险时段上升。</p>
+        <div class="eg">风险升温时，资金更愿意买入流动性好、被广泛接受的美元和美债，美元资产的避险需求随之上升。</div>
+      </div>
+      <div class="rs">
+        <div class="t">美元环流</div>
+        <p>美国购买外国商品使美元流出，外国积累美元后又购买美债等美元资产使美元回流，形成“贸易逆差—资本回流”的闭环环流。</p>
+        <div class="eg">美国进口付出美元，出口国攒下美元再买美债等资产，美元由此回流美国，形成闭环。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>美国货币条件向外溢</h3>
+      <p>美元的枢纽地位让美国的货币金融条件能传导到其他国家：美联储利率高低、美元松紧，会通过汇率、资本流动和外币负债估值外溢到各国，影响新兴市场的流动性和资本流向（为 L5 周期与全球联动铺垫）。</p>
+    </div>
+  </section>
+
+  <!-- 05 国际收支 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>国际收支：一张表看清货与钱的平衡</h2>
+      <span class="sec-tag">BALANCE OF PAYMENTS</span>
+    </div>
+    <p class="sec-desc">国际收支把一国与国外的全部往来分门别类记下来，两个主要账户对照看，就能判断外部是赚是花、资金是进是出。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">经常账户</div>
+        <p>以贸易收支为主，加上服务、收益和经常转移。顺差是对外净赚，逆差是对外净花，反映商品服务的国际竞争力。</p>
+      </div>
+      <div class="rs">
+        <div class="t">资本与金融账户</div>
+        <p>记录跨境直接投资、证券投资、借贷与储备资产变化；流入记在外资进入，流出记在资金出境。</p>
+      </div>
+      <div class="rs">
+        <div class="t">平衡与差额</div>
+        <p>两个账户大体对应，储备变动填平差额；长期大额顺差或逆差，会累积汇率与外部失衡压力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 传导回国内 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>跨境怎样传导回国内与资产</h2>
+      <span class="sec-tag">TRANSMISSION HOME</span>
+    </div>
+    <p class="sec-desc">外部循环不是旁观的背景，它通过订单、资金和货币条件三条渠道，把外部景气和风险传进国内循环与资产价格。</p>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">贸易渠道</div>
+        <p>外需强弱影响出口企业订单、利润和用工，进而传导到国内收入、消费和景气（接 L2 国内循环）。</p>
+        <div class="eg">海外需求回暖，出口企业订单增加、扩产招人；外需走弱则订单用工收缩，传导到国内收入。</div>
+      </div>
+      <div class="rs">
+        <div class="t">资本与汇率渠道</div>
+        <p>资本流入推升本币和本币资产预期，流出叠加贬值压力；流动性与风险偏好的变化反映到股、债、汇、房价格（接概念六）。</p>
+        <div class="eg">外资持续买入本币资产，本币需求上升、汇率偏强，本地资产预期改善；资金集中流出时，汇率与资产价格承压。</div>
+      </div>
+      <div class="rs">
+        <div class="t">外部货币条件渠道</div>
+        <p>美元利率与美元松紧通过环流和外币负债成本外溢，改变各国的融资环境和资本流向，是外部流动性的重要来源。</p>
+        <div class="eg">美元利率上行、美元偏紧时，全球融资成本抬升、部分资金回流美元资产；美元宽松时，外部流动性相对宽裕。</div>
+      </div>
+    </div>
+    <div class="bond">
+      <h3>外部是国内循环的注入与漏出</h3>
+      <p>一国的国内循环不是在真空中运转：贸易和资本流是外部的注入与漏出，汇率是转换器，美元体系是枢纽。外部景气经由这三条渠道传进国内，再和国内的货币、信用、利率一起，形成最终的资产报价。</p>
+    </div>
+  </section>
+
+  <!-- 07 误区 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>三个容易踩的认识误区</h2>
+      <span class="sec-tag">COMMON MISREADS</span>
+    </div>
+    <div class="reasons three-col">
+      <div class="rs">
+        <div class="t">误区一：顺差一定好、逆差一定坏</div>
+        <p>要看结构和可持续性：顺差对应对外资产积累，逆差也可能靠外资流入弥补；关键是外部失衡能否持续，而非单看顺逆差方向。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区二：资本流入只利好经济</div>
+        <p>流入也会推升汇率和资产估值、累积外债与泡沫压力；一旦转向流出，贬值和资产回撤可能被放大。</p>
+      </div>
+      <div class="rs">
+        <div class="t">误区三：汇率由单一因素决定</div>
+        <p>贸易、利差、增长预期、避险和政策共同作用；短期资金流常常压倒贸易基本面，不能用单一逻辑解释汇率（接概念四）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s8">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>跨境有两条流：商品服务的贸易流和资金的资本流；出口与资本流入是注入，进口与资本流出是漏出。</li>
+        <li>汇率是贸易与资本流动的价格转换器，由供求、利差、增长预期、避险和政策共同撮合。</li>
+        <li>美元凭借计价结算、储备避险地位成为全球环流枢纽，美国货币条件通过环流向外溢出。</li>
+        <li>外部景气经贸易订单、资本汇率和美元条件三条渠道，传导回国内循环与各类资产价格。</li>
+      </ul>
+      <div class="next">L3 国际网络到此。下一层 L4 资产层：<b>走进各大类资产内部，看细分品种、收益来源、风险特征和估值方法。</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s9">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态跨境机制与传导逻辑，不代表任何时点的实际走势；国际收支与资本流动受政策、外部环境和市场预期综合影响，常出现与单一逻辑背离的情况，具体数据以官方公告与权威信源为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L2-国内循环.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">L2 · 国内循环</span>
+</a>
+  <a class="next" href="L4-资产层.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">L4 · 资产层</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L3 国际网络 · 贸易资本汇率与美元环流 · 后续进入 L4 资产层</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

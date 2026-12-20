@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>A5 隐含预期与预期差</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:7121px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;
+  background:radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+             radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+             #0b1220;}
+main{width:1440px;height:7121px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+p,li,.cd,.ld,.sd,.fn,.fm-note,.bq p,.obs p{text-wrap:pretty;}
+
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#e6b566;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#e6b566;text-decoration:none;border:1px solid rgba(230,181,102,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(230,181,102,.12);}
+
+.hero{padding:70px 72px 34px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#e6b566;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#e6b566;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:52px;line-height:1.2;margin-top:24px;}
+.hero h1 .accent{color:#e6b566;}
+.hero .sub{font-size:23px;color:#b9c7d8;margin-top:14px;}
+.hero .lead{margin-top:20px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1150px;}
+.track{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(230,181,102,.35);border-radius:999px;padding:9px 18px;font-size:15.5px;color:#e6b566;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#e6b566;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:31px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1170px;margin-bottom:24px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;}
+.tc .t{font-size:19px;font-weight:600;margin-bottom:9px;}
+.tc p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.tc.a{border-top:3px solid #e6b566;} .tc.a .t{color:#e6b566;}
+.tc.b{border-top:3px solid #e8a05f;} .tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;} .tc.c .t{color:#5fb878;}
+
+.keyline{margin-top:22px;background:rgba(230,181,102,.07);border:1px solid rgba(230,181,102,.25);border-radius:16px;padding:20px 26px;font-size:17.5px;line-height:1.8;color:#d6e2ee;}
+.keyline b{color:#e6b566;}
+
+/* 流程级联 */
+.cas-wrap{display:grid;grid-template-columns:1fr 366px;gap:24px;align-items:start;}
+.cas{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 28px;position:relative;}
+.crow{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:14px 0;position:relative;}
+.crow:not(:last-child)::after{content:"";position:absolute;left:26px;top:52px;bottom:-14px;width:1px;background:rgba(230,181,102,.35);}
+.cnum{width:52px;height:52px;border-radius:50%;background:rgba(230,181,102,.12);border:1px solid rgba(230,181,102,.45);color:#e6b566;display:flex;align-items:center;justify-content:center;font-family:"Source Han Serif CN",serif;font-size:20px;font-weight:600;}
+.cbody .ct{font-size:19px;font-weight:600;margin-bottom:4px;}
+.cbody .cd{font-size:15.5px;line-height:1.7;color:#9fb0c2;}
+.cbody .cf{margin-top:7px;font-size:16.5px;color:#e6edf6;letter-spacing:.01em;}
+.cbody .cf i{font-style:normal;color:#e6b566;}
+
+.knobs{background:rgba(232,160,95,.06);border:1px solid rgba(232,160,95,.28);border-radius:20px;padding:24px 26px;}
+.knobs h3{font-size:19px;color:#e8a05f;margin-bottom:6px;}
+.knobs .kh{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:16px;}
+.krow{padding:13px 0;border-top:1px solid rgba(255,255,255,.08);}
+.krow .kn{font-size:16.5px;font-weight:600;color:#e6edf6;}
+.krow .kd{font-size:15px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+/* 公式 */
+.fml{background:rgba(230,181,102,.07);border-left:3px solid #e6b566;border-radius:12px;padding:18px 24px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#e6edf6;}
+.fml sub{font-size:12.5px;vertical-align:-3px;}
+.fml sup{font-size:12.5px;vertical-align:6px;}
+.fml .op{color:#e6b566;}
+.fml .com{display:block;margin-top:8px;font-size:14.5px;color:#71839a;letter-spacing:.02em;}
+.fbox{display:flex;flex-direction:column;gap:14px;}
+
+/* 符号表 */
+.sym{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;margin-top:6px;}
+.srow{display:grid;grid-template-columns:200px 1fr 292px;border-bottom:1px solid rgba(255,255,255,.07);}
+.srow:last-child{border-bottom:none;}
+.srow>div{padding:15px 22px;font-size:15.5px;line-height:1.65;}
+.srow.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15.5px;}
+.srow .sm{font-weight:600;color:#e6edf6;font-size:16px;}
+.srow .sd{color:#a9b8c9;}
+.srow .sw{color:#9fb0c2;border-left:1px solid rgba(255,255,255,.07);}
+
+/* 假设与计算表 */
+.two{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start;}
+.assume{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.assume h3{font-size:18px;color:#e6b566;margin-bottom:12px;}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:15.5px;color:#a9b8c9;}
+.arow:last-child{border-bottom:none;}
+.arow b{color:#e6edf6;font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tbl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.tr{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.tr:last-child{border-bottom:none;}
+.tr>div{padding:13px 20px;font-size:15.5px;color:#a9b8c9;font-variant-numeric:tabular-nums;}
+.tr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15px;}
+.tr.total{background:rgba(230,181,102,.06);}
+.tr.total>div{color:#e6edf6;font-weight:600;}
+
+/* 结果条 */
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;}
+.res{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px 20px;}
+.res .rl{font-size:14px;color:#71839a;letter-spacing:.06em;}
+.res .rv{font-size:26px;font-weight:600;color:#e6b566;margin-top:6px;font-variant-numeric:tabular-nums;}
+.res .rn{font-size:14px;color:#9fb0c2;margin-top:4px;line-height:1.6;}
+.res.warn .rv{color:#e8a05f;}
+
+/* 敏感性矩阵 */
+.mx{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:172px 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.mrow:last-child{border-bottom:none;}
+.mrow>div{padding:14px 20px;font-size:15.5px;color:#a9b8c9;text-align:center;font-variant-numeric:tabular-nums;}
+.mrow>div:first-child{text-align:left;font-weight:600;color:#d6e2ee;background:rgba(255,255,255,.02);}
+.mrow.head{background:rgba(230,181,102,.08);}
+.mrow.head>div{color:#e6b566;font-weight:600;font-size:15px;}
+.mrow>div.base{background:rgba(230,181,102,.14);color:#e6edf6;font-weight:600;}
+
+/* 观察 */
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;}
+.ob{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.ob .on{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.ob .ot{font-size:18px;font-weight:600;color:#e8a05f;margin:7px 0 8px;}
+.ob p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+
+/* 误区 */
+.myth{display:flex;flex-direction:column;gap:14px;}
+.my{display:grid;grid-template-columns:44px 1fr;gap:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 24px;}
+.my .mn{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e8a05f;}
+.my .mt{font-size:17px;font-weight:600;margin-bottom:6px;}
+.my .md{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.my .md b{color:#e6edf6;font-weight:600;}
+
+/* 自检 */
+.chk{display:flex;flex-direction:column;gap:13px;}
+.ck{display:grid;grid-template-columns:46px 1fr;gap:16px;background:rgba(230,181,102,.05);border:1px solid rgba(230,181,102,.18);border-radius:15px;padding:18px 22px;}
+.ck .k{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e6b566;}
+.ck .q{font-size:16.5px;line-height:1.7;color:#d6e2ee;}
+.ck .q span{display:block;font-size:14.5px;color:#9fb0c2;margin-top:4px;}
+
+.bq{margin-top:26px;background:rgba(232,160,95,.07);border:1px solid rgba(232,160,95,.28);border-radius:18px;padding:24px 28px;}
+.bq h3{font-size:19px;color:#e8a05f;margin-bottom:10px;}
+.bq p{font-size:16px;line-height:1.8;color:#c3cfdd;}
+.bq p + p{margin-top:8px;}
+
+.note{margin-top:34px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:22px 26px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.78;}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a:hover{border-color:rgba(230,181,102,.4);background:rgba(230,181,102,.07);}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.foot{padding:26px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+.mrow .warn{color:#e08b7a;font-weight:600;}.mrow .base{background:rgba(230,181,102,.12);}.mx.wide .mrow{grid-template-columns:170px 145px 145px 1fr;}.mx.wide .mrow>div{text-align:left;}
+.terms{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 30px 20px;}
+.terms .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.terms .tt{font-size:16px;font-weight:600;color:#e6b566;letter-spacing:.02em;}
+.terms .tn{font-size:12px;color:#71839a;letter-spacing:.14em;}
+.terms .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 36px;}
+.terms .trow{display:flex;gap:12px;font-size:14.5px;line-height:1.62;color:#a9b8c9;}
+.terms .trow b{flex:0 0 104px;color:#d6e2ee;font-weight:600;}
+.terms .trow span{color:#8f96a1;}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:7121px;">
+<main data-canvas-root style="width:1440px;height:7121px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="全球资产分析与投资-课程主页.html"><span class="dot"></span>全球资产分析与投资</a>
+    <div class="nav-right">
+      <span class="layer-tag">进阶课程 · 板块 A · A5</span>
+      <a class="nav-home" href="全球资产分析与投资-课程主页.html">课程主页</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">BLOCK A · CHAPTER 05 · 定价总纲</div>
+    <h1>价格是预期的<span class="accent">快照</span></h1>
+    <div class="sub">反推隐含假设、对照一致预期、找到真正能赚钱的那处分歧</div>
+    <p class="lead">A1 到 A4 都在回答"它值多少"。但市场从不等你算完——价格早就挂在那里，里面藏着某人对增长的假设、某人对风险的定价。真正的研究不是从零算一个目标价，而是先把价格里的假设拆出来，再问一句：这组假设，我信不信？我和市场差在哪？差的那一点，才是能变成收益的东西。</p>
+    <div class="track">
+      <span class="tk">① 直觉先行</span>
+      <span class="tk">② 结构图</span>
+      <span class="tk">③ 式子与口径</span>
+      <span class="tk">④ 手算算例</span>
+      <span class="tk">⑤ 常见误区</span>
+      <span class="tk">⑥ 自检清单</span>
+    </div>
+  </header>
+  <section class="wrap">
+    <div class="terms">
+      <div class="th"><span class="tt">本章术语</span><span class="tn">GLOSSARY · 缩写先给全称，再给一句话</span></div>
+      <div class="tgrid">
+      <div class="trow"><b>EPS</b><span>每股盈利：净利润 ÷ 股本</span></div>
+      <div class="trow"><b>隐含 g</b><span>价格隐含增长：从价格反解出来的增长率</span></div>
+      <div class="trow"><b>consensus</b><span>一致预期：卖方分析师预测的均值</span></div>
+      <div class="trow"><b>预期差</b><span>你的判断与价格隐含假设之差</span></div>
+      <div class="trow"><b>赔率</b><span>上行空间 ÷ 下行空间</span></div>
+      <div class="trow"><b>杀估值</b><span>倍数下移导致的下跌，与盈利无关</span></div>
+      <div class="trow"><b>催化剂</b><span>让分歧被市场看见的事件</span></div>
+      <div class="trow"><b>ROE</b><span>净资产回报率：净利润 ÷ 净资产</span></div>
+      <div class="trow"><b>P/E</b><span>市盈率：股价 ÷ 每股盈利，反推隐含增长用它</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 01 直觉 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先看直觉：你赚的不是"我看对了"，是"我比价格更对"</h2>
+      <span class="sec-tag">INTUITION</span>
+    </div>
+    <p class="sec-desc">预测未来很难，读出现在价格里的假设却相对容易。这就是反推的价值：它把一道无法验证的题，换成一道能对着公告与财报核对的题。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">价格已经投过票了</div>
+        <p>你算出 104 元、市价 130 元，这不叫"市场错了"，叫"市场假设的增长比你高"。先把这个假设读出来，才谈得上判断谁对。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">预测对，也可能不赚钱</div>
+        <p>你预测 EPS（每股盈利）6.5，市场隐含 6.67，方向你没错，但价格已经把 6.67 算进去了。只有"你比价格更对"，才有超额收益。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">预期差要能被验证</div>
+        <p>好的预期差有三个特征：可核对（有数据能证伪）、有催化（什么时候被看见）、有定价权（边际资金认这个逻辑）。缺一条，就只是你的观点。</p>
+      </div>
+    </div>
+    <div class="keyline">一句话区分两种工作：<b>算目标价是"我给市场定价"，读隐含预期是"市场已经定了价，我判断它对不对"</b>。前者容易自我感动，后者才接得住钱。</div>
+  </section>
+
+  <!-- 02 结构 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>结构图：四步，从价格走到分歧</h2>
+      <span class="sec-tag">STRUCTURE</span>
+    </div>
+    <p class="sec-desc">这四步是有顺序的：先读价格，再看共识，然后找差异，最后判断差异会不会被定价。跳过任何一步，结论都会悬空。</p>
+    <div class="cas-wrap">
+      <div class="cas">
+        <div class="crow">
+          <div class="cnum">1</div>
+          <div class="cbody">
+            <div class="ct">反推：价格隐含了什么</div>
+            <div class="cd">用 A3/A4 的式子倒着解：给定价格，解出隐含 g、隐含 r、隐含利润率。这是全章的地基——没有这一步，后面全是猜。</div>
+            <div class="cf">g<sub>隐含</sub> = r − D<sub>1</sub> / P</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">2</div>
+          <div class="cbody">
+            <div class="ct">对照：一致预期说了什么</div>
+            <div class="cd">卖方一致预期、公司指引、行业数据。它代表"平均水平的信息"，也是价格的主要来源。你和它差多少，决定你是少数派还是落后者。</div>
+            <div class="cf">一致预期 ≠ 价格隐含</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">3</div>
+          <div class="cbody">
+            <div class="ct">定位：差异从哪来</div>
+            <div class="cd">信息差（你知道别人不知道）、时间差（你更早看到拐点）、结构差（同一件事被放在不同框架里理解）。三类差异的兑现速度完全不同。</div>
+            <div class="cf">信息 / 时间 / 结构</div>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cnum">4</div>
+          <div class="cbody">
+            <div class="ct">兑现：谁在边际定价</div>
+            <div class="cd">A 股的边际资金常是交易型资金，它认的是叙事与动量，不是 DCF。你的差异若不被它认，可能要等很久——这就是"对但没用"。</div>
+            <div class="cf">定价权 &gt; 正确性</div>
+          </div>
+        </div>
+      </div>
+      <div class="knobs">
+        <h3>预期差的三种来源</h3>
+        <div class="kh">THREE GAPS · 兑现速度不同</div>
+        <div class="krow">
+          <div class="kn">信息差</div>
+          <div class="kd">你掌握非公开或未被消化的数据（渠道、订单、产能）。兑现最快，也最脆弱：一旦公开，溢价消失。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">时间差</div>
+          <div class="kd">拐点已发生，市场还在用旧斜率外推。兑现依赖财报验证，通常 1–3 个季度。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">结构差</div>
+          <div class="kd">同一件事换了框架：从"周期股"改成"成长股"，估值体系整体抬升。兑现最慢，幅度最大。</div>
+        </div>
+        <div class="krow">
+          <div class="kn">一条提醒</div>
+          <div class="kd">差异若已被广泛讨论，它就已经进入了价格。热度是预期差的反向指标。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 式子 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>式子与口径：把价格翻过来读</h2>
+      <span class="sec-tag">FORMULA</span>
+    </div>
+    <p class="sec-desc">反推式都是 A3/A4 的原式移项，没有任何新东西。真正需要训练的是习惯：拿到一个价格，先解，再判断。</p>
+    <div class="fbox">
+      <div class="fml">
+        g<sub>隐含</sub> = r − D<sub>1</sub> / P　｜　r<sub>隐含</sub> = D<sub>1</sub> / P + g
+        <span class="com">由戈登式移项。同一价格，既可以是"高增长"故事，也可以是"低要求回报"故事——两种解读对应完全不同的风险。</span>
+      </div>
+      <div class="fml">
+        P/E = 派息率 × (1 + g)/(r − g) <span class="op">→</span> g = (PE × r − 派息率)/(PE + 派息率)
+        <span class="com">用倍数反解 g。PE 20 倍（TTM 口径，不是动态年化）意味着市场在假设约 4.9% 的永续增长（r=8%、派息 60%），而不是"20 倍就是贵"。</span>
+      </div>
+      <div class="fml">
+        预期差 = (你的 EPS − 隐含 EPS)/隐含 EPS　｜　价格影响 ≈ EPS 差% + 倍数差%
+        <span class="com">隐含 EPS = 价格 ÷ 当前倍数。价格影响要拆成两段：盈利差与估值差，两者常同向叠加，形成"戴维斯双杀"。</span>
+      </div>
+    </div>
+    <div class="sym">
+      <div class="srow head"><div>符号</div><div>含义</div><div>实操里要注意</div></div>
+      <div class="srow"><div class="sm">P</div><div class="sd">当前价格</div><div class="sw">用收盘价，不用盘中；跨市场注意币种</div></div>
+      <div class="srow"><div class="sm">D<sub>1</sub></div><div class="sd">未来 12 个月股息</div><div class="sw">用一致预期或公司指引，别用已派发的</div></div>
+      <div class="srow"><div class="sm">r</div><div class="sd">要求回报率</div><div class="sw">同 A2 四段拆解；反推时 r 是"外生给定"</div></div>
+      <div class="srow"><div class="sm">隐含 EPS</div><div class="sd">价格 ÷ 当前倍数</div><div class="sw">倍数取同业可比或自身历史中位，不用峰值</div></div>
+      <div class="srow"><div class="sm">一致预期</div><div class="sd">卖方预测均值</div><div class="sw">覆盖家数少则噪声大；注意预测的更新时点</div></div>
+      <div class="srow"><div class="sm">预期差</div><div class="sd">你的判断与隐含之差</div><div class="sw">必须能写出"什么数据会证明我错"</div></div>
+    </div>
+    <div class="keyline">最关键的一句：<b>反推出来的 g，只是"价格成立的必要条件"，不是市场的承诺</b>。它告诉你"要维持这个价格，公司必须做到什么"；做不到，价格就会去找新的平衡。研究的工作是判断这个"必须"能不能做到。</div>
+  </section>
+
+  <!-- 04 算例 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>手算算例：同一家公司，四个价格，四种世界</h2>
+      <span class="sec-tag">WORKED EXAMPLE</span>
+    </div>
+    <p class="sec-desc">还是那家公司：D<sub>1</sub>=4.16 元、r=8%、派息 60%、ROE 10%。它"应该值"104 元。现在把市场价格换成四个数，看各自隐含了什么。</p>
+
+    <p class="sec-desc" style="margin-bottom:14px;"><b style="color:#e6b566">第一步 · 反推：不同价格在赌什么</b></p>
+    <div class="mx">
+      <div class="mrow head"><div>市价</div><div>隐含 g</div><div>隐含 r</div><div>读法</div></div>
+      <div class="mrow"><div>80 元</div><div class="warn">2.8%</div><div>9.2%</div><div>市场在要求更高回报，或在假设增长熄火</div></div>
+      <div class="mrow"><div>104 元</div><div class="base">4.0%</div><div class="base">8.0%</div><div>与基准假设一致，价格没有额外信息</div></div>
+      <div class="mrow"><div>130 元</div><div>4.8%</div><div>7.2%</div><div>市场在假设增长更高，或在压低风险溢价</div></div>
+      <div class="mrow"><div>160 元</div><div>5.4%</div><div>6.6%</div><div>已接近"永续高增长"，容错空间很小</div></div>
+    </div>
+    <div class="keyline">同一只股票、同一天，四个价格对应四个不同的世界。注意 <b>130 元可以有两种解读</b>：增长 4.8%（做得更好），或要求回报 7.2%（风险被低估）。这两种解读对应的风险完全不同——前者怕业绩不达，后者怕风险重定价。读懂是哪一种，才知道该盯什么。</div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第二步 · 用倍数反解：20 倍到底在假设什么</b></p>
+    <div class="mx">
+      <div class="mrow head"><div>PE</div><div>反解 g</div><div>对应价格</div><div>判定</div></div>
+      <div class="mrow"><div>12 倍</div><div>2.9%</div><div>80.0</div><div>假设增长低于可持续水平</div></div>
+      <div class="mrow"><div>15.6 倍</div><div class="base">4.0%</div><div class="base">104.1</div><div>与 ROE×留存 算出的 g 一致</div></div>
+      <div class="mrow"><div>20 倍</div><div>4.9%</div><div>133.4</div><div>要求比可持续增长高 0.9 个点</div></div>
+      <div class="mrow"><div>25 倍</div><div class="warn">5.5%</div><div>166.8</div><div>已要求"长期超额 ROE"，近乎不可持续</div></div>
+    </div>
+    <div class="keyline">这一步最有用：它把"20 倍贵不贵"这种空话，变成了"20 倍要求每年 4.9% 的永续增长，而这家公司财务上只能支撑 4.0%"这种可核对的话。<b>差值 0.9 个点，就是市场的乐观溢价</b>，也是你要判断的东西。</div>
+
+    <p class="sec-desc" style="margin-top:26px;margin-bottom:14px;"><b style="color:#e6b566">第三步 · 预期差账本：差一点，差多少</b></p>
+    <div class="two">
+      <div class="assume">
+        <h3>三种情形</h3>
+        <div class="arow"><span>价格隐含 EPS</span><b>6.67</b></div>
+        <div class="arow"><span>你的预测 EPS</span><b>6.50</b></div>
+        <div class="arow"><span>一致预期 EPS</span><b>7.50</b></div>
+        <div class="arow"><span>你的差异（对隐含）</span><b>−2.6%</b></div>
+        <div class="arow"><span>你的差异（对共识）</span><b>−13.3%</b></div>
+        <div class="arow total"><span>维持 15.6 倍的价格</span><b>101.4</b></div>
+      </div>
+      <div class="tc b">
+        <div class="t">真正亏钱的是"双重打击"</div>
+        <p>EPS 差 2.6%，只跌 2.6%，几乎可以忽略。但如果市场同时把倍数从 15.6 降到 13（增长故事被证伪），价格就是 84.5，<b><span class="nb">跌 18.8%。</span></b></p>
+        <p style="margin-top:12px;color:#8f96a1">反过来，若一致预期 7.5 兑现且倍数不变，价格是 117；若倍数同时抬到 20，就是 150。盈利与估值同向时，幅度是叠乘而不是相加。</p>
+      </div>
+    </div>
+
+    <div class="result" style="margin-top:18px;">
+      <div class="res"><div class="rl">只错盈利</div><div class="rv">−2.6%</div><div class="rn">EPS 6.5、倍数不变</div></div>
+      <div class="res"><div class="rl">盈利＋杀估值</div><div class="rv">−18.8%</div><div class="rn">EPS 6.5、倍数 15.6→13</div></div>
+      <div class="res"><div class="rl">共识兑现</div><div class="rv">+12.4%</div><div class="rn">EPS 7.5、倍数不变</div></div>
+      <div class="res warn"><div class="rl">赔率不对称</div><div class="rv">1 : 7</div><div class="rn">上行 12% 对下行 19%</div></div>
+    </div>
+
+    <div class="obs">
+      <div class="ob">
+        <div class="on">观察 01</div>
+        <div class="ot">"我看对了"不等于赚钱</div>
+        <p>EPS 预测正确方向，价格却基本不动——因为价格早已包含该预期。超额收益来自"比价格更对"，不是"比昨天更对"。</p>
+      </div>
+      <div class="ob">
+        <div class="on">观察 02</div>
+        <div class="ot">估值是杠杆</div>
+        <p>同样的盈利误差，叠加杀估值后放大七倍。所以买在高隐含 g 的价格上，等于给自己加了一层隐形杠杆。</p>
+      </div>
+      <div class="ob">
+        <div class="on">观察 03</div>
+        <div class="ot">先算赔率，再谈观点</div>
+        <p>上行 12%、下行 19%，即使判断正确率 60% 也未必划算。预期差必须连着赔率一起算，否则只是立场。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 误区 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>常见误区：预期差的五个坑</h2>
+      <span class="sec-tag">PITFALLS</span>
+    </div>
+    <p class="sec-desc">这些坑的共同点：把"我的判断"当成"市场的错误"。</p>
+    <div class="myth">
+      <div class="my">
+        <div class="mn">01</div>
+        <div>
+          <div class="mt">把反推结果当成预测</div>
+          <div class="md">"隐含 g 是 4.8%，我认为只能做到 4%"——这只是你的假设，不是事实。<b>反推给的是"必要条件"</b>，能不能做到要靠产业与财务证据。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">02</div>
+        <div>
+          <div class="mt">把一致预期当真相</div>
+          <div class="md">一致预期是滞后、从众、有覆盖偏差的平均数。<b>它常在两件事上错</b>：拐点刚出现时（还在外推旧斜率）、覆盖稀少的中小盘（样本太少）。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">03</div>
+        <div>
+          <div class="mt">忽略定价权</div>
+          <div class="md">逻辑对，但边际资金不认，价格可以长期不动甚至反向。<b>先问"谁会买"</b>：长线配置、被动资金、交易型资金，各自认什么信号。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">04</div>
+        <div>
+          <div class="mt">把已公开的差异当优势</div>
+          <div class="md">如果这个逻辑已经在研报、雪球、直播间讲了两周，它大概率已在价格里。<b>热度是预期差的反向指标</b>，越热越要问"还剩多少没被定价"。</div>
+        </div>
+      </div>
+      <div class="my">
+        <div class="mn">05</div>
+        <div>
+          <div class="mt">方向对、时间错</div>
+          <div class="md">拐点判断对，但兑现要等六个季度，中间先跌三成。<b>预期差要配时间窗与止损条件</b>，否则正确也会被过程淘汰。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 自检 -->
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>自检清单：说"有预期差"之前</h2>
+      <span class="sec-tag">CHECKLIST</span>
+    </div>
+    <p class="sec-desc">五问里只要有一条答不上来，这个"预期差"就还只是感觉。</p>
+    <div class="chk">
+      <div class="ck"><div class="k">01</div><div class="q">我把价格里的假设解出来了吗？<span>隐含 g、隐含 r、隐含 EPS 至少解一个，并写下来。没解就等于没读价格。</span></div></div>
+      <div class="ck"><div class="k">02</div><div class="q">我的差异属于信息差、时间差，还是结构差？<span>三类兑现速度与衰减速度完全不同，对应不同的持有期与止损。</span></div></div>
+      <div class="ck"><div class="k">03</div><div class="q">什么数据能证明我错？<span>写不出证伪条件，就不是可研究的判断，而是信仰。</span></div></div>
+      <div class="ck"><div class="k">04</div><div class="q">上行与下行的赔率各是多少？<span>盈利差与估值差要分开算，再叠加。赔率不对称时，正确率必须更高才值得下注。</span></div></div>
+      <div class="ck"><div class="k">05</div><div class="q">谁会为这个逻辑付钱，什么时候？<span>定价权与催化剂。没有这两样，正确的判断也可能长期不兑现。</span></div></div>
+    </div>
+
+    <div class="bq">
+      <h3>落到 A 股的三句补充</h3>
+      <p>第一，A 股的预期差大量来自政策与产业节奏，而不是单纯的财务预测：一份规划、一次招标、一个产能指标，能在几天内重写估值框架。这类差异属"结构差"，幅度大但需要政策文本作证据。</p>
+      <p>第二，A 股一致预期的覆盖分布极不均：龙头有几十家覆盖、更新很快，中小盘常常只有两三家、几个月不更新。覆盖越薄，"隐含假设"越粗糙，反推的误差也越大——这类标的要用更宽的区间，而非单点。</p>
+      <p>第三，交易结构会放大预期差：涨跌停、T+1、融资盘与量化资金的参与，会让同一逻辑在几天内走完本该几个月的路。判断"对"之后，仍要判断"这段路还有多少没走"——这一层在 A6 展开。</p>
+    </div>
+
+    <div class="note">
+      <p>口径说明：本页公司与价格均为说明方法所用的虚拟数值，不构成投资建议，也不指向任何真实标的。一致预期、隐含增长等数据在实际使用中需注明取数日期与覆盖家数。A6 转向"价格如何被交易出来"——估值决定应值多少，微观结构决定此刻成交在哪。</p>
+    </div>
+
+    <div class="pager">
+      <a href="A4-相对估值.html">
+        <span class="pa-dir">← 上一站 · A4</span>
+        <span class="pa-title">相对估值：倍数只是简写</span>
+      </a>
+      <a href="A6-价格如何被交易出来.html">
+        <span class="pa-dir">下一章 → A6</span>
+        <span class="pa-title">价格如何被交易出来：微观结构</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">全球资产分析与投资 · 板块 A 定价总纲 · A5 隐含预期与预期差</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>
+

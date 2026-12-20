@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4132" style="width:1440px;height:4132px;">
+<head>
+<meta charset="UTF-8">
+<title>L1 概念一 · 货币是什么</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:4132px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:4132px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+/* Hero */
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+/* 进度 */
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+/* Section */
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 思想实验 */
+.why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.why .card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.why .card .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#e8b35f;}
+.why .card p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+/* 职能 */
+.funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.func{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:28px;}
+.func .ic{font-size:15px;color:#7fd4e8;letter-spacing:.1em;margin-bottom:14px;}
+.func h3{font-size:22px;margin-bottom:12px;}
+.func p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.func .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;}
+
+/* 时间线 */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.tl{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;position:relative;}
+.tl .era{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:12px;}
+.tl h3{font-size:20px;margin-bottom:10px;}
+.tl p{font-size:15.5px;line-height:1.7;color:#a9b8c9;}
+
+/* 对比三列 */
+.vs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.vs .col{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.vs .col h3{font-size:22px;margin-bottom:8px;}
+.vs .col .en{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:14px;}
+.vs .col p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.vs .col.money{border-top:3px solid #7fd4e8;}
+.vs .col.credit{border-top:3px solid #e8b35f;}
+.vs .col.debt{border-top:3px solid #e88f8f;}
+.chain-line{margin-top:24px;display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:22px 28px;font-size:18px;color:#c3cfdd;flex-wrap:wrap;}
+.chain-line b{color:#7fd4e8;}
+.chain-line .ar{color:#7fd4e8;font-size:22px;}
+
+/* 两层货币 */
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.layer-card{border-radius:20px;padding:32px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.layer-card h3{font-size:24px;margin-bottom:10px;}
+.layer-card .who{font-size:16px;color:#7fd4e8;margin-bottom:16px;}
+.layer-card p{font-size:16.5px;line-height:1.8;color:#a9b8c9;}
+.layer-card ul{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:10px;}
+.layer-card li{font-size:16px;color:#c3cfdd;padding-left:24px;position:relative;line-height:1.6;}
+.layer-card li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:#7fd4e8;}
+.msr{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.msr .m{background:rgba(11,18,32,.55);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px 22px;}
+.msr .m .k{font-size:18px;font-weight:600;color:#7fd4e8;margin-bottom:8px;}
+.msr .m .v{font-size:15px;color:#a9b8c9;line-height:1.7;}
+
+/* 落到宏观 */
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.imp{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.imp h3{font-size:22px;margin-bottom:12px;}
+.imp p{font-size:16.5px;line-height:1.8;color:#a9b8c9;}
+.imp.loose{border-left:3px solid #5fb878;}
+.imp.tight{border-left:3px solid #e8a05f;}
+
+/* 小结 */
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:4132px;">
+<main data-canvas-root style="width:1440px;height:4132px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L1 概念层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="eyebrow">LAYER 1 · 概念层 · 概念一</div>
+    <h1>货币：<span class="accent">钱到底是什么</span></h1>
+    <div class="sub">先不看行情和指标，把最基础的一块积木搞清楚：我们天天说的"钱"，本质上是什么</div>
+    <p class="lead">很多人学宏观一上来就被 M2、加息、放水这些词绕住。其实只要先想明白一件事——钱不是那张纸本身，而是一种"大家都接受的购买力"——后面的利率、通胀、汇率、资产价格都会顺着这条线串起来。</p>
+    <div class="track">
+      <span class="tk on">① 货币</span>
+      <span class="tk">② 利率</span>
+      <span class="tk">③ 通胀与物价</span>
+      <span class="tk">④ 汇率</span>
+      <span class="tk">⑤ 债务与信用</span>
+      <span class="tk">⑥ 资产价格</span>
+    </div>
+  </header>
+
+  <!-- 01 思想实验 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先做个思想实验：如果没有钱</h2>
+      <span class="sec-tag">WHY MONEY</span>
+    </div>
+    <p class="sec-desc">想象一个村子里没有货币，人们只能拿自己的东西直接换别人的东西（以物易物）。你会立刻遇到三个麻烦，这三个麻烦正好解释了"钱"为什么会出现。</p>
+    <div class="why">
+      <div class="card">
+        <div class="t">需求要正好对上</div>
+        <p>你有面包想换鞋，就得恰好遇到一个有鞋又想吃面包的人。这种"双重需求巧合"在陌生人社会里极难发生，交易根本做不起来。</p>
+      </div>
+      <div class="card">
+        <div class="t">东西不好拆分</div>
+        <p>一头牛没法切成一半去换一袋盐；不同物品的质量、大小、耐久差别很大，很难公平地互相折算。</p>
+      </div>
+      <div class="card">
+        <div class="t">财富难以存住</div>
+        <p>面包会过期、牲口会生病，今天的劳动成果很难稳妥地留到明天、明年再用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 三个职能 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>钱到底靠什么成立：三个职能</h2>
+      <span class="sec-tag">FUNCTIONS</span>
+    </div>
+    <p class="sec-desc">一种东西能被当成"钱"，核心是它同时承担下面三个角色。判断现实中某种东西算不算货币，也从这三条去看。</p>
+    <div class="funcs">
+      <div class="func">
+        <div class="ic">职能一 · MEDIUM</div>
+        <h3>交易媒介</h3>
+        <p>大家都愿意收下它来换商品和服务，免去了"正好对上需求"的麻烦。这是钱最基本的作用。</p>
+        <div class="eg">例子：买早餐时递出纸币或扫码，对方立刻接受，交易一步完成。</div>
+      </div>
+      <div class="func">
+        <div class="ic">职能二 · UNIT</div>
+        <h3>计价单位</h3>
+        <p>所有商品都用同一种东西标价，价值才有共同的尺子：一件衣服 300 元、一顿饭 50 元，一眼就能比较贵贱。</p>
+        <div class="eg">例子：没有统一计价单位，你就得说"这件衣服等于多少斤米、几双鞋"，无法换算。</div>
+      </div>
+      <div class="func">
+        <div class="ic">职能三 · STORE</div>
+        <h3>价值储藏</h3>
+        <p>今天赚到的购买力，可以存起来到以后再花，不会立刻腐坏贬值。钱把"现在的劳动"保存成"未来的购买力"。</p>
+        <div class="eg">例子：工资存进账户，几个月后仍能用来支付，而不是必须当天换成会坏的货物。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 形态演化 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>钱的形态：从实物到账户里的数字</h2>
+      <span class="sec-tag">EVOLUTION</span>
+    </div>
+    <p class="sec-desc">钱的材料一直在变，但上面三个职能没变过。理解演化过程，才能看懂今天"大部分钱其实只是银行账户里的一串数字"。</p>
+    <div class="timeline">
+      <div class="tl">
+        <div class="era">阶段一 · 实物货币</div>
+        <h3>用常见货物当钱</h3>
+        <p>盐、贝壳、粮食、牲畜等本身有使用价值的东西充当交易媒介；受易腐、难分割、难携带限制。</p>
+      </div>
+      <div class="tl">
+        <div class="era">阶段二 · 金属货币</div>
+        <h3>金银铜铸币</h3>
+        <p>金属耐久、可分割、易携带，铸币把重量和成色固定下来；币值背后是金属本身的价值。</p>
+      </div>
+      <div class="tl">
+        <div class="era">阶段三 · 信用货币</div>
+        <h3>纸币与不兑现货币</h3>
+        <p>纸币本身纸张成本很低，之所以值钱，靠的是发行方（央行/政府）的信用和大家的普遍接受，而不是能换多少黄金。</p>
+      </div>
+      <div class="tl">
+        <div class="era">阶段四 · 记账货币</div>
+        <h3>存款与电子支付</h3>
+        <p>今天经济中绝大部分货币不是现金，而是银行账户里的存款数字；支付主要靠账户之间记账划转，现金只是其中一小部分。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 货币 信用 债务 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>别再混淆：货币、信用、债务</h2>
+      <span class="sec-tag">MONEY · CREDIT · DEBT</span>
+    </div>
+    <p class="sec-desc">宏观讨论里这三个词经常一起出现，但它们不是一回事。先把三者分清，后面理解"信用扩张"才不会乱。</p>
+    <div class="vs">
+      <div class="col money">
+        <h3>货币（钱）</h3>
+        <div class="en">MONEY</div>
+        <p>被普遍接受、可以直接用来支付的一般购买力。手里的现金、账户里随时能花的存款，属于这一类。</p>
+      </div>
+      <div class="col credit">
+        <h3>信用</h3>
+        <div class="en">CREDIT</div>
+        <p>"先拿到东西或钱，承诺以后还"的行为和信任。信用卡、贷款、赊账，本质都是用今天的信用换未来的偿付。</p>
+      </div>
+      <div class="col debt">
+        <h3>债务</h3>
+        <div class="en">DEBT</div>
+        <p>信用行为留下的结果：一笔明确的、未来要偿还的欠款金额。有信用活动，才会在账上形成债务。</p>
+      </div>
+    </div>
+    <div class="chain-line">
+      <span>三者的关系：</span>
+      <b>信用行为</b><span class="ar">→</span><span>留下一笔<b>债务</b></span><span class="ar">→</span><span>银行放出贷款的同时，派生出新的<b>存款货币</b></span>
+    </div>
+  </section>
+
+  <!-- 05 两层货币 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>今天的钱从哪来：两层货币体系</h2>
+      <span class="sec-tag">TWO TIERS</span>
+    </div>
+    <p class="sec-desc">现代经济体里，货币分两层：最底层是央行创造的基础货币，上层是商业银行通过存贷活动形成的存款货币。理解这两层，就看懂了"放水"到底放的是什么。</p>
+    <div class="layers">
+      <div class="layer-card">
+        <h3>第一层 · 基础货币</h3>
+        <div class="who">创造者：中央银行 · 属于央行的负债</div>
+        <p>央行直接发行的货币，是整个体系的"底座"。它主要以两种形式存在：</p>
+        <ul>
+          <li>流通中的现金：你手里的纸币和硬币</li>
+          <li>银行准备金：商业银行存在央行账户上、用于清算和满足约束的钱</li>
+        </ul>
+      </div>
+      <div class="layer-card">
+        <h3>第二层 · 存款货币</h3>
+        <div class="who">形成者：商业银行 · 属于银行对储户的负债</div>
+        <p>企业和个人在银行账户里的存款，是经济中最主要的支付手段。银行发放贷款时，借款人账户上多出一笔存款——这就是贷款派生存款的过程（下一章结合利率再展开）。</p>
+        <ul>
+          <li>你能扫码支付、转账，用的大多是这一层的存款数字</li>
+          <li>存款货币的规模，随银行信贷扩张与收缩而增减</li>
+        </ul>
+      </div>
+    </div>
+    <div class="msr">
+      <div class="m">
+        <div class="k">M0 · 现金</div>
+        <div class="v">流通中的纸币硬币，口径最窄，对应基础货币里的现金部分。</div>
+      </div>
+      <div class="m">
+        <div class="k">M1 · 狭义货币</div>
+        <div class="v">现金加上可随时支取的活期存款，代表马上能动用的购买力。</div>
+      </div>
+      <div class="m">
+        <div class="k">M2 · 广义货币</div>
+        <div class="v">M1 再加上定期存款、储蓄存款等准货币，是观察全社会货币存量的常用口径。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 落到宏观 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>落到宏观：货币松紧为什么牵动所有资产</h2>
+      <span class="sec-tag">WHY IT MATTERS</span>
+    </div>
+    <p class="sec-desc">记住这一章的落脚点：资产价格本质上是"钱"和"资产"之间交换出来的结果。当货币和信用的松紧变化时，追逐各类资产的资金多少也随之变化。</p>
+    <div class="impact">
+      <div class="imp loose">
+        <h3>货币与信用偏松</h3>
+        <p>更容易借到钱、账户里的购买力更充裕，更多资金去寻找投资和保值出路，股票、房产、商品等资产往往更容易获得资金支撑；但钱变多也可能推高物价（通胀，第三章讲）。</p>
+      </div>
+      <div class="imp tight">
+        <h3>货币与信用偏紧</h3>
+        <p>借钱成本上升、信用收缩，资金回笼到存款和现金，部分资产价格承压；不同资产受冲击的程度，取决于它对流动性和利率的敏感程度。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s7">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>钱不是材料本身，而是被普遍接受的购买力；它同时承担交易媒介、计价单位、价值储藏三个职能。</li>
+        <li>货币、信用、债务是三件事：货币是现成的购买力，信用是"先拿后还"的行为，债务是留下的还款义务。</li>
+        <li>现代货币分两层：央行创造基础货币，银行通过存贷活动形成占大头的存款货币。</li>
+        <li>货币与信用的松紧，改变追逐资产的资金多少，这是理解各类资产价格的第一条主线。</li>
+      </ul>
+      <div class="next">下一节概念二：<b>利率 —— 钱的价格。同样一笔钱，为什么借出去要有利息？利率又怎么反过来影响存款、贷款和资产估值？</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s8">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，M0/M1/M2 为通俗口径，各国及各时期统计划分略有差异，具体以官方公布口径为准；所讲为常态机制，不代表任何时点的实际走势，也不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="第0层-全球经济金融课程地图.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">课程地图 · 全局视野</span>
+</a>
+  <a class="next" href="L1-概念二-利率.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念二 · 利率</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L1 概念层 · 概念一 货币 · 后续按 利率 → 通胀 → 汇率 → 债务 → 资产价格 逐层推进</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

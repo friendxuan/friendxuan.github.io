@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="4205" style="width:1440px;height:4205px;">
+<head>
+<meta charset="UTF-8">
+<title>全球经济金融底层逻辑 · 第0层 课程地图</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:4205px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:4205px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+/* ---------- Hero ---------- */
+.hero{padding:84px 72px 48px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:62px;line-height:1.18;margin-top:26px;letter-spacing:.01em;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:26px;color:#b9c7d8;margin-top:18px;font-weight:400;}
+.hero .lead{margin-top:26px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;}
+.goal{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px 26px;}
+.goal .num{font-size:15px;color:#7fd4e8;font-weight:600;letter-spacing:.1em;}
+.goal h3{font-size:21px;margin:12px 0 10px;font-weight:600;}
+.goal p{font-size:16px;line-height:1.7;color:#aebdcd;}
+
+/* ---------- Section ---------- */
+section{margin-top:56px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:34px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:28px;}
+
+/* ---------- System map ---------- */
+.map-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.map-col{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px;}
+.map-col h4{font-size:18px;color:#7fd4e8;margin-bottom:18px;letter-spacing:.04em;}
+.node{background:rgba(11,18,32,.55);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;margin-bottom:14px;}
+.node:last-child{margin-bottom:0;}
+.node .t{font-size:19px;font-weight:600;margin-bottom:6px;}
+.node .d{font-size:15px;line-height:1.7;color:#a9b8c9;}
+.c1{border-left:3px solid #5fb878;}
+.c2{border-left:3px solid #7fa8e8;}
+.c3{border-left:3px solid #e8b35f;}
+
+.loops{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px;}
+.loop{border-radius:18px;padding:24px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);}
+.loop h4{font-size:19px;margin-bottom:10px;}
+.loop .chain{font-size:16px;color:#c3cfdd;line-height:1.8;}
+.loop .chain b{color:#7fd4e8;font-weight:600;}
+.loop p{font-size:15px;color:#9fb0c2;line-height:1.7;margin-top:10px;}
+.legend{display:flex;gap:28px;margin-top:22px;font-size:15px;color:#9fb0c2;align-items:center;}
+.legend span{display:flex;align-items:center;gap:10px;}
+.lg-line{width:30px;height:2px;background:#7fd4e8;}
+.lg-dash{width:30px;border-top:2px dashed #e8b35f;}
+
+/* ---------- Pyramid ---------- */
+.pyr{display:flex;flex-direction:column;gap:18px;}
+.layer{display:grid;grid-template-columns:150px 1fr 1.15fr;gap:26px;align-items:center;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 30px;}
+.layer .lv{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:20px;color:#0b1220;background:#7fa8e8;border-radius:14px;text-align:center;padding:16px 10px;line-height:1.35;}
+.layer.l1 .lv{background:#5fb878;}
+.layer.l2 .lv{background:#6fb3c9;}
+.layer.l3 .lv{background:#7fa8e8;}
+.layer.l4 .lv{background:#9a8fe0;}
+.layer.l5 .lv{background:#e8a05f;}
+.layer.l6 .lv{background:#e8b35f;}
+.layer .info h3{font-size:23px;font-weight:600;margin-bottom:8px;}
+.layer .info .q{font-size:16px;color:#c3cfdd;line-height:1.7;}
+.layer .gain{font-size:15.5px;color:#a9b8c9;line-height:1.75;border-left:2px solid rgba(127,212,232,.4);padding-left:20px;}
+.layer .gain b{color:#7fd4e8;font-weight:600;}
+
+/* ---------- Path ---------- */
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+.step{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 16px;text-align:center;position:relative;}
+.step .n{font-size:14px;color:#7fd4e8;font-weight:600;letter-spacing:.1em;}
+.step .t{font-size:17px;font-weight:600;margin:10px 0 8px;line-height:1.4;}
+.step .d{font-size:14px;color:#9fb0c2;line-height:1.6;}
+
+/* ---------- Apply ---------- */
+.apply{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.ap{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.ap .n{width:42px;height:42px;border-radius:12px;background:rgba(127,212,232,.14);color:#7fd4e8;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.ap h3{font-size:20px;margin-bottom:10px;}
+.ap p{font-size:15.5px;color:#a9b8c9;line-height:1.75;}
+
+/* ---------- Note ---------- */
+.note{margin-top:56px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:28px 30px;}
+.note h3{font-size:18px;margin-bottom:12px;color:#c3cfdd;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;margin-bottom:8px;}
+.note p:last-child{margin-bottom:0;}
+.foot{padding:34px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:4205px;">
+<main data-canvas-root style="width:1440px;height:4205px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L0 全局地图</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="eyebrow">GLOBAL MACRO · FOUNDATION COURSE · LAYER 0</div>
+    <h1>全球经济金融<span class="accent">底层逻辑</span><br>从零开始的六层课程地图</h1>
+    <div class="sub">先看清整张系统图，再逐层深入 —— 最终形成你自己的宏观分析与资产配置框架</div>
+    <p class="lead">这门课不先堆指标和行情术语，而是先帮你建立一张"全局地图"：钱和信用在谁之间流动、各国与各类机构扮演什么角色、股债汇商黄金加密等资产在系统里处于什么位置。之后再一层一层往下拆，每层讲清机制，最后回到"对资产价格意味着什么"。</p>
+    <div class="goals">
+      <div class="goal">
+        <div class="num">目标一 · 看懂系统</div>
+        <h3>谁在生产、谁在消费、谁在借钱、谁在发钱</h3>
+        <p>识别经济金融系统里的主要参与者，理解资金与信用往哪里流、从哪里回流。</p>
+      </div>
+      <div class="goal">
+        <div class="num">目标二 · 理解关系</div>
+        <h3>利率、通胀、汇率、油价与各类资产如何互相影响</h3>
+        <p>掌握主要变量之间的传导方向与先后顺序，知道什么是常态同向、什么是背离信号。</p>
+      </div>
+      <div class="goal">
+        <div class="num">目标三 · 形成框架</div>
+        <h3>面对任何宏观环境，知道先看什么、再判断什么</h3>
+        <p>把零散见闻组织成一套可复用的分析流程，落到大类资产的理解、选择与风险控制上。</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 01 系统总图 ===== -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>一张图看清：全球系统由谁组成、钱怎么流</h2>
+      <span class="sec-tag">SYSTEM MAP</span>
+    </div>
+    <p class="sec-desc">全球经济金融可以理解成一张"参与者 + 资金流"的网络。下面每一类参与者先记住它在系统里的位置和基本职能，箭头表示钱（或信用、政策）流动的方向。本阶段不用记住细节，先建立位置感。</p>
+
+    <div class="map-grid">
+      <div class="map-col">
+        <h4>实体经济部门</h4>
+        <div class="node c1">
+          <div class="t">家庭与个人</div>
+          <div class="d">出卖劳动换取工资，购买商品与服务，把结余存起来或拿去投资；也是贷款的需求方。</div>
+        </div>
+        <div class="node c1">
+          <div class="t">企业</div>
+          <div class="d">雇佣劳动、组织生产、提供商品服务；用利润再投资，或向银行、市场借钱扩张。</div>
+        </div>
+      </div>
+
+      <div class="map-col">
+        <h4>金融与公共部门</h4>
+        <div class="node c2">
+          <div class="t">商业银行</div>
+          <div class="d">吸收存款、发放贷款，是把储蓄转化为投资的中介，也是信用扩张与收缩的主要通道。</div>
+        </div>
+        <div class="node c2">
+          <div class="t">中央银行</div>
+          <div class="d">发行基础货币、设定政策利率、调控流动性；在过热时收水、在低迷时托底。</div>
+        </div>
+        <div class="node c2">
+          <div class="t">财政部与政府</div>
+          <div class="d">征税与支出，发行国债；财政政策直接影响总需求，国债也是金融市场的定价基准之一。</div>
+        </div>
+      </div>
+
+      <div class="map-col">
+        <h4>对外部门与资产市场</h4>
+        <div class="node c3">
+          <div class="t">海外经济体</div>
+          <div class="d">其他国家的消费者、企业与政府；通过进出口贸易和跨境资本流动与本国连接，用汇率计价。</div>
+        </div>
+        <div class="node c3">
+          <div class="t">金融市场与各类资产</div>
+          <div class="d">债券、股票、外汇、大宗商品、黄金、加密资产等；承接储蓄与投资，价格反映对未来的预期。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loops">
+      <div class="loop">
+        <h4>循环一 · 实体循环</h4>
+        <div class="chain">企业 <b>→</b> 家庭（工资）<b>→</b> 企业（消费购买）</div>
+        <p>商品服务与收入在生产者和消费者之间循环；这个循环的冷热，就是常说的经济增长与就业。</p>
+      </div>
+      <div class="loop">
+        <h4>循环二 · 信用循环</h4>
+        <div class="chain">家庭/企业 <b>⇄</b> 商业银行 <b>⇄</b> 央行；政府发债进入市场</div>
+        <p>银行贷款创造信用，央行通过利率和流动性调节信用的松紧；信用扩张时需求被放大，收缩时反之。</p>
+      </div>
+      <div class="loop">
+        <h4>循环三 · 国际循环</h4>
+        <div class="chain">国内 <b>⇄</b> 海外：贸易收支 + 跨境资本 <b>→</b> 汇率</div>
+        <p>货物服务往来与资金往来共同决定外汇供求；储备货币（美元）在这套循环中处于特殊位置。</p>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="lg-line"></i>资金 / 交易流向</span>
+      <span><i class="lg-dash"></i>信用与政策传导</span>
+      <span>三类循环相互嵌套：实体是基础，信用是杠杆，国际循环通过汇率与资本流动叠加在国内之上。</span>
+    </div>
+  </section>
+
+  <!-- ===== 02 课程金字塔 ===== -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>课程金字塔：六层，从地基到应用</h2>
+      <span class="sec-tag">CURRICULUM</span>
+    </div>
+    <p class="sec-desc">学习顺序自下而上：先掌握最小概念，再看懂国内循环，再连接国际网络，然后认识各类资产，理解周期与危机，最后落到投资配置。每一层都建立在上一层之上，不跳跃。</p>
+
+    <div class="pyr">
+      <div class="layer l1">
+        <div class="lv">L1<br>概念层</div>
+        <div class="info">
+          <h3>基础积木：六个最核心的经济概念</h3>
+          <div class="q">钱是什么？为什么有利息和通胀？利率、汇率、价格到底指什么？</div>
+        </div>
+        <div class="gain"><b>学完掌握：</b>货币与信用、债务、利率、通胀与物价、汇率、资产价格六个概念的真实含义与生活直觉，为后续所有讨论统一语言。</div>
+      </div>
+
+      <div class="layer l2">
+        <div class="lv">L2<br>国内循环</div>
+        <div class="info">
+          <h3>一个经济体内部怎么运转</h3>
+          <div class="q">钱在一个国家内部怎么循环？银行怎么放出贷款？央行和政府各用什么手段调节经济？</div>
+        </div>
+        <div class="gain"><b>学完掌握：</b>家庭、企业、银行、央行、政府之间的资金往来；信用创造过程；货币政策与财政政策两条调节线的分工与配合。</div>
+      </div>
+
+      <div class="layer l3">
+        <div class="lv">L3<br>国际网络</div>
+        <div class="info">
+          <h3>国家之间的关系与分工</h3>
+          <div class="q">国与国靠什么连接？美元为什么是全球储备货币？主要经济体各自扮演什么角色？</div>
+        </div>
+        <div class="gain"><b>学完掌握：</b>贸易流与资本流、国际收支、汇率制度、美元全球循环；美国、中国、欧洲、日本、资源国与新兴市场的位置；IMF 等国际机构的作用。</div>
+      </div>
+
+      <div class="layer l4">
+        <div class="lv">L4<br>资产层</div>
+        <div class="info">
+          <h3>金融市场与各类资产</h3>
+          <div class="q">债券、股票、外汇、商品、黄金、加密分别是什么？价格由什么决定？彼此是什么关系？</div>
+        </div>
+        <div class="gain"><b>学完掌握：</b>每类资产的定价锚、风险收益特征，以及它们之间的替代、对冲与联动关系；理解"同一环境下谁占优、谁承压"。</div>
+      </div>
+
+      <div class="layer l5">
+        <div class="lv">L5<br>动态层</div>
+        <div class="info">
+          <h3>周期、流动性与危机传导</h3>
+          <div class="q">经济为什么有冷热周期？危机如何积累、爆发和传导？不同阶段资金躲向哪里？</div>
+        </div>
+        <div class="gain"><b>学完掌握：</b>经济周期、信用周期、流动性周期的节奏；加息降息循环；危机从局部到全局的传导链条；避险、去杠杆与身份切换。</div>
+      </div>
+
+      <div class="layer l6">
+        <div class="lv">L6<br>应用层</div>
+        <div class="info">
+          <h3>投资配置分析框架</h3>
+          <div class="q">面对当前环境，如何一步步分析并决定配置？重点盯哪些指标？容易踩哪些坑？</div>
+        </div>
+        <div class="gain"><b>学完掌握：</b>宏观定位流程、大类资产配置思路、情景应对方式、观察指标清单，以及散户最常见的认知误区与风险控制原则。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 学习路径 ===== -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>学习路径：一层扣一层，逐步深入</h2>
+      <span class="sec-tag">LEARNING PATH</span>
+    </div>
+    <p class="sec-desc">后续课程按此顺序逐章展开：每章先用大白话给结论直觉，再拆运行机制，最后回到"对各类资产意味着什么"，并配合会话答疑把卡住的概念讲透。</p>
+    <div class="path">
+      <div class="step"><div class="n">STEP 1</div><div class="t">统一概念</div><div class="d">扫清语言障碍，建立最基本的经济直觉</div></div>
+      <div class="step"><div class="n">STEP 2</div><div class="t">看懂国内</div><div class="d">理解一个国家内部的资金与信用循环</div></div>
+      <div class="step"><div class="n">STEP 3</div><div class="t">连接国际</div><div class="d">把视角扩展到跨境贸易、资本与汇率</div></div>
+      <div class="step"><div class="n">STEP 4</div><div class="t">认识资产</div><div class="d">逐一理解各类资产的定价逻辑与关系</div></div>
+      <div class="step"><div class="n">STEP 5</div><div class="t">理解动态</div><div class="d">把握周期节奏与危机的形成和传导</div></div>
+      <div class="step"><div class="n">STEP 6</div><div class="t">落地配置</div><div class="d">形成自己的分析流程与风险控制框架</div></div>
+    </div>
+  </section>
+
+  <!-- ===== 04 最终落点 ===== -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>最终落点：从理解世界到分析配置</h2>
+      <span class="sec-tag">FROM MAP TO DECISION</span>
+    </div>
+    <p class="sec-desc">整套课程最终服务于一个闭环：先判断环境所处的阶段，再识别主导力量，然后匹配资产，最后控制风险。下面四步是 L6 应用层的主干，后面章节会反复回到这条主线上。</p>
+    <div class="apply">
+      <div class="ap">
+        <div class="n">1</div>
+        <h3>定位环境</h3>
+        <p>判断当前处于增长偏强还是偏弱、通胀偏高还是偏低、流动性偏松还是偏紧，先给宏观环境定性。</p>
+      </div>
+      <div class="ap">
+        <div class="n">2</div>
+        <h3>识别驱动</h3>
+        <p>找出当前主导市场的力量：政策取向、供需变化，还是风险偏好与资金流动；区分常态规律与突发冲击。</p>
+      </div>
+      <div class="ap">
+        <div class="n">3</div>
+        <h3>选择资产</h3>
+        <p>根据环境匹配相对占优的资产，同时理解不同资产之间的对冲与替代关系，而不是孤立地看某一种。</p>
+      </div>
+      <div class="ap">
+        <div class="n">4</div>
+        <h3>控制风险</h3>
+        <p>用分散、仓位管理和指标跟踪应对不确定性；承认宏观判断会出错，为突变留出余地。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 学习约定 ===== -->
+  <section class="wrap" id="s5">
+    <div class="note">
+      <h3>学习约定与口径说明</h3>
+      <p>本课程定位为宏观认知与分析框架，帮助理解经济金融的运行机制，不构成任何投资建议；所讲方向为常态规律，不代表任何时点的实际走势，具体利率、利差、价格等数据须以官方公告与权威信源为准。</p>
+      <p>讲解顺序遵循"先直觉、后机制、再回到资产"：每一章先给一个生活化的理解入口，再拆开运行过程，最后说明它如何传导到各类资产价格。遇到没听懂的概念，随时在会话里提出，会回到对应章节补讲。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <div></div>
+  <a class="next" href="L1-概念一-货币是什么.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念一 · 货币是什么</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · 第 0 层 · 全局视野地图 · 后续章节按 L1 → L6 逐层展开</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

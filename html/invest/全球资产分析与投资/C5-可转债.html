@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>C5 可转债：一张债，两份价格</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:11721px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;
+  background:radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+             radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+             #0b1220;}
+main{width:1440px;height:11721px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+p,li,.cd,.ld,.sd,.fn,.fm-note,.bq p,.obs p{text-wrap:pretty;}
+
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#e6b566;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#e6b566;text-decoration:none;border:1px solid rgba(230,181,102,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(230,181,102,.12);}
+
+.hero{padding:70px 72px 34px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#e6b566;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#e6b566;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:52px;line-height:1.2;margin-top:24px;}
+.hero h1 .accent{color:#e6b566;}
+.hero .sub{font-size:23px;color:#b9c7d8;margin-top:14px;}
+.hero .lead{margin-top:20px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1150px;}
+.track{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(230,181,102,.35);border-radius:999px;padding:9px 18px;font-size:15.5px;color:#e6b566;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#e6b566;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:31px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1170px;margin-bottom:24px;}
+
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;}
+.tc .t{font-size:19px;font-weight:600;margin-bottom:9px;}
+.tc p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.tc.a{border-top:3px solid #e6b566;} .tc.a .t{color:#e6b566;}
+.tc.b{border-top:3px solid #e8a05f;} .tc.b .t{color:#e8a05f;}
+.tc.c{border-top:3px solid #5fb878;} .tc.c .t{color:#5fb878;}
+
+.keyline{margin-top:22px;background:rgba(230,181,102,.07);border:1px solid rgba(230,181,102,.25);border-radius:16px;padding:20px 26px;font-size:17.5px;line-height:1.8;color:#d6e2ee;}
+.keyline b{color:#e6b566;}
+
+/* 流程级联 */
+.cas-wrap{display:grid;grid-template-columns:1fr 366px;gap:24px;align-items:start;}
+.cas{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 28px;position:relative;}
+.crow{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:14px 0;position:relative;}
+.crow:not(:last-child)::after{content:"";position:absolute;left:26px;top:52px;bottom:-14px;width:1px;background:rgba(230,181,102,.35);}
+.cnum{width:52px;height:52px;border-radius:50%;background:rgba(230,181,102,.12);border:1px solid rgba(230,181,102,.45);color:#e6b566;display:flex;align-items:center;justify-content:center;font-family:"Source Han Serif CN",serif;font-size:20px;font-weight:600;}
+.cbody .ct{font-size:19px;font-weight:600;margin-bottom:4px;}
+.cbody .cd{font-size:15.5px;line-height:1.7;color:#9fb0c2;}
+.cbody .cf{margin-top:7px;font-size:16.5px;color:#e6edf6;letter-spacing:.01em;}
+.cbody .cf i{font-style:normal;color:#e6b566;}
+
+.knobs{background:rgba(232,160,95,.06);border:1px solid rgba(232,160,95,.28);border-radius:20px;padding:24px 26px;}
+.knobs h3{font-size:19px;color:#e8a05f;margin-bottom:6px;}
+.knobs .kh{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:16px;}
+.krow{padding:13px 0;border-top:1px solid rgba(255,255,255,.08);}
+.krow .kn{font-size:16.5px;font-weight:600;color:#e6edf6;}
+.krow .kd{font-size:15px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+/* 公式 */
+.fml{background:rgba(230,181,102,.07);border-left:3px solid #e6b566;border-radius:12px;padding:18px 24px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#e6edf6;}
+.fml sub{font-size:12.5px;vertical-align:-3px;}
+.fml sup{font-size:12.5px;vertical-align:6px;}
+.fml .op{color:#e6b566;}
+.fml .com{display:block;margin-top:8px;font-size:14.5px;color:#71839a;letter-spacing:.02em;}
+.fbox{display:flex;flex-direction:column;gap:14px;}
+
+/* 符号表 */
+.sym{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;margin-top:6px;}
+.srow{display:grid;grid-template-columns:200px 1fr 292px;border-bottom:1px solid rgba(255,255,255,.07);}
+.srow:last-child{border-bottom:none;}
+.srow>div{padding:15px 22px;font-size:15.5px;line-height:1.65;}
+.srow.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15.5px;}
+.srow .sm{font-weight:600;color:#e6edf6;font-size:16px;}
+.srow .sd{color:#a9b8c9;}
+.srow .sw{color:#9fb0c2;border-left:1px solid rgba(255,255,255,.07);}
+
+/* 假设与计算表 */
+.two{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start;}
+.assume{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.assume h3{font-size:18px;color:#e6b566;margin-bottom:12px;}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:15.5px;color:#a9b8c9;}
+.arow:last-child{border-bottom:none;}
+.arow b{color:#e6edf6;font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tbl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.tr{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.tr:last-child{border-bottom:none;}
+.tr>div{padding:13px 20px;font-size:15.5px;color:#a9b8c9;font-variant-numeric:tabular-nums;}
+.tr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:15px;}
+.tr.total{background:rgba(230,181,102,.06);}
+.tr.total>div{color:#e6edf6;font-weight:600;}
+
+/* 结果条 */
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;}
+.res{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px 20px;}
+.res .rl{font-size:14px;color:#71839a;letter-spacing:.06em;}
+.res .rv{font-size:26px;font-weight:600;color:#e6b566;margin-top:6px;font-variant-numeric:tabular-nums;}
+.res .rn{font-size:14px;color:#9fb0c2;margin-top:4px;line-height:1.6;}
+.res.warn .rv{color:#e8a05f;}
+
+/* 敏感性矩阵 */
+.mx{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:172px 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.07);}
+.mrow:last-child{border-bottom:none;}
+.mrow>div{padding:14px 20px;font-size:15.5px;color:#a9b8c9;text-align:center;font-variant-numeric:tabular-nums;}
+.mrow>div:first-child{text-align:left;font-weight:600;color:#d6e2ee;background:rgba(255,255,255,.02);}
+.mrow.head{background:rgba(230,181,102,.08);}
+.mrow.head>div{color:#e6b566;font-weight:600;font-size:15px;}
+.mrow>div.base{background:rgba(230,181,102,.14);color:#e6edf6;font-weight:600;}
+
+/* 观察 */
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;}
+.ob{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 24px;}
+.ob .on{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.ob .ot{font-size:18px;font-weight:600;color:#e8a05f;margin:7px 0 8px;}
+.ob p{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+
+/* 误区 */
+.myth{display:flex;flex-direction:column;gap:14px;}
+.my{display:grid;grid-template-columns:44px 1fr;gap:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 24px;}
+.my .mn{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e8a05f;}
+.my .mt{font-size:17px;font-weight:600;margin-bottom:6px;}
+.my .md{font-size:15.5px;line-height:1.72;color:#a9b8c9;}
+.my .md b{color:#e6edf6;font-weight:600;}
+
+/* 自检 */
+.chk{display:flex;flex-direction:column;gap:13px;}
+.ck{display:grid;grid-template-columns:46px 1fr;gap:16px;background:rgba(230,181,102,.05);border:1px solid rgba(230,181,102,.18);border-radius:15px;padding:18px 22px;}
+.ck .k{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:19px;color:#e6b566;}
+.ck .q{font-size:16.5px;line-height:1.7;color:#d6e2ee;}
+.ck .q span{display:block;font-size:14.5px;color:#9fb0c2;margin-top:4px;}
+
+.bq{margin-top:26px;background:rgba(232,160,95,.07);border:1px solid rgba(232,160,95,.28);border-radius:18px;padding:24px 28px;}
+.bq h3{font-size:19px;color:#e8a05f;margin-bottom:10px;}
+.bq p{font-size:16px;line-height:1.8;color:#c3cfdd;}
+.bq p + p{margin-top:8px;}
+
+.note{margin-top:34px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:22px 26px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.78;}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a:hover{border-color:rgba(230,181,102,.4);background:rgba(230,181,102,.07);}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.foot{padding:26px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+.mrow .warn{color:#e08b7a;font-weight:600;}.mrow .base{background:rgba(230,181,102,.10);}
+.terms{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 30px 20px;}
+.terms .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.terms .tt{font-size:16px;font-weight:600;color:#e6b566;letter-spacing:.02em;}
+.terms .tn{font-size:12px;color:#71839a;letter-spacing:.14em;}
+.terms .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 36px;}
+.terms .trow{display:flex;gap:12px;font-size:14.5px;line-height:1.62;color:#a9b8c9;}
+.terms .trow b{flex:0 0 104px;color:#d6e2ee;font-weight:600;}
+.terms .trow span{color:#8f96a1;}
+/* ===== 02 节：倍数名录 ===== */
+.ax{display:grid;grid-template-columns:152px repeat(5,1fr);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.ax>div{padding:12px 10px;font-size:13.5px;line-height:1.45;color:#a9b8c9;text-align:center;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);}
+.ax>div:nth-child(6n){border-right:none;}
+.ax>div:nth-last-child(-n+6){border-bottom:none;}
+.ax .hd{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:13.5px;}
+.ax .rh{text-align:left;background:rgba(255,255,255,.02);color:#e6edf6;font-weight:600;font-size:15px;line-height:1.35;}
+.ax .rh span{display:block;font-weight:400;font-size:12px;color:#71839a;margin-top:3px;}
+.ax .cell b{display:block;font-size:14.5px;font-weight:600;color:#e6edf6;letter-spacing:.01em;}
+.ax .cell span{display:block;font-size:12px;color:#71839a;margin-top:3px;line-height:1.3;}
+.ax .hot{background:rgba(230,181,102,.10);}
+.ax .hot b{color:#e6b566;}
+.ax .na b{color:#4d5b6e;font-weight:500;}
+.ax .na span{color:#465162;}
+
+.bhead{margin:36px 0 16px;font-size:18px;font-weight:600;color:#e6b566;letter-spacing:.01em;display:flex;align-items:center;gap:12px;}
+.bhead::before{content:"";width:20px;height:2px;background:rgba(230,181,102,.6);}
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 24px 18px;}
+.mcard .mh{display:flex;align-items:baseline;gap:12px;}
+.mcard .ab{font-family:"Source Han Serif CN",serif;font-size:26px;font-weight:600;color:#e6b566;line-height:1;}
+.mcard .cn{font-size:17px;font-weight:600;color:#e6edf6;}
+.mcard .en{margin-left:auto;font-size:11.5px;line-height:1.4;color:#71839a;letter-spacing:.04em;text-align:right;}
+.mcard .eq{margin-top:12px;background:rgba(230,181,102,.08);border-left:3px solid rgba(230,181,102,.55);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.6;color:#e6edf6;}
+.mcard .eq i{font-style:normal;display:block;margin-top:5px;font-size:13px;line-height:1.5;color:#8f96a1;}
+.mcard .md{margin-top:11px;font-size:15px;line-height:1.72;color:#a9b8c9;}
+.mcard .md b{color:#e6edf6;font-weight:600;}
+.mcard .mfoot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);}
+.mcard .mf .k{font-size:11.5px;letter-spacing:.16em;color:#5fb878;font-weight:600;}
+.mcard .mf.trap .k{color:#e8a05f;}
+.mcard .mf .v{font-size:14px;line-height:1.65;color:#9fb0c2;margin-top:4px;}
+
+.rt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;}
+.rr{display:grid;grid-template-columns:196px 1.05fr 1fr 1.1fr;border-bottom:1px solid rgba(255,255,255,.06);}
+.rr:last-child{border-bottom:none;}
+.rr>div{padding:12px 18px;font-size:14px;line-height:1.6;color:#a9b8c9;}
+.rr.head{background:rgba(230,181,102,.08);color:#e6b566;font-weight:600;font-size:13px;letter-spacing:.08em;}
+.rr .rn{color:#e6edf6;font-weight:600;font-size:14.5px;line-height:1.4;}
+.rr .rn span{display:block;font-weight:400;font-size:12px;color:#71839a;margin-top:3px;}
+
+/* 术语表扩容后标签更宽 */
+.terms .tgrid{gap:9px 32px;}
+.terms .trow{font-size:14px;}
+.terms .trow b{flex:0 0 120px;font-size:14px;}
+
+</style>
+<style id="bc-extra">.tr.n3{grid-template-columns:1.15fr 1fr 1fr;}.tr.n5{grid-template-columns:1fr 1fr 1fr 1fr 1fr;}.tr.n6{grid-template-columns:1.05fr 1fr 1fr 1fr 1fr 1fr;}.tr.n5>div,.tr.n6>div{font-size:14.5px;padding:12px 14px;}</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:5673px;">
+<main data-canvas-root style="width:1440px;height:5673px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="全球资产分析与投资-课程主页.html"><span class="dot"></span>全球资产分析与投资</a>
+    <div class="nav-right">
+      <span class="layer-tag">进阶课程 · 板块 C · C5</span>
+      <a class="nav-home" href="全球资产分析与投资-课程主页.html">课程主页</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">BLOCK C · CHAPTER 05 · 债券</div>
+    <h1>可转债：一张债，<span class="accent">两份</span>价格</h1>
+    <div class="sub">债底给你下限，转股价值给你上限；中间那段由溢价率、条款与波动率定价</div>
+    <p class="lead">可转债是债券里最像期权的东西：向下有债底托着，向上跟着正股走。但它不是“稳赚”，因为两份价格之间那段溢价，会随正股、波动率与强赎条款变化。这一章讲清四个价格、两个溢价率、以及条款博弈到底在赌什么。</p>
+    <div class="track"><span class="tk">① 直觉先行</span><span class="tk">② 四个价格</span><span class="tk">③ 式子</span><span class="tk">④ 手算算例</span><span class="tk">⑤ 常见误区</span><span class="tk">⑥ 自检清单</span></div>
+  </header>
+  <section class="wrap">
+    <div class="terms">
+      <div class="th"><span class="tt">本章术语</span><span class="tn">GLOSSARY · 缩写先给全称，再给一句话</span></div>
+      <div class="tgrid"><div class="trow"><b>转股价</b><span>Conversion Price：每 100 元面值可转成的股票按此价折算</span></div><div class="trow"><b>转股价值</b><span>Conversion Value = 100 ÷ 转股价 × 正股价格</span></div><div class="trow"><b>纯债价值</b><span>债底：把可转债当普通债、按同评级收益率折现的价值</span></div><div class="trow"><b>转股溢价率</b><span>市价 ÷ 转股价值 − 1，衡量“为期权多付了多少”</span></div><div class="trow"><b>纯债溢价率</b><span>市价 ÷ 债底 − 1，衡量“跌到债底还有多少空间”</span></div><div class="trow"><b>下修</b><span>向下修正转股价，通常在公司主动或触发条款时发生</span></div><div class="trow"><b>强赎</b><span>股价长期高于转股价一定比例时，公司可按约定价格强制赎回</span></div><div class="trow"><b>回售</b><span>股价长期过低时，持有人可要求公司按约定价格买回</span></div><div class="trow"><b>双低</b><span>市价 + 转股溢价率 × 100，越低越偏债性、越便宜</span></div><div class="trow"><b>Delta</b><span>正股涨 1 元，可转债涨多少元，0–1 之间</span></div><div class="trow"><b>隐含波动率</b><span>把市价代入期权模型反推出的波动率，衡量贵不贵</span></div><div class="trow"><b>平衡型 / 偏股 / 偏债</b><span>按转股溢价率与纯债溢价率划分的三种状态</span></div></div>
+    </div>
+  </section>
+
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">01</span><h2>先看直觉：下限由债底给，上限由正股给</h2><span class="sec-tag">INTUITION</span></div>
+<p class="sec-desc">买可转债，本质是买“债券 + 一份看涨期权”。债券部分决定了最差能跌到哪，期权部分决定了最好能涨到哪。</p>
+<div class="three"><div class="tc a"><div class="t">偏债型</div><p>转股价值远低于市价、纯债溢价率低。此时它跟债券走，正股涨跌影响很小，Delta 约 0.2–0.4。</p></div><div class="tc b"><div class="t">平衡型</div><p>转股价值接近市价，两个溢价率都在 10%–30%。股性与债性各占一半，Delta 约 0.5–0.7。</p></div><div class="tc c"><div class="t">偏股型</div><p>转股价值高于市价、转股溢价率低。此时它跟股票走，债底几乎没有保护，Delta 约 0.8–1.0。</p></div></div>
+<div class="keyline">所以“可转债很安全”这句话只在<b>偏债型</b>成立。一旦转股溢价率抬到 40% 以上，你付的是期权费，跌起来和股票一样快，只是慢半拍。</div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">02</span><h2>四个价格：每一个都要能算</h2><span class="sec-tag">STRUCTURE</span></div>
+<p class="sec-desc">可转债的所有讨论都建立在这四个数上。算不出来，就只能在溢价率里打转。</p>
+<div class="rt"><div class="rr head"><div>价格</div><div>怎么算</div><div>由什么决定</div><div>怎么看</div></div><div class="rr"><div class="rn">纯债价值（债底）<span>票息与到期赎回价按同评级同期限收益率折现</span></div><div>信用资质 + 市场利率</div><div>下限；跌破债底的转债极少，除非信用恶化</div></div><div class="rr"><div class="rn">转股价值<span>100 ÷ 转股价 × 正股价格</span></div><div>正股价格 + 转股价</div><div>平价；正股一动它就动</div></div><div class="rr"><div class="rn">市场价<span>交易所成交价</span></div><div>供需 + 期权价值 + 条款预期</div><div>与上面两者比较，得到两个溢价率</div></div><div class="rr"><div class="rn">强赎触发价<span>转股价 × 130%（常见约定）</span></div><div>募集说明书条款</div><div>通常是转债价格的“天花板”</div></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">03</span><h2>式子：两个溢价率，一个双低</h2><span class="sec-tag">FORMULA</span></div>
+<p class="sec-desc">三条式子分别回答：贵不贵、有多少保护、以及怎么排序。</p>
+<div class="fbox"><div class="fml">转股价值 = 100 ÷ 转股价 × 正股价格；转股溢价率 = 市价 ÷ 转股价值 − 1<span class="com">溢价率越低，越“跟股”；越高，越“像期权”。负溢价意味着存在转股套利空间。</span></div><div class="fml">纯债溢价率 = 市价 ÷ 债底 − 1<span class="com">这个数度量“跌到债底还要跌多少”。30% 以上说明债底保护已经很薄。</span></div><div class="fml">双低 = 市价 + 转股溢价率 × 100<span class="com">常用的便宜度排序：双低越低，股性不差、价格也不贵。它不考虑正股质量，必须叠加基本面过滤。</span></div></div>
+<div class="sym"><div class="srow head"><div>符号</div><div>含义</div><div>实操里要注意</div></div><div class="srow"><div class="sm">转股价</div><div class="sd">折算基准</div><div class="sw">会因分红、增发、下修而调整</div></div><div class="srow"><div class="sm">债底</div><div class="sd">纯债价值</div><div class="sw">用同评级信用债收益率折现，别用国债</div></div><div class="srow"><div class="sm">Delta</div><div class="sd">股性敏感度</div><div class="sw">偏债 0.2–0.4、平衡 0.5–0.7、偏股 0.8–1.0</div></div><div class="srow"><div class="sm">隐含波动率</div><div class="sd">期权贵不贵</div><div class="sw">同类型转债横向比较才有意义</div></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">04</span><h2>手算算例：一张转债的四个价格与一次强赎</h2><span class="sec-tag">WORKED EXAMPLE</span></div>
+<p class="sec-desc">面值 100、转股价 10 元、正股 12 元、市价 130 元、债底 95 元、强赎线为转股价 130%。</p>
+<div class="result"><div class="res"><div class="rl">转股价值</div><div class="rv">120</div><div class="rn">100 ÷ 10 × 12</div></div><div class="res"><div class="rl">转股溢价率</div><div class="rv">8.3%</div><div class="rn">130 ÷ 120 − 1</div></div><div class="res"><div class="rl">纯债溢价率</div><div class="rv">36.8%</div><div class="rn">130 ÷ 95 − 1</div></div><div class="res"><div class="rl">双低值</div><div class="rv">138.3</div><div class="rn">130 + 8.3</div></div></div>
+<div class="keyline">8.3% 的转股溢价率说明它已经很“跟股”，<b>36.8% 的纯债溢价率说明债底保护只剩三成</b>。此时正股跌 30%，转债大概率跟着跌 25% 以上——它不是“稳健品种”，是一只打了折的股票。</div>
+<p class="bhead">强赎：天花板什么时候落下来</p>
+<div class="tbl"><div class="tr n3 head"><div>项目</div><div>数值</div><div>含义</div></div><div class="tr n3"><div>转股价</div><div>10.00 元</div><div>当前折算基准</div></div><div class="tr n3"><div>强赎触发线</div><div>13.00 元</div><div>转股价 × 130%</div></div><div class="tr n3"><div>常见触发条件</div><div>30 个交易日中 ≥15 日收盘 ≥13 元</div><div>满足即可公告强赎</div></div><div class="tr n3"><div>强赎价</div><div>约 100 元 + 当期利息</div><div>不转股就按这个价被赎回</div></div></div>
+<div class="keyline">强赎公告后，<b>130 元的转债会被按约 100 元赎回</b>。理性选择是转股卖出，所以强赎公告常伴随转债价格向转股价值收敛、正股出现抛压。这是可转债最确定的一次“条款驱动的价格事件”。</div>
+<div class="obs"><div class="ob"><div class="on">观察 01</div><div class="ot">先算两个溢价率</div><p>转股溢价率定股性，纯债溢价率定保护，两者一起看才有意义。</p></div><div class="ob"><div class="on">观察 02</div><div class="ot">条款决定上限</div><p>强赎线是天花板，下修与回售是地板，条款比模型更管用。</p></div><div class="ob"><div class="on">观察 03</div><div class="ot">双低要配基本面</div><p>双低只度量便宜，不度量正股质量；低质量正股的低双低是价值陷阱。</p></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">05</span><h2>常见误区：可转债的五个坑</h2><span class="sec-tag">PITFALLS</span></div>
+<p class="sec-desc">第一条最普遍，第五条最贵。</p>
+<div class="myth"><div class="my"><div class="mn">01</div><div><div class="mt">把可转债当债券买</div><div class="md">转股溢价率 40% 以上时，债底保护已经很薄，它的波动接近股票。</div></div></div><div class="my"><div class="mn">02</div><div><div class="mt">忽视强赎条款</div><div class="md">强赎公告会把 130 元压回 100 元附近。买入前必须确认触发线与剩余天数。</div></div></div><div class="my"><div class="mn">03</div><div><div class="mt">把下修博弈当必然</div><div class="md">下修需要董事会与股东大会通过，且受净资产、股价等约束。赌下修的成功率远低于市场想象。</div></div></div><div class="my"><div class="mn">04</div><div><div class="mt">只看双低，不看正股</div><div class="md">双低是排序工具，不是选股工具。正股基本面差，转债的期权价值也会被强赎与信用风险吃掉。</div></div></div><div class="my"><div class="mn">05</div><div><div class="mt">忽略信用风险</div><div class="md">可转债也是债。发行人违约时，债底不是底，是回收率的起点。</div></div></div></div>
+</section>
+<section class="wrap">
+<div class="sec-head"><span class="sec-no">06</span><h2>自检清单：买可转债之前</h2><span class="sec-tag">CHECKLIST</span></div>
+<p class="sec-desc">五问覆盖四个价格、条款与正股。</p>
+<div class="chk"><div class="ck"><div class="k">01</div><div class="q">转股价值与两个溢价率是多少？<span>三个数算不出来，就没有估值，只有感觉。</span></div></div><div class="ck"><div class="k">02</div><div class="q">债底是按同评级收益率折现的吗？<span>用国债折现会把债底算高，低估下行风险。</span></div></div><div class="ck"><div class="k">03</div><div class="q">强赎触发线与剩余时间？<span>离触发线多近、还有多少交易日，决定天花板何时落下。</span></div></div><div class="ck"><div class="k">04</div><div class="q">下修与回售条款怎么写的？<span>触发条件、决议程序、净资产约束，三条都要看原文。</span></div></div><div class="ck"><div class="k">05</div><div class="q">正股值不值得持有？<span>偏股型转债本质是正股的替代品，正股不行，转债也救不了。</span></div></div></div>
+<div class="bq"><h3>落到中国市场的三句补充</h3><p>第一，A 股可转债的强赎条款极常见（多数为“30 个交易日中 15 日 ≥ 转股价 130%”），这导致转债的价格上行常被“提前截断”，偏股型转债的性价比弱于直接持股。</p><p>第二，A 股转债的下修与回售条款差异很大，同一评级的两只转债，条款差异能让债底差 5–8 元。看募集说明书比看评级更重要。</p><p>第三，A 股转债的信用风险在 2023 年后被重新定价，低价转债不再等于“保本”。债底必须用同评级信用债收益率折现，并做发行人现金流压力测试。</p></div>
+</section>
+
+  <section class="wrap">
+    <div class="note"><p>口径说明：本页转债价格、溢价率与条款均为说明方法所用的示意数值，不指向任何真实标的，不构成投资建议。转债定价涉及期权模型与信用折现，本页只给可手算的口径。板块 C 到此收口：从利率的四层结构、单券敏感度、曲线形态、信用利差到股债混合品种，固定收益的骨架已经完整。</p></div>
+    <div class="pager">
+      <a href="C4-信用利差与信用分析.html">
+        <span class="pa-dir">← 上一站 · C4</span>
+        <span class="pa-title">信用利差与信用分析：多出来的收益在补偿什么</span>
+      </a>
+      <a href="全球资产分析与投资-课程主页.html">
+        <span class="pa-dir">下一站 → D</span>
+        <span class="pa-title">板块 D 待建 · 先回课程主页</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">全球资产分析与投资 · 板块 C 债券 · C5 可转债</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

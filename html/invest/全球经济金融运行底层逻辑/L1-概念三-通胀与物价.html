@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="5288" style="width:1440px;height:5288px;">
+<head>
+<meta charset="UTF-8">
+<title>L1 概念三 · 通胀与通缩</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:5288px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:5288px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+/* 三概念对比 */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.tc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.tc .t{font-size:20px;font-weight:600;margin-bottom:10px;}
+.tc p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.tc.a{border-top:3px solid #e8a05f;}
+.tc.a .t{color:#e8a05f;}
+.tc.b{border-top:3px solid #5fb878;}
+.tc.b .t{color:#5fb878;}
+.tc.c{border-top:3px solid #7fd4e8;}
+.tc.c .t{color:#7fd4e8;}
+
+/* 成因 2x2 */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.rs{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;}
+.rs .t{font-size:20px;font-weight:600;margin-bottom:10px;color:#7fd4e8;}
+.rs p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+
+/* 通胀通缩对称双栏 */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.dual .col{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.dual .col h3{font-size:21px;margin-bottom:6px;}
+.dual .col .en{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:18px;}
+.dual .col.in{border-top:3px solid #e8a05f;}
+.dual .col.in h3{color:#e8a05f;}
+.dual .col.de{border-top:3px solid #5fb878;}
+.dual .col.de h3{color:#5fb878;}
+.ditem{padding:14px 0;border-top:1px solid rgba(255,255,255,.08);}
+.ditem:first-of-type{border-top:none;padding-top:0;}
+.ditem .n{font-size:16px;font-weight:600;margin-bottom:6px;color:#d6e2ee;}
+.ditem p{font-size:15px;line-height:1.7;color:#a9b8c9;}
+.deflation-note{margin-top:20px;background:rgba(95,184,120,.07);border:1px solid rgba(95,184,120,.25);border-radius:18px;padding:26px 30px;}
+.deflation-note h3{font-size:20px;color:#5fb878;margin-bottom:12px;}
+.deflation-note p{font-size:16px;line-height:1.8;color:#c3cfdd;}
+
+/* 度量三列 */
+.factors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.fc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 20px;}
+.fc .n{font-size:15px;color:#7fd4e8;letter-spacing:.08em;margin-bottom:10px;}
+.fc h3{font-size:18px;margin-bottom:8px;}
+.fc p{font-size:15px;line-height:1.7;color:#a9b8c9;}
+.metric-note{margin-top:16px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+
+/* 购买力复利 */
+.bond{margin-top:24px;background:rgba(232,179,95,.07);border:1px solid rgba(232,179,95,.25);border-radius:18px;padding:28px 30px;}
+.bond h3{font-size:21px;color:#e8b35f;margin-bottom:14px;}
+.bond p{font-size:16.5px;line-height:1.8;color:#c3cfdd;}
+.bond .formula{margin-top:14px;font-size:17px;color:#7fd4e8;}
+.num-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;}
+.num{background:rgba(255,255,255,.04);border-radius:14px;padding:20px;text-align:center;}
+.num .big{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:30px;color:#e8b35f;}
+.num .lab{font-size:14.5px;color:#a9b8c9;margin-top:8px;line-height:1.6;}
+
+/* 对比卡片 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.vs .col{border-radius:18px;padding:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);}
+.vs .col h3{font-size:21px;margin-bottom:8px;}
+.vs .col .en{font-size:14px;color:#71839a;letter-spacing:.1em;margin-bottom:14px;}
+.vs .col p{font-size:16px;line-height:1.75;color:#a9b8c9;}
+.vs .col .eg{margin-top:14px;font-size:15px;color:#9fb0c2;border-left:2px solid rgba(127,212,232,.4);padding-left:16px;line-height:1.7;}
+.vs .col.a{border-top:3px solid #7fd4e8;}
+.vs .col.b{border-top:3px solid #e8b35f;}
+
+/* 资产传导表 */
+.matrix{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;}
+.mrow{display:grid;grid-template-columns:220px 1fr 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mrow:last-child{border-bottom:none;}
+.mrow.head{background:rgba(127,212,232,.08);font-size:16px;color:#7fd4e8;font-weight:600;}
+.mrow>div{padding:20px 24px;font-size:16px;line-height:1.7;}
+.mrow .asset{font-weight:600;font-size:17px;}
+.tag{display:inline-block;border-radius:8px;padding:3px 10px;font-size:14px;margin-right:8px;}
+.tag.hi{background:rgba(232,160,95,.16);color:#e8a05f;}
+.tag.lo{background:rgba(95,184,120,.16);color:#5fb878;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+/* 站点导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+/* 章节翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:5288px;">
+<main data-canvas-root style="width:1440px;height:5288px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">L1 概念层</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+
+  <header class="hero">
+    <div class="eyebrow">LAYER 1 · 概念层 · 概念三</div>
+    <h1>通胀与通缩：<span class="accent">物价变化的一体两面</span></h1>
+    <div class="sub">物价总水平为什么上涨、又为什么下跌？两者怎样连接利率、政策和各类资产价格</div>
+    <p class="lead">前两章讲了货币是购买力、利率是钱的价格。这一章回答：同样一张钞票，购买力为什么会随时间变化？物价总水平有两个方向——普遍持续上涨是通胀，普遍持续下跌是通缩，二者是同一枚硬币的两面。本章对称梳理它们的成因、度量、对购买力和利率的影响，以及在不同物价环境下各类资产的常态表现。</p>
+    <div class="track">
+      <span class="tk on">① 货币</span>
+      <span class="tk on">② 利率</span>
+      <span class="tk on">③ 通胀与物价</span>
+      <span class="tk">④ 汇率</span>
+      <span class="tk">⑤ 债务与信用</span>
+      <span class="tk">⑥ 资产价格</span>
+    </div>
+  </header>
+
+  <!-- 01 什么是通胀 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>先分清：通胀、通缩与个别涨价</h2>
+      <span class="sec-tag">WHAT IS INFLATION</span>
+    </div>
+    <p class="sec-desc">通胀与通缩是物价总水平变化的两个方向，判断时都要看"普遍性"和"持续性"；单一商品涨价或降价，都不能代表整体趋势。</p>
+    <div class="three">
+      <div class="tc a">
+        <div class="t">通胀 · 物价上行</div>
+        <p>物价总水平普遍、持续上涨，单位货币能买到的东西变少，也就是钱变"毛"了。它是货币购买力的下降，而不只是某类商品稀缺。</p>
+      </div>
+      <div class="tc b">
+        <div class="t">通缩 · 物价下行</div>
+        <p>物价总水平普遍、持续下跌，单位货币购买力被动上升。看似东西更便宜，但居民推迟消费、企业降价裁员，债务的实际负担反而加重，容易形成下行循环，是政策同样要防范的风险。</p>
+      </div>
+      <div class="tc c">
+        <div class="t">个别商品涨跌</div>
+        <p>某农产品减产、某行业缺货导致单项价格波动，或单一商品因技术进步降价，都属于结构性变化；要看一篮子商品服务的整体价格趋势是否同步移动。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 成因对称 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>成因对照：同一组力量，两个方向</h2>
+      <span class="sec-tag">TWO SIDES</span>
+    </div>
+    <p class="sec-desc">需求、成本、货币和预期四股力量偏强时推高物价，偏弱时压低物价。左右对照理解，才不会只记住通胀一侧。</p>
+    <div class="dual">
+      <div class="col in">
+        <h3>通胀：物价为什么上行</h3>
+        <div class="en">WHY PRICES RISE</div>
+        <div class="ditem">
+          <div class="n">需求拉动</div>
+          <p>经济过热、需求过旺，购买力追着有限商品跑，钱多物少推高整体价格。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">成本推动</div>
+          <p>能源、原材料、工资等成本上涨，企业把成本转嫁到售价上，从供给端推高物价。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">货币偏松</div>
+          <p>货币信贷增长持续快于产出，单位商品分到的钱变多，物价趋势性上行。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">预期自我实现</div>
+          <p>普遍预期继续涨价，便提前抢购、要求涨工资；工资与物价轮流推高，形成螺旋。</p>
+        </div>
+      </div>
+      <div class="col de">
+        <h3>通缩：物价为什么下行</h3>
+        <div class="en">WHY PRICES FALL</div>
+        <div class="ditem">
+          <div class="n">需求不足</div>
+          <p>经济疲软、需求偏弱，商品和服务卖不动，企业只能降价促销，整体价格随之下台阶。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">成本 / 价格下行</div>
+          <p>技术进步、产能过剩、大宗价格下跌，压低出厂价与售价并向下传导。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">货币偏紧 / 信用收缩</div>
+          <p>货币与信贷增长偏慢，还债压力下家庭和企业花钱、借贷更谨慎，购买力跟不上产出。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">预期转弱</div>
+          <p>普遍预期还要再跌，便推迟消费和投资，需求进一步走弱，反过来强化下跌，形成下行循环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 怎么度量 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>怎么度量：三个常用价格指标</h2>
+      <span class="sec-tag">HOW WE MEASURE</span>
+    </div>
+    <p class="sec-desc">物价涨跌要靠固定口径的指标来衡量。最贴近居民感受的是 CPI，看趋势用核心 CPI，看成本传导用 PPI，三者互为补充。</p>
+    <div class="factors">
+      <div class="fc">
+        <div class="n">指标一</div>
+        <h3>CPI 居民消费价格</h3>
+        <p>选取一篮子日常消费的商品和服务，跟踪其价格变化，是衡量居民生活成本和通胀水平最常用的尺子。</p>
+      </div>
+      <div class="fc">
+        <div class="n">指标二</div>
+        <h3>核心 CPI</h3>
+        <p>剔除波动较大的食品和能源项，剩下的部分更能反映物价的中长期趋势，避免被短期价格扰动带偏判断。</p>
+      </div>
+      <div class="fc">
+        <div class="n">指标三</div>
+        <h3>PPI 工业出厂价格</h3>
+        <p>跟踪企业出厂环节的价格变化，先反映生产成本压力，再观察其是否向居民消费端传导。</p>
+      </div>
+    </div>
+    <div class="metric-note">不同经济体的篮子构成、权重和统计口径不同，跨地区比较时要先对齐口径；具体指标数值与发布时间以官方统计为准。</div>
+  </section>
+
+  <!-- 04 购买力复利 -->
+  <section class="wrap" id="s4">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>购买力的复利：温和通胀也会慢慢侵蚀现金</h2>
+      <span class="sec-tag">PURCHASING POWER</span>
+    </div>
+    <p class="sec-desc">通胀对购买力的侵蚀是按年复利累积的：即使每年涨幅看起来不大，时间一长，固定金额现金的实际购买力也会明显缩水。</p>
+    <div class="bond">
+      <h3>算一笔账：100 元在不同通胀率下的购买力</h3>
+      <p>假设今天有 100 元现金，不再追加收益，只按通胀率折算未来的购买力。通胀越高、持有越久，购买力下降越快。</p>
+      <div class="num-row">
+        <div class="num">
+          <div class="big">约 74 元</div>
+          <div class="lab">通胀 3%，持有 10 年后的购买力</div>
+        </div>
+        <div class="num">
+          <div class="big">约 61 元</div>
+          <div class="lab">通胀 5%，持有 10 年后的购买力</div>
+        </div>
+        <div class="num">
+          <div class="big">约 67 元</div>
+          <div class="lab">通胀 2%，持有 20 年后的购买力</div>
+        </div>
+      </div>
+      <div class="formula">简化估算：未来购买力 ≈ 本金 ÷ (1 + 通胀率) 的年数次方；这也是为什么只持有现金存款，需要看实际利率是否为正。</div>
+    </div>
+    <div class="deflation-note">
+      <h3>对称地看：通缩时现金购买力为何反而上升，却不值得向往</h3>
+      <p>物价持续下跌时，同样的现金能买到更多东西：通缩 2%，100 元持有 10 年购买力约折合 122 元；通缩 1%，约折合 110 元。但这种"增值"是被动的——背景往往是需求疲软、企业利润下滑、就业和收入承压，债务的实际负担还会加重。现金购买力上升，不等于通缩是好事。</p>
+    </div>
+  </section>
+
+  <!-- 05 通胀与利率 -->
+  <section class="wrap" id="s5">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>接上一章：通胀与利率是什么关系</h2>
+      <span class="sec-tag">INFLATION &amp; RATES</span>
+    </div>
+    <p class="sec-desc">利率是钱的价格，物价是钱的购买力，两者直接挂钩。出借者要求名义利率覆盖通胀，央行也会根据通胀形势调节政策利率。</p>
+    <div class="vs">
+      <div class="col a">
+        <h3>名义利率 ≈ 实际利率 + 通胀</h3>
+        <div class="en">FISHER APPROXIMATION</div>
+        <p>出借者要求利率先覆盖通胀、再争取真实回报。通胀上行时，名义利率与政策利率倾向抬升；通胀回落，加息压力才缓解。</p>
+      </div>
+      <div class="col b">
+        <h3>回到实际利率与通缩</h3>
+        <div class="en">REAL RATE &amp; DEFLATION</div>
+        <p>实际利率 ≈ 名义利率 − 通胀率。通胀高企时，即便存款利率数字为正，扣掉通胀后实际利率可能仍是负的。反过来，通缩时名义利率即使降到很低，物价下跌也会被动抬高实际利率，债务人还本付息的实际负担加重，央行通常倾向降息来对冲。</p>
+        <div class="eg">例：存款名义利率 3%，通胀 4%，实际利率约 −1%；账面上多了 3%，能买到的东西反而少了。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 对资产的常态影响 -->
+  <section class="wrap" id="s6">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>通胀如何影响各类资产：常态关系</h2>
+      <span class="sec-tag">ASSET IMPACT</span>
+    </div>
+    <p class="sec-desc">物价环境会改变各类资产的吸引力，但传导往往叠加利率和增长预期。下表按物价上行与下行两个方向梳理常态关系；具体阶段仍要结合政策、盈利和风险偏好判断。</p>
+    <div class="matrix">
+      <div class="mrow head">
+        <div>资产 / 类别</div>
+        <div>通胀上行阶段</div>
+        <div>通缩下行阶段</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">现金 / 存款</div>
+        <div><span class="tag hi">承压</span>购买力被侵蚀，低息存款实际回报容易为负，钱放在原地也在缩水。</div>
+        <div><span class="tag lo">受益</span>物价下跌，现金购买力被动上升，现金类防守性强；但对应背景是经济疲软，收入增长往往乏力。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">债券</div>
+        <div><span class="tag hi">承压</span>通胀推高加息预期，存量债券价格受双重压制。</div>
+        <div><span class="tag lo">受益</span>通缩叠加降息预期，固定票息的实际价值提升，存量债券价格通常获得支撑。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">股票</div>
+        <div><span class="tag hi">分化</span>成本上升挤压利润，高估值成长股更承压；具备提价能力的消费、资源类公司相对抗跌。</div>
+        <div><span class="tag hi">承压</span>需求偏弱、盈利下滑，估值与盈利双重承压；需求刚性的必需消费相对抗跌。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">黄金 / 大宗商品</div>
+        <div><span class="tag hi">受益</span>常被视为抗通胀与信用对冲工具；大宗商品本身就是涨价的对象之一。</div>
+        <div><span class="tag hi">偏弱</span>抗通胀买盘消退，大宗商品本身价格下跌；黄金更多靠避险需求和实际利率支撑。</div>
+      </div>
+      <div class="mrow">
+        <div class="asset">房产</div>
+        <div><span class="tag hi">分化</span>实物资产常被看作保值选择，但按揭利率随通胀上行，会压制购房需求和估值。</div>
+        <div><span class="tag hi">承压</span>需求疲弱、价格易下行；降息虽减轻按揭负担，难抵资产价格走弱与预期转弱。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 政策视角对称 -->
+  <section class="wrap" id="s7">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>政策视角：既防高通胀，也防通缩</h2>
+      <span class="sec-tag">POLICY VIEW</span>
+    </div>
+    <p class="sec-desc">通胀与通缩都会扰乱经济运行，只是传导方式不同；多数央行追求温和、稳定的低通胀，避免走向任何一个极端。</p>
+    <div class="dual">
+      <div class="col in">
+        <h3>高通胀之害</h3>
+        <div class="en">THE RISK OF INFLATION</div>
+        <div class="ditem">
+          <div class="n">财富被重新分配</div>
+          <p>固定工资、养老金和存款者实际收入下降，债务人和持有实物资产的人相对受益，贫富与债权债务关系被打乱。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">预期失控最难扭转</div>
+          <p>涨价预期固化后，工资与物价轮流推高形成螺旋；要把它压下来，往往需要持续偏紧的政策，代价是增长放缓甚至衰退。</p>
+        </div>
+      </div>
+      <div class="col de">
+        <h3>通缩之害</h3>
+        <div class="en">THE RISK OF DEFLATION</div>
+        <div class="ditem">
+          <div class="n">消费和投资被推迟</div>
+          <p>预期价格还会更便宜，家庭推迟购买、企业推迟扩张，需求进一步走弱，企业被迫降价裁员。</p>
+        </div>
+        <div class="ditem">
+          <div class="n">债务负担被动加重</div>
+          <p>物价和收入下跌，债务的实际价值反而上升，偿债压力拖垮企业和家庭，经济自我强化向下，形成下行循环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s8">
+    <div class="summary">
+      <h3>本章小结：带走这四句话</h3>
+      <ul>
+        <li>通胀与通缩是物价总水平变化的一体两面：前者普遍持续上涨、货币购买力下降，后者普遍持续下跌；个别商品涨跌都不代表整体趋势。</li>
+        <li>成因可从需求、成本、货币、预期四条线对称理解：力量偏强推高物价，偏弱压低物价；度量上看 CPI、核心 CPI 与 PPI 的配合。</li>
+        <li>名义利率 ≈ 实际利率 + 通胀；通胀上行推高利率，通缩会被动抬高实际利率、促使央行降息；现金存款要扣掉物价看实际回报。</li>
+        <li>通胀上行时现金与债券承压、黄金大宗相对受益；通缩下行时现金与债券相对占优，股票、房产和大宗整体承压；方向判断要叠加利率、增长与政策。</li>
+      </ul>
+      <div class="next">下一节概念四：<b>汇率 —— 一国货币用另一国货币来标价，它由什么决定，又怎样连接各国的贸易、资本流动和资产价格？</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s9">
+    <div class="note">
+      <p>口径说明：本章为宏观认知入门讲义，所列为常态传导关系，不代表任何时点的实际走势；通胀与通缩环境下的资产表现会受增长、政策力度和市场预期影响而出现背离，CPI、PPI 等指标口径以官方统计为准，本内容不构成投资建议。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="toolkit-back">
+    <div class="note">
+      <p>本章背后的第一性原理与最简式子，可回 <a href="L1-原理工具箱.html" style="color:#7fd4e8;text-decoration:none;">底层原理工具箱</a> 对照阅读。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <a class="prev" href="L1-概念二-利率.html">
+  <span class="pa-dir">← 上一章</span>
+  <span class="pa-title">概念二 · 利率</span>
+</a>
+  <a class="next" href="L1-概念四-汇率.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念四 · 汇率</span>
+</a>
+</nav>
+  <div class="foot">全球经济金融底层逻辑课程 · L1 概念层 · 概念三 通胀与物价 · 后续按 汇率 → 债务 → 资产价格 逐层推进</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

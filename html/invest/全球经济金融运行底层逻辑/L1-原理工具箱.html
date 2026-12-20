@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="3405" style="width:1440px;height:3405px;">
+<head>
+<meta charset="UTF-8">
+<title>底层原理工具箱 · 地基第一性概念与式子</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:3405px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:3405px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+.nb{white-space:nowrap;}
+
+.hero{padding:80px 72px 40px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:58px;line-height:1.18;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .sub{font-size:25px;color:#b9c7d8;margin-top:16px;}
+.hero .lead{margin-top:22px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+.track{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+.tk{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 20px;font-size:16px;color:#71839a;}
+.tk.on{background:rgba(127,212,232,.14);border-color:rgba(127,212,232,.4);color:#7fd4e8;font-weight:600;}
+
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+.sec-no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.sec-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:32px;}
+.sec-tag{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.16em;}
+.sec-desc{font-size:17px;line-height:1.8;color:#aebdcd;max-width:1180px;margin-bottom:26px;}
+
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.tool{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;}
+.tool .top{display:flex;align-items:baseline;gap:14px;}
+.tool .idx{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:18px;color:#0b1220;background:#e8b35f;border-radius:8px;padding:4px 11px;}
+.tool h3{font-size:21px;font-weight:600;color:#e6edf6;}
+.tool .en{font-size:13.5px;color:#71839a;letter-spacing:.1em;}
+.tool .intu{font-size:16px;line-height:1.78;color:#a9b8c9;}
+.tool .formula{background:rgba(127,212,232,.1);border:1px solid rgba(127,212,232,.28);border-radius:12px;padding:15px 18px;font-size:18px;color:#7fd4e8;font-weight:600;line-height:1.6;}
+.tool .sym{font-size:14.5px;line-height:1.7;color:#9fb0c2;}
+.tool .where{font-size:15px;color:#9fb0c2;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;}
+.tool .where a{color:#7fd4e8;text-decoration:none;}
+.tool .where a:hover{text-decoration:underline;}
+
+.summary{margin-top:52px;background:rgba(127,212,232,.07);border:1px solid rgba(127,212,232,.25);border-radius:20px;padding:32px 34px;}
+.summary h3{font-size:22px;margin-bottom:16px;color:#7fd4e8;}
+.summary ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.summary li{font-size:17px;line-height:1.75;color:#d6e2ee;padding-left:26px;position:relative;}
+.summary li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.next{margin-top:22px;font-size:18px;color:#9fb0c2;}
+.next b{color:#7fd4e8;}
+
+.note{margin-top:40px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .nav-right{display:flex;align-items:center;gap:16px;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+.site-nav .nav-home{font-size:15px;color:#7fd4e8;text-decoration:none;border:1px solid rgba(127,212,232,.4);border-radius:999px;padding:8px 18px;}
+.site-nav .nav-home:hover{background:rgba(127,212,232,.12);}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;padding:0 72px;}
+.pager a{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;text-decoration:none;background:rgba(255,255,255,.035);}
+.pager a.next{margin-left:auto;}
+.pager .pa-dir{font-size:14px;color:#71839a;letter-spacing:.1em;}
+.pager .pa-title{font-size:17px;font-weight:600;color:#d6e2ee;}
+.pager a:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.07);}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+<style id="read-norm">
+/* 阅读基线（工作台内统一）：标题字阶统一到进阶课口径，正文 16px，导语 19px */
+h1{font-size:52px !important}
+h2{font-size:31px !important}
+p{font-size:16px}
+.hero .lead,.lead{font-size:19px !important}
+/* 滚动条：与工作台外壳同款（10px，圆角半透明） */
+html{scrollbar-color:rgba(255,255,255,.16) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:padding-box}
+</style>
+<script id="size-report">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  function post(){
+    try{
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight,
+                       document.documentElement.offsetHeight, document.body.offsetHeight);
+      var fs = (document.fonts && document.fonts.status) || "loaded";
+      parent.postMessage({type:"jj-size", h:h, fonts:fs}, "*");
+    }catch(e){}
+  }
+  window.addEventListener("load", post);
+  document.addEventListener("DOMContentLoaded", post);
+  window.addEventListener("resize", post);
+  [120, 400, 900, 1600, 2400].forEach(function(t){ setTimeout(post, t); });
+  try{ if (document.fonts && document.fonts.ready) document.fonts.ready.then(post); }catch(e){}
+  try{
+    if (window.ResizeObserver) new ResizeObserver(function(){ post(); }).observe(document.body);
+  }catch(e){}
+})();</script>
+</head>
+<body style="width:1440px;height:3405px;">
+<main data-canvas-root style="width:1440px;height:3405px;">
+
+  <nav class="site-nav">
+  <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+  <div class="nav-right">
+    <span class="layer-tag">地基工具箱</span>
+    <a class="nav-home" href="index.html">目录</a>
+  </div>
+</nav>
+
+  <header class="hero">
+    <div class="eyebrow">FOUNDATION TOOLKIT · 进入 L1 之前</div>
+    <h1>底层原理<span class="accent">工具箱</span></h1>
+    <div class="sub">八条最常用的经济学、金融与财务地基概念，配最简式子，讲清符号含义</div>
+    <p class="lead">正文各章先讲机制和故事，这一页把反复用到的第一性原理集中放在一起。每条只给一句直觉、一个最简式子和符号解释，不做数学推导；后面读到对应结论时，可以随时回到这里对照。进阶公式（估值模型、久期、杜邦分解、有效前沿等）留到 L6 配置框架层再展开。</p>
+    <div class="track">
+      <span class="tk on">时间价值</span>
+      <span class="tk on">复利</span>
+      <span class="tk on">费雪式</span>
+      <span class="tk on">数量论</span>
+      <span class="tk on">恒等式杠杆</span>
+      <span class="tk on">风险分散</span>
+      <span class="tk on">供求定价</span>
+      <span class="tk on">比较优势</span>
+    </div>
+  </header>
+
+  <!-- 小节一 · 货币与时间 -->
+  <section class="wrap" id="s1">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>货币与时间：今天的钱为什么更值钱</h2>
+      <span class="sec-tag">MONEY &amp; TIME</span>
+    </div>
+    <p class="sec-desc">这四条处理"钱在不同时间之间怎么比较"：等待有代价、收益会滚雪球、利率里含着通胀、货币总量与物价产出互相对账。</p>
+    <div class="tools">
+      <div class="tool">
+        <div class="top"><span class="idx">1</span><h3>货币时间价值与贴现</h3></div>
+        <div class="en">TIME VALUE OF MONEY · DISCOUNTING</div>
+        <p class="intu">同样一块钱，今天到手比未来到手更值钱；未来的钱要按折现率扣掉等待和风险，才能折成今天可以比较的价值。各类资产值多少钱，根子都在这一步。</p>
+        <div class="formula">现值 PV = CFₜ ÷ (1+r)ᵗ</div>
+        <div class="sym">CFₜ＝第 t 期的现金流；r＝折现率（与利率和风险相关）；t＝距离今天的年数。现金流越靠后、风险越高，折到今天的价值越低。</div>
+        <div class="where">对应章节：<a href="L1-概念六-资产价格.html">概念六 · 资产价格</a>、<a href="L4-资产层.html">L4 资产层</a></div>
+      </div>
+      <div class="tool">
+        <div class="top"><span class="idx">2</span><h3>复利与 72 法则</h3></div>
+        <div class="en">COMPOUNDING · RULE OF 72</div>
+        <p class="intu">收益再投入继续生收益，利滚利随时间放大；反过来，通胀对现金购买力的侵蚀，也是按年复利一点点累积，时间越长越明显。</p>
+        <div class="formula">FV = 本金 × (1+r)ⁿ　｜　翻倍年数 ≈ 72 ÷ r(%)</div>
+        <div class="sym">r＝年化收益率；n＝年数。72 法则是粗略估算：利率或通胀每 1%，本金约按 72 除以它的年数翻倍（或减半）。</div>
+        <div class="where">对应章节：<a href="L1-概念三-通胀与物价.html">概念三 · 通胀与物价</a>、<a href="L4-资产层.html">L4 长期增值</a></div>
+      </div>
+      <div class="tool">
+        <div class="top"><span class="idx">3</span><h3>费雪方程式</h3></div>
+        <div class="en">FISHER EQUATION</div>
+        <p class="intu">名义利率是合同上的账面数字，真正的购买力增长要扣掉物价上涨；利率里本来就包含了对通胀的补偿，名义与实际之间只差一层通胀预期。</p>
+        <div class="formula">名义利率 ≈ 实际利率 + 通胀预期</div>
+        <div class="sym">名义＝报价上写的数字；实际＝剔除通胀后的真实回报；通胀预期＝市场预计的物价涨幅。粗略估算时也可写成：实际利率 ≈ 名义利率 − 通胀率。</div>
+        <div class="where">对应章节：<a href="L1-概念二-利率.html">概念二 · 利率</a>、<a href="L1-概念三-通胀与物价.html">概念三 · 通胀</a>、<a href="L1-概念六-资产价格.html">概念六 · 黄金机会成本</a></div>
+      </div>
+      <div class="tool">
+        <div class="top"><span class="idx">4</span><h3>货币数量论</h3></div>
+        <div class="en">QUANTITY THEORY OF MONEY</div>
+        <p class="intu">货币数量、周转速度、物价与产出之间有个对账关系；货币超出产出能够吸收的部分，更容易体现为物价上涨，而不是全部变成实际增长。</p>
+        <div class="formula">M × V = P × Y</div>
+        <div class="sym">M＝货币数量；V＝货币周转速度；P＝物价水平；Y＝实际产出。V 短期通常较稳定，因此货币扩张在产出受限时更多推高 P。</div>
+        <div class="where">对应章节：<a href="L1-概念一-货币是什么.html">概念一 · 货币</a>、<a href="L1-概念三-通胀与物价.html">概念三 · 通胀</a>、<a href="L2-国内循环.html">L2 国内循环</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小节二 · 负债与风险 -->
+  <section class="wrap" id="s2">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>负债与风险：本钱、借钱和分散</h2>
+      <span class="sec-tag">LEVERAGE &amp; RISK</span>
+    </div>
+    <p class="sec-desc">这两条看清一个主体的家底怎么搭、收益与风险怎么对称，以及为什么要把不同步的资产搭配在一起。</p>
+    <div class="tools">
+      <div class="tool">
+        <div class="top"><span class="idx">5</span><h3>会计恒等式与杠杆</h3></div>
+        <div class="en">ACCOUNTING IDENTITY · LEVERAGE</div>
+        <p class="intu">手里的资产要么来自借钱，要么来自自有本钱；借得越多杠杆越高，景气向好时放大收益，下行时也放大偿债压力和波动。企业、家庭乃至一国都适用同一本账。</p>
+        <div class="formula">资产 = 负债 + 所有者权益　｜　杠杆率 = 负债 ÷ 资产</div>
+        <div class="sym">负债＝欠别人、到期要还的部分；权益＝自己投入、剩余索取的本钱。杠杆率越高，自有本钱对亏损的缓冲越薄。</div>
+        <div class="where">对应章节：<a href="L1-概念五-债务与信用.html">概念五 · 债务与信用</a>、<a href="L4-资产层.html">L4 风险</a></div>
+      </div>
+      <div class="tool">
+        <div class="top"><span class="idx">6</span><h3>风险—收益与分散化</h3></div>
+        <div class="en">RISK &amp; RETURN · DIVERSIFICATION</div>
+        <p class="intu">更高的预期收益通常对应更高的风险，不存在又高收益又无风险的资产；把涨跌不同步的资产配在一起，单一资产回撤能被其他资产平滑，但分散只能降集中风险，并不等于保本。</p>
+        <div class="formula">预期收益 ↔ 承担的风险　｜　组合波动随资产相关性下降而降低</div>
+        <div class="sym">相关性低＝两类资产涨跌不同步；相关性越高，一起回撤的概率越大，分散效果越弱。</div>
+        <div class="where">对应章节：<a href="L4-资产层.html">L4 组合攻守分工</a>、L6 配置框架（预留）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小节三 · 市场与分工 -->
+  <section class="wrap" id="s3">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>市场与分工：价格怎么形成，贸易为什么发生</h2>
+      <span class="sec-tag">PRICE &amp; TRADE</span>
+    </div>
+    <p class="sec-desc">这两条是连接国内市场与跨境贸易的地基：价格由供求交汇形成，国家之间按相对优势分工交换。</p>
+    <div class="tools">
+      <div class="tool">
+        <div class="top"><span class="idx">7</span><h3>供求出清定价</h3></div>
+        <div class="en">SUPPLY &amp; DEMAND</div>
+        <p class="intu">价格由供给与需求交汇决定：想买的力量强于想卖的，价格上行；反之下行。利率、汇率和各类资产价格，背后都是同一套供求逻辑，只是各自的买卖双方不同。</p>
+        <div class="formula">出清点：供给量 = 需求量，价格在此上下摆动</div>
+        <div class="sym">需求变强或供给变紧，价格趋升；需求转弱或供给放松，价格趋降。价格反过来又引导买卖双方调整行为。</div>
+        <div class="where">对应章节：<a href="L1-概念二-利率.html">概念二 · 利率</a>、<a href="L1-概念四-汇率.html">概念四 · 汇率</a>、<a href="L1-概念六-资产价格.html">概念六 · 资产价格</a></div>
+      </div>
+      <div class="tool">
+        <div class="top"><span class="idx">8</span><h3>比较优势</h3></div>
+        <div class="en">COMPARATIVE ADVANTAGE</div>
+        <p class="intu">哪怕一方样样都更强，双方各自专注自己相对最拿手、机会成本最低的领域再交换，总产出仍比各自什么都做更大。这是国际贸易和分工往来的根基。</p>
+        <div class="formula">按相对成本优势分工 → 相互交换 → 总产出增加</div>
+        <div class="sym">比较的不是绝对谁更强，而是各自"放弃别的产出所付出的代价"谁更低；专业化分工后再用贸易换回所需。</div>
+        <div class="where">对应章节：<a href="L3-国际网络.html">L3 国际网络 · 贸易流</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="wrap" id="s4">
+    <div class="summary">
+      <h3>这页怎么用</h3>
+      <ul>
+        <li>读正文时遇到"凭什么是这个结论"，回到本页找对应地基：定价看时间价值与供求，利率通胀看费雪式与数量论，家底看恒等式与杠杆，搭配看风险收益与分散，跨境看比较优势。</li>
+        <li>式子都是入门够用的简化示意，用来理解机制方向，不用于精确估值或测算；符号含义比公式外形更重要。</li>
+        <li>本页只列地基型原理；DDM、债券定价、久期、杜邦分解、有效前沿、平价公式等进阶内容，随 L6 配置框架层再展开。</li>
+      </ul>
+      <div class="next">从地基进入第一章：<b>概念一 · 货币是什么 —— 钱凭什么被大家普遍接受？</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="s5">
+    <div class="note">
+      <p>口径说明：本页为宏观认知入门讲义配套的原理工具箱，所列式子与关系为简化示意，用于建立直觉和对照理解，不代表任何时点的实际走势，也不构成估值依据或投资建议；具体计算以专业模型与官方公告、权威信源为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+  <div></div>
+  <a class="next" href="L1-概念一-货币是什么.html">
+  <span class="pa-dir">下一章 →</span>
+  <span class="pa-title">概念一 · 货币是什么</span>
+  </a>
+  </nav>
+  <div class="foot">全球经济金融底层逻辑课程 · 地基工具箱 · 八条第一性原理与最简式子 · 后续按 货币 → 利率 → 通胀 → 汇率 → 债务 → 资产价格 逐层推进</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>

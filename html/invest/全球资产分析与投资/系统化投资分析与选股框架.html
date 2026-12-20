@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>系统化投资分析与选股框架</title><style>
+:root{--ink:#172334;--muted:#5d6b7c;--line:#dce3eb;--paper:#fff;--bg:#f3f6fa;--blue:#175cd3;--blue2:#eaf2ff;--teal:#087e75;--amber:#9a5b00;--red:#b42318;--green:#16794b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(120deg,#10233f,#174b78);color:white;padding:48px max(22px,calc((100% - 1160px)/2)) 42px}
+header .eyebrow{letter-spacing:.12em;text-transform:uppercase;color:#b9d8ff;font-size:12px;font-weight:700}h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:12px 0}header p{max-width:850px;color:#e0ebf7;font-size:17px;margin:10px 0 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:4px 11px;font-size:12px;color:#e7f1ff}
+.layout{max-width:1160px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px}
+nav{position:sticky;top:18px;align-self:start;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;margin-bottom:8px}nav a{display:block;color:#43536a;text-decoration:none;font-size:13px;padding:5px 7px;border-radius:6px}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.intro,.section,.callout{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px}
+h2{font-size:25px;margin:0 0 14px;line-height:1.35}h3{font-size:19px;margin:25px 0 9px;color:#173d65}h4{font-size:16px;margin:18px 0 6px}
+p{margin:8px 0 12px}.lead{font-size:17px;color:#405168}.muted,small{color:var(--muted)}.tag{display:inline-block;font-size:12px;background:#eef3f8;color:#405168;border-radius:5px;padding:2px 7px;margin:2px 4px 2px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;line-height:1.55}th,td{border:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}th{background:#f0f5fa;color:#263e59;font-weight:700}tr:nth-child(even) td{background:#fbfcfe}
+.formula{background:#102a43;color:#f2f7fc;border-radius:9px;padding:13px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;margin:12px 0}
+.callout{border-left:4px solid var(--blue);background:#f7faff}.callout.warn{border-left-color:#d97706;background:#fffaf2}.callout.good{border-left-color:var(--teal);background:#f2fbf9}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfdff}.mini b{display:block;color:#183e66;margin-bottom:4px}
+ul,ol{padding-left:23px}li{margin:5px 0}.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}.checklist li{list-style:"□  ";padding-left:3px}
+footer{max-width:1160px;margin:0 auto;padding:10px 20px 42px;color:var(--muted);font-size:13px}
+a{color:var(--blue)}.smallnote{font-size:13px;color:var(--muted)}
+@media(max-width:850px){.layout{display:block;margin-top:16px}nav{position:relative;top:auto;max-height:none;margin-bottom:16px;columns:2}nav strong{column-span:all}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:32px 20px}.intro,.section,.callout{padding:18px}nav{columns:1}table{font-size:12px}th,td{padding:7px}}
+@media print{body{background:white;font-size:11pt}.layout{display:block;max-width:none;margin:0;padding:0}nav{display:none}header{padding:25px;background:#173d65!important;print-color-adjust:exact}.section,.intro,.callout{break-inside:avoid;box-shadow:none}a{color:inherit;text-decoration:none}}
+</style></head><body>
+<header><div class="eyebrow">INVESTING FIELD GUIDE · 02</div><h1>系统化投资分析与选股框架</h1><p>从投资哲学到候选池、行业研究、企业质量、估值定价、组合构建与持续跟踪：建立一套可重复、可记录、可复盘的基本面投资流程。</p><div class="meta"><span class="pill">自上而下 + 自下而上</span><span class="pill">研究流程与决策纪律</span><span class="pill">长期投资视角</span></div></header>
+<div class="layout"><nav><strong>本页目录</strong>
+<a href="#principles">投资原则</a><a href="#process">完整流程</a><a href="#macro">宏观与市场环境</a><a href="#industry">行业研究</a><a href="#business">商业模式</a><a href="#moat">竞争优势</a><a href="#management">管理层与治理</a><a href="#financial">财务质量</a><a href="#valuation">估值与预期</a><a href="#risk">风险分析</a><a href="#score">评分卡</a><a href="#portfolio">组合与仓位</a><a href="#monitor">跟踪与卖出</a><a href="#workflow">研究模板</a></nav>
+<main>
+<section class="intro"><div class="kicker">研究目标</div><h2>寻找“好企业、好价格、可承受风险”的交集</h2><p class="lead">选股不是寻找某个指标最高或最低的公司，而是识别企业未来现金流的来源、持续性与风险，并判断当前价格隐含的预期是否合理。优秀公司不一定是好投资；便宜股票也不一定有价值。</p>
+<div class="grid2"><div class="mini"><b>企业质量</b>商业模式是否优秀？竞争优势能否持续？资本回报如何？</div><div class="mini"><b>价格与预期</b>市场已经计入什么？在保守假设下是否仍有回报空间？</div><div class="mini"><b>风险与韧性</b>负面情景会造成多大永久性资本损失？公司能否生存并恢复？</div><div class="mini"><b>组合适配</b>与现有持仓是否重复？相关性、流动性和仓位是否合理？</div></div></section>
+
+<section class="section" id="principles"><h2>1. 投资原则：先定义自己的游戏规则</h2>
+<h3>建立投资边界</h3><ul><li><b>投资目标：</b>资本增值、现金收益或两者兼顾；明确评估周期与基准。</li><li><b>能力圈：</b>只研究能够解释其客户、产品、竞争、成本结构和行业驱动因素的企业。</li><li><b>时间跨度：</b>区分短期交易催化剂与长期企业价值，不用长期故事掩盖短期偿债压力。</li><li><b>风险定义：</b>波动是价格变化；永久性损失来自企业价值受损、过度支付、杠杆失控、欺诈或被迫卖出。</li><li><b>证据纪律：</b>区分事实、推断、假设和观点；记录反证，不只搜集支持自己结论的信息。</li></ul>
+<div class="callout warn"><b>避免“故事先行”：</b>先提出可证伪的投资假设，再寻找数据验证。不要先喜欢一家公司，再把所有信息解释成利好。</div>
+</section>
+
+<section class="section" id="process"><h2>2. 全流程：从数千家公司缩小到少数深度研究标的</h2>
+<table><tr><th>阶段</th><th>核心任务</th><th>输出物 / 通过标准</th></tr>
+<tr><td>0. 设定范围</td><td>市场、行业、规模、流动性、投资期限、排除条件</td><td>明确可投资范围与风险约束</td></tr>
+<tr><td>1. 初筛</td><td>盈利、现金流、负债、增长、估值、治理红旗</td><td>候选池，不以筛选结果直接买入</td></tr>
+<tr><td>2. 行业研究</td><td>市场空间、价值链、竞争结构、周期与监管</td><td>行业地图与关键成功因素</td></tr>
+<tr><td>3. 公司研究</td><td>商业模式、护城河、客户、产品、管理层</td><td>企业质量判断与竞争优势假设</td></tr>
+<tr><td>4. 财务诊断</td><td>利润表、资产负债表、现金流量表、资本回报</td><td>盈利质量、财务韧性与关键指标趋势</td></tr>
+<tr><td>5. 估值建模</td><td>相对估值、DCF/其他模型、反向估值、情景分析</td><td>价值区间、关键假设、敏感性分析</td></tr>
+<tr><td>6. 决策与建仓</td><td>安全边际、风险预算、仓位、流动性、组合重叠</td><td>买入逻辑、价格纪律、仓位计划</td></tr>
+<tr><td>7. 持续跟踪</td><td>季度更新、假设验证、预警指标、卖出条件</td><td>持有、加仓、减仓或退出的可审计理由</td></tr></table>
+<p><b>漏斗原则：</b>初筛追求效率，深度研究追求理解，估值阶段追求假设透明，组合阶段追求风险可控。筛选器只是减少研究数量，不是自动生成投资结论。</p>
+</section>
+
+<section class="section" id="macro"><h2>3. 宏观与市场环境：识别顺风、逆风和脆弱点</h2>
+<p>宏观分析不必预测每一次利率或汇率变化，而是识别哪些宏观变量会显著影响企业现金流、折现率和融资能力。</p>
+<table><tr><th>变量</th><th>影响渠道</th><th>研究问题</th></tr><tr><td>利率与流动性</td><td>折现率、融资成本、估值倍数、需求</td><td>公司债务是固定还是浮动利率？估值对折现率多敏感？</td></tr><tr><td>通胀与工资</td><td>原材料、人工、定价能力、利润率</td><td>成本上涨能否转嫁给客户？有无长期合同锁价？</td></tr><tr><td>汇率</td><td>出口竞争力、进口成本、外币债务</td><td>收入与成本的币种是否自然对冲？</td></tr><tr><td>经济周期</td><td>销量、库存、信用损失、资本开支</td><td>企业利润处于周期什么位置？低谷时能否存活？</td></tr><tr><td>政策与地缘</td><td>准入、补贴、关税、制裁、供应链</td><td>商业模式是否依赖单一政策或地区？</td></tr></table>
+<p>宏观结论应落到公司层面：明确变量、传导机制、敏感度与可能的对冲措施。避免仅凭宏观观点直接推导买卖结论。</p>
+</section>
+
+<section class="section" id="industry"><h2>4. 行业研究：理解利润池在哪里、如何变化</h2>
+<h3>行业结构的八个问题</h3><ol><li>市场规模多大？可服务市场（TAM/SAM/SOM）的定义是否现实？</li><li>行业处于导入、成长、成熟还是衰退阶段？渗透率与替代空间如何？</li><li>供给是否容易扩张？进入壁垒来自资本、技术、牌照、品牌、渠道还是规模？</li><li>客户议价能力强吗？客户集中度、转换成本和采购流程如何？</li><li>供应商是否集中？关键原材料、设备或人才是否存在瓶颈？</li><li>替代品和潜在进入者是谁？技术变化会不会让现有优势失效？</li><li>行业利润率、资本回报和产能利用率处于什么位置？</li><li>监管、环保、数据、知识产权和贸易政策可能怎样改变利润分配？</li></ol>
+<h3>行业周期与供需</h3><p>对周期行业，重点跟踪价格、库存、产能利用率、订单、资本开支、供给退出和新增产能投放。不要把景气高点的利润简单外推。对成长行业，重点验证真实付费需求、单位经济性、客户留存、获客成本和规模化路径，而不只看 TAM。</p>
+<div class="callout good"><b>行业研究的关键产出：</b>画出价值链和利润池，列出决定胜负的 3–5 个变量，明确领先指标、滞后指标，以及公司相对竞争对手的结构性位置。</div>
+</section>
+
+<section class="section" id="business"><h2>5. 商业模式：公司究竟如何赚钱？</h2>
+<p>用一句话说明：谁是客户、客户为什么付钱、公司交付什么价值、如何收费、成本由什么构成、现金何时收到。</p>
+<h3>商业模式拆解</h3><div class="grid2"><div class="mini"><b>客户与需求</b>客户是谁？痛点是否刚需？购买频率、预算来源、决策者与使用者是否相同？</div><div class="mini"><b>产品与价值</b>解决问题的效果是否可量化？客户替代方案是什么？产品差异能否持续？</div><div class="mini"><b>收入机制</b>一次性销售、订阅、交易抽佣、广告、授权、耗材、服务或混合模式？</div><div class="mini"><b>成本与单位经济</b>毛利、获客成本、留存、履约成本、售后、研发与维护支出如何？</div></div>
+<h3>单位经济性（Unit Economics）</h3><p>对订阅、平台或消费服务企业，观察单客户收入、毛利贡献、获客成本（CAC）、客户生命周期价值（LTV）、回本周期、流失率与净收入留存率（NRR）。指标定义必须统一 cohort、渠道、客户类型和观察期间。LTV/CAC 高并不自动代表优秀，若模型忽略固定成本、资本开支或客户集中风险，可能过度乐观。</p>
+<h3>增长质量</h3><ul><li>增长来自新增客户、提高客单价、增加使用量、提价、交叉销售还是并购？</li><li>增长是否需要同比例增加资本、库存、销售人员或补贴？</li><li>新客户的留存和利润贡献是否低于老客户？是否存在“买收入”？</li><li>增长是否牺牲产品质量、客户体验、供应链稳定或品牌信任？</li></ul>
+</section>
+
+<section class="section" id="moat"><h2>6. 护城河：竞争优势能维持多久？</h2>
+<table><tr><th>护城河来源</th><th>可能表现</th><th>需要验证</th></tr><tr><td>品牌与信任</td><td>溢价、复购、低价格敏感度</td><td>提价后销量、客户调研、品牌份额与复购</td></tr><tr><td>网络效应</td><td>用户越多，产品对其他用户越有价值</td><td>网络是否真实双边增强？多归属、冷启动与迁移成本如何？</td></tr><tr><td>转换成本</td><td>客户更换供应商需要时间、资金或风险</td><td>续约率、流失率、部署成本、合同期限与替代产品成熟度</td></tr><tr><td>成本优势</td><td>规模、工艺、采购、物流或资源禀赋降低成本</td><td>成本差距是否可持续？竞争者能否复制？</td></tr><tr><td>无形资产</td><td>专利、牌照、数据、配方、版权、独特技术</td><td>保护期限、可替代性、诉讼与技术迭代风险</td></tr><tr><td>规模与分销</td><td>渠道覆盖、品牌货架、单位成本优势</td><td>规模是否转化为更高回报，而非更复杂的组织成本？</td></tr></table>
+<p>护城河不是静态标签。应检验过去 5–10 年（视数据可得性）市场份额、毛利率、ROIC、客户留存和定价能力是否支持这一叙述，并研究竞争者正在如何削弱优势。</p>
+<h3>护城河的反证</h3><ul><li>竞争者持续降价且公司只能跟随；</li><li>客户集中度上升、续约率下降或产品差异化消失；</li><li>ROIC 长期下滑，新增资本回报越来越低；</li><li>技术路线改变、平台规则改变或监管削弱原有优势；</li><li>利润增长主要靠行业景气，而非公司相对竞争力。</li></ul>
+</section>
+
+<section class="section" id="management"><h2>7. 管理层、治理与资本配置</h2>
+<p>管理层影响企业战略、文化、风险偏好与资本配置。判断时优先看可验证行为，而不是演讲或愿景。</p>
+<h3>核心研究问题</h3><ul><li><b>诚信与透明度：</b>是否及时披露坏消息？历史指引是否可靠？是否频繁改变非 GAAP/调整后指标定义？</li><li><b>资本配置：</b>留存利润用于高回报再投资、并购、偿债、分红还是回购？过去决策创造了多少每股价值？</li><li><b>激励机制：</b>薪酬与长期每股价值、ROIC、现金流是否挂钩？是否过度奖励收入规模或短期股价？</li><li><b>股东结构：</b>控股股东、关联交易、双重股权、少数股东保护和潜在利益冲突如何？</li><li><b>组织能力：</b>关键人才流失、员工评价、研发效率、执行力与继任计划如何？</li></ul>
+<div class="callout warn"><b>重大红旗：</b>审计意见异常、频繁更换审计师、高管或董事集中离职、关联交易不透明、异常担保、资金占用、反复增发却回报不佳、管理层承诺与实际结果长期背离。红旗需要进一步核实，严重事项可能直接构成排除条件。</div>
+</section>
+
+<section class="section" id="financial"><h2>8. 财务质量：三张报表联动分析</h2>
+<h3>利润表：盈利能力与可持续性</h3><ul><li>收入增长是否由销量、价格、产品组合、并购或汇率驱动？</li><li>毛利率、营业利润率、净利率的趋势与同业差异是什么？</li><li>费用率变化来自效率提升，还是研发、营销投入不足？</li><li>非经常损益、政府补助、公允价值变动、资产处置是否显著？</li></ul>
+<h3>资产负债表：韧性与隐性风险</h3><ul><li>现金是否真实可用？是否受限、位于高风险司法辖区或受资本管制？</li><li>应收账款、存货、商誉、无形资产和合同资产是否异常增长？</li><li>债务到期结构、利率类型、币种、担保、契约和再融资渠道如何？</li><li>租赁负债、养老金、诉讼、环保义务和表外承诺是否重要？</li></ul>
+<h3>现金流量表：利润兑现与资金用途</h3><ul><li>经营现金流与净利润长期是否匹配？差异由什么解释？</li><li>自由现金流是否稳定？维持性资本开支与扩张性资本开支如何区分？</li><li>现金用于并购、回购、分红、偿债或扩产，是否符合回报纪律？</li><li>是否靠延长应付账款或一次性营运资本释放支撑现金流？</li></ul>
+<h3>跨周期财务分析</h3><p>至少观察多个年度，并尽可能覆盖一次行业下行。比较收入、利润、CFO、FCF、ROIC、净负债和股数变化。对强周期企业，使用中周期或正常化盈利，而非只用最新一年利润估值。</p>
+</section>
+
+<section class="section" id="valuation"><h2>9. 估值：从企业价值到买入价格</h2>
+<h3>第一步：建立盈利与现金流预测</h3><p>拆成可解释的经营驱动：销量 × 价格、客户数 × ARPU、产能 × 利用率 × 单位售价等。预测毛利率、费用率、税率、营运资本、资本开支和股数。每个关键变量都要有历史依据、行业依据和明确假设。</p>
+<h3>第二步：多方法交叉验证</h3><table><tr><th>方法</th><th>适用场景</th><th>关键输入 / 局限</th></tr><tr><td>可比公司 PE / EV 倍数</td><td>同业可比、经营模式相近</td><td>增长、利润率、资本结构与风险需调整；市场可能整体高估</td></tr><tr><td>历史估值区间</td><td>公司业务和资本结构相对稳定</td><td>过去的估值中枢未必适用于新竞争格局或利率环境</td></tr><tr><td>DCF</td><td>现金流可预测、商业模式较成熟</td><td>预测期、折现率、终值对结果高度敏感</td></tr><tr><td>股利折现 / 剩余收益</td><td>金融机构或分红政策较稳定企业等</td><td>依赖资本、分红、ROE 与资本成本假设</td></tr><tr><td>分部估值 SOTP</td><td>多业务、不同增长与利润特征的集团</td><td>分部数据质量、总部成本、净债务和折价判断</td></tr></table>
+<h3>第三步：反向估值</h3><p>不要只问“我的模型算出值多少钱”，还要问“现在的价格要求公司做到什么”。反推未来收入增速、利润率、ROIC、再投资率和竞争优势持续时间。如果股价要求极其乐观的假设才能成立，投资对执行偏差就很脆弱。</p>
+<h3>第四步：情景分析与安全边际</h3><div class="grid2"><div class="mini"><b>悲观情景</b>需求走弱、利润率收缩、竞争加剧、融资成本上升；评估生存能力与下行价值。</div><div class="mini"><b>基准情景</b>使用最有证据支持的经营假设，不把管理层目标直接当预测。</div><div class="mini"><b>乐观情景</b>护城河扩大、产品成功、规模效应释放；明确发生概率与领先信号。</div><div class="mini"><b>安全边际</b>价格低于保守价值估计的程度，用于缓冲模型误差与未知风险，而不是机械固定折扣。</div></div>
+<div class="callout warn"><b>估值纪律：</b>模型不是预测未来的水晶球。折现率、终值增长率、利润率和再投资假设稍有变化，估值就可能显著变化。展示区间、敏感性与假设，比给出单一目标价更诚实。</div>
+</section>
+
+<section class="section" id="risk"><h2>10. 风险分析：寻找永久性损失的路径</h2>
+<table><tr><th>风险类别</th><th>典型风险</th><th>可跟踪的预警信号</th></tr><tr><td>商业风险</td><td>需求萎缩、替代技术、客户流失、竞争降价</td><td>订单、续约、市场份额、价格、留存率</td></tr><tr><td>财务风险</td><td>高杠杆、现金短缺、再融资失败、利率冲击</td><td>净负债、利息保障、债务到期、现金余额</td></tr><tr><td>治理风险</td><td>欺诈、关联交易、利益输送、资本配置失误</td><td>审计意见、管理层变动、异常交易、披露质量</td></tr><tr><td>估值风险</td><td>过度乐观预期、久期过长、估值压缩</td><td>隐含增长、估值分位、利率敏感性</td></tr><tr><td>外部风险</td><td>监管、诉讼、地缘、供应链、汇率</td><td>政策进展、供应集中度、外币敞口</td></tr><tr><td>组合风险</td><td>行业集中、因子拥挤、流动性不足、相关性上升</td><td>行业/主题权重、压力测试、成交额与回撤</td></tr></table>
+<h3>风险问题要写成可验证的句子</h3><p>例如：“若最大客户流失，收入将下降约 X%，固定成本无法同步下降，可能导致利润率降至 Y%。”比“客户集中度高”更有用。对每项重大风险，记录发生概率、影响程度、领先指标、应对方式和投资假设失效条件。</p>
+</section>
+
+<section class="section" id="score"><h2>11. 选股评分卡：把判断结构化，但不迷信分数</h2>
+<p>以下是一个可调整的研究模板，不是普适最优权重，也不应替代重大红旗的一票否决。评分建议采用 1–5 分：1 = 明显弱，3 = 中性/证据一般，5 = 强且有证据支持。</p>
+<table><tr><th>维度</th><th>建议权重示例</th><th>评分依据</th></tr><tr><td>行业结构与长期空间</td><td>10%</td><td>需求质量、竞争结构、周期与监管</td></tr><tr><td>商业模式与单位经济</td><td>15%</td><td>客户价值、盈利路径、现金回款、规模效应</td></tr><tr><td>护城河与竞争位置</td><td>15%</td><td>定价权、留存、份额、ROIC 持续性</td></tr><tr><td>管理层与公司治理</td><td>10%</td><td>诚信、资本配置、激励与股东保护</td></tr><tr><td>财务质量与资产负债表</td><td>15%</td><td>利润质量、现金流、杠杆、资本回报</td></tr><tr><td>增长质量与再投资空间</td><td>10%</td><td>增长来源、增量 ROIC、可持续性</td></tr><tr><td>估值与安全边际</td><td>20%</td><td>多方法价值区间、隐含预期、情景下行</td></tr><tr><td>风险与组合适配</td><td>5%</td><td>尾部风险、流动性、持仓相关性</td></tr></table>
+<div class="formula">加权得分 = Σ（单项评分 ÷ 5 × 对应权重）</div>
+<p>可把得分作为排序工具，但必须附上每项证据与置信度。若审计、诚信、偿债或商业模式存在不可接受风险，即使总分很高也不应被机械选中。估值权重可按投资风格调整，但任何风格都不能忽略价格。</p>
+</section>
+
+<section class="section" id="portfolio"><h2>12. 组合构建与仓位管理</h2>
+<h3>从单只股票到整个组合</h3><ul><li><b>分散来源：</b>不只看股票数量，还要看行业、客户需求、利率、商品价格、地区、供应链和共同因子风险。</li><li><b>相关性：</b>表面上属于不同行业的公司，可能共同暴露于同一宏观变量或融资环境。</li><li><b>流动性：</b>小盘股、低成交额或有锁定期资产，需要预留更大的退出与冲击成本缓冲。</li><li><b>仓位与信念：</b>仓位应由价值不确定性、下行风险、流动性、组合集中度和投资者承受能力共同决定。</li><li><b>避免杠杆脆弱性：</b>融资买入可能在基本面未变时因价格波动触发被动卖出。</li></ul>
+<h3>分批建仓不是风险消除器</h3><p>分批买入可以降低一次性择时风险，但不能修复错误的投资逻辑或过高估值。每次加仓都应重新检查当前价格、企业价值、组合暴露和原始假设，而不是仅因股价下跌就自动补仓。</p>
+</section>
+
+<section class="section" id="monitor"><h2>13. 持续跟踪、加仓与卖出纪律</h2>
+<h3>跟踪三类变量</h3><ul><li><b>结果指标：</b>收入、利润率、EPS、ROIC、FCF、净负债、市场份额。</li><li><b>领先指标：</b>订单、续约率、客户流失、价格、渠道库存、产能利用率、招聘与资本开支。</li><li><b>假设指标：</b>护城河、客户行为、竞争者策略、监管变化、管理层资本配置。</li></ul>
+<h3>卖出理由应预先定义</h3><ol><li>投资假设被证伪：竞争优势消失、需求结构变化、关键客户流失或单位经济恶化。</li><li>治理或诚信风险显著上升，财务数据可信度受损。</li><li>资产负债表恶化，生存或再融资风险超过可承受范围。</li><li>价格显著超过合理价值区间，预期回报不再补偿风险。</li><li>出现更优机会，且替换后组合风险收益明显改善。</li><li>原始买入理由已不存在。不能仅因短期价格下跌而卖，也不能仅因价格上涨而持有。</li></ol>
+<div class="callout good"><b>复盘原则：</b>区分过程质量与结果。好决策可能遇到坏结果，坏决策也可能暂时赚钱。复盘当时可获得的信息、概率判断、风险控制和纪律执行，而不是只用事后涨跌评价自己。</div>
+</section>
+
+<section class="section" id="workflow"><h2>14. 可复制的个股研究模板</h2>
+<h3>A. 一页投资摘要</h3><ul class="checklist"><li>公司、证券代码、交易市场、研究日期、股价与市值</li><li>一句话商业模式：客户、产品、收费方式、核心成本</li><li>投资论点：最重要的 3 个价值驱动因素</li><li>竞争优势：证据、持续时间、主要反证</li><li>财务画像：增长、利润率、ROIC、FCF、净负债</li><li>估值：当前倍数、价值区间、隐含预期、安全边际</li><li>主要风险：最可能造成永久性损失的 3 项风险</li><li>催化剂与跟踪指标：未来 6–24 个月观察什么</li><li>结论：买入/观察/回避的理由、失效条件与仓位上限</li></ul>
+<h3>B. 必须回答的五个问题</h3><ol><li>我是否真正理解公司如何赚到现金？</li><li>为什么这家公司能比竞争者赚得更久或更好？</li><li>哪些证据会证明我的判断是错的？</li><li>当前价格隐含了什么预期？保守情景下会怎样？</li><li>如果未来两年无法卖出，我是否仍愿意持有这家企业？为什么？</li></ol>
+<h3>C. 研究结论的表达格式</h3><div class="formula">结论 = 事实 + 解释 + 假设 + 估值 + 风险 + 触发条件<br>事实：可核验的数据与来源<br>解释：数据对竞争力和现金流意味着什么<br>假设：未来关键经营变量<br>估值：方法、区间、敏感性和隐含预期<br>风险：可能使价值永久受损的路径<br>触发条件：什么变化会让我加仓、减仓或退出</div>
+<p class="smallnote">建议每次研究保存财报出处、数据口径、模型版本与决策日期。季度更新时只修改变化的假设，并保留旧版本，避免事后改写原始逻辑。</p>
+</section>
+
+<section class="section"><h2>结语：把选股变成可重复的研究流程</h2><p>高质量投资研究的核心不是预测所有变量，而是知道哪些变量最重要、哪些证据可信、哪些假设脆弱，以及在判断错误时如何控制损失。先理解业务，再验证财务；先估算价值，再比较价格；先评估单只股票，再检查组合风险。</p><p class="smallnote">教育用途说明：本资料为一般投资研究框架，不构成个性化投资建议。不同投资者的目标、期限、税务、流动性需求和风险承受能力不同；实际决策应结合自身情况，并核验最新披露信息。</p></section>
+</main></div><footer>系统化投资分析与选股框架 · 可作为每只股票的研究流程、投委会讨论提纲与季度复盘模板。打印时可使用浏览器“打印 / 另存为 PDF”。</footer></body></html>

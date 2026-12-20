@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="6360" style="width:1440px;height:6360px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><!--<base href="https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/5940e27956054808bf2fb7da7d4e0943~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202611191337366FB6185873AD1CB186AD&amp;rrcfp=935dee89&amp;x-expires=1795672059&amp;x-signature=nHIBKS0Keo9lRoKm40ifbn%2Bs0MI%3D">--><base href=".">
+
+<meta name="viewport" content="width=1440">
+<title>全球宏观金融底层运行逻辑与危机推演分析框架</title>
+<style>
+  @font-face{
+    font-family:"Source Han Sans SC VF";
+    src:url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype");
+    font-weight:250 900; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Source Han Serif CN";
+    src:url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-serif-cn/source-han-serif-cn-semi-bold.otf") format("opentype");
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  :root{
+    --bg:#0b1020; --bg2:#0f1628; --panel:#141d33; --panel2:#1a2440;
+    --line:#273352; --line2:#334166;
+    --text:#e8edf7; --sub:#aab6cf; --muted:#7c89a6;
+    --cyan:#39c2d7; --blue:#4f8ff7; --amber:#f5b942; --red:#ef6363;
+    --green:#3ecf9a; --violet:#9a86f0; --gold:#e6c876;
+  }
+  html,body{ background:var(--bg); }
+  body{
+    font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ padding:0 72px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; padding:72px 72px 48px; background:linear-gradient(160deg,#0c1428 0%,#101a34 55%,#0b1020 100%); border-bottom:1px solid var(--line); overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:0; background:
+    radial-gradient(900px 380px at 78% 12%, rgba(79,143,247,.16), transparent 60%),
+    radial-gradient(700px 320px at 12% 88%, rgba(57,194,215,.12), transparent 60%); }
+  .hero-inner{ position:relative; }
+  .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:15px; letter-spacing:.22em; color:var(--cyan); font-weight:600; text-transform:uppercase; }
+  .kicker .dot{ width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+  .hero h1{ font-family:"Source Han Serif CN","Source Han Sans SC VF",serif; font-size:52px; font-weight:600; line-height:1.25; margin:22px 0 18px; letter-spacing:.01em; }
+  .hero h1 .hl{ background:linear-gradient(92deg,#39c2d7,#4f8ff7 60%,#9a86f0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.lead{ font-size:19px; color:var(--sub); max-width:980px; }
+  .hero-meta{ display:flex; gap:36px; margin-top:30px; flex-wrap:wrap; }
+  .hero-meta .m{ font-size:15px; color:var(--muted); }
+  .hero-meta .m b{ color:var(--text); font-weight:600; }
+  .principles{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:38px; }
+  .principle{ background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+  .principle .tag{ font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--gold); margin-bottom:8px; }
+  .principle p{ font-size:15px; color:var(--sub); }
+
+  /* ---------- Section ---------- */
+  section{ padding:52px 0 8px; }
+  .sec-head{ display:flex; align-items:baseline; gap:22px; margin-bottom:28px; }
+  .sec-no{ font-family:"Source Han Serif CN","Source Han Sans SC VF",serif; font-size:15px; font-weight:600; color:var(--bg); background:var(--cyan); border-radius:8px; padding:4px 12px; letter-spacing:.05em; }
+  .sec-head h2{ font-size:30px; font-weight:700; letter-spacing:.01em; }
+  .sec-head .en{ font-size:14px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; margin-left:auto; }
+  .sec-sub{ font-size:17px; color:var(--sub); max-width:1080px; margin:-14px 0 26px; }
+
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px 28px; }
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+  /* triangle / trio */
+  .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .trio .node{ border:1px solid var(--line2); border-radius:14px; padding:22px; background:var(--panel2); position:relative; }
+  .trio .node .ic{ width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .trio .node h3{ font-size:19px; font-weight:700; margin-bottom:8px; }
+  .trio .node p{ font-size:15px; color:var(--sub); }
+  .ic-cash{ background:rgba(57,194,215,.14); color:var(--cyan); }
+  .ic-bond{ background:rgba(79,143,247,.14); color:var(--blue); }
+  .ic-equity{ background:rgba(154,134,240,.16); color:var(--violet); }
+
+  /* water cycle diagram */
+  .cycle{ background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:28px; margin-top:20px; }
+  .cycle svg{ width:100%; height:auto; display:block; }
+  .cycle-legend{ display:flex; gap:28px; margin-top:16px; flex-wrap:wrap; }
+  .cycle-legend .lg{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--sub); }
+  .cycle-legend .sw{ width:26px; height:4px; border-radius:2px; }
+
+  /* constraint triangle */
+  .constraint{ display:grid; grid-template-columns:1.05fr 1fr; gap:24px; align-items:stretch; }
+  .tri-svg{ background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .tri-svg svg{ width:100%; height:auto; }
+  .meds{ display:flex; flex-direction:column; gap:14px; }
+  .med{ border:1px solid var(--line2); border-left:3px solid var(--amber); border-radius:12px; padding:18px 20px; background:var(--panel2); }
+  .med h4{ font-size:17px; font-weight:700; margin-bottom:6px; }
+  .med p{ font-size:15px; color:var(--sub); }
+  .med .k{ color:var(--amber); font-weight:600; }
+  .nb{ white-space:nowrap; }
+  .toolbox{ margin-top:20px; border:1px dashed var(--line2); border-radius:14px; padding:22px 24px; background:rgba(63,207,154,.05); }
+  .toolbox .tb-title{ font-size:15px; font-weight:700; color:var(--green); letter-spacing:.04em; margin-bottom:14px; }
+  .toolbox .tb-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .toolbox .tb{ font-size:14px; color:var(--sub); }
+  .toolbox .tb b{ display:block; color:var(--text); font-size:15px; margin-bottom:4px; }
+
+  /* module 3 asymmetry */
+  .asym{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .asym .a{ border:1px solid var(--line); border-radius:14px; padding:22px 24px; background:var(--panel2); }
+  .asym .a h4{ font-size:18px; font-weight:700; margin-bottom:10px; color:var(--cyan); }
+  .asym .a.space h4{ color:var(--violet); }
+  .asym .a p{ font-size:15px; color:var(--sub); }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+  .split .s{ border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+  .split .s.weak{ background:rgba(239,99,99,.06); }
+  .split .s.cheap{ background:rgba(63,207,154,.06); }
+  .split .s h4{ font-size:17px; font-weight:700; margin-bottom:8px; }
+  .split .s.weak h4{ color:var(--red); }
+  .split .s.cheap h4{ color:var(--green); }
+  .split .s p{ font-size:15px; color:var(--sub); }
+
+  /* module 4 two monies */
+  .monies{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .money{ border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--panel); }
+  .money .mh{ padding:20px 24px; border-bottom:1px solid var(--line); }
+  .money.short .mh{ background:linear-gradient(90deg,rgba(239,99,99,.16),transparent); }
+  .money.long .mh{ background:linear-gradient(90deg,rgba(245,185,66,.14),transparent); }
+  .money .mh .badge{ display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; border-radius:7px; padding:3px 10px; margin-bottom:10px; }
+  .money.short .badge{ background:var(--red); color:#1a0d0d; }
+  .money.long .badge{ background:var(--amber); color:#1a1305; }
+  .money .mh h3{ font-size:21px; font-weight:700; }
+  .money .mh .sub{ font-size:14px; color:var(--muted); margin-top:4px; }
+  .money .mb{ padding:22px 24px; display:flex; flex-direction:column; gap:16px; }
+  .money .row{ display:grid; grid-template-columns:92px 1fr; gap:14px; font-size:15px; }
+  .money .row .k{ color:var(--muted); font-weight:600; font-size:14px; }
+  .money .row .v{ color:var(--sub); }
+  .money .verdict{ border-radius:12px; padding:16px 18px; font-size:15px; }
+  .money.short .verdict{ background:rgba(239,99,99,.08); color:#f3b9b9; }
+  .money.long .verdict{ background:rgba(245,185,66,.08); color:#ecd09a; }
+  .money .verdict b{ color:var(--text); }
+  .note{ margin-top:18px; font-size:14px; color:var(--muted); border-left:2px solid var(--line2); padding-left:16px; }
+
+  /* timeline stages */
+  .stages{ display:flex; flex-direction:column; gap:0; }
+  .stage{ display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:1px solid var(--line); }
+  .stage:last-child{ border-bottom:none; }
+  .stage .stage-no{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .stage .stage-no .num{ width:46px; height:46px; border-radius:50%; border:2px solid var(--cyan); color:var(--cyan); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; }
+  .stage .stage-no .lbl{ font-size:13px; color:var(--muted); text-align:center; }
+  .stage .stage-body h3{ font-size:19px; font-weight:700; margin-bottom:8px; }
+  .stage .stage-body p{ font-size:15px; color:var(--sub); }
+  .stage .stage-body .flag{ display:inline-block; margin-top:10px; font-size:13px; color:var(--amber); background:rgba(245,185,66,.1); border:1px solid rgba(245,185,66,.3); border-radius:8px; padding:5px 12px; }
+
+  /* endings */
+  .endings{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:24px; }
+  .ending{ border:1px solid var(--line); border-radius:16px; padding:26px 28px; }
+  .ending.a{ background:linear-gradient(150deg,rgba(239,99,99,.1),transparent 60%),var(--panel); }
+  .ending.b{ background:linear-gradient(150deg,rgba(63,207,154,.1),transparent 60%),var(--panel); }
+  .ending h3{ font-size:21px; font-weight:700; margin-bottom:10px; }
+  .ending.a h3{ color:var(--red); }
+  .ending.b h3{ color:var(--green); }
+  .ending p{ font-size:15px; color:var(--sub); }
+
+  /* dashboard table */
+  .dash{ border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--panel); }
+  .dash table{ width:100%; border-collapse:collapse; }
+  .dash thead th{ font-size:14px; color:var(--muted); font-weight:600; text-align:left; padding:16px 20px; border-bottom:1px solid var(--line2); letter-spacing:.04em; }
+  .dash tbody td{ padding:18px 20px; border-bottom:1px solid var(--line); font-size:15px; vertical-align:top; color:var(--sub); }
+  .dash tbody tr:last-child td{ border-bottom:none; }
+  .dash tbody td.dim{ color:var(--text); font-weight:600; width:19%; }
+  .dash .ind{ color:var(--cyan); font-weight:600; }
+  .dash .thr{ color:var(--amber); }
+  .dash-add{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .dash-add .add{ border:1px dashed var(--line2); border-radius:14px; padding:18px 20px; background:var(--panel2); }
+  .dash-add .add h4{ font-size:16px; font-weight:700; color:var(--violet); margin-bottom:6px; }
+  .dash-add .add p{ font-size:14px; color:var(--sub); }
+
+  /* action principles */
+  .actions{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .action{ border:1px solid var(--line); border-radius:16px; padding:24px 26px; background:var(--panel); }
+  .action .an{ font-family:"Source Han Serif CN","Source Han Sans SC VF",serif; font-size:26px; font-weight:600; color:var(--cyan); margin-bottom:10px; }
+  .action h3{ font-size:18px; font-weight:700; margin-bottom:8px; }
+  .action p{ font-size:15px; color:var(--sub); }
+
+  /* china note */
+  .china{ margin-top:22px; border:1px solid rgba(154,134,240,.35); border-radius:16px; padding:24px 28px; background:linear-gradient(150deg,rgba(154,134,240,.1),transparent 55%),var(--panel); }
+  .china h3{ font-size:19px; font-weight:700; color:var(--violet); margin-bottom:10px; }
+  .china p{ font-size:15px; color:var(--sub); }
+  .china .ch-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:14px; }
+  .china .ch-grid div{ font-size:15px; color:var(--sub); }
+  .china .ch-grid b{ color:var(--text); }
+
+  /* disclaimer */
+  .disclaimer{ margin:44px 72px 0; padding:26px 28px; border-top:1px solid var(--line); }
+  .disclaimer p{ font-size:13.5px; color:var(--muted); margin-bottom:8px; }
+  .disclaimer .src{ color:var(--sub); }
+</style>
+<style data-canvas-artwork-boundary="">html{overflow-x:hidden!important;overflow-y:auto!important;clip-path:inset(0)!important;width:1440px!important;max-width:1440px!important;max-height:6360px!important}html body{overflow:clip!important;max-width:1440px!important;max-height:6360px!important}</style></head>
+<body style="width:1440px;height:6360px;">
+<main data-canvas-root="" style="width:1440px;height:6360px;">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker"><span class="dot"></span>Global Macro · Liquidity &amp; Debt Stress Framework</div>
+      <h1>全球宏观金融底层运行逻辑<br>与<span class="hl">危机推演分析框架</span></h1>
+      <p class="lead">传统宏观分析只盯着“增长与通胀”的二维平面；现代全球金融必须放在 <b style="color:var(--text)">主权信用抵押品 · 跨国流动性循环 · 地缘能源与产业重构</b> 的三维立体框架中理解。本框架以结构性激励与非对称冲击下的政策反应为主线，剥离目的论叙事，保留两条终局分支。</p>
+      <div class="hero-meta">
+        <div class="m">框架版本 · <b>优化版 v2.0</b></div>
+        <div class="m">分析视角 · <b>流动性周期 / 债务可持续性 / 产业重构</b></div>
+        <div class="m">适用场景 · <b>宏观定位、风险暴露排序、领先指标跟踪</b></div>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <div class="tag">去糟粕</div>
+          <p>剥离“主动策划危机”的大棋论与目的论视角，将危机修正为结构性激励、非对称冲击与政策反应共同作用的结果；修正线性崩溃的绝对化推演。</p>
+        </div>
+        <div class="principle">
+          <div class="tag">查漏补缺</div>
+          <p>补齐央行与财政部的技术性缓冲工具、私人信贷与企业再融资墙传导、中国经济体的双面角色，以及 AI 生产力破局（逃逸速度）的乐观分支。</p>
+        </div>
+        <div class="principle">
+          <div class="tag">体系重构</div>
+          <p>将散落的对话逻辑标准化为可复用的“六大模块分析框架 + 实战观测仪表盘”，可用于定位当前周期阶段、识别脆弱点与排风险暴露。</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MODULE 1 ============ -->
+  <section class="wrap" id="m1">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <h2>底层生态：“美元水循环”与现代资产三角</h2>
+      <div class="en">Dollar Water Cycle</div>
+    </div>
+    <p class="sec-sub">理解全球流动性的起点，是把美国资本市场看作全球最大的“美元湖泊”，把各国资本与货币政策看作水的流动。1970 年代美元与黄金脱钩后，美元信用已升级为相互绑定的三位一体资产结构。</p>
+
+    <div class="trio">
+      <div class="node">
+        <div class="ic ic-cash"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M7 7h7a3 3 0 0 1 0 6H7m10 4H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></div>
+        <h3>美元 · 现金 / 稳定币</h3>
+        <p>负责全球支付、清算与交易流通的“血液”；也是美元信用三角中最基础的流动性载体。</p>
+      </div>
+      <div class="node">
+        <div class="ic ic-bond"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19V9l8-5 8 5v10M4 19h16M9 19v-5h6v5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></div>
+        <h3>美债 · 安全资产</h3>
+        <p>全球金融体系的底层抵押品与杠杆基座。它不仅是美国政府欠条，更是银行间拆借、隔夜回购（Repo）、基金加杠杆与做市商运转的核心质押物。</p>
+      </div>
+      <div class="node">
+        <div class="ic ic-equity"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 17l5-6 4 4 7-9M15 6h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        <h3>美股 / AI 资产 · 增长资产</h3>
+        <p>负责吸引全球追逐高回报与科技红利的增量资金；估值与资本开支节奏直接影响全市场现金流分配。</p>
+      </div>
+    </div>
+
+    <div class="cycle">
+      <svg viewBox="0 0 1296 340" role="img" aria-label="美元水循环示意图">
+        <defs>
+          <lineargradient id="lake" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1d3f6e"></stop><stop offset="1" stop-color="#14264a"></stop>
+          </lineargradient>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#39c2d7"></path>
+          </marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#ef6363"></path>
+          </marker>
+        </defs>
+        <!-- upstream dam -->
+        <rect x="40" y="40" width="230" height="110" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="155" y="78" text-anchor="middle" fill="#e8edf7" font-size="18" font-weight="700">上游大坝 · 美联储</text>
+        <text x="155" y="106" text-anchor="middle" fill="#aab6cf" font-size="14">QE 放水 / 加息 · QT 关闸</text>
+        <text x="155" y="130" text-anchor="middle" fill="#7c89a6" font-size="13">调节全球总水位</text>
+
+        <!-- lake -->
+        <rect x="430" y="30" width="430" height="130" rx="18" fill="url(#lake)" stroke="#4f8ff7" stroke-opacity=".5"></rect>
+        <text x="645" y="72" text-anchor="middle" fill="#e8edf7" font-size="19" font-weight="700">美元湖泊 · 美国资本市场</text>
+        <text x="645" y="102" text-anchor="middle" fill="#aab6cf" font-size="14">现金 · 美债抵押品 · 增长资产 三位一体</text>
+        <text x="645" y="130" text-anchor="middle" fill="#7c89a6" font-size="13">全球流动性循环的核心蓄水区</text>
+
+        <!-- external supply -->
+        <rect x="1026" y="40" width="230" height="110" rx="14" fill="#1a2440" stroke="#334166"></rect>
+        <text x="1141" y="74" text-anchor="middle" fill="#e8edf7" font-size="17" font-weight="700">外部补给水源</text>
+        <text x="1141" y="100" text-anchor="middle" fill="#aab6cf" font-size="13">海外外储购债 · 逆差回流</text>
+        <text x="1141" y="122" text-anchor="middle" fill="#7c89a6" font-size="13">能源美元 · 跨境投融资流入</text>
+
+        <!-- flow arrows top -->
+        <line x1="270" y1="95" x2="420" y2="95" stroke="#39c2d7" stroke-width="2.5" marker-end="url(#arr)"></line>
+        <line x1="1026" y1="95" x2="870" y2="95" stroke="#39c2d7" stroke-width="2.5" marker-end="url(#arr)"></line>
+
+        <!-- leakage -->
+        <rect x="120" y="220" width="470" height="96" rx="14" fill="rgba(239,99,99,.07)" stroke="#ef6363" stroke-opacity=".4"></rect>
+        <text x="146" y="252" fill="#f3b9b9" font-size="16" font-weight="700">湖区漏损点 · 抽水机制</text>
+        <text x="146" y="280" fill="#aab6cf" font-size="14">美债高息滚雪球：低息旧债到期以高息续借，不新增借款也自发抽血</text>
+        <text x="146" y="302" fill="#aab6cf" font-size="14">美股高估值与 AI 资本开支：天量 CapEx 持续消耗现金流，并与美债形成资金分流</text>
+
+        <!-- evaporation / rain -->
+        <rect x="706" y="220" width="550" height="96" rx="14" fill="rgba(57,194,215,.07)" stroke="#39c2d7" stroke-opacity=".4"></rect>
+        <text x="732" y="252" fill="#39c2d7" font-size="16" font-weight="700">跨海蒸发与降雨 · 回流机制</text>
+        <text x="732" y="280" fill="#aab6cf" font-size="14">海外爆发“美元荒”时，流出海外的美元被迫蒸发</text>
+        <text x="732" y="302" fill="#aab6cf" font-size="14">再降雨回流美国本土蓄水池，暂时缓解美国自身水位危机</text>
+
+        <line x1="645" y1="160" x2="355" y2="212" stroke="#ef6363" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrR)"></line>
+        <line x1="645" y1="160" x2="980" y2="212" stroke="#39c2d7" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"></line>
+      </svg>
+      <div class="cycle-legend">
+        <div class="lg"><span class="sw" style="background:#39c2d7"></span>放水 / 补给 / 回流方向</div>
+        <div class="lg"><span class="sw" style="background:#ef6363"></span>抽血 / 漏损方向</div>
+        <div class="lg"><span class="sw" style="background:#4f8ff7"></span>核心蓄水区</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULE 2 ============ -->
+  <section class="wrap" id="m2">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <h2>政策约束：21 世纪的“宏观不可能三角”与技术缓冲垫</h2>
+      <div class="en">Policy Trilemma</div>
+    </div>
+    <p class="sec-sub">与 1980 年沃尔克时代一样，当今央行依然面临三个互相冲突的目标。三者无法同时实现，任何政策选择都要以放弃其中之一为代价。</p>
+
+    <div class="constraint">
+      <div class="tri-svg">
+        <svg viewBox="0 0 560 380" role="img" aria-label="宏观不可能三角">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#7c89a6"></path>
+            </marker>
+          </defs>
+          <polygon points="280,40 90,330 470,330" fill="none" stroke="#334166" stroke-width="2"></polygon>
+          <circle cx="280" cy="40" r="8" fill="#39c2d7"></circle>
+          <circle cx="90" cy="330" r="8" fill="#4f8ff7"></circle>
+          <circle cx="470" cy="330" r="8" fill="#f5b942"></circle>
+          <text x="280" y="20" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">压低通胀</text>
+          <text x="280" y="0" text-anchor="middle" fill="#7c89a6" font-size="12"></text>
+          <text x="90" y="356" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">资产与经济稳定</text>
+          <text x="470" y="356" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">主权债务可持续</text>
+          <text x="280" y="200" text-anchor="middle" fill="#aab6cf" font-size="14">三者互斥 · 不可兼得</text>
+          <text x="280" y="224" text-anchor="middle" fill="#7c89a6" font-size="12">政策选择必然以放弃一角为代价</text>
+          <line x1="280" y1="52" x2="100" y2="316" stroke="#273352" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr2)"></line>
+          <line x1="280" y1="52" x2="460" y2="316" stroke="#273352" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr2)"></line>
+          <line x1="100" y1="316" x2="460" y2="316" stroke="#273352" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr2)"></line>
+        </svg>
+      </div>
+      <div class="meds">
+        <div class="med">
+          <h4>① 压低通胀</h4>
+          <p>维持法币购买力与信用；通胀粘性决定央行被“锁死”在高利率的时间长度。</p>
+        </div>
+        <div class="med">
+          <h4>② 维持经济与金融资产稳定</h4>
+          <p>现代社会中居民<span class="nb">养老金、401K</span>与消费信心高度绑定股市，股市下跌会直接反噬<span class="nb">实体经济</span>。</p>
+        </div>
+        <div class="med">
+          <h4>③ 保卫主权债务可持续性</h4>
+          <p>控制付息成本，避免国债市场失灵；高赤字环境下长端利率失控是核心尾部风险。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="card">
+        <h4 style="font-size:17px;color:var(--red);margin-bottom:8px;">债务稀释 · 印钞 / 降息</h4>
+        <p style="font-size:15px;color:var(--sub);">通胀未彻底熄火就强行印钞，长债持有者会要求更高<span class="nb">通胀溢价</span>，直接推高长端利率，引发美元与美债<span class="nb">信用危机</span>。</p>
+      </div>
+      <div class="card">
+        <h4 style="font-size:17px;color:var(--amber);margin-bottom:8px;">财政紧缩 · 砍预算</h4>
+        <p style="font-size:15px;color:var(--sub);">政府支出大头是社保、医保与国债利息；前两者绑定选民基本盘与社会稳定，在选举周期下极难实质性削减。</p>
+      </div>
+      <div class="card">
+        <h4 style="font-size:17px;color:var(--green);margin-bottom:8px;">生产力飞跃 · 做大分母</h4>
+        <p style="font-size:15px;color:var(--sub);">以 AI 为代表的技术革命长期是终极解药；但短期处于“疯狂烧钱建基建、盈利尚未兑现”阶段，反而加剧资金抽水。</p>
+      </div>
+    </div>
+
+    <div class="toolbox">
+      <div class="tb-title">【框架补缺】政府与央行的“打补丁”工具箱</div>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">现实金融史中，危机往往因政策“打补丁”而被推迟或变形。评估危机烈度时，必须纳入以下缓冲机制，避免把推演简化为“线性死结”。</p>
+      <div class="tb-grid">
+        <div class="tb"><b>财政部久期调节 · QRA</b>多发短期国库券（T-bills）、少发长期国债，配合旧债回购，人为压低长端利率的供给冲击。</div>
+        <div class="tb"><b>美联储技术性防线 · SRF / SLR</b>常备回购便利（SRF）防止回购市场突发钱荒；必要时豁免银行补充杠杆率（SLR），鼓励商业银行承接国债。</div>
+        <div class="tb"><b>欧央行防碎片化工具 · TPI / OMT</b>传导保护工具（TPI）与直接货币交易（OMT），危机时定向买入高危成员国国债，防止主权债务危机瞬间传染。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULE 3 ============ -->
+  <section class="wrap" id="m3">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <h2>外生冲击与实体重构：能源、AI 与“便宜美元”逻辑</h2>
+      <div class="en">Energy · AI · Dollar</div>
+    </div>
+    <p class="sec-sub">能源（原油与天然气）是通胀之母，也是全球现金流再分配的底层开关；其冲击具有高度的时间与空间不对称性。AI 则本质上是重资产制造业，底座是能源、材料与本土产能。</p>
+
+    <div class="asym">
+      <div class="a">
+        <h4>时间不对称 · 先通胀，后通缩</h4>
+        <p>油价上涨初期直接推高 CPI；但当能源价格飙升并长期居高不下时，会摧毁终端消费与工业需求，将经济推向“需求坍塌式通缩”，反而最终为央行打开降息放水空间。</p>
+      </div>
+      <div class="a space">
+        <h4>空间不对称 · 净出口国 vs 净进口国</h4>
+        <p>欧洲、日本、韩国等纯粹能源净进口国，高油价是纯粹的美元现金流净流出（抽血）；美国在页岩油革命后成为主要石油出口国，高油价虽带来输入性通胀（支出），同时创造能源贸易顺差与海外资金回流（回血）。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h4 style="font-size:18px;font-weight:700;margin-bottom:10px;color:var(--cyan);">AI 的底层本质：制造业与能源竞赛</h4>
+      <p style="font-size:15px;color:var(--sub);">不同于上一代“轻资产、边际成本趋零”的移动互联网，AI 是重资产制造业：算力中心极其依赖稳定电力供应、能源成本、化工材料、特种金属与储能电池。在能源危机推高欧洲工业成本的背景下，全球高端制造（化工、机械、芯片、汽车）客观上只剩中、美两个具备能源稳定性与安全纵深的承接地——谁掌握低廉稳定的能源与本土制造业产能，谁就掌握 AI 时代的底座。</p>
+    </div>
+
+    <div class="split">
+      <div class="s weak">
+        <h4>传统弱美元 · 信用丧失型贬值</h4>
+        <p>因信用丧失导致资本外逃、汇率贬值，对本土资本市场是毁灭性的；属于被动失序的美元走弱。</p>
+      </div>
+      <div class="s cheap">
+        <h4>理想“便宜美元” · 主动安排型走弱</h4>
+        <p>先制造或利用外部资金回流保住美元霸权，再顺理成章降息放水：在维持资本流入的同时压低汇率与融资成本，提振本土制造业出口竞争力、变相稀释债务，并缓解<span class="nb">资产估值压力</span>。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h4 style="font-size:17px;font-weight:700;margin-bottom:8px;color:var(--gold);">稳定币（Stablecoins）的角色：数字清算霸权的延伸</h4>
+      <p style="font-size:15px;color:var(--sub);">在部分国家增持黄金、推进储备去美元化的背景下，与美元和美债挂钩的合规定价稳定币，把美元需求锚点从“主权储备储藏”延伸到“全球高频数字支付与清算网络”，这是黄金难以替代的金融基础设施护城河。需注意：监管落地、储备资产构成、银行脱媒风险与各国 CBDC 反制仍是未固化变量。</p>
+    </div>
+
+    <div class="note">【纠偏提示】看待地缘危机（如中东航道封锁），应理解为各方势力博弈产生的外生变量，恰好被资本与政策制定者顺势利用，而非“某单一国家坐在控制室里精准设计的脚本”。现实中，高油价对美国选民通胀痛苦的反噬，同样是白宫的巨大政治风险。</div>
+  </section>
+
+  <!-- ============ MODULE 4 ============ -->
+  <section class="wrap" id="m4">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <h2>全球流动性总阀门：日元与“融化的雪山”</h2>
+      <div class="en">Yen Carry · Liquidity Valve</div>
+    </div>
+    <p class="sec-sub">如果美元是全球湖泊的水，过去几十年日本就是旁边那座不断融水补给的“便宜资金雪山”。一旦日本本土基本面从长期通缩转向温和通胀与加息周期，雪山就可能发生雪崩。日本向全球输出的流动性分为两笔钱，分别对应两种危机版本。</p>
+
+    <div class="monies">
+      <div class="money short">
+        <div class="mh">
+          <span class="badge">短痛版 · 杀杠杆</span>
+          <h3>借出去的钱 · 日元套息交易 Carry Trade</h3>
+          <div class="sub">机构借入极低息日元，换成美元 / 比索 / 澳元，买入美股、AI、BTC 或高息新兴市场国债<span class="nb">赚取利差</span></div>
+        </div>
+        <div class="mb">
+          <div class="row"><div class="k">触发条件</div><div class="v">日元汇率短时间内快速升值，汇差亏损瞬间吞噬利差利润，引发强制平仓与买回日元的踩踏螺旋。</div></div>
+          <div class="row"><div class="k">危机特征</div><div class="v">爆发极快、烈度极高，所有高流动性风险资产无差别同步闪崩（类似 2024 年 8 月“黑色星期一”机制）。</div></div>
+          <div class="verdict"><b>本质：</b>杠杆与拥挤交易的集中出清，风险资产先跌、流动性溢价快速上升。</div>
+        </div>
+      </div>
+      <div class="money long">
+        <div class="mh">
+          <span class="badge">长痛版 · 杀主权资产负债表</span>
+          <h3>投出去的钱 · 日本本土自有资本出海</h3>
+          <div class="sub">日本养老金、保险公司与银行，因国内长年零 / 负利率，被迫拿自有现金出海购买美债、欧债与海外股票</div>
+        </div>
+        <div class="mb">
+          <div class="row"><div class="k">触发条件</div><div class="v">日本国内无风险收益率（日债利率）持续上升，本土资产性价比反超海外资产（扣除汇率对冲成本后）。</div></div>
+          <div class="row"><div class="k">危机特征</div><div class="v">过程缓慢、温水煮青蛙：全球债市永久性失去最大买家之一，全球长期无风险利率的“底板”被不断抬高，逐步绞杀高负债国家。</div></div>
+          <div class="verdict"><b>本质：</b>长端利率中枢抬升，估值与债务负担被慢性挤压。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">加速机制：如果日本央行迫于通胀不敢停下加息，或日债价格暴跌触发日本本土银行 / 险企类似“2023 年美国硅谷银行式”的未实现账面亏损挤兑，长痛版可能随时加速演变为短痛版。</div>
+  </section>
+
+  <!-- ============ MODULE 5 ============ -->
+  <section class="wrap" id="m5">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <h2>危机演进：四阶段图谱与资产表现规律</h2>
+      <div class="en">Four-Stage Path</div>
+    </div>
+    <p class="sec-sub">把上述机制整合，一场完整的全球流动性与债务危机通常沿以下路径演进；阶段划分用于定位当前位置，历史上每次去杠杆的触发点与持续时间差异很大，不能当成必然按序重演。</p>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="stage-no"><div class="num">1</div><div class="lbl">去杠杆预演</div></div>
+        <div class="stage-body">
+          <h3>边缘高杠杆市场亮警报</h3>
+          <p>全球资金成本变贵（钱紧），但尚未发生全面经济衰退。最先崩盘的往往不是最差的国家，而是杠杆最高、交易最拥挤、流动性最好的投机前沿（如加密杠杆清算、贵金属闪崩、高拥挤 AI 标的回调等样本）。</p>
+          <span class="flag">核心认知：此阶段黄金与比特币并非避险资产，而是“流动性提款机（ATM）”——机构收到追保通知时，会优先抛售 7×24 小时交易、流动性充裕且仍有浮盈的黄金和 BTC 换取美元现金。</span>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-no"><div class="num">2</div><div class="lbl">跨市场共振</div></div>
+        <div class="stage-body">
+          <h3>汇率异动引发跨市场共振踩踏</h3>
+          <p>外汇市场（如日元急升、套息货币对 MXN/JPY、AUD/JPY 暴跌）率先发出剧烈信号，随后迅速穿透至全球股市与大宗商品，形成跨资产的“同步去杠杆”。</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-no"><div class="num">3</div><div class="lbl">阴影银行传导</div></div>
+        <div class="stage-body">
+          <h3>私人信贷与非公开市场渗透</h3>
+          <p>在“长痛版”高利率持续环境下，危机从公开交易市场渗透进实体与非公开市场：高收益企业债再融资墙、商业地产（CRE）违约、过度举债的 AI 初创公司与私人信贷（Private Credit）基金暴雷，导致银行惜贷，信用收缩实质性冲击就业与实体经济。</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-no"><div class="num">4</div><div class="lbl">主权薄弱环节</div></div>
+        <div class="stage-body">
+          <h3>主权信用最薄弱环节引爆</h3>
+          <p>资产下跌与高利率最终传导至国家资产负债表。最先出事的往往不是绝对债务最多的国家（如拥有美元印钞机的美国），也不是债务率最高的国家（如本币负债且有大量海外净资产的日本），而是同时满足以下条件的“结构性弱者”：</p>
+          <p style="margin-top:8px;">① 丧失独立货币主权，无法自己印钞化债（如欧元区成员国）；② 高赤字、高存量债务、低经济增长，付息负担侵蚀财政；③ 极强的社会福利刚性与选举掣肘，一削减福利或延迟退休即引发全国罢工与政治动荡，政府失去纠偏能力。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="china">
+      <h3>补充视角：中国体系的独立性与传导</h3>
+      <p>中国因实行资本账户管控和内部闭环的银行体系，短期内较难爆发欧美式的“外债 / 国债流动性挤兑”；其压力主要来自全球需求收缩对出口链的冲击、内部通缩与债务消化周期，以及在美元高息周期下汇率与国内货币宽松空间的权衡。</p>
+      <div class="ch-grid">
+        <div><b>对内压力：</b>地产与地方债消化、银行表内表外信用收缩、居民资产负债表修复与<span class="nb">内部需求偏弱</span>。</div>
+        <div><b>对外联动：</b>与大宗商品国之间的非美元结算循环，在长期边际上分流部分全球美债购买力；出口链弹性受全球景气与汇率影响。</div>
+      </div>
+    </div>
+
+    <div class="endings">
+      <div class="ending a">
+        <h3>分支 A · 危机倒逼大放水 / 滞胀破局</h3>
+        <p>外部主权危机或内部信用崩盘倒逼美联储与全球央行重启暴力降息与 QE。此时，黄金和比特币才会真正完成从“风险资产 / ATM”向“法币贬值对冲 / 终极避险资产”的身份切换。</p>
+      </div>
+      <div class="ending b">
+        <h3>分支 B · AI 生产力“逃逸速度”</h3>
+        <p>若未来 1–3 年内 AI 资本开支真正转化为全社会全要素生产率（TFP）大幅跃升、企业利润爆发与温和通胀下的高速增长，政府税收将自然覆盖债务利息，全球经济通过“把蛋糕做大”实现软着陆，危机剧本被证伪。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULE 6 ============ -->
+  <section class="wrap" id="m6">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <h2>实战观测仪表盘：领先指标体系</h2>
+      <div class="en">Leading Indicator Dashboard</div>
+    </div>
+    <p class="sec-sub">看清大局不要只盯着美股指数或比特币 K 线（它们往往滞后或情绪化），应重点盯住以下底层流动性领先指标，判断周期阶段与脆弱点。</p>
+
+    <div class="dash">
+      <table>
+        <thead>
+          <tr><th>观测维度</th><th>具体指标</th><th>预警阈值 / 异动信号</th><th>背后逻辑含义</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">能源与通胀粘性</td>
+            <td><span class="ind">布伦特 / WTI 原油价格</span>；欧美天然气库存与价格</td>
+            <td class="thr">油价长期高位横盘不跌（叠加冬季供暖 / 极端气候）</td>
+            <td>决定欧美央行“被通胀卡死”的时间长度，直接压制降息空间，同时加速抽干欧亚现金流。</td>
+          </tr>
+          <tr>
+            <td class="dim">套息交易前哨</td>
+            <td><span class="ind">USD/JPY</span>；<span class="ind">MXN/JPY</span>；<span class="ind">AUD/JPY</span></td>
+            <td class="thr">央行尚未动作前，日元一周内急升 3%–5%，套息货币对同步暴跌</td>
+            <td>机构 / 聪明钱提前撤离的明确信号，预示“短痛版”去杠杆踩踏可能一触即发。</td>
+          </tr>
+          <tr>
+            <td class="dim">全球利率底板</td>
+            <td><span class="ind">日本 10Y / 30Y 国债收益率</span>；日本 CPI 数据</td>
+            <td class="thr">日本通胀超预期，日债收益率持续台阶式上行</td>
+            <td>说明日本本土资本回流加速，正在动摇欧美长债买家基础，预示“长痛版”融资成本抬升。</td>
+          </tr>
+          <tr>
+            <td class="dim">欧元区主权裂缝</td>
+            <td><span class="ind">法国-德国 10Y 国债利差</span>（OAT-Bund Spread）</td>
+            <td class="thr">利差持续扩大（如突破 100bps 甚至更高），或法国国债拍卖认购倍数骤降</td>
+            <td>衡量欧洲最脆弱核心经济体的信用裂痕；一旦失控，ECB 将被迫下场干预或引发欧债危机 2.0。</td>
+          </tr>
+          <tr>
+            <td class="dim">美元体系内部健康度</td>
+            <td><span class="ind">SOFR 与 IORB 利差</span>；10Y 美债收益率与拍卖尾部（Tail）</td>
+            <td class="thr">回购利率突然飙升、美债长端拍卖需求惨淡</td>
+            <td>反映美元“湖区”底层抵押品市场是否出现技术性失灵，一旦失灵往往迫使美联储紧急救市。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dash-add">
+      <div class="add">
+        <h4>补充 · 人民币与中国资产阀门</h4>
+        <p>离岸人民币（USD/CNH）汇率与外资流向：中国资产的美元流动性阀门，观察贬值压力与外资跨境流向的边际变化。</p>
+      </div>
+      <div class="add">
+        <h4>补充 · 内部信用收缩信号</h4>
+        <p>中国高收益债 / 地产美元债信用利差、社融结构与信贷脉冲：内部信用扩张与收缩的先行信号，对应实体需求与资产估值支撑。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTION PRINCIPLES ============ -->
+  <section class="wrap" id="action">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <h2>使用本框架的行动原则</h2>
+      <div class="en">Operating Rules</div>
+    </div>
+    <div class="actions">
+      <div class="action">
+        <div class="an">01</div>
+        <h3>分清阶段，拒绝线性外推</h3>
+        <p>在流动性收紧初期，对一切高杠杆的“伪避险资产”保持敬畏；切勿在第一阶段去杠杆踩踏时盲目上杠杆抄底黄金或加密货币。</p>
+      </div>
+      <div class="action">
+        <div class="an">02</div>
+        <h3>顺势不赌点位</h3>
+        <p>宏观框架的价值在于识别风险暴露的方向和脆弱点，而不是精准预测“黑天鹅哪天飞起”。永远留好现金流和安全垫，在结构性裂缝出现前降低脆弱头寸的杠杆率。</p>
+      </div>
+      <div class="action">
+        <div class="an">03</div>
+        <h3>保持对分支 B 的敬畏与敞口</h3>
+        <p>不要因看懂危机剧本就彻底空仓或重仓做空。在持有一定现金 / 短债防御“短痛版”冲击的同时，保留对具备真实能源 / 制造壁垒或 AI 核心生产力资产的合理配置，以防世界走上“生产力破局”或“泥泞打补丁”的另一条路。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DISCLAIMER ============ -->
+  <footer class="disclaimer">
+    <p class="src"><b>资料口径：</b>本框架基于公开宏观经济学常识与原始视频逻辑重构优化，所引案例与指标为机制说明样本；涉及具体时点的市场数据（利率、利差、爆仓规模、财政付息等）须以官方公告与权威数据源为准，使用前逐条复核。</p>
+    <p>风险提示：本框架仅用于宏观定位、风险识别与研究参考，不构成任何投资建议。宏观推演存在多重分支与不确定性，历史规律不代表未来表现；交易决策须结合个人风险承受能力、仓位管理与最新市场数据独立判断。</p>
+  </footer>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+
+</main>
+
+
+</body></html>

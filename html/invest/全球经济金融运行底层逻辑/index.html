@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1440" data-canvas-height="3650" style="width:1440px;height:3650px;">
+<head>
+<meta charset="UTF-8">
+<title>全球经济金融底层逻辑 · 课程目录</title>
+<style>
+@font-face{
+  font-family:"Source Han Sans SC VF";
+  src:url("../assets/fonts/source-han-sans-sc-vf.otf") format("opentype");
+  font-weight:250 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Source Han Serif CN";
+  src:url("../assets/fonts/source-han-serif-cn-semi-bold.otf") format("opentype");
+  font-weight:600; font-style:normal; font-display:block;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0b1220;}
+body{width:1440px;height:3650px;font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#e6edf6;}
+main{width:1440px;height:3650px;background:
+  radial-gradient(1200px 700px at 80% -10%, rgba(38,99,150,.28), transparent 60%),
+  radial-gradient(1000px 600px at 0% 30%, rgba(64,60,140,.18), transparent 55%),
+  #0b1220;}
+.wrap{padding:0 72px;}
+
+/* 顶部导航 */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 72px;border-bottom:1px solid rgba(255,255,255,.08);}
+.site-nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:#e6edf6;text-decoration:none;}
+.site-nav .brand .dot{width:10px;height:10px;border-radius:50%;background:#7fd4e8;}
+.site-nav .layer-tag{font-size:14px;color:#71839a;letter-spacing:.12em;}
+
+/* Hero */
+.hero{padding:72px 72px 30px;}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#7fd4e8;font-size:18px;letter-spacing:.18em;font-weight:500;}
+.eyebrow::before{content:"";width:34px;height:2px;background:#7fd4e8;}
+.hero h1{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:52px;line-height:1.2;margin-top:24px;}
+.hero h1 .accent{color:#7fd4e8;}
+.hero .lead{margin-top:18px;font-size:19px;line-height:1.85;color:#c3cfdd;max-width:1120px;}
+
+/* 层级标题 */
+.layer-head{display:flex;align-items:baseline;gap:18px;margin:52px 0 24px;}
+.layer-head .no{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#0b1220;background:#7fd4e8;border-radius:10px;padding:6px 14px;}
+.layer-head h2{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:30px;}
+.layer-head .hint{margin-left:auto;font-size:15px;color:#71839a;letter-spacing:.12em;}
+
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.ch-card{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:28px;background:rgba(255,255,255,.04);text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,background .15s;}
+.ch-card:hover{border-color:rgba(127,212,232,.4);background:rgba(127,212,232,.06);}
+.ch-card .ch-no{font-size:15px;color:#7fd4e8;letter-spacing:.1em;}
+.ch-card .ch-title{font-family:"Source Han Serif CN",serif;font-weight:600;font-size:22px;color:#e6edf6;}
+.ch-card .ch-desc{font-size:15.5px;line-height:1.75;color:#a9b8c9;}
+.ch-card .ch-arrow{margin-top:auto;padding-top:8px;font-size:15px;color:#7fd4e8;}
+.ch-card.wide{grid-column:1 / -1;}
+.ch-card.locked{opacity:.45;}
+.ch-card.locked .ch-arrow{color:#71839a;}
+.ch-card.locked:hover{border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.04);}
+
+.note{margin-top:48px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:26px 30px;}
+.note p{font-size:15px;color:#9fb0c2;line-height:1.8;}
+.foot{padding:30px 72px 0;font-size:14px;color:#71839a;letter-spacing:.08em;}
+</style>
+<style id="embed-css">html.embed .site-nav{display:none !important}html.embed .hero{padding-top:44px}</style><script>try{document.documentElement.classList.toggle("embed",/[?&]embed=1/.test(location.search));}catch(e){}</script>
+<script id="embed-nav">(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var h = a.getAttribute("href");
+    if(!h || /^(https?:|mailto:|tel:|javascript:|#)/i.test(h)) return;
+    if(!/\.html(\?|#|$)/i.test(h)) return;
+    e.preventDefault();
+    try { parent.postMessage({type:"jj-nav", href:h}, "*"); } catch(err) {}
+  }, true);
+})();</script>
+</head>
+<body style="width:1440px;height:3650px;">
+<main data-canvas-root style="width:1440px;height:3650px;">
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html"><span class="dot"></span>全球经济金融底层逻辑</a>
+    <span class="layer-tag">课程目录 · COURSE INDEX</span>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">零基础 · 塔框分层 · 从零搭建宏观认知</div>
+    <h1>从概念到配置，<span class="accent">搭起你的全球宏观视野</span></h1>
+    <p class="lead">这套课程按六层金字塔递进：先建立最基础的概念积木，再看国内循环、国际网络，进入资产层与周期危机，最后落到投资配置框架。当前已完成第 0 层全局地图、L1 概念层六章、L2 国内循环、L3 国际网络、L4 资产层、L5 周期与危机与 L6 投资配置框架。进阶课程《全球资产分析与投资》已独立成课，十板块五十章，从下方入口单独进入。</p>
+  </header>
+
+  <!-- L0 -->
+  <section class="wrap">
+    <div class="layer-head">
+      <span class="no">L0</span>
+      <h2>全局视野地图</h2>
+      <span class="hint">先看全貌，再进细节</span>
+    </div>
+    <div class="grid">
+      <a class="ch-card wide" href="第0层-全球经济金融课程地图.html">
+        <span class="ch-no">地图 · SYSTEM MAP</span>
+        <span class="ch-title">全球经济金融课程地图</span>
+        <span class="ch-desc">家庭、企业、银行、央行、政府、海外与金融市场等参与者总图，实体、信用、国际三条循环；L1 到 L6 六层课程金字塔，六步学习路径与"识别环境 → 识别驱动 → 选择资产 → 控制风险"的配置闭环。</span>
+        <span class="ch-arrow">进入地图 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 地基工具箱 -->
+  <section class="wrap">
+    <div class="layer-head">
+      <span class="no">基础</span>
+      <h2>底层原理工具箱</h2>
+      <span class="hint">进入 L1 之前 · 可随时回查</span>
+    </div>
+    <div class="grid">
+      <a class="ch-card wide" href="L1-原理工具箱.html">
+        <span class="ch-no">TOOLKIT · FIRST PRINCIPLES</span>
+        <span class="ch-title">底层原理工具箱</span>
+        <span class="ch-desc">八条地基型经济学与金融概念，配最简式子与符号解释：时间价值贴现、复利与 72 法则、费雪方程式、货币数量论、会计恒等式与杠杆、风险收益与分散化、供求出清定价、比较优势。只讲直觉、不做数学推导，正文遇到对应结论可回此对照。</span>
+        <span class="ch-arrow">进入工具箱 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- L1 -->
+  <section class="wrap">
+    <div class="layer-head">
+      <span class="no">L1</span>
+      <h2>概念层 · 六块基础积木</h2>
+      <span class="hint">已完成 · 按顺序阅读</span>
+    </div>
+    <div class="grid">
+      <a class="ch-card" href="L1-概念一-货币是什么.html">
+        <span class="ch-no">概念一 · MONEY</span>
+        <span class="ch-title">货币是什么</span>
+        <span class="ch-desc">钱是被普遍接受的购买力；交易媒介、计价单位、价值储藏三大职能，货币形态演化，基础货币与存款货币两层体系及 M0/M1/M2 通俗口径。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L1-概念二-利率.html">
+        <span class="ch-no">概念二 · INTEREST RATE</span>
+        <span class="ch-title">利率：钱的价格</span>
+        <span class="ch-desc">利息补偿的四件事，政策利率与市场利率、名义利率与实际利率，五股决定力量，以及利率上行下行对存款、贷款、债券、股票、黄金房产的常态传导。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L1-概念三-通胀与物价.html">
+        <span class="ch-no">概念三 · INFLATION</span>
+        <span class="ch-title">通胀与通缩：一体两面</span>
+        <span class="ch-desc">物价变化的两个方向；需求、成本、货币、预期四股成因双向对照，CPI / 核心 CPI / PPI 度量，购买力复利，利率物价闭环，以及防通胀与防通缩的政策视角。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L1-概念四-汇率.html">
+        <span class="ch-no">概念四 · FX</span>
+        <span class="ch-title">汇率：钱的外国价格</span>
+        <span class="ch-desc">汇率标价与升贬值，利率差、贸易、通胀差异、资本流动、政策五股力量，利率—通胀—汇率闭环，升贬值对各方的对称影响，以及美元的全球枢纽地位。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L1-概念五-债务与信用.html">
+        <span class="ch-no">概念五 · DEBT &amp; CREDIT</span>
+        <span class="ch-title">债务与信用</span>
+        <span class="ch-desc">信用如何创造债务，银行信贷派生；政府、企业、家庭三类债务对照，债务率、付息压力、期限、币种四个负担维度，周期双向链条与违约重组传导。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L1-概念六-资产价格.html">
+        <span class="ch-no">概念六 · ASSET PRICE</span>
+        <span class="ch-title">资产价格：概念的汇合点</span>
+        <span class="ch-desc">股票、债券、房产、大宗商品、黄金五类资产的定价主线与敏感点，资产间跷跷板关系，内在价值与市场价格，以及从货币信用到资产价格的宏观传导闭环。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 后续层 -->
+  <section class="wrap">
+    <div class="layer-head">
+      <span class="no">L2–L6</span>
+      <h2>后续层级</h2>
+      <span class="hint">L2–L6 已完成</span>
+    </div>
+    <div class="grid">
+      <a class="ch-card" href="L2-国内循环.html">
+        <span class="ch-no">L2 · DOMESTIC LOOP</span>
+        <span class="ch-title">国内循环</span>
+        <span class="ch-desc">生产、收入、消费、储蓄、投资五步循环流转；家庭、企业、银行金融体系、政府的角色分工，储蓄如何转化为投资，信用如何在循环中扩张收缩。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L3-国际网络.html">
+        <span class="ch-no">L3 · GLOBAL NETWORK</span>
+        <span class="ch-title">国际网络</span>
+        <span class="ch-desc">贸易与资本跨境流动，美元体系与环流，汇率与国际收支，各经济体之间的利率、通胀与风险如何相互传导。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L4-资产层.html">
+        <span class="ch-no">L4 · ASSET LAYER</span>
+        <span class="ch-title">资产层</span>
+        <span class="ch-desc">各大类资产的细分品种、收益来源、风险特征与估值方法，不同资产在宏观组合中的角色与搭配逻辑。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card" href="L5-周期与危机.html">
+        <span class="ch-no">L5 · CYCLE &amp; CRISIS</span>
+        <span class="ch-title">周期与危机</span>
+        <span class="ch-desc">信用周期、库存周期与债务周期的轮转，泡沫形成与破裂，风险如何沿债权债务链条传导，历次危机的共性剧本。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+      <a class="ch-card wide" href="L6-投资配置框架.html">
+        <span class="ch-no">L6 · ALLOCATION FRAMEWORK</span>
+        <span class="ch-title">投资配置框架</span>
+        <span class="ch-desc">把前面所有概念落到分析与配置：判断所处宏观环境，识别主导驱动，选择大类资产，控制风险与仓位，形成可复用的决策框架与检查清单。</span>
+        <span class="ch-arrow">阅读本章 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 进阶课程（独立课程入口） -->
+  <section class="wrap">
+    <div class="layer-head">
+      <span class="no">另一门课</span>
+      <h2>全球资产分析与投资</h2>
+      <span class="hint">独立课程 · 十板块五十章</span>
+    </div>
+    <div class="grid">
+      <a class="ch-card wide" href="全球资产分析与投资/全球资产分析与投资-课程主页.html">
+        <span class="ch-no">ADVANCED COURSE · 独立主页</span>
+        <span class="ch-title">从看懂世界，到给资产定价</span>
+        <span class="ch-desc">基础课回答"世界怎么运转"，这门课回答"资产凭什么值这个价"。十板块五十章：定价总纲、股票、债券、商品与实物、外汇、衍生品与另类、研究方法、组合与风险、A 股制度、实战与洞见；三条洞见主线、三个深度档、六套可复用模板。独立主页与独立结构，不重复本课内容，只在环境判断处引用 L6 的结论。</span>
+        <span class="ch-arrow">进入进阶课程主页 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 延伸参考：早期专题图谱 -->
+  <section class="wrap">
+    <div class="layer-head">
+      <span class="no">参考</span>
+      <h2>延伸阅读 · 早期专题图谱</h2>
+      <span class="hint">拓展材料 · 非主线章节</span>
+    </div>
+    <div class="grid">
+      <a class="ch-card" href="全球宏观金融危机推演框架.html">
+        <span class="ch-no">拓展 · CRISIS MAP</span>
+        <span class="ch-title">全球宏观金融危机推演框架</span>
+        <span class="ch-desc">早期专题图谱：危机从局部承压到全局传导的推演链条、脆弱性线索与观察节点，可对照 L5 周期与危机阅读。</span>
+        <span class="ch-arrow">打开图谱 →</span>
+      </a>
+      <a class="ch-card" href="全球资产价格联动逻辑图谱.html">
+        <span class="ch-no">拓展 · ASSET LINKAGE</span>
+        <span class="ch-title">全球资产价格联动逻辑图谱</span>
+        <span class="ch-desc">早期专题图谱：各大类资产价格的联动与此消彼长关系，对照 L4 资产层阅读。</span>
+        <span class="ch-arrow">打开图谱 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="note">
+      <p>口径说明：本课程为宏观认知入门讲义合集，所列为常态机制与分析框架，不代表任何时点的实际走势，也不构成投资建议；具体经济数据以官方公告与权威信源为准。</p>
+    </div>
+  </section>
+
+  <div class="foot">全球经济金融底层逻辑课程 · 课程目录 · L0 全局地图、L1 概念层、L2 国内循环、L3 国际网络、L4 资产层、L5 周期与危机、L6 投资配置框架已开放</div>
+  <div data-canvas-bottom-safe-area="32" style="height:32px;"></div>
+</main>
+</body>
+</html>
+
+
+
+
