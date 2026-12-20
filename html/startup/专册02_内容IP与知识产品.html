@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专册 02 · 内容 IP 与知识产品实战指引（国内 + 出海）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#F8F6F8; --surface:#FFFFFF; --surface-2:#F1ECF1; --surface-3:#FBF9FB;
+  --line:#E5DCE5; --line-strong:#CFC2CF;
+  --ink:#191520; --ink-2:#3C3546; --ink-3:#6E6678;
+  --plum:#6B2D5C; --plum-soft:#FBF3F9; --plum-bd:#E5C2DC;
+  --ochre:#B45309; --ochre-soft:#FFFBEB; --ochre-bd:#FDE68A;
+  --em:#0F6B5B; --em-soft:#EEF8F6; --em-bd:#B4DED5;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:10px;
+  --shadow:0 1px 2px rgba(25,21,32,.04),0 3px 10px rgba(25,21,32,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(107,45,92,.14);}
+a{color:var(--plum);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--plum),var(--ochre));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(248,246,248,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--plum);}
+nav a{font-size:13px;font-weight:500;color:var(--ink-3);flex-shrink:0;}
+nav a:hover{color:var(--plum);text-decoration:none;}
+.base-links{margin-left:auto;display:flex;gap:8px;flex-shrink:0;}
+.base-pill{font-size:11.8px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);}
+.base-pill:hover{border-color:var(--plum);color:var(--plum);text-decoration:none;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 300px at 8% 0%,rgba(107,45,92,.065),transparent 70%),radial-gradient(540px 260px at 90% 15%,rgba(180,83,9,.05),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.5px;letter-spacing:2.4px;font-weight:700;color:var(--plum);text-transform:uppercase;margin-bottom:12px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.5vw,45px);line-height:1.22;letter-spacing:-.4px;margin-bottom:14px;}
+h1 em{font-style:normal;color:var(--plum);border-bottom:3px solid var(--plum-bd);}
+.hero-sub{font-size:13.8px;font-weight:600;color:var(--ink-3);margin-bottom:12px;}
+.hero-lead{font-size:16.2px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:24px;}
+
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;}
+.ov{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--plum);border-radius:8px;padding:13px 16px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s;}
+.ov:hover{transform:translateY(-2px);border-color:var(--ochre);text-decoration:none;}
+.ov .n{font-size:10.8px;font-weight:700;color:var(--plum);letter-spacing:1px;display:block;margin-bottom:3px;}
+.ov .t{font-family:"Noto Serif SC",serif;font-size:15.2px;font-weight:700;color:var(--ink);display:block;margin-bottom:3px;}
+.ov .d{font-size:12.4px;color:var(--ink-3);line-height:1.48;display:block;}
+
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+.meta span{font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.meta span strong{color:var(--plum);}
+
+/* 宽幅对称双栏 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--plum);font-weight:700;border-left-color:var(--plum);background:var(--plum-soft);}
+
+/* 章节与正文 */
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;}
+section:last-of-type{border-bottom:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.6px;font-weight:700;letter-spacing:1.2px;color:var(--plum);text-transform:uppercase;margin-bottom:9px;}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--plum);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(23px,2.3vw,31px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:15.8px;color:var(--ink-2);margin-bottom:22px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18.8px;margin:32px 0 12px;padding-left:13px;border-left:3.5px solid var(--plum);line-height:1.42;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 16px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--plum);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.ref-chip{display:inline-block;font-size:11.6px;font-weight:600;color:var(--plum);background:var(--plum-soft);border:1px solid var(--plum-bd);padding:1px 8px;border-radius:4px;margin-left:4px;vertical-align:middle;}
+.ref-chip:hover{text-decoration:none;background:#F3E2EF;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;color:var(--ink);padding:17px 24px;margin:22px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--plum);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.6px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--plum-soft);border:1px solid var(--plum-bd);border-left:4px solid var(--plum);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.warn{background:var(--ochre-soft);border-color:var(--ochre-bd);border-left-color:var(--ochre);}
+.callout.ok{background:var(--em-soft);border-color:var(--em-bd);border-left-color:var(--em);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--plum);display:block;margin-bottom:6px;}
+.callout.warn .ct{color:var(--ochre);}
+.callout.ok .ct{color:var(--em);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
+.card h4{font-size:14.8px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.5px;margin:0;line-height:1.72;}
+.card .tier{display:inline-block;font-size:10.8px;font-weight:700;padding:1px 8px;border-radius:4px;margin-bottom:7px;background:var(--plum-soft);color:var(--plum);}
+.card .tier.o{background:var(--ochre-soft);color:var(--ochre);}
+.card .tier.e{background:var(--em-soft);color:var(--em);}
+
+.tbl-wrap{overflow-x:auto;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.4px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--em);font-weight:600;}
+.y{color:var(--ochre);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--plum);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:15px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.field input[type="range"]{width:100%;accent-color:var(--plum);margin-top:6px;}
+.rv{font-size:12.5px;font-weight:700;color:var(--plum);float:right;}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.4px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--plum-soft);border-color:var(--plum-bd);}
+.kpi.hi .v{color:var(--plum);}
+.calc-verdict{margin-top:12px;font-size:13.2px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.pit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:16px 19px;box-shadow:var(--shadow);}
+.pit h4{font-size:14.6px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.pit p{font-size:13.4px;margin:0;line-height:1.7;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--plum);border-radius:var(--r);padding:18px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--plum);letter-spacing:1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:7px;color:var(--ink);}
+.case p{font-size:13.6px;margin:0;line-height:1.72;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--plum);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:8px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--plum);width:16px;height:16px;flex-shrink:0;}
+
+.src-list{font-size:12.6px;color:var(--ink-3);line-height:1.88;margin-top:14px;}
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .ov-grid,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .ov-grid,.grid-2,.grid-3,.grid-4,.pit-grid,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">专册 02 · 内容 IP 与知识产品</span>
+    <a href="#c1">生态对照</a>
+    <a href="#c2">垂类校验</a>
+    <a href="#c3">生产与AI</a>
+    <a href="#c4">受众留存</a>
+    <a href="#c5">产品阶梯</a>
+    <a href="#c6">工具费率</a>
+    <a href="#c7">交付合规</a>
+    <a href="#c8">团队与清单</a>
+    <div class="base-links">
+      <a class="base-pill" href="./index.html">← 回主页</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Specialist Volume 02 · Content IP &amp; Knowledge Products</div>
+    <h1>内容 IP 与知识产品<em>实战指引</em></h1>
+    <div class="hero-sub">适合：图文/视频/播客创作者 · Newsletter 专栏主 · 咨询陪跑教练 · 课程讲师 · 非软件模板/电子书作者（国内 + 出海）</div>
+    <p class="hero-lead">纯靠平台广告分成很难撑起一份体面的独立事业，真正产生复利的是<strong>“持续的内容信任 → 可触达的自有受众池 → 高毛利的信息与陪伴产品”</strong>。本册拆解从零粉丝冷启动、产品阶梯设计、工具抽成博弈到 AI 标识合规的全链路实战。</p>
+
+    <div class="ov-grid">
+      <a class="ov" href="#c1"><span class="n">01–02</span><span class="t">生态与垂类</span><span class="d">国内/出海变现效率差与选题打分卡</span></a>
+      <a class="ov" href="#c3"><span class="n">03–04</span><span class="t">生产与沉淀</span><span class="d">一鱼多吃系统、AI 标识与私域/邮箱</span></a>
+      <a class="ov" href="#c5"><span class="n">05–06</span><span class="t">产品与工具</span><span class="d">四阶产品梯队与平台费率临界计算器</span></a>
+      <a class="ov" href="#c7"><span class="n">07–08</span><span class="t">交付与扩容</span><span class="d">陪跑时薪测算、六大暗坑与 30 天表</span></a>
+    </div>
+
+    <div class="meta">
+      <span>地域视角：<strong>国内 + 出海双生态</strong></span>
+      <span>工具覆盖：<strong>小报童 · 知识星球 · 小鹅通 · Substack · Gumroad</strong></span>
+      <span>含 <strong>2 个专属测算器 + 2 张核心结构图</strong></span>
+      <span>核校：<strong>2026-12-19</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 生态与变现真相 -->
+    <section id="c1">
+      <span class="eyebrow">01 · Economics of Attention</span>
+      <h2>生态与变现真相：广告是批发价，产品才是零售价</h2>
+      <p class="sec-lead">创作者最常见的误区，是把“阅读量 / 播放量”直接等同于“商业价值”。同一条带来 10 万次浏览的内容，只挂平台广告分成与挂接自有高毛利产品，收入往往相差 <strong>10–20 倍</strong>。</p>
+
+      <div class="axiom">
+        内容本身不是终点，它是获客成本趋近于零、但前期需要预付信任时间的“分发基础设施”。
+        <span>—— 例：英文科技视频 43 万次播放广告分成约 $1,000；若导向毛利 $30 的模板或工具（0.5% 转化），对应营收约 $64,500。</span>
+      </div>
+
+      <h3>国内 vs 出海内容与知识生态对照</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>对照维度</th><th>国内生态</th><th>出海生态</th></tr></thead>
+          <tbody>
+            <tr><td><strong>主流公域发现入口</strong></td><td>公众号（含<strong>2026 强推的「贴图」短图文</strong>）、小红书、B 站、视频号、抖音</td><td>YouTube、Google SEO 长文、X（Twitter）、Reddit、LinkedIn</td></tr>
+            <tr><td><strong>流量分配特性</strong></td><td>强推荐算法驱动，零粉也能靠单篇爆量，但衰退极快</td><td>搜索与长尾推荐更强，一篇优质视频/文章可跨年持续引流</td></tr>
+            <tr><td><strong>自有受众承接阵地</strong></td><td>公众号关注、企业微信 / 个人微信社群</td><td><strong>Email List（邮件订阅列表）</strong>、Substack、独立站会员</td></tr>
+            <tr><td><strong>主流知识产品工具</strong></td><td>小报童（专栏）、知识星球（社群）、小鹅通（系统课/训练营）</td><td>Substack（付费通讯）、Gumroad / Payhip（模板与电子书）、Circle / Skool</td></tr>
+            <tr><td><strong>典型广告分成水位</strong></td><td>公众号原创流量主约 ¥30–100 / 万次阅读；视频号评论区广告</td><td>英文教育科普中位 RPM <strong>$10.22</strong>；科技数码 $2.33（YouTube 2027 提门槛）</td></tr>
+            <tr><td><strong>主要合规与税务</strong></td><td>《AI 标识办法》显式/隐式声明、禁 K12 学科、商单报备<a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-tax">国内税规</a></td><td>Gumroad 等 MoR 代收全球 VAT、YouTube 填 W-8BEN 免 30% 预扣<a class="ref-chip" href="./出海自由职业与创业全景指引.html#s3-tax">出海税规</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 垂类选择 -->
+    <section id="c2">
+      <span class="eyebrow">02 · Niche Selection</span>
+      <h2>垂类选择与“可赚钱度”检验：避开高流量贫矿</h2>
+      <p class="sec-lead">内容创业一旦选错垂类，后面越努力越像在沙漠里打井。动笔之前，先用以下四项硬指标给你的方向打分（每项 1–5 分，总分 &lt;14 分谨慎投入）：</p>
+
+      <div class="grid-4">
+        <div class="card"><span class="tier">维度 1 · 痛点代价</span><h4>不解决会亏多少钱？</h4><p>教你赚钱/省钱/升职/省时/避合规罚单（5分）远高于泛娱乐/情感鸡汤（1–2分）。</p></div>
+        <div class="card"><span class="tier o">维度 2 · 付费意愿</span><h4>受众自己能拍板买单吗？</h4><p>职场骨干、独立创业者、中小企业主决策快；学生与纯白嫖人群转化极难。</p></div>
+        <div class="card"><span class="tier e">维度 3 · 可持续性</span><h4>能否轻松列出 50 个选题？</h4><p>若第 10 篇就词穷，说明切口太窄或你自己缺乏真实一线输入。</p></div>
+        <div class="card"><span class="tier">维度 4 · 复购延伸</span><h4>后续能接什么产品？</h4><p>能否自然长出模板、诊断、工具、社群或高客单服务，决定收入天花板。</p></div>
+      </div>
+
+      <p><strong>2026 年的真实机会窗：</strong>当通用科普和搬运总结被大模型瞬间替代后，<strong>“带真实踩坑数据的一线复盘”“特定小行业的实操 SOP”“亲自测试过的横评与反常识结论”</strong>反而成了稀缺品——因为 AI 没有钱包、没有真实账户、也承担不了决策后果。</p>
+    </section>
+
+    <!-- 03 生产系统与 AI 标识 -->
+    <section id="c3">
+      <span class="eyebrow">03 · Production Engine &amp; AI Compliance</span>
+      <h2>内容生产系统、熬过冷启动与 2026 AI 合规红线</h2>
+      <p class="sec-lead">断更的根本原因不是没毅力，而是每次坐下来都要“憋一篇完整的作品”。专业创作者靠的是<strong>“一条核心素材 → 多平台分发复用”</strong>的工业化流水线。</p>
+
+      <h3>推荐的一周轻量化生产节奏（兼职每周 8–10 小时即可跑通）</h3>
+      <ul>
+        <li><strong>日常捕手（碎片时间）：</strong>遇到真实问题、客户高频提问或行业新规，立刻记下 1 句核心判断与 1 个真实数字——<strong>最好的选题永远来自真实发生的事，不是对着空白文档硬想。</strong></li>
+        <li><strong>1 个深度母稿（每周 3–4 小时）：</strong>写透 1 篇 1,200–2,000 字长文或录 1 条 5–8 分钟干货视频，沉淀在公众号 / 独立博客 / YouTube 等高权重阵地。</li>
+        <li><strong>多平台切片复用（每周 2–3 小时）：</strong>把母稿的 1 张对照表和 3 个金句，改写成 2–3 条<strong>公众号「贴图」（2026 算法红利明显，首批阅读较传统长图文高 3–5 倍）</strong> / 小红书图文 / X 串推，零粉也能吃自然推荐。</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="ct">2026 强制红线：国内《人工智能生成合成内容标识办法》合规清单</span>
+        <p>四部门联合发布的《标识办法》及国标 <strong>GB 45438-2025</strong> 已于 2025-09-01 施行（2026 年平台监管全面落地，未标识易遭限流或下架）。创作者日常使用 AI 辅助图/文/音/视频时须守住三条纪律：</p>
+        <p><strong>① 显式标识：</strong>发布页主动勾选官方「AI 生成声明」，AI 图片/视频须清晰标注文字（国标要求文字高度不低于画面最短边 5%，视频至少展示 2 秒）；<strong>② 保护隐式标识：</strong>严禁恶意裁剪水印或擦除文件元数据标识；<strong>③ 区分辅助与纯生成：</strong>核心观点与真实案例必须由真人把控，避免纯 AI 批量洗稿引发平台判定低质。</p>
+      </div>
+    </section>
+
+    <!-- 04 受众留存漏斗 -->
+    <section id="c4">
+      <span class="eyebrow">04 · Owned Audience Funnel</span>
+      <h2>受众留存：把公域过客转化为“封号也带得走”的资产</h2>
+      <p class="sec-lead">无论你在小红书、抖音还是 YouTube 拥有多少粉丝，那些数字本质上只是平台的租约。<strong>唯一真正属于你的指标，是“能主动群发触达的精准订阅人数”。</strong></p>
+
+      <div class="figure">
+        <div class="figure-t">图 1 · 国内与出海双轨「公域 → 自有资产 → 变现」闭环漏斗<span>所有内容动作必须服务于中间那层“沉淀池”</span></div>
+        <svg viewBox="0 0 920 170" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="6" y="16" width="212" height="136" rx="9" fill="#F1ECF1" stroke="#CFC2CF" stroke-width="1.3"/>
+          <text x="22" y="42" font-size="11" font-weight="700" fill="#6E6678">TOP · 公域曝光（借平台）</text>
+          <text x="22" y="68" font-size="14" font-weight="700" fill="#191520">发现与初步信任</text>
+          <text x="22" y="94" font-size="11.8" fill="#3C3546">国内：小红书 / 贴图 / B站 / 视频号</text>
+          <text x="22" y="114" font-size="11.8" fill="#3C3546">出海：YouTube / SEO / X / Reddit</text>
+          <text x="22" y="138" font-size="11" font-weight="700" fill="#BE123C">特征：算法随时波动，非自有</text>
+
+          <path d="M 222 84 L 242 84" stroke="#6B2D5C" stroke-width="2.2"/><polygon points="240,79 247,84 240,89" fill="#6B2D5C"/>
+
+          <rect x="250" y="16" width="184" height="136" rx="9" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+          <text x="266" y="42" font-size="11" font-weight="700" fill="#B45309">BRIDGE · 价值交换钩子</text>
+          <text x="266" y="68" font-size="14" font-weight="700" fill="#191520">Lead Magnet 诱饵</text>
+          <text x="266" y="94" font-size="11.8" fill="#3C3546">核对清单 / 对比表 / 模版样章</text>
+          <text x="266" y="114" font-size="11.8" fill="#3C3546">解决一个 10 分钟内小卡点</text>
+          <text x="266" y="138" font-size="11" font-weight="700" fill="#B45309">转化率目标：2%–8%</text>
+
+          <path d="M 438 84 L 458 84" stroke="#6B2D5C" stroke-width="2.2"/><polygon points="456,79 463,84 456,89" fill="#6B2D5C"/>
+
+          <rect x="466" y="16" width="212" height="136" rx="9" fill="#FBF3F9" stroke="#E5C2DC" stroke-width="1.5"/>
+          <text x="482" y="42" font-size="11" font-weight="700" fill="#6B2D5C">CORE · 自有受众池（归你）</text>
+          <text x="482" y="68" font-size="14" font-weight="700" fill="#191520">反复触达与筛选</text>
+          <text x="482" y="94" font-size="11.8" fill="#3C3546">国内：公众号 + 企微 / 微信好友</text>
+          <text x="482" y="114" font-size="11.8" fill="#3C3546">出海：Email List / Substack</text>
+          <text x="482" y="138" font-size="11" font-weight="700" fill="#6B2D5C">特征：封号仍带得走的真资产</text>
+
+          <path d="M 682 84 L 702 84" stroke="#6B2D5C" stroke-width="2.2"/><polygon points="700,79 707,84 700,89" fill="#6B2D5C"/>
+
+          <rect x="710" y="16" width="204" height="136" rx="9" fill="#EEF8F6" stroke="#B4DED5" stroke-width="1.4"/>
+          <text x="726" y="42" font-size="11" font-weight="700" fill="#0F6B5B">BOTTOM · 产品阶梯变现</text>
+          <text x="726" y="68" font-size="14" font-weight="700" fill="#191520">低门槛 → 高客单</text>
+          <text x="726" y="94" font-size="11.8" fill="#3C3546">专栏/模板 → 诊断 → 陪跑/社群</text>
+          <text x="726" y="114" font-size="11.8" fill="#3C3546">复购与口碑裂变带动下一轮</text>
+          <text x="726" y="138" font-size="11" font-weight="700" fill="#0F6B5B">1,000 真粉丝足以养活个体</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 05 产品阶梯设计 -->
+    <section id="c5">
+      <span class="eyebrow">05 · Product Ladder &amp; Pricing</span>
+      <h2>产品阶梯设计：切忌一上来就卖 2,999 元大课或 9.9 元垃圾</h2>
+      <p class="sec-lead">成熟的创作者几乎从不靠单品打天下，而是用一条按“信任度与交付深度”递增的产品阶梯，让不同预算的受众各取所需：</p>
+
+      <div class="figure">
+        <div class="figure-t">图 2 · 知识与数字产品的四级阶梯<span>先用右侧高单价诊断验证真痛点，再往下沉淀为左侧可无限复制的标准品</span></div>
+        <svg viewBox="0 0 920 175" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="6" y="98" width="212" height="66" rx="8" fill="#F1ECF1" stroke="#CFC2CF"/>
+          <text x="20" y="122" font-size="11" font-weight="700" fill="#6E6678">L1 · 免费内容与诱饵</text>
+          <text x="20" y="146" font-size="13" font-weight="700" fill="#191520">¥0 / $0 · 建立第一印象</text>
+
+          <rect x="234" y="70" width="216" height="94" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+          <text x="248" y="94" font-size="11" font-weight="700" fill="#B45309">L2 · 轻交付标准品</text>
+          <text x="248" y="118" font-size="13.5" font-weight="700" fill="#191520">小册 / 专栏 / 模板包</text>
+          <text x="248" y="140" font-size="11.5" fill="#3C3546">国内 ¥49–299 ｜ 海外 $19–99</text>
+          <text x="248" y="156" font-size="10.8" fill="#B45309">几乎零售后，边际成本为零</text>
+
+          <rect x="466" y="42" width="216" height="122" rx="8" fill="#FBF3F9" stroke="#E5C2DC"/>
+          <text x="480" y="66" font-size="11" font-weight="700" fill="#6B2D5C">L3 · 系统课 / 年度社群</text>
+          <text x="480" y="90" font-size="13.5" font-weight="700" fill="#191520">路径化教学或持续圈子</text>
+          <text x="480" y="112" font-size="11.5" fill="#3C3546">国内 ¥399–1,999 ｜ 海外 $99–499</text>
+          <text x="480" y="132" font-size="11" fill="#3C3546">须防社群次年续费断崖</text>
+          <text x="480" y="150" font-size="10.8" font-weight="700" fill="#6B2D5C">验证期后再花重精力录制</text>
+
+          <rect x="698" y="14" width="216" height="150" rx="8" fill="#EEF8F6" stroke="#B4DED5" stroke-width="1.4"/>
+          <text x="712" y="38" font-size="11" font-weight="700" fill="#0F6B5B">L4 · 1v1 诊断 / 小班陪跑</text>
+          <text x="712" y="62" font-size="13.5" font-weight="700" fill="#191520">高结果确定性 · 限量交付</text>
+          <text x="712" y="84" font-size="11.5" fill="#3C3546">国内 ¥1,500–8,000+ ｜ 海外 $300–2,000+</text>
+          <text x="712" y="106" font-size="11" fill="#3C3546">最适合作为冷启动第一步：</text>
+          <text x="712" y="124" font-size="11" fill="#3C3546">无需录课即可收款验证需求，</text>
+          <text x="712" y="142" font-size="11" font-weight="700" fill="#0F6B5B">同时产出现成案例反哺 L2/L3</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 06 工具选择与真实费率博弈 -->
+    <section id="c6">
+      <span class="eyebrow">06 · Platform Economics</span>
+      <h2>交付工具选型：国内与出海真实费率临界测算</h2>
+      <p class="sec-lead">工具选错一年白丢几万元：起步流水小时，付一万多元固定年费不划算；流水做起来后，继续按 15%–20% 比例抽成同样肉疼。<strong>特别警示：苹果 iOS 端购买知识产品常被加收 17%–27% 的额外通道费。</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>工具平台</th><th>主打形态</th><th>固定年费</th><th>平台服务费（2026-11/12 公开口径）</th><th>通道费 / 特别注意</th></tr></thead>
+          <tbody>
+            <tr><td><strong>小报童</strong>（国内）</td><td>图文专栏 / 轻小册</td><td><span class="g">0 元</span></td><td>固定 <strong>15%</strong>（卖 ¥100 到手 ¥85）</td><td>轻快无年费，适合冷启动测试爆款专栏</td></tr>
+            <tr><td><strong>知识星球</strong>（国内）</td><td>年度付费社群 / 问答</td><td><span class="g">0 元</span></td><td>个人 ≤10万收 <strong>20%</strong>，超出 <strong>10%</strong>（企业 10%/5%）</td><td>微信 0.6%；<strong>iOS 内购 27%、iOS 小程序 17%</strong></td></tr>
+            <tr><td><strong>小鹅通</strong>（国内）</td><td>系统课 / 训练营打卡</td><td>基础 ¥6,800<br>专业 ¥12,800</td><td>超免额（12.5万/25万）后收 <strong>2%</strong></td><td>微信 0.54–0.6%；专业版才含训练营督学功能</td></tr>
+            <tr><td><strong>Substack</strong>（出海）</td><td>付费 Newsletter</td><td><span class="g">0 元</span></td><td>固定 <strong>10%</strong> + Stripe 约 3%</td><td>创作者净得 ~87%，名单可导出、迁移自由</td></tr>
+            <tr><td><strong>Gumroad</strong>（出海）</td><td>模板 / 电子书 / 录播</td><td><span class="g">0 元</span></td><td>直销 <strong>10%+$0.50</strong>（超$2万/月降 5%）</td><td>Discover 渠道抽 30%；2025 起担任 MoR 代缴税</td></tr>
+            <tr><td><strong>Payhip</strong>（出海）</td><td>轻量数字品 / 课程</td><td><span class="g">0 元</span></td><td>免费版 <strong>5%</strong>（另计卡费）</td><td>费率比 Gumroad 省一半，适合自带流量卖家</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 专属计算器 ① 国内工具成本对比 -->
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ① · 国内三大知识付费工具年净成本对比</h4>
+          <span>拖动总成交额与 iOS 购买占比，直观找到最省钱的工具切换点</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>年度知识产品总成交额 <span class="rv" id="gmvV">¥150,000</span></label><input type="range" id="gmv" min="20000" max="800000" step="10000" value="150000"></div>
+          <div class="field"><label>iOS 端支付占比（星球模拟） <span class="rv" id="iosV">25%</span></label><input type="range" id="ios" min="0" max="60" step="5" value="25"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">小报童（固定 15%）</span><span class="v" id="oXbt">—</span></div>
+          <div class="kpi"><span class="k">知识星球（个人+iOS混合）</span><span class="v" id="oZs">—</span></div>
+          <div class="kpi hi"><span class="k">小鹅通基础版（含6.8k年费）</span><span class="v" id="oXe1">—</span></div>
+          <div class="kpi"><span class="k">小鹅通专业版（含12.8k年费）</span><span class="v" id="oXe2">—</span></div>
+        </div>
+        <div class="calc-verdict" id="toolVerdict"></div>
+      </div>
+      <p style="font-size:12.8px;color:var(--ink-3);">注：知识星球 iOS 占比按微信小程序虚拟支付 17% 通道费测算（若在 App 内购通道费可达 27%）；小鹅通未计额外存储/流量扩容费与 iOS 端特殊扣点。</p>
+    </section>
+
+    <!-- 07 交付利润与合规 -->
+    <section id="c7">
+      <span class="eyebrow">07 · Delivery Margin &amp; Compliance</span>
+      <h2>陪跑真实利润测算、退费边界与四条合规红线</h2>
+      <p class="sec-lead">知识付费最容易产生“高毛利幻觉”：一场训练营卖了 10 万元，以为净赚 9 万，结果扣掉 20% 分销佣金、助教费，再算上每天在微信群回答 3 小时重复问题，实际时薪还不如接外包。</p>
+
+      <!-- 专属计算器 ② 训练营/陪跑利润与时薪 -->
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ② · 训练营 / 陪跑营真实利润与答疑工时评估</h4>
+          <span>在定价与承诺“全程一对一答疑”之前，先算清自己的精力会不会崩盘</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>单人报名价（元）</label><input type="number" id="cPrice" value="999" step="100"></div>
+          <div class="field"><label>招生人数（人）</label><input type="number" id="cNum" value="40" min="1"></div>
+          <div class="field"><label>平台抽成 + 渠道分销 %</label><input type="number" id="cFee" value="20" min="0" max="60"></div>
+          <div class="field"><label>助教与固定成本（元）</label><input type="number" id="cFix" value="3000" step="500"></div>
+          <div class="field"><label>每人平均答疑/批改（分钟）</label><input type="number" id="cMin" value="45" min="5"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">总招生流水</span><span class="v" id="cGross">—</span></div>
+          <div class="kpi hi"><span class="k">税前真实净赚</span><span class="v" id="cNet">—</span></div>
+          <div class="kpi"><span class="k">含备课总投入工时</span><span class="v" id="cHrs">—</span></div>
+          <div class="kpi hi"><span class="k">折合真实时薪</span><span class="v" id="cRate">—</span></div>
+        </div>
+        <div class="calc-verdict" id="cVerdict"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><h4>① 退费规则前置白纸黑字</h4><p>数字化课程/专栏与实物不同，购买前须明确告知“虚拟内容解锁后不适用七日无理由退货”或“开营前可退、开营后按课时比例退”，保留购买勾选记录以防恶意白嫖投诉。</p></div>
+        <div class="card"><h4>② 严守培训资质与内容红线</h4><p>成人职业技能与兴趣提升一般无需前置办学许可；<strong>严禁触碰 K12 学科类培训</strong>。金融、医疗、法律类内容严禁承诺收益或替代执业诊疗，商单广告必须规范报备（如蒲公英/星图）。</p></div>
+        <div class="card"><h4>③ 版权保护与防盗版策略</h4><p>付费图文/PDF 加用户水印即可防随手转发，别花重金做极端加密伤害正版体验。真正防得住盗版的永远是<strong>“持续更新 + 圈子答疑 + 真人反馈”</strong>，盗版搬不走你的人。</p></div>
+        <div class="card"><h4>④ 财税衔接与主体升级</h4><p>平台商单结算与知识产品收入一旦逼近 10 万元/年或需向品牌方开票，应及时注册个体工商户或公司<a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-tax">国内税负</a>；出海收益须填 W-8BEN 并留意 CRS 年度汇算<a class="ref-chip" href="./出海自由职业与创业全景指引.html#s3-tax">出海税规</a>。</p></div>
+      </div>
+    </section>
+
+    <!-- 08 团队演进、暗坑与 30 天清单 -->
+    <section id="c8">
+      <span class="eyebrow">08 · Scaling, Pitfalls &amp; 30-Day Launch</span>
+      <h2>从个体创作者到小团队、六大暗坑与 30 天清单</h2>
+
+      <div class="pit-grid">
+        <div class="pit"><h4>1. 追热点涨了一堆无购买力的粉</h4><p>吐槽社会新闻、搬运猎奇梗容易爆量，但受众毫无付费意愿。内容宁可窄一点、深一点，也要精准对准掏得起钱的人。</p></div>
+        <div class="pit"><h4>2. 忽视付费社群“次年续费断崖”</h4><p>业内常见规律：纯靠星主个人发帖的付费社群，次年续费率常骤降至 <strong>20%–30%</strong>。务必提前设计沉淀体系与年度主题升级。</p></div>
+        <div class="pit"><h4>3. 低估 iOS 端隐藏通道税</h4><p>通过 Apple 内购或 iOS 微信小程序售卖虚拟内容会被加收 12%–27% 通道费，引导用户至网页/电脑端或定价区分可有效保住毛利。</p></div>
+        <div class="pit"><h4>4. 答疑无限承诺导致创作者耗竭</h4><p>绝不轻易承诺“永久包教会/随时一对一微信问”。明确服务有效期与固定集中答疑时段，把时间留给新内容与产品迭代。</p></div>
+        <div class="pit"><h4>5. 未做 AI 标识或过度依赖 AI 洗稿</h4><p>不仅触发 GB 45438-2025 合规风险与平台限流，更会迅速摧毁你最宝贵的资产——读者对“真人实战经验”的信任。</p></div>
+        <div class="pit"><h4>6. 提前重金购买年费 SaaS 系统</h4><p>还没卖出第 1 份内容就买上万元课程系统并花 2 个月装修店铺，是典型伪勤奋。先用零年费的小报童/Gumroad 跑出 50 单再升级。</p></div>
+      </div>
+
+      <h3>轻量化团队演进节奏</h3>
+      <p>单人月营收稳定过 3–5 万元且长期被剪辑、排版、答疑拖住时，按以下顺序释放自己：<strong>① 外包剪辑/排版（最先解放重复工时） → ② 从高分老学员中招募兼职助教（承接 80% 基础答疑并按期结算） → ③ 接入商务经纪/助理处理品牌商单排期</strong>，创作者本人始终牢牢握住“选题判断、核心交付与自有受众池”。</p>
+
+      <div class="grid-2">
+        <div class="case">
+          <span class="case-tag">国内样本 · 垂直经验产品化</span>
+          <h4>公众号贴图 + 小报童 → 季度陪跑，副业月稳 2.8 万</h4>
+          <p>聚焦“中小电商财税与合规”，每周 1 篇深度拆解 + 3 条贴图卡片导流公众号。先上 ¥99 小报童实操手册卖出 320 份（零年费验证），再从读者里筛选 15 人开 ¥1,800/季度轻陪跑，全年几乎零广告费支出。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--ochre);">
+          <span class="case-tag" style="color:var(--ochre);">出海样本 · 长尾搜索 + 邮箱复利</span>
+          <h4>YouTube 垂直教程 + Email → Gumroad/Substack</h4>
+          <p>专注一个专业工作流软件，每周录 1 条英文实操排障视频并在简介放免费 Checklist 收集邮箱。半年积攒 4,200 精准订户，上线 $49 完整模板包与 $15/月专栏，稳定贡献 $3,800+/月复利营收。</p>
+        </div>
+      </div>
+
+      <div class="chk-head">
+        <h3 style="margin:0;">前 30 天冷启动行动清单（内容与知识产品专属）</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="c1"><span><strong>第 1–5 天：</strong>用“四维打分卡”敲定 1 个高付费意愿垂类，一口气列出前 25 个真实痛点选题（拒绝泛娱乐热梗）。</span></label>
+        <label><input type="checkbox" data-k="c2"><span><strong>第 6–14 天：</strong>确定“1 个公域主阵地 + 1 个自有沉淀池”（公众号/企微 或 Email），做出 1 份免费价值诱饵（清单/样章）。</span></label>
+        <label><input type="checkbox" data-k="c3"><span><strong>第 15–24 天：</strong>稳定产出首批 5–8 篇高密度干货（含 AI 内容严格显式标注），观察收藏率与主动私信提问最集中的 1 个卡点。</span></label>
+        <label><input type="checkbox" data-k="c4"><span><strong>第 25–30 天：</strong>围绕最高频问题上线极简预售（小报童 / Gumroad / 5 次 1v1 诊断），用真实付款而非点赞数验证你的产品！</span></label>
+      </div>
+
+      <ul class="src-list">
+        <li>法规与平台依据：国家网信办等四部门《人工智能生成合成内容标识办法》（2025-09-01 施行）及 GB 45438-2025；微信广告流量主与视频号创作分成说明（2026）；小鹅通、知识星球、小报童 2026-11 公开费率公示；Substack、Gumroad、Payhip 与 YouTube YPP 官方条款（2026-12）。</li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">专册 02 导览</div>
+    <a href="#c1">01 生态与变现真相</a>
+    <a href="#c2">02 垂类价值检验</a>
+    <a href="#c3">03 生产与 AI 标识红线</a>
+    <a href="#c4">04 受众留存漏斗图</a>
+    <a href="#c5">05 四级产品阶梯</a>
+    <a href="#c6">06 工具费率临界计算</a>
+    <a href="#c7">07 陪跑利润与合规</a>
+    <a href="#c8">08 六大暗坑与 30 天表</a>
+    <div class="rt">返回</div>
+    <a href="./index.html">← 回主页</a>
+  </aside>
+</div>
+
+<footer>专册 02 · 内容 IP 与知识产品实战指引（国内 + 出海） · 核校时点 2026-12-19</footer>
+
+<script>
+(function(){
+  // 进度条 & 目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a[href^="#"]'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 计算器 ① 国内知识付费工具年净成本对比
+  function updTool(){
+    var g = +document.getElementById('gmv').value || 150000;
+    var ios = (+document.getElementById('ios').value || 25)/100;
+    document.getElementById('gmvV').textContent = '¥' + g.toLocaleString();
+    document.getElementById('iosV').textContent = Math.round(ios*100) + '%';
+    var xbt = g * 0.15;
+    var zsPlat = g <= 100000 ? g * 0.20 : 100000 * 0.20 + (g - 100000) * 0.10;
+    var zsPay = g * ((1 - ios) * 0.006 + ios * 0.17);
+    var zs = zsPlat + zsPay;
+    var xe1 = 6800 + Math.max(0, g - 125000) * 0.02 + g * 0.006;
+    var xe2 = 12800 + Math.max(0, g - 250000) * 0.02 + g * 0.006;
+    document.getElementById('oXbt').textContent = '¥' + Math.round(xbt).toLocaleString();
+    document.getElementById('oZs').textContent = '¥' + Math.round(zs).toLocaleString();
+    document.getElementById('oXe1').textContent = '¥' + Math.round(xe1).toLocaleString();
+    document.getElementById('oXe2').textContent = '¥' + Math.round(xe2).toLocaleString();
+    var arr = [{n:'小报童',v:xbt},{n:'知识星球(个人)',v:zs},{n:'小鹅通基础版',v:xe1},{n:'小鹅通专业版',v:xe2}].sort(function(a,b){return a.v-b.v;});
+    var vd = document.getElementById('toolVerdict');
+    vd.innerHTML = '当前年成交 <strong>¥' + g.toLocaleString() + '</strong> 下，纯费用最低为 <strong>' + arr[0].n + '（约 ¥' + Math.round(arr[0].v).toLocaleString() + '）</strong>，比最高档省下 <strong>¥' + Math.round(arr[3].v - arr[0].v).toLocaleString() + '</strong>。提醒：选工具还须匹配交付形态（轻专栏用小报童，长期互动用星球，连续打卡训练营用小鹅通专业版）。';
+  }
+  ['gmv','ios'].forEach(function(id){ document.getElementById(id).addEventListener('input', updTool); });
+  updTool();
+
+  // 计算器 ② 训练营/陪跑利润与时薪
+  function updCamp(){
+    var price = Math.max(1, +document.getElementById('cPrice').value || 999);
+    var num = Math.max(1, +document.getElementById('cNum').value || 40);
+    var fee = Math.min(0.8, Math.max(0, (+document.getElementById('cFee').value || 20)/100));
+    var fix = Math.max(0, +document.getElementById('cFix').value || 0);
+    var mins = Math.max(1, +document.getElementById('cMin').value || 45);
+    var gross = price * num;
+    var net = gross * (1 - fee) - fix;
+    var hrs = 25 + (num * mins) / 60; // 含固定备课与直播 25 小时
+    var rate = net / hrs;
+    document.getElementById('cGross').textContent = '¥' + Math.round(gross).toLocaleString();
+    document.getElementById('cNet').textContent = '¥' + Math.round(net).toLocaleString();
+    document.getElementById('cHrs').textContent = Math.round(hrs) + ' 小时';
+    document.getElementById('cRate').textContent = '¥' + Math.round(rate).toLocaleString() + '/h';
+    var vd = document.getElementById('cVerdict');
+    if(rate < 150 || net < 0){
+      vd.style.background='#FFF1F2'; vd.style.color='#BE123C';
+      vd.textContent='警示：实际时薪偏低或处于亏损，极易拖垮精力。建议适当提价、缩减单人承诺答疑时长，或引入老学员兼职助教。';
+    } else if(hrs > 100){
+      vd.style.background='#FFFBEB'; vd.style.color='#B45309';
+      vd.textContent='过载提醒：本期投入已超 100 小时（约 3 周全职工作量），务必将高频问答沉淀成文档/FAQ，避免规模一放大就交付崩盘。';
+    } else {
+      vd.style.background='#EEF8F6'; vd.style.color='#0F6B5B';
+      vd.textContent='健康：利润与精力负载平衡良好，可将优秀学员成果沉淀为下一期招生案例。';
+    }
+  }
+  ['cPrice','cNum','cFee','cFix','cMin'].forEach(function(id){ document.getElementById(id).addEventListener('input', updCamp); });
+  updCamp();
+
+  // 30天清单本地保存
+  var storeKey = 'sp02_content_chk_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChk(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChk();
+    });
+  });
+  updateChk();
+})();
+</script>
+</body>
+</html>

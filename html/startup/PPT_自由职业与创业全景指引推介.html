@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPT · 自由职业与创业全景指引（2026–2027 典藏版推介）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg-stage:#0B0F14;
+  --paper:#FAF8F4;
+  --ink:#14181F;
+  --ink-2:#3C434E;
+  --ink-3:#6B7380;
+  --line:#E4DFD4;
+  --teal:#0F766E;
+  --ocean:#0F4C81;
+  --gold:#B45309;
+  --plum:#6B2D5C;
+  --pine:#0B5D63;
+  --terra:#9A3412;
+  --moss:#2D5A43;
+  --steel:#2C3E55;
+  --red:#BE123C;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;background:var(--bg-stage);overflow:hidden;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+
+/* 16:9 舞台居中缩放 */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px 18px 54px;}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex-shrink:0;}
+
+.slide{
+  position:absolute;inset:0;width:1280px;height:720px;
+  background:var(--paper);color:var(--ink);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 28px 80px rgba(0,0,0,.55);
+  padding:52px 66px 48px;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transform:translateX(36px) scale(.985);
+  transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1);
+}
+.slide.active{opacity:1;pointer-events:auto;transform:translateX(0) scale(1);z-index:2;}
+.slide.prev{transform:translateX(-36px) scale(.985);}
+
+/* 深色封面 / 收官页 */
+.slide.dark{
+  background:radial-gradient(900px 520px at 14% 12%,#193047 0%,#0E1722 52%,#090E14 100%);
+  color:#F1F5F9;
+}
+.slide.dark .muted{color:#94A3B8;}
+.slide.dark .eyebrow{color:#F5B962;}
+.slide.dark .eyebrow::before{background:#F5B962;}
+
+/* 通用排版 */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.eyebrow::before{content:"";width:22px;height:2.5px;background:var(--gold);}
+h1.title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:58px;line-height:1.18;letter-spacing:-1px;margin-bottom:20px;}
+h1.title em{font-style:normal;color:#F5B962;}
+h2.st{font-family:"Noto Serif SC",serif;font-weight:900;font-size:38px;line-height:1.24;letter-spacing:-.4px;margin-bottom:10px;}
+h2.st em{font-style:normal;color:var(--ocean);}
+.lead{font-size:18px;color:var(--ink-2);line-height:1.65;max-width:960px;}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:16px;}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);padding-top:14px;border-top:1px solid var(--line);margin-top:auto;}
+.slide.dark .foot{border-top-color:rgba(255,255,255,.12);color:#64748B;}
+.foot .pg{font-weight:700;letter-spacing:1px;}
+
+/* 封面双栏 */
+.cover-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;flex:1;}
+.cover-sub{font-size:20px;color:#CBD5E1;line-height:1.68;margin-bottom:32px;max-width:600px;}
+.cover-stats{display:flex;gap:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);}
+.cs b{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;color:#F5B962;display:block;line-height:1.1;}
+.cs span{font-size:13px;color:#94A3B8;}
+
+/* 卡片与网格 */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 24px;box-shadow:0 2px 10px rgba(20,24,31,.04);}
+.card.top-red{border-top:4px solid var(--red);}
+.card.top-teal{border-top:4px solid var(--teal);}
+.card.top-ocean{border-top:4px solid var(--ocean);}
+.card.top-gold{border-top:4px solid var(--gold);}
+.card .big-num{font-family:"Noto Serif SC",serif;font-size:38px;font-weight:900;color:var(--red);line-height:1.1;margin-bottom:10px;display:block;}
+.card h3{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;margin-bottom:8px;color:var(--ink);}
+.card p{font-size:14.8px;color:var(--ink-2);line-height:1.68;}
+.card ul{margin:10px 0 0 18px;font-size:14.5px;color:var(--ink-2);line-height:1.78;}
+.card li{margin-bottom:5px;}
+
+/* 6本专册彩条卡 */
+.sp-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:19px 20px 17px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(20,24,31,.035);}
+.sp-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--c);}
+.sp-card .sp-id{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--c);margin-bottom:4px;display:flex;justify-content:space-between;}
+.sp-card h4{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin-bottom:5px;color:var(--ink);}
+.sp-card .sp-who{font-size:12px;color:var(--ink-3);margin-bottom:9px;}
+.sp-card p{font-size:13.2px;color:var(--ink-2);line-height:1.6;margin-bottom:9px;}
+.sp-tool{display:inline-block;font-size:11.2px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);padding:2px 8px;border-radius:4px;}
+
+/* 计算器微缩模型卡 */
+.ui-mock{background:#fff;border:1px solid #CBD5E1;border-top:4px solid var(--c,var(--teal));border-radius:10px;padding:18px 20px;box-shadow:0 6px 20px rgba(20,24,31,.06);}
+.ui-mock .ut{font-family:"Noto Serif SC",serif;font-size:15.5px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.ui-mock .ut span{font-family:"Noto Sans SC",sans-serif;font-size:11px;color:var(--ink-3);font-weight:500;}
+.ui-slider{height:6px;background:#E2E8F0;border-radius:99px;margin:10px 0 12px;position:relative;}
+.ui-slider i{display:block;height:6px;border-radius:99px;background:var(--c,var(--teal));width:62%;}
+.ui-slider i::after{content:"";position:absolute;left:62%;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--c,var(--teal));transform:translateX(-50%);}
+.ui-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ui-k{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:8px 10px;}
+.ui-k span{font-size:10.5px;color:var(--ink-3);display:block;}
+.ui-k b{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:900;color:var(--c,var(--ink));}
+
+/* ROI 横向条 */
+.roi-row{display:grid;grid-template-columns:270px 1fr 150px;gap:20px;align-items:center;padding:16px 22px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;box-shadow:0 2px 8px rgba(20,24,31,.03);}
+.roi-l b{font-size:16.5px;display:block;color:var(--ink);margin-bottom:2px;}
+.roi-l span{font-size:12.5px;color:var(--ink-3);}
+.roi-track{height:22px;background:#ECEAE3;border-radius:99px;overflow:hidden;position:relative;}
+.roi-fill{height:100%;border-radius:99px;display:flex;align-items:center;padding-left:12px;font-size:11.5px;font-weight:700;color:#fff;}
+.roi-r{text-align:right;font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;color:var(--teal);}
+
+/* 适合/不适合 */
+.fit-box{border-radius:12px;padding:28px 30px;height:100%;}
+.fit-box.yes{background:#EEF8F6;border:1.5px solid #99F6E4;}
+.fit-box.no{background:#FFF1F2;border:1.5px solid #FECDD3;}
+.fit-box h3{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;margin-bottom:16px;}
+.fit-box.yes h3{color:var(--teal);}
+.fit-box.no h3{color:var(--red);}
+.fit-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:15.5px;line-height:1.6;color:var(--ink-2);}
+.fit-item b{display:block;color:var(--ink);font-size:16.5px;}
+.fit-ico{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;margin-top:2px;}
+.yes .fit-ico{background:var(--teal);}
+.no .fit-ico{background:var(--red);}
+
+/* 底部控制栏 */
+#controls{
+  position:fixed;bottom:0;left:0;right:0;height:48px;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  background:rgba(11,15,20,.92);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,255,255,.08);z-index:50;color:#CBD5E1;font-size:13px;
+}
+.cb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#F1F5F9;padding:5px 13px;border-radius:6px;cursor:pointer;font-size:12.5px;font-family:inherit;transition:background .15s;}
+.cb:hover{background:rgba(255,255,255,.18);}
+#counter{font-weight:700;min-width:68px;text-align:center;color:#F5B962;}
+.hint{position:absolute;right:20px;font-size:11.5px;color:#64748B;}
+#prog-line{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#0F766E,#F5B962);z-index:60;transition:width .25s ease;}
+
+/* 缩略图总览 G */
+#overview{
+  position:fixed;inset:0;background:rgba(9,13,18,.96);z-index:90;
+  padding:32px;display:none;overflow-y:auto;
+}
+#overview.open{display:block;}
+.ov-hd{max-width:1280px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;color:#fff;}
+.ov-grid-ui{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.ov-thumb{background:#18212C;border:2px solid rgba(255,255,255,.12);border-radius:8px;padding:14px 16px;color:#E2E8F0;cursor:pointer;transition:all .15s;}
+.ov-thumb:hover,.ov-thumb.cur{border-color:#F5B962;background:#1E2A38;}
+.ov-thumb span{font-size:11px;font-weight:700;color:#F5B962;display:block;margin-bottom:5px;}
+.ov-thumb b{font-family:"Noto Serif SC",serif;font-size:14.5px;line-height:1.4;display:block;}
+
+/* 16:9 无边距打印导出 PDF */
+@media print{
+  @page{size:1280px 720px landscape;margin:0;}
+  html,body{background:#fff;overflow:visible;height:auto;}
+  #controls,#overview,#prog-line{display:none!important;}
+  #stage{position:static;display:block;padding:0;}
+  #deck{transform:none!important;width:1280px;height:auto;}
+  .slide{position:relative!important;opacity:1!important;pointer-events:auto!important;transform:none!important;box-shadow:none;border-radius:0;page-break-after:always;break-after:page;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog-line"></div>
+
+<div id="stage">
+  <div id="deck">
+
+    <!-- SLIDE 01: 封面 -->
+    <section class="slide dark active" data-title="封面：自由职业与创业全景指引">
+      <div class="cover-grid">
+        <div>
+          <div class="eyebrow">2026–2027 · Complete Operating System</div>
+          <h1 class="title">自由职业与创业<br><em>全景指引</em></h1>
+          <p class="cover-sub">一套帮普通人从兼职破零、自由执业，走向产品化与团队经营的<strong>国内 × 出海全链路实战书库</strong>——不贩卖暴富焦虑，只算清真账、避开真坑。</p>
+          <div class="cover-stats">
+            <div class="cs"><b>2 + 6 册</b><span>通用底座 + 垂直专册</span></div>
+            <div class="cs"><b>18 个</b><span>实时互动测算器</span></div>
+            <div class="cs"><b>32 项</b><span>可追踪行动清单</span></div>
+            <div class="cs"><b>2026-12</b><span>法规费率核校</span></div>
+          </div>
+        </div>
+        <!-- 8 册扇形书脊视觉堆叠 SVG -->
+        <div>
+          <svg viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg" font-family="Noto Serif SC, PingFang SC, sans-serif">
+            <defs>
+              <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+              </filter>
+            </defs>
+            <!-- 后排 6 本专册 -->
+            <g filter="url(#sh)">
+              <rect x="42" y="42" width="132" height="190" rx="8" fill="#2C3E55" stroke="#4F6887" stroke-width="1"/>
+              <text x="58" y="76" font-size="11" fill="#FDE68A" font-weight="700">专册 06</text>
+              <text x="58" y="106" font-size="15.5" fill="#fff" font-weight="700">小硬件与</text>
+              <text x="58" y="128" font-size="15.5" fill="#fff" font-weight="700">自有品牌</text>
+              <rect x="58" y="198" width="44" height="4" rx="2" fill="#D97706"/>
+
+              <rect x="164" y="34" width="132" height="190" rx="8" fill="#2D5A43" stroke="#4A8667" stroke-width="1"/>
+              <text x="180" y="68" font-size="11" fill="#BBF7D0" font-weight="700">专册 05</text>
+              <text x="180" y="98" font-size="15.5" fill="#fff" font-weight="700">本地生活与</text>
+              <text x="180" y="120" font-size="15.5" fill="#fff" font-weight="700">线下服务</text>
+              <rect x="180" y="190" width="44" height="4" rx="2" fill="#A7F3D0"/>
+
+              <rect x="286" y="48" width="132" height="190" rx="8" fill="#9A3412" stroke="#C75C38" stroke-width="1"/>
+              <text x="302" y="82" font-size="11" fill="#FED7AA" font-weight="700">专册 04</text>
+              <text x="302" y="112" font-size="15.5" fill="#fff" font-weight="700">电商与</text>
+              <text x="302" y="134" font-size="15.5" fill="#fff" font-weight="700">实物零售</text>
+              <rect x="302" y="204" width="44" height="4" rx="2" fill="#FDBA74"/>
+            </g>
+            <!-- 中排 3 本专册 -->
+            <g filter="url(#sh)">
+              <rect x="22" y="136" width="136" height="194" rx="8" fill="#1E3A5F" stroke="#456A99" stroke-width="1"/>
+              <text x="38" y="170" font-size="11" fill="#FDE68A" font-weight="700">专册 01</text>
+              <text x="38" y="200" font-size="16" fill="#fff" font-weight="700">专业服务与</text>
+              <text x="38" y="222" font-size="16" fill="#fff" font-weight="700">独立咨询</text>
+              <rect x="38" y="294" width="46" height="4" rx="2" fill="#E9D4AA"/>
+
+              <rect x="162" y="128" width="136" height="194" rx="8" fill="#6B2D5C" stroke="#9B5088" stroke-width="1"/>
+              <text x="178" y="162" font-size="11" fill="#FBCFE8" font-weight="700">专册 02</text>
+              <text x="178" y="192" font-size="16" fill="#fff" font-weight="700">内容 IP 与</text>
+              <text x="178" y="214" font-size="16" fill="#fff" font-weight="700">知识产品</text>
+              <rect x="178" y="286" width="46" height="4" rx="2" fill="#F5D0FE"/>
+
+              <rect x="302" y="138" width="136" height="194" rx="8" fill="#0B5D63" stroke="#2D8A91" stroke-width="1"/>
+              <text x="318" y="172" font-size="11" fill="#A5F3FC" font-weight="700">专册 03</text>
+              <text x="318" y="202" font-size="16" fill="#fff" font-weight="700">软件产品与</text>
+              <text x="318" y="224" font-size="16" fill="#fff" font-weight="700">数字工具</text>
+              <rect x="318" y="296" width="46" height="4" rx="2" fill="#67E8F9"/>
+            </g>
+            <!-- 前排 2 本通用底座 -->
+            <g filter="url(#sh)">
+              <rect x="64" y="238" width="166" height="186" rx="10" fill="#FAF8F4" stroke="#0F766E" stroke-width="3"/>
+              <rect x="64" y="238" width="166" height="8" rx="4" fill="#0F766E"/>
+              <text x="84" y="274" font-size="11.5" fill="#0F766E" font-weight="700">底座册 I · 纸墨青金</text>
+              <text x="84" y="308" font-size="20" fill="#18181B" font-weight="900">国内通用指引</text>
+              <text x="84" y="338" font-size="11.5" fill="#52525B">主体 · 税负 · 社保 · 合同</text>
+              <text x="84" y="396" font-size="11" fill="#0F766E" font-weight="700">含 3 个实时计算器 →</text>
+
+              <rect x="238" y="238" width="166" height="186" rx="10" fill="#F5F7FA" stroke="#0F4C81" stroke-width="3"/>
+              <rect x="238" y="238" width="166" height="8" rx="4" fill="#0F4C81"/>
+              <text x="258" y="274" font-size="11.5" fill="#0F4C81" font-weight="700">底座册 II · 白瓷海图</text>
+              <text x="258" y="308" font-size="20" fill="#0B172A" font-weight="900">出海通用指引</text>
+              <text x="258" y="338" font-size="11.5" fill="#475569">MoR · Stripe · VAT · VAMP</text>
+              <text x="258" y="396" font-size="11" fill="#0F4C81" font-weight="700">含 3 个实时计算器 →</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 官方推介 Deck</span><span class="pg">01 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 02: 痛点共鸣 -->
+    <section class="slide" data-title="痛点：90% 的人不是输在技能">
+      <div class="eyebrow">01 · The Problem</div>
+      <h2 class="st">90% 的自由职业者与早期创业者，<em>不是输在技能不够好</em></h2>
+      <p class="lead">真正让人亏损、耗竭乃至被迫退场的，往往是四个在学校和职场里从来没人教过的商业盲区。</p>
+      <div class="body">
+        <div class="g4">
+          <div class="card top-red">
+            <span class="big-num">01</span>
+            <h3>算错真账</h3>
+            <p>按“前月薪 ÷ 160”低价报价；卖货漏算退货首程运费与仅退款损耗；做 AI 工具忘了重度用户 API 成本反噬。</p>
+          </div>
+          <div class="card top-red">
+            <span class="big-num">02</span>
+            <h3>规则巨变</h3>
+            <p>7,000+ 平台涉税季报、美欧小包免税终结、AI「三轨制」登记备案、Lemon Squeezy 停服——<strong>旧经验已全面过期。</strong></p>
+          </div>
+          <div class="card top-red">
+            <span class="big-num">03</span>
+            <h3>交易失守</h3>
+            <p>零定金开工被需求蔓延拖垮；误入“二清”账户被冻；预付卡忽视 7 天冷静期；忘填 W-8BEN 白扣 30% 预提税。</p>
+          </div>
+          <div class="card top-red">
+            <span class="big-num">04</span>
+            <h3>缺乏资产</h3>
+            <p>所有客源押在单一平台算法上，封号即归零；停手就没有收入，全年陷入“下个月再从零找单”的焦虑循环。</p>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 为什么我们需要一本真正算账的手册</span><span class="pg">02 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 03: 市场空白象限 -->
+    <section class="slide" data-title="破局：市面资料不是太虚就是过期">
+      <div class="eyebrow">02 · Why Existing Resources Fail</div>
+      <h2 class="st">市面上的创业内容，<em>不是太虚，就是早已过期</em></h2>
+      <p class="lead">当你真准备收第一笔钱、办第一张执照或签第一份涉外合同时，绝大多数“干货”都无法直接拿来用。</p>
+      <div class="body">
+        <svg viewBox="0 0 1140 430" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <!-- 象限底色 -->
+          <rect x="80" y="20" width="490" height="175" rx="10" fill="#F1F5F9"/>
+          <rect x="590" y="20" width="490" height="175" rx="10" fill="#EEF8F6" stroke="#0F766E" stroke-width="2.5"/>
+          <rect x="80" y="215" width="490" height="175" rx="10" fill="#F8FAFC"/>
+          <rect x="590" y="215" width="490" height="175" rx="10" fill="#FFFBEB"/>
+
+          <!-- 坐标轴 -->
+          <line x1="80" y1="205" x2="1085" y2="205" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <line x1="580" y1="15" x2="580" y2="398" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="580" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#14181F">← 碎片零散 / 缺少框架                体系化与可落地程度                完整闭环 / 即查即算 →</text>
+          <text x="36" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#14181F" transform="rotate(-90 36 205)">时效准确与专业深度 ↑</text>
+
+          <!-- 左上 -->
+          <text x="115" y="64" font-size="19" font-weight="700" fill="#475569">零散政策新闻 / 公众号单篇</text>
+          <text x="115" y="96" font-size="14.5" fill="#64748B">• 单点规则写得很细，但互相割裂</text>
+          <text x="115" y="124" font-size="14.5" fill="#64748B">• 看完不知道自己当下该先做哪一步</text>
+          <text x="115" y="152" font-size="14.5" fill="#64748B">• 缺乏跨行业、国内出海的对照视角</text>
+
+          <!-- 左下 -->
+          <text x="115" y="259" font-size="19" font-weight="700" fill="#64748B">短视频鸡汤 / “副业暴富”帖</text>
+          <text x="115" y="291" font-size="14.5" fill="#94A3B8">• 晒收入截图不谈成本、退货与税</text>
+          <text x="115" y="319" font-size="14.5" fill="#94A3B8">• 满屏正确废话，明天依然没法开工</text>
+          <text x="115" y="347" font-size="14.5" fill="#94A3B8">• 制造焦虑，最终卖的只是引流课</text>
+
+          <!-- 右下 -->
+          <text x="625" y="259" font-size="19" font-weight="700" fill="#B45309">传统商业书 / 旧版创业教程</text>
+          <text x="625" y="291" font-size="14.5" fill="#78350F">• 偏宏大战略，不教小微个体怎么接单</text>
+          <text x="625" y="319" font-size="14.5" fill="#78350F">• 仍写着“免税小包 / 核定避税 / 旧费率”</text>
+          <text x="625" y="347" font-size="14.5" fill="#78350F">• 纸面静态数字，无法代入自己的账算</text>
+
+          <!-- 右上: 我们 -->
+          <rect x="618" y="38" width="118" height="26" rx="13" fill="#0F766E"/>
+          <text x="677" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">本套指引位置</text>
+          <text x="618" y="96" font-size="23" font-weight="900" fill="#0F766E">《自由职业与创业全景指引》</text>
+          <text x="618" y="128" font-size="15" font-weight="600" fill="#14181F">✓ 2+6 正交体系：兼顾通识与行业刀片级深度</text>
+          <text x="618" y="155" font-size="15" font-weight="600" fill="#14181F">✓ 核校至 2026-12，常青逻辑与动态规则分层</text>
+          <text x="618" y="180" font-size="15" font-weight="600" fill="#14181F">✓ 内嵌 18 个实时计算器 + 可保存清单，拿走即用</text>
+        </svg>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 市场定位</span><span class="pg">03 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 04: 2+6+1 正交矩阵架构 -->
+    <section class="slide" data-title="架构：2+6+1 正交书库矩阵">
+      <div class="eyebrow">03 · Architecture</div>
+      <h2 class="st">「2 + 6 + 1」正交矩阵：<em>彻底解开“广度 vs 深度”的死结</em></h2>
+      <p class="lead">按「地域」拆底座，避免规则混杂；按「商业引擎」拆专册，并把国内与出海放进同一本——激发出极稀缺的同业跨海视角。</p>
+      <div class="body">
+        <svg viewBox="0 0 1140 420" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <!-- 顶层: index.html -->
+          <rect x="270" y="14" width="600" height="72" rx="12" fill="#15181C"/>
+          <text x="570" y="44" text-anchor="middle" font-size="19" font-weight="900" fill="#F5B962">总入口智能书架 · index.html</text>
+          <text x="570" y="70" text-anchor="middle" font-size="13.5" fill="#CBD5E1">3 问选书向导  ·  全套 32 项清单进度同步  ·  2026–2027 政策时间雷达</text>
+
+          <!-- 连线 -->
+          <path d="M 430 86 L 290 132 M 710 86 L 850 132" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- 中层: 2 本底座 -->
+          <rect x="40" y="132" width="500" height="106" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/>
+          <text x="68" y="168" font-size="12.5" font-weight="700" fill="#0F766E">BASE VOLUME I · 纸墨青金（国内通用底座）</text>
+          <text x="68" y="196" font-size="22" font-weight="900" fill="#14181F">《国内自由职业与创业全景指引》</text>
+          <text x="68" y="222" font-size="13.5" fill="#3C434E">主体税负 · 按季免税 · 平台季报 · 灵活就业社保 · 二清红线</text>
+
+          <rect x="600" y="132" width="500" height="106" rx="12" fill="#F0F9FF" stroke="#0F4C81" stroke-width="2.5"/>
+          <text x="628" y="168" font-size="12.5" font-weight="700" fill="#0F4C81">BASE VOLUME II · 白瓷海图（出海通用底座）</text>
+          <text x="628" y="196" font-size="22" font-weight="900" fill="#14181F">《出海自由职业与创业全景指引》</text>
+          <text x="628" y="222" font-size="13.5" fill="#3C434E">MoR vs Stripe · 港/美主体曲线 · W-8BEN · CRS · Visa VAMP</text>
+
+          <!-- 互跳双向箭头 -->
+          <path d="M 544 185 L 596 185" stroke="#B45309" stroke-width="2.5"/>
+          <polygon points="548,180 540,185 548,190" fill="#B45309"/>
+          <polygon points="592,180 600,185 592,190" fill="#B45309"/>
+          <text x="570" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">互跳对照</text>
+
+          <!-- 下层连线 -->
+          <text x="570" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7380">↓ 6 本垂直专册（独立聚焦，零重复搬运，每本均含「国内 + 出海」双视角对照）</text>
+
+          <!-- 6 本专册条带 -->
+          <g>
+            <rect x="40" y="290" width="168" height="112" rx="10" fill="#1E3A5F"/>
+            <text x="56" y="320" font-size="11.5" fill="#E9D4AA" font-weight="700">专册 01</text>
+            <text x="56" y="348" font-size="17" fill="#fff" font-weight="700">专业服务与</text>
+            <text x="56" y="370" font-size="17" fill="#fff" font-weight="700">独立咨询</text>
+            <text x="56" y="391" font-size="10.8" fill="#C5D5E8">第一梯队 · 核心</text>
+
+            <rect x="218" y="290" width="168" height="112" rx="10" fill="#6B2D5C"/>
+            <text x="234" y="320" font-size="11.5" fill="#FBCFE8" font-weight="700">专册 02</text>
+            <text x="234" y="348" font-size="17" fill="#fff" font-weight="700">内容 IP 与</text>
+            <text x="234" y="370" font-size="17" fill="#fff" font-weight="700">知识产品</text>
+            <text x="234" y="391" font-size="10.8" fill="#F3E2EF">第一梯队 · 核心</text>
+
+            <rect x="396" y="290" width="168" height="112" rx="10" fill="#0B5D63"/>
+            <text x="412" y="320" font-size="11.5" fill="#A5F3FC" font-weight="700">专册 03</text>
+            <text x="412" y="348" font-size="17" fill="#fff" font-weight="700">软件产品与</text>
+            <text x="412" y="370" font-size="17" fill="#fff" font-weight="700">数字工具</text>
+            <text x="412" y="391" font-size="10.8" fill="#D7EEF0">第一梯队 · 核心</text>
+
+            <rect x="574" y="290" width="168" height="112" rx="10" fill="#9A3412"/>
+            <text x="590" y="320" font-size="11.5" fill="#FED7AA" font-weight="700">专册 04</text>
+            <text x="590" y="348" font-size="17" fill="#fff" font-weight="700">电商与</text>
+            <text x="590" y="370" font-size="17" fill="#fff" font-weight="700">实物零售</text>
+            <text x="590" y="391" font-size="10.8" fill="#FDE6DC">第一梯队 · 核心</text>
+
+            <rect x="752" y="290" width="168" height="112" rx="10" fill="#2D5A43"/>
+            <text x="768" y="320" font-size="11.5" fill="#BBF7D0" font-weight="700">专册 05</text>
+            <text x="768" y="348" font-size="17" fill="#fff" font-weight="700">本地生活与</text>
+            <text x="768" y="370" font-size="17" fill="#fff" font-weight="700">线下服务</text>
+            <text x="768" y="391" font-size="10.8" fill="#DCECE3">第二梯队 · 特色</text>
+
+            <rect x="930" y="290" width="170" height="112" rx="10" fill="#2C3E55"/>
+            <text x="946" y="320" font-size="11.5" fill="#FDE68A" font-weight="700">专册 06</text>
+            <text x="946" y="348" font-size="17" fill="#fff" font-weight="700">小硬件与</text>
+            <text x="946" y="370" font-size="17" fill="#fff" font-weight="700">自有品牌</text>
+            <text x="946" y="391" font-size="10.8" fill="#DCE4EE">第二梯队 · 特色</text>
+          </g>
+        </svg>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 清晰无冗余的「2+6+1」知识架构</span><span class="pg">04 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 05: 四阶段自然演进 -->
+    <section class="slide" data-title="理念：不鼓吹裸辞，按阶段自然生长">
+      <div class="eyebrow">04 · Philosophy</div>
+      <h2 class="st">不鼓吹辞职豪赌：<em>兼职到团队，是自然长出来的</em></h2>
+      <p class="lead">每一册都贯穿同一条成长光谱——不神化“一人公司”，也不催你盲目招人。停在任何舒服且盈利的阶段都是好选择。</p>
+      <div class="body">
+        <svg viewBox="0 0 1140 365" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <!-- 阶梯 1 -->
+          <rect x="20" y="206" width="256" height="134" rx="12" fill="#ECEAE3" stroke="#C8C2B5" stroke-width="1.5"/>
+          <text x="42" y="242" font-size="12" font-weight="700" fill="#64748B">STAGE 01 · 兼职试水</text>
+          <text x="42" y="274" font-size="22" font-weight="900" fill="#14181F">保住主业 · 验证需求</text>
+          <text x="42" y="302" font-size="13.5" fill="#3C434E">不囤货、不盲目注册公司</text>
+          <text x="42" y="324" font-size="13" font-weight="700" fill="#0F766E">✓ 拿到第 1 笔陌生人付款</text>
+
+          <!-- 阶梯 2 -->
+          <rect x="302" y="148" width="256" height="192" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+          <text x="324" y="184" font-size="12" font-weight="700" fill="#B45309">STAGE 02 · 自由职业</text>
+          <text x="324" y="216" font-size="22" font-weight="900" fill="#14181F">凭手艺 · 稳住现金</text>
+          <text x="324" y="246" font-size="13.5" fill="#3C434E">逆向报价 + 40-40-20 合同</text>
+          <text x="324" y="270" font-size="13.5" fill="#3C434E">三账隔离 + 灵活就业社保</text>
+          <text x="324" y="316" font-size="13" font-weight="700" fill="#B45309">✓ 连续 3 月收入覆盖开支</text>
+
+          <!-- 阶梯 3 -->
+          <rect x="584" y="88" width="256" height="252" rx="12" fill="#EEF8F6" stroke="#99F6E4" stroke-width="2"/>
+          <text x="606" y="124" font-size="12" font-weight="700" fill="#0F766E">STAGE 03 · 产品化 / 协作</text>
+          <text x="606" y="156" font-size="22" font-weight="900" fill="#14181F">卖标准件 · 弹性杠杆</text>
+          <text x="606" y="188" font-size="13.5" fill="#3C434E">打包课程/模板/工具/月费顾问</text>
+          <text x="606" y="212" font-size="13.5" fill="#3C434E">借助 AI 与外包网放大产能</text>
+          <text x="606" y="236" font-size="13.5" fill="#3C434E">客户归自己，摆脱纯卖工时</text>
+          <text x="606" y="316" font-size="13" font-weight="700" fill="#0F766E">✓ 停手 30 天仍有营收进账</text>
+
+          <!-- 阶梯 4 -->
+          <rect x="866" y="24" width="254" height="316" rx="12" fill="#F0F9FF" stroke="#0F4C81" stroke-width="2"/>
+          <text x="888" y="60" font-size="12" font-weight="700" fill="#0F4C81">STAGE 04 · 团队与公司</text>
+          <text x="888" y="92" font-size="22" font-weight="900" fill="#14181F">组织杠杆 · 风险隔离</text>
+          <text x="888" y="124" font-size="13.5" fill="#3C434E">有限公司 + 专票 / 跨境主体</text>
+          <text x="888" y="148" font-size="13.5" fill="#3C434E">承接溢出订单与大企业合同</text>
+          <text x="888" y="172" font-size="13.5" fill="#3C434E">SOP 分工、账期与备货管控</text>
+          <text x="888" y="316" font-size="13" font-weight="700" fill="#0F4C81">✓ 脱离一线团队仍稳盈利</text>
+
+          <!-- 上升趋势虚线 -->
+          <path d="M 140 190 Q 520 90 980 12" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="8 6"/>
+        </svg>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 核心原则：组织复杂度匹配收入规模</span><span class="pg">05 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 06: 底座双册亮点 -->
+    <section class="slide" data-title="底座双册：先把地盘与资金规则焊死">
+      <div class="eyebrow">05 · Base Volumes</div>
+      <h2 class="st">两本通用底座：<em>帮你一次性打通主体、资金、财税与风控</em></h2>
+      <div class="body">
+        <div class="g2">
+          <div class="card top-teal" style="padding:30px 32px;">
+            <span style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:1.4px;">底座册 I · 纸墨青金</span>
+            <h3 style="font-size:26px;margin:8px 0 14px;">《国内自由职业与创业全景指引》</h3>
+            <ul>
+              <li><strong>8 类主流收入形态横评：</strong>从技能服务到硬件品牌一屏定位</li>
+              <li><strong>2026 最新税负与主体算账：</strong>个体户 ≤200 万减半、<strong>按季 30 万免税技巧</strong>、小微 5% 与 500 万一般纳税人门槛</li>
+              <li><strong>在职合规与社保不断档：</strong>防职务作品纠纷 + 取消户籍限制灵活就业参保</li>
+              <li><strong>交易与风险护城河：</strong>二清红线、主流平台费率/账期表、<strong>合同 6 条必写清单</strong>、禁强制“仅退款”实务边界</li>
+              <li><strong>离职前 4 道财务安全门</strong> + 3 大真实经营样本 + 90 天行动清单</li>
+            </ul>
+          </div>
+          <div class="card top-ocean" style="padding:30px 32px;">
+            <span style="font-size:12px;font-weight:700;color:var(--ocean);letter-spacing:1.4px;">底座册 II · 白瓷海图</span>
+            <h3 style="font-size:26px;margin:8px 0 14px;">《出海自由职业与创业全景指引》</h3>
+            <ul>
+              <li><strong>卖方归属核心课：</strong>Platform / MoR（代管税务与拒付） / PSP 直连全景对比</li>
+              <li><strong>通道与卡组实操：</strong>Creem / Paddle / Dodo / Stripe HK·US / PayPal / 连连·万里汇 / 汇丰蓝狮子与 <code>833/888</code> 后缀铁律</li>
+              <li><strong>硬核税务与预警：</strong><strong>港企 vs 个体户 180 万折点曲线</strong>、W-8BEN 免 30% 预扣、美国 LLC <strong>Form 5472 $25k 警告</strong>、CRS 汇算</li>
+              <li><strong>2026 关键风控：</strong>Visa VAMP <strong>1.5%</strong> 拒付双计数公式、Lemon Squeezy 停服迁移</li>
+              <li><strong>美元保底报价</strong> + 双币种三本账 + 90 天冷启动清单</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 两本底座册支持顶部与文末无缝互跳</span><span class="pg">06 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 07: 六本垂直专册矩阵 -->
+    <section class="slide" data-title="六本垂直专册：刀片级行业深度">
+      <div class="eyebrow">06 · Specialist Volumes</div>
+      <h2 class="st">六本垂直专册：<em>不套换皮模板，每本直击该行生死命门</em></h2>
+      <div class="body">
+        <div class="g3">
+          <div class="sp-card" style="--c:#1E3A5F;">
+            <div class="sp-id"><span>专册 01 · 核心</span><span>国内 + 出海</span></div>
+            <h4>专业服务与独立咨询</h4>
+            <div class="sp-who">设计 · 开发 · 写作 · 财税/营销顾问 · AI 代搭</div>
+            <p>价值金字塔、黄金定位公式、三档提案法、拒白嫖话术、双地合同 6 条与工作室分包统筹。</p>
+            <span class="sp-tool">含：Retainer 报价 + 协作毛利器</span>
+          </div>
+          <div class="sp-card" style="--c:#6B2D5C;">
+            <div class="sp-id"><span>专册 02 · 核心</span><span>国内 + 出海</span></div>
+            <h4>内容 IP 与知识产品</h4>
+            <div class="sp-who">自媒体 · 贴图 · Newsletter · 陪跑 · 模板课</div>
+            <p>垂类打分卡、一鱼多吃、<strong>GB 45438-2025 AI 标识</strong>、企微/邮箱漏斗、小报童/星球/小鹅通临界。</p>
+            <span class="sp-tool">含：工具成本 + 陪跑时薪器</span>
+          </div>
+          <div class="sp-card" style="--c:#0B5D63;">
+            <div class="sp-id"><span>专册 03 · 核心</span><span>国内 + 出海</span></div>
+            <h4>软件产品与数字工具</h4>
+            <div class="sp-who">Web SaaS · App · 小程序 · 扩展 · AI 应用</div>
+            <p>7 天零代码验证、API 成本四道防火墙、计费陷阱、<strong>2026 国内 AI「三轨制」合规</strong>与微 SaaS 估值。</p>
+            <span class="sp-tool">含：API 压测 + MRR 复利器</span>
+          </div>
+          <div class="sp-card" style="--c:#9A3412;">
+            <div class="sp-id"><span>专册 04 · 核心</span><span>国内 + 出海</span></div>
+            <h4>电商与实物零售</h4>
+            <div class="sp-who">货架/直播 · Amazon · TikTok · 独立站 POD</div>
+            <p><strong>美 $800 / 欧 €150 小包免税终结重组</strong>、DD+7 与 3.5% 燃油费、量化测款淘汰线、仅退款/TRO 防护。</p>
+            <span class="sp-tool">含：全栈成本 + 备货压资器</span>
+          </div>
+          <div class="sp-card" style="--c:#2D5A43;">
+            <div class="sp-id"><span>专册 05 · 特色</span><span>国内 + 海外</span></div>
+            <h4>本地生活与线下服务</h4>
+            <div class="sp-who">轻上门 · 工作室 · 美业 · 宠物 · 轻餐饮</div>
+            <p>无店上门先验、租约消防排雷、<strong>抖省省新费率与团购转会员飞轮</strong>、法释〔2025〕4号预付卡新规。</p>
+            <span class="sp-tool">含：保本额 + 团购回本器</span>
+          </div>
+          <div class="sp-card" style="--c:#2C3E55;">
+            <div class="sp-id"><span>专册 06 · 特色</span><span>国内 + 全球</span></div>
+            <h4>小硬件与自有品牌</h4>
+            <div class="sp-who">开发板 · DIY 套件 · 消费电子 · 软硬结合</div>
+            <p>EVT→MP 量产管线、公模/铝模/钢模、3C/SRRC/CE/FCC、<strong>EU CRA 2026–2027 新规</strong>与 KS/IGG 众筹。</p>
+            <span class="sp-tool">含：模具摊销 + 众筹实收器</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 每本专册附 2 个真实案例、6 大暗坑与可复制/可勾选模板</span><span class="pg">07 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 08: 互动工具箱 -->
+    <section class="slide" data-title="差异化：不是电子书，是 18 个实时计算器">
+      <div class="eyebrow">07 · Interactive Toolbox</div>
+      <h2 class="st">不是“看完即忘”的 PDF，<em>而是一套离线可运行的工具箱</em></h2>
+      <p class="lead">双击 HTML 即开、<strong>无需联网、无需注册、零年费订阅</strong>。拖动滑块直接代入你的真实数据，一秒看清红黄绿经营结论。</p>
+      <div class="body">
+        <div class="g2" style="gap:18px;">
+          <div class="ui-mock" style="--c:#0F766E;">
+            <div class="ut">主体税负实时对比器<span>底座册 I · 含 1% 增值税自动判定</span></div>
+            <div class="ui-slider"><i style="width:38%;"></i></div>
+            <div class="ui-kpis">
+              <div class="ui-k"><span>自然人劳务</span><b>¥20.6 万</b></div>
+              <div class="ui-k"><span>个体户减半</span><b>¥6.2 万</b></div>
+            </div>
+          </div>
+          <div class="ui-mock" style="--c:#0F4C81;">
+            <div class="ut">MoR vs Stripe 临界计算器<span>底座册 II · 含港/美主体年费</span></div>
+            <div class="ui-slider"><i style="width:45%;"></i></div>
+            <div class="ui-kpis">
+              <div class="ui-k"><span>Creem MoR（免公司）</span><b>$3,115</b></div>
+              <div class="ui-k"><span>Stripe HK + 港企</span><b>$4,390</b></div>
+            </div>
+          </div>
+          <div class="ui-mock" style="--c:#6B2D5C;">
+            <div class="ut">知识付费工具成本对比器<span>专册 02 · 含 iOS 通道差</span></div>
+            <div class="ui-slider"><i style="width:65%;"></i></div>
+            <div class="ui-kpis">
+              <div class="ui-k"><span>小报童（年销30万）</span><b>¥45,000</b></div>
+              <div class="ui-k"><span>小鹅通专业版</span><b>¥15,600</b></div>
+            </div>
+          </div>
+          <div class="ui-mock" style="--c:#9A3412;">
+            <div class="ut">电商全栈 &amp; 备货压资测算器<span>专册 04 · 含首程运费沉没</span></div>
+            <div class="ui-slider"><i style="width:74%;"></i></div>
+            <div class="ui-kpis">
+              <div class="ui-k"><span>总资金占用天数</span><b>81 天</b></div>
+              <div class="ui-k"><span>须备流动周转金</span><b>¥9.1 万</b></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:14px;justify-content:center;font-size:14px;color:var(--ink-2);font-weight:600;">
+          <span>＋ 3 问智能选书向导</span><span>·</span>
+          <span>＋ 32 项跨页自动同步行动清单</span><span>·</span>
+          <span>＋ 一键复制沟通/案例模板</span><span>·</span>
+          <span>＋ 100% 本地隐私安全</span>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 真正把“方法论”变成“随时可算的决策台”</span><span class="pg">08 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 09: 2026-2027 政策时间轴 -->
+    <section class="slide" data-title="时效性：紧贴 2026–2027 关键规则变局">
+      <div class="eyebrow">08 · Why Now</div>
+      <h2 class="st">2026–2027 规则大洗牌：<em>信息滞后一天，学费多交一笔</em></h2>
+      <p class="lead">本套指引核校至 <strong>2026 年 12 月</strong>，并独创“常青原理 + 动态规则快照”双层结构，关键截止节点一目了然：</p>
+      <div class="body">
+        <svg viewBox="0 0 1140 310" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <!-- 主时间轴线 -->
+          <line x1="40" y1="155" x2="1100" y2="155" stroke="#14181F" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- 节点 1 (上) -->
+          <circle cx="110" cy="155" r="9" fill="#0F766E" stroke="#FAF8F4" stroke-width="3"/>
+          <line x1="110" y1="146" x2="110" y2="112" stroke="#0F766E" stroke-width="2"/>
+          <rect x="20" y="22" width="180" height="88" rx="8" fill="#fff" stroke="#0F766E" stroke-width="1.5"/>
+          <text x="34" y="46" font-size="12" font-weight="700" fill="#0F766E">2026-02 / 03</text>
+          <text x="34" y="68" font-size="14" font-weight="700" fill="#14181F">禁强推仅退款 &amp;</text>
+          <text x="34" y="88" font-size="14" font-weight="700" fill="#14181F">AI 三轨制合规落地</text>
+
+          <!-- 节点 2 (下) -->
+          <circle cx="285" cy="155" r="9" fill="#0B5D63" stroke="#FAF8F4" stroke-width="3"/>
+          <line x1="285" y1="164" x2="285" y2="198" stroke="#0B5D63" stroke-width="2"/>
+          <rect x="195" y="198" width="180" height="88" rx="8" fill="#fff" stroke="#0B5D63" stroke-width="1.5"/>
+          <text x="209" y="222" font-size="12" font-weight="700" fill="#0B5D63">2026-07 / 08 / 09</text>
+          <text x="209" y="244" font-size="14" font-weight="700" fill="#14181F">欧 €3 新关税 · 个人虚拟</text>
+          <text x="209" y="264" font-size="14" font-weight="700" fill="#14181F">支付 · EU CRA 24h 上报</text>
+
+          <!-- 节点 3 (上) -->
+          <circle cx="465" cy="155" r="10" fill="#BE123C" stroke="#FAF8F4" stroke-width="3"/>
+          <line x1="465" y1="145" x2="465" y2="112" stroke="#BE123C" stroke-width="2"/>
+          <rect x="370" y="22" width="190" height="88" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+          <text x="384" y="46" font-size="12" font-weight="700" fill="#BE123C">2026-12-31（紧迫）</text>
+          <text x="384" y="68" font-size="14" font-weight="700" fill="#14181F">PayPal 中国 0.5%</text>
+          <text x="384" y="88" font-size="14" font-weight="700" fill="#14181F">结汇优惠到期恢复 1%</text>
+
+          <!-- 节点 4 (下) -->
+          <circle cx="645" cy="155" r="10" fill="#BE123C" stroke="#FAF8F4" stroke-width="3"/>
+          <line x1="645" y1="165" x2="645" y2="198" stroke="#BE123C" stroke-width="2"/>
+          <rect x="550" y="198" width="190" height="88" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+          <text x="564" y="222" font-size="12" font-weight="700" fill="#BE123C">2027-02 / 03</text>
+          <text x="564" y="244" font-size="14" font-weight="700" fill="#14181F">YouTube 门槛翻倍 ·</text>
+          <text x="564" y="264" font-size="14" font-weight="700" fill="#14181F">Lemon Squeezy 停服</text>
+
+          <!-- 节点 5 (上) -->
+          <circle cx="835" cy="155" r="9" fill="#9A3412" stroke="#FAF8F4" stroke-width="3"/>
+          <line x1="835" y1="146" x2="835" y2="112" stroke="#9A3412" stroke-width="2"/>
+          <rect x="742" y="22" width="186" height="88" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+          <text x="756" y="46" font-size="12" font-weight="700" fill="#B45309">2027-07-01</text>
+          <text x="756" y="68" font-size="14" font-weight="700" fill="#14181F">美国 $800 小包免税</text>
+          <text x="756" y="88" font-size="14" font-weight="700" fill="#14181F">法定永久废除</text>
+
+          <!-- 节点 6 (下) -->
+          <circle cx="1015" cy="155" r="9" fill="#2C3E55" stroke="#FAF8F4" stroke-width="3"/>
+          <line x1="1015" y1="164" x2="1015" y2="198" stroke="#2C3E55" stroke-width="2"/>
+          <rect x="920" y="198" width="196" height="88" rx="8" fill="#fff" stroke="#2C3E55" stroke-width="1.5"/>
+          <text x="934" y="222" font-size="12" font-weight="700" fill="#2C3E55">2027-12</text>
+          <text x="934" y="244" font-size="14" font-weight="700" fill="#14181F">EU CRA 全面强制 ·</text>
+          <text x="934" y="264" font-size="14" font-weight="700" fill="#14181F">国内阶段税优本轮到期</text>
+        </svg>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 所有法规与费率均附官方文号与核校日期</span><span class="pg">09 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 10: ROI 价值锚定 -->
+    <section class="slide" data-title="回报率：避开任意一个坑，价值抵回几十套">
+      <div class="eyebrow">09 · Return on Investment</div>
+      <h2 class="st">避开任意一个实操误区，<em>省下的钱都远超手册价值</em></h2>
+      <p class="lead">这套指引不是消费品，而是能直接帮你算账、挡罚单、少交冤枉税的经营保险。</p>
+      <div class="body">
+        <div class="roi-row">
+          <div class="roi-l"><b>选对经营主体（年利润 60 万）</b><span>个体户减半 vs 自然人劳务无法抵成本</span></div>
+          <div class="roi-track"><div class="roi-fill" style="width:94%;background:linear-gradient(90deg,#0F766E,#14B8A6);">每年合法少交</div></div>
+          <div class="roi-r">≈ ¥14.4 万</div>
+        </div>
+        <div class="roi-row">
+          <div class="roi-l"><b>避免美国 LLC 漏报 Form 5472</b><span>哪怕全年零收入也必须年报</span></div>
+          <div class="roi-track"><div class="roi-fill" style="width:100%;background:linear-gradient(90deg,#BE123C,#E11D48);">单份漏报罚金上限</div></div>
+          <div class="roi-r" style="color:var(--red);">$25,000</div>
+        </div>
+        <div class="roi-row">
+          <div class="roi-l"><b>填妥 W-8BEN 声明身份</b><span>海外平台 / 美国直客收款（按年收 $2 万计）</span></div>
+          <div class="roi-track"><div class="roi-fill" style="width:62%;background:linear-gradient(90deg,#0F4C81,#0E7490);">免被默认预扣 30%</div></div>
+          <div class="roi-r" style="color:var(--ocean);">省 $6,000</div>
+        </div>
+        <div class="roi-row">
+          <div class="roi-l"><b>选对知识付费工具（年销 30 万）</b><span>小鹅通专业版 vs 小报童固定 15%</span></div>
+          <div class="roi-track"><div class="roi-fill" style="width:46%;background:linear-gradient(90deg,#6B2D5C,#9D4E89);">每年净省工具费</div></div>
+          <div class="roi-r" style="color:var(--plum);">≈ ¥2.9 万</div>
+        </div>
+        <div class="roi-row" style="margin-bottom:0;">
+          <div class="roi-l"><b>前期算透硬件模具与认证摊销</b><span>或提前识别负毛利电商/低价团购</span></div>
+          <div class="roi-track"><div class="roi-fill" style="width:76%;background:linear-gradient(90deg,#B45309,#D97706);">挡住盲目投入</div></div>
+          <div class="roi-r" style="color:var(--gold);">数万–十余万</div>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 以上金额均来自各册已验证算例与官方规则</span><span class="pg">10 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 11: 诚实人群筛选 -->
+    <section class="slide" data-title="适配度：适合谁，不适合谁">
+      <div class="eyebrow">10 · Who It Is For</div>
+      <h2 class="st">诚实的筛选，<em>比夸大承诺更重要</em></h2>
+      <div class="body">
+        <div class="g2" style="gap:28px;">
+          <div class="fit-box yes">
+            <h3>✓ 强烈适合你，如果：</h3>
+            <div class="fit-item"><span class="fit-ico">✓</span><div><b>在职想开启第二曲线</b>不想盲目裸辞，想用最低成本验证第一笔陌生人付费，同时避开职务作品红线。</div></div>
+            <div class="fit-item"><span class="fit-ico">✓</span><div><b>已独立但陷入“忙而焦虑”</b>觉得自己报价低、怕改需求、理不清税负与社保，想升级为套餐/顾问/轻协作。</div></div>
+            <div class="fit-item"><span class="fit-ico">✓</span><div><b>准备出海赚取结构性溢价</b>搞不清 MoR、Stripe、港/美主体、VAT 和拒付红线，需要一套可靠导航图。</div></div>
+            <div class="fit-item"><span class="fit-ico">✓</span><div><b>在做内容 / 软件 / 电商 / 实体</b>厌倦了东拼西凑碎片帖，想要一份能随时查数、直接算账的案头工具书。</div></div>
+          </div>
+          <div class="fit-box no">
+            <h3>✗ 不太适合你，如果：</h3>
+            <div class="fit-item"><span class="fit-ico">×</span><div><b>期待“零付出躺赚偏方”</b>本套指引不卖神奇暴富项目，只帮你看清商业真相、算准盈亏与提高胜率。</div></div>
+            <div class="fit-item"><span class="fit-ico">×</span><div><b>寻找灰产、逃税或挂靠门路</b>全套严格站在合法合规基线上，直面平台报送、CRS 与最新法规。</div></div>
+            <div class="fit-item"><span class="fit-ico">×</span><div><b>只想收藏吃灰、不愿动手算账</b>书里内置了 18 个计算器和 32 项落地勾选，真正收益来自按步执行。</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 理性决策，长期主义</span><span class="pg">11 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 12: 收官 CTA -->
+    <section class="slide dark" data-title="收官：开启你的清晰经营之路">
+      <div class="body" style="align-items:center;text-align:center;">
+        <div class="eyebrow" style="margin-bottom:18px;">Complete 8-Volume Suite · Ready Now</div>
+        <h1 class="title" style="font-size:52px;margin-bottom:18px;">把试错成本留在纸面上，<br>把真金白银留在<em>口袋里</em>。</h1>
+        <p class="cover-sub" style="max-width:740px;margin:0 auto 34px;font-size:19px;">一次拥有 <strong>9 个精致离线 HTML 文件</strong>（智能总入口 + 2 本通用底座 + 6 本垂直专册），永久保存在你的电脑或平板，无广告、无年费、随时查算。</p>
+
+        <div style="display:flex;gap:22px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin-bottom:32px;">
+          <div style="background:rgba(255,255,255,.06);border:1.5px solid rgba(245,185,98,.6);border-radius:14px;padding:24px 44px;min-width:310px;">
+            <div style="font-size:12.5px;font-weight:700;color:#F5B962;letter-spacing:1.6px;margin-bottom:6px;">全套 8 册典藏版 · 建议发售槽位</div>
+            <div style="font-family:'Noto Serif SC',serif;font-size:44px;font-weight:900;color:#fff;line-height:1.15;">¥ [填入定价]</div>
+            <div style="font-size:13px;color:#94A3B8;margin-top:8px;">例：早鸟 ¥199 ｜ 日常 ¥299 ｜ 含单册拆售选项</div>
+          </div>
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px 36px;text-align:left;min-width:300px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:15px;color:#E2E8F0;">
+            <div>✓ &nbsp;<strong>即买即用：</strong>解压双击 <code>index.html</code> 即可使用</div>
+            <div>✓ &nbsp;<strong>跨端适配：</strong>电脑、平板、手机均清晰流畅</div>
+            <div>✓ &nbsp;<strong>行动保障：</strong>内嵌 18 个实时计算器 + 可抄模板</div>
+          </div>
+        </div>
+
+        <div style="display:inline-flex;align-items:center;gap:12px;background:#F5B962;color:#0E1722;font-size:18px;font-weight:900;padding:14px 40px;border-radius:999px;letter-spacing:.5px;box-shadow:0 10px 30px rgba(245,185,98,.3);">
+          立即获取全套指引 → [填入二维码 / 购买链接]
+        </div>
+      </div>
+      <div class="foot"><span>自由职业与创业全景指引 · 2026 年 12 月核校定稿</span><span class="pg">12 / 12</span></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 底部放映控制栏 -->
+<div id="controls">
+  <button class="cb" id="btnPrev" type="button">← 上一页</button>
+  <span id="counter">01 / 12</span>
+  <button class="cb" id="btnNext" type="button">下一页 →</button>
+  <button class="cb" id="btnGrid" type="button">总览 (G)</button>
+  <button class="cb" id="btnFull" type="button">全屏 (F)</button>
+  <span class="hint">快捷键：← → / 空格翻页 · G 总览 · F 全屏</span>
+</div>
+
+<!-- 缩略图总览层 -->
+<div id="overview">
+  <div class="ov-hd">
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:20px;">幻灯片总览（点击跳转）</h3>
+    <button class="cb" id="btnCloseOv" type="button">关闭 (Esc)</button>
+  </div>
+  <div class="ov-grid-ui" id="ovGrid"></div>
+</div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var cur = 0;
+
+  // 等比缩放 1280×720 适应窗口
+  function fit(){
+    var w = window.innerWidth - 36;
+    var h = window.innerHeight - 72;
+    var s = Math.min(w / 1280, h / 720, 1.35);
+    deck.style.transform = 'scale(' + Math.max(0.3, s) + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // 构建缩略图总览
+  var ovGrid = document.getElementById('ovGrid');
+  slides.forEach(function(sl, i){
+    var d = document.createElement('div');
+    d.className = 'ov-thumb';
+    d.innerHTML = '<span>SLIDE ' + String(i+1).padStart(2,'0') + '</span><b>' + (sl.getAttribute('data-title') || '') + '</b>';
+    d.addEventListener('click', function(){ go(i); toggleOv(false); });
+    ovGrid.appendChild(d);
+  });
+
+  function go(idx){
+    idx = Math.max(0, Math.min(total - 1, idx));
+    cur = idx;
+    slides.forEach(function(sl, i){
+      sl.classList.remove('active','prev');
+      if(i === cur) sl.classList.add('active');
+      else if(i < cur) sl.classList.add('prev');
+    });
+    document.getElementById('counter').textContent = String(cur+1).padStart(2,'0') + ' / ' + total;
+    document.getElementById('prog-line').style.width = ((cur+1)/total*100) + '%';
+    Array.from(ovGrid.children).forEach(function(th, i){
+      th.classList.toggle('cur', i === cur);
+    });
+  }
+
+  function toggleOv(force){
+    var ov = document.getElementById('overview');
+    var open = typeof force === 'boolean' ? force : !ov.classList.contains('open');
+    ov.classList.toggle('open', open);
+  }
+
+  function toggleFull(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', function(){ go(cur - 1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('btnGrid').addEventListener('click', function(){ toggleOv(); });
+  document.getElementById('btnCloseOv').addEventListener('click', function(){ toggleOv(false); });
+  document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); go(cur + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
+    else if(e.key === 'Home'){ go(0); }
+    else if(e.key === 'End'){ go(total - 1); }
+    else if(e.key === 'g' || e.key === 'G'){ toggleOv(); }
+    else if(e.key === 'f' || e.key === 'F'){ toggleFull(); }
+    else if(e.key === 'Escape'){ toggleOv(false); }
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>

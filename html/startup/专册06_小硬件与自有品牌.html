@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专册 06 · 小硬件与自有品牌实战指引（国内 + 全球）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface-2:#ECEEF2; --surface-3:#F8F9FB;
+  --line:#E1E5EB; --line-strong:#C7CED8;
+  --ink:#141920; --ink-2:#36404D; --ink-3:#657181;
+  --steel:#2C3E55; --steel-soft:#F1F4F8; --steel-bd:#C3CFDE;
+  --copper:#B45309; --copper-soft:#FFFBEB; --copper-bd:#FDE68A;
+  --em:#0F6B5B; --em-soft:#EEF8F6; --em-bd:#B4DED5;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:10px;
+  --shadow:0 1px 2px rgba(20,25,32,.04),0 3px 10px rgba(20,25,32,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(44,62,85,.14);}
+a{color:var(--steel);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--steel),var(--copper));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(245,246,248,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--copper);}
+nav a{font-size:13px;font-weight:500;color:var(--ink-3);flex-shrink:0;}
+nav a:hover{color:var(--steel);text-decoration:none;}
+.base-links{margin-left:auto;display:flex;gap:7px;flex-shrink:0;}
+.base-pill{font-size:11.6px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);}
+.base-pill:hover{border-color:var(--steel);color:var(--steel);text-decoration:none;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 300px at 8% 0%,rgba(44,62,85,.07),transparent 70%),radial-gradient(540px 260px at 90% 15%,rgba(180,83,9,.05),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.5px;letter-spacing:2.4px;font-weight:700;color:var(--steel);text-transform:uppercase;margin-bottom:12px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.5vw,45px);line-height:1.22;letter-spacing:-.4px;margin-bottom:14px;}
+h1 em{font-style:normal;color:var(--copper);border-bottom:3px solid var(--copper-bd);}
+.hero-sub{font-size:13.8px;font-weight:600;color:var(--ink-3);margin-bottom:12px;}
+.hero-lead{font-size:16.2px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:20px;}
+
+.alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px;}
+.al{background:var(--red-soft);border:1px solid var(--red-bd);border-radius:8px;padding:11px 15px;font-size:12.6px;line-height:1.58;color:var(--ink-2);}
+.al.amber{background:var(--copper-soft);border-color:var(--copper-bd);}
+.al b{display:block;font-size:11.8px;color:var(--red);margin-bottom:3px;}
+.al.amber b{color:var(--copper);}
+
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;}
+.ov{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--steel);border-radius:8px;padding:13px 16px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s;}
+.ov:hover{transform:translateY(-2px);border-color:var(--copper);text-decoration:none;}
+.ov .n{font-size:10.8px;font-weight:700;color:var(--steel);letter-spacing:1px;display:block;margin-bottom:3px;}
+.ov .t{font-family:"Noto Serif SC",serif;font-size:15.2px;font-weight:700;color:var(--ink);display:block;margin-bottom:3px;}
+.ov .d{font-size:12.4px;color:var(--ink-3);line-height:1.48;display:block;}
+
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+.meta span{font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.meta span strong{color:var(--steel);}
+
+/* 宽幅对称双栏 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--steel);font-weight:700;border-left-color:var(--steel);background:var(--steel-soft);}
+
+/* 章节 */
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;}
+section:last-of-type{border-bottom:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.6px;font-weight:700;letter-spacing:1.2px;color:var(--steel);text-transform:uppercase;margin-bottom:9px;}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--steel);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(23px,2.3vw,31px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:15.8px;color:var(--ink-2);margin-bottom:22px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18.8px;margin:32px 0 12px;padding-left:13px;border-left:3.5px solid var(--steel);line-height:1.42;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 16px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--copper);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;color:var(--ink);padding:17px 24px;margin:22px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.6px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--steel-soft);border:1px solid var(--steel-bd);border-left:4px solid var(--steel);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.warn{background:var(--copper-soft);border-color:var(--copper-bd);border-left-color:var(--copper);}
+.callout.ok{background:var(--em-soft);border-color:var(--em-bd);border-left-color:var(--em);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--steel);display:block;margin-bottom:6px;}
+.callout.warn .ct{color:var(--copper);}
+.callout.ok .ct{color:var(--em);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
+.card h4{font-size:14.8px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.5px;margin:0;line-height:1.72;}
+
+.tbl-wrap{overflow-x:auto;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.4px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--em);font-weight:600;}
+.y{color:var(--copper);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--steel);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:15px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.4px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--steel-soft);border-color:var(--steel-bd);}
+.kpi.hi .v{color:var(--steel);}
+.calc-verdict{margin-top:12px;font-size:13.2px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.pit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:16px 19px;box-shadow:var(--shadow);}
+.pit h4{font-size:14.6px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.pit p{font-size:13.4px;margin:0;line-height:1.7;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:var(--r);padding:18px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--steel);letter-spacing:1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:7px;color:var(--ink);}
+.case p{font-size:13.6px;margin:0;line-height:1.72;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--steel);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:8px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--steel);width:16px;height:16px;flex-shrink:0;}
+
+/* 全系列收官导航矩阵 */
+.series-hub{background:var(--surface);border:1px solid var(--line-strong);border-top:3px solid var(--copper);border-radius:var(--r);padding:22px 24px;margin:28px 0 8px;box-shadow:var(--shadow);}
+.series-hub h4{font-family:"Noto Serif SC",serif;font-size:16px;margin-bottom:12px;color:var(--ink);}
+.hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.hub-link{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-3);font-size:12.6px;font-weight:600;color:var(--ink-2);transition:all .14s;}
+.hub-link span{display:block;font-size:10.6px;font-weight:700;color:var(--ink-3);margin-bottom:2px;}
+.hub-link:hover{border-color:var(--steel);color:var(--steel);text-decoration:none;background:var(--steel-soft);}
+.hub-link.cur{border-color:var(--copper);background:var(--copper-soft);color:var(--copper);}
+
+.src-list{font-size:12.6px;color:var(--ink-3);line-height:1.88;margin-top:14px;}
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .ov-grid,.hub-grid,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .ov-grid,.alerts,.hub-grid,.grid-2,.grid-3,.grid-4,.pit-grid,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">专册 06 · 小硬件与自有品牌</span>
+    <a href="#c1">全球生态</a>
+    <a href="#c2">降险定义</a>
+    <a href="#c3">打样DFM</a>
+    <a href="#c4">模具摊销</a>
+    <a href="#c5">认证与CRA</a>
+    <a href="#c6">众筹售后</a>
+    <a href="#c7">暗坑与清单</a>
+    <div class="base-links">
+      <a class="base-pill" href="./index.html">← 回主页</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Specialist Volume 06 · Hardware Products &amp; Independent Brands</div>
+    <h1>小硬件与自有品牌<em>实战指引</em></h1>
+    <div class="hero-sub">适合：极客开发板 · DIY 套件（Kit） · 细分消费电子 · 软硬结合工具 · 独立硬件品牌（国内 + 全球）</div>
+    <p class="hero-lead">这是八类形态里护城河最深、却也最容不得拍脑袋的一条路：<strong>先砸真金白银开模认证，数月后才见第一笔尾款</strong>。背靠珠三角供应链底盘、面向全球众筹与高溢价细分人群，关键在于严格按制造物理学控制前期试错成本。</p>
+
+    <div class="alerts">
+      <div class="al"><b>⚠ 欧盟《网络弹性法案》（EU CRA）漏洞上报已生效</b><strong>2026-09-11 起</strong>所有销往欧盟的联网/含数字元素硬件，遇被积极利用漏洞须 <strong>24 小时初报、72 小时详报</strong>；<strong>2027-12-11</strong> 全面强制合规（SBOM/安全更新，最高罚 €1,500 万或年营收 2.5%）。</div>
+      <div class="al amber"><b>⏱ Indiegogo 2025 收购重构 · 众筹格局变迁</b>2025-10 并入 Gamefound 技术架构后已取消“弹性筹款”，与 Kickstarter 同为<strong>全有或全无 + 5% 平台费 + 3–5% 处理费</strong>。黄金打法为 KS 首发 30 天 + 筹后转 Late Pledge。</div>
+    </div>
+
+    <div class="ov-grid">
+      <a class="ov" href="#c1"><span class="n">01–02</span><span class="t">生态与降险</span><span class="d">众筹平台横评及 Kit 套件 vs 成品权衡</span></a>
+      <a class="ov" href="#c3"><span class="n">03–04</span><span class="t">打样与摊销</span><span class="d">EVT→MP 管线与模具认证摊销计算器</span></a>
+      <a class="ov" href="#c5"><span class="n">05–06</span><span class="t">认证与众筹</span><span class="d">3C/SRRC/CE/FCC/CRA 与众筹实收测算</span></a>
+      <a class="ov" href="#c7"><span class="n">07</span><span class="t">暗坑与清单</span><span class="d">六大致命坑、双样本、30 天表与全系导航</span></a>
+    </div>
+
+    <div class="meta">
+      <span>地域视角：<strong>国内供应链 × 全球众筹/电商</strong></span>
+      <span>重点更新：<strong>EU CRA 2026–2027 · 2026 SRRC 行情 · KS/IGG 新规</strong></span>
+      <span>含 <strong>2 个专属测算器 + 1 张打样管线图</strong></span>
+      <span>核校：<strong>2026-12-19</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 生态与众筹平台对照 -->
+    <section id="c1">
+      <span class="eyebrow">01 · Hardware Ecosystem</span>
+      <h2>国内与全球硬件生态：供应链在近处，溢价在海外</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>首发 / 销售平台</th><th>适合产品类型</th><th>平台抽成口径（2026）</th><th>核心特征与提醒</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kickstarter</strong>（海外）</td><td>创新设计硬件、桌搭、智能外设</td><td>5% 平台费 + 3%–5% Stripe 处理费</td><td>科技媒体与自然流量最强；<strong>须展示真实功能原型，禁纯渲染图</strong></td></tr>
+            <tr><td><strong>Indiegogo</strong>（海外）</td><td>消费科技、数码配件、筹后延续</td><td>5% 平台费 + 约 3%+$0.20 处理费</td><td>2025-10 升级后<strong>仅固定筹款</strong>；欧洲支付与筹后管理顺手</td></tr>
+            <tr><td><strong>Crowd Supply / Tindie</strong></td><td>开源硬件、开发板、极客仪</td><td>Tindie 5%+卡费；Crowd Supply 定制分成</td><td>受众极度专业容忍度高，且协助审核开源与合规文档</td></tr>
+            <tr><td><strong>摩点 / 小米有品众筹</strong></td><td>国内桌面文创/极客工具/智能家居</td><td>按项目与类目协商</td><td>国内价格敏感度较高，更适合验证本土口碑与起量</td></tr>
+            <tr><td><strong>独立站 / Amazon</strong></td><td>稳定量产后的长期复售</td><td>参考专册 04（电商与实物零售）</td><td>海外硬件定价常为国内 2–3×，须前置预留售后与关税</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 场景定义与降险策略 -->
+    <section id="c2">
+      <span class="eyebrow">02 · Concept &amp; Risk Reduction</span>
+      <h2>硬件立项降险：先做“差评修补”，别做“从零发明”</h2>
+      <div class="grid-3">
+        <div class="card"><h4>① 从竞品 1–3 星差评切入</h4><p>把热销品被高频吐槽的 1 个痛点（续航短、接口反人类、软件难配网、支架晃动）彻底修好，比发明无人懂的新物种成功率高十倍。</p></div>
+        <div class="card"><h4>② 评估“套件 Kit” vs “成品”</h4><p>面向创客/开发者，<strong>散件套件（Kit）加开源固件与详尽文档</strong>可显著减轻部分成品强制认证与整机质保压力，适合首批验证。</p></div>
+        <div class="card"><h4>③ 硬件 + 软件订阅双引擎</h4><p>纯卖一次性硬件很难有高复购；搭配持续更新的配套 App/云端工具或专业消耗品，可大幅抬高品牌长期价值与毛利。</p></div>
+      </div>
+    </section>
+
+    <!-- 03 原型打样与 DFM -->
+    <section id="c3">
+      <span class="eyebrow">03 · Prototyping &amp; DFM Pipeline</span>
+      <h2>硬件量产四道关：千万别跳过试产直接冲千件量产</h2>
+
+      <div class="figure">
+        <div class="figure-t">图 1 · 小硬件从验证到量产的标准工程管线（EVT → DVT → PVT → MP）<span>每过一关再放下一笔钱，是避免血本无归的唯一纪律</span></div>
+        <svg viewBox="0 0 920 144" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="4" y="16" width="166" height="110" rx="8" fill="#ECEEF2" stroke="#C7CED8"/>
+          <text x="18" y="40" font-size="10.8" font-weight="700" fill="#657181">1 · POC 原理机</text>
+          <text x="18" y="64" font-size="13.5" font-weight="700" fill="#141920">1–5 台手工验证</text>
+          <text x="18" y="88" font-size="11.2" fill="#36404D">现成开发板 + 3D打印</text>
+          <text x="18" y="108" font-size="11" font-weight="700" fill="#2C3E55">只验核心功能成立</text>
+
+          <path d="M 174 71 L 190 71" stroke="#2C3E55" stroke-width="2"/><polygon points="188,66 195,71 188,76" fill="#2C3E55"/>
+
+          <rect x="196" y="16" width="166" height="110" rx="8" fill="#F1F4F8" stroke="#C3CFDE"/>
+          <text x="210" y="40" font-size="10.8" font-weight="700" fill="#2C3E55">2 · EVT 工程验证</text>
+          <text x="210" y="64" font-size="13.5" font-weight="700" fill="#141920">10–30 台 PCBA 打样</text>
+          <text x="210" y="88" font-size="11.2" fill="#36404D">做 DFM 可制造评审，</text>
+          <text x="210" y="108" font-size="11" fill="#36404D">优选用预认证无线模块</text>
+
+          <path d="M 366 71 L 382 71" stroke="#2C3E55" stroke-width="2"/><polygon points="380,66 387,71 380,76" fill="#2C3E55"/>
+
+          <rect x="388" y="16" width="166" height="110" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+          <text x="402" y="40" font-size="10.8" font-weight="700" fill="#B45309">3 · DVT 设计与认证</text>
+          <text x="402" y="64" font-size="13.5" font-weight="700" fill="#141920">50–100 台准成品</text>
+          <text x="402" y="88" font-size="11.2" fill="#36404D">开模/试模 + 送检认证</text>
+          <text x="402" y="108" font-size="11" fill="#B45309">预测试过关再送正式测</text>
+
+          <path d="M 558 71 L 574 71" stroke="#2C3E55" stroke-width="2"/><polygon points="572,66 579,71 572,76" fill="#2C3E55"/>
+
+          <rect x="580" y="16" width="166" height="110" rx="8" fill="#EEF8F6" stroke="#B4DED5"/>
+          <text x="594" y="40" font-size="10.8" font-weight="700" fill="#0F6B5B">4 · PVT 小批试产</text>
+          <text x="594" y="64" font-size="13.5" font-weight="700" fill="#141920">200–300 台跑全线</text>
+          <text x="594" y="88" font-size="11.2" fill="#36404D">检验组装节拍与良率，</text>
+          <text x="594" y="108" font-size="11" fill="#0F6B5B">首批种子用户真实测压</text>
+
+          <path d="M 750 71 L 766 71" stroke="#2C3E55" stroke-width="2"/><polygon points="764,66 771,71 764,76" fill="#2C3E55"/>
+
+          <rect x="772" y="16" width="144" height="110" rx="8" fill="#2C3E55"/>
+          <text x="786" y="40" font-size="10.8" font-weight="700" fill="#C3CFDE">5 · MP 正式量产</text>
+          <text x="786" y="64" font-size="13.5" font-weight="700" fill="#FFFFFF">1,000+ 件批量</text>
+          <text x="786" y="88" font-size="11.2" fill="#E1E5EB">控直通率 &amp; 备件，</text>
+          <text x="786" y="108" font-size="11" fill="#FDE68A">首批约 8–16 周</text>
+        </svg>
+      </div>
+
+      <div class="axiom">
+        硬件新手最值钱的一个工程妥协：优先直接采购已过 FCC/CE/SRRC 的预认证无线模块。虽然单颗物料成本多 15%–30%，但能替你把射频测试整改周期从 12 周压缩到 2–4 周，省下数万元复测费。
+      </div>
+    </section>
+
+    <!-- 04 模具、MOQ 与摊销计算器 -->
+    <section id="c4">
+      <span class="eyebrow">04 · Tooling, MOQ &amp; Amortization</span>
+      <h2>模具、起订量（MOQ）与真实单件成本摊销</h2>
+      <p class="sec-lead">很多工程师只用 BOM 物料价去定零售价，彻底忘掉模具与认证是一笔“先期沉没的巨款”。<strong>首批销量越小，每台硬件背负的摊销成本就越惊人：</strong>（外壳选择参考：公模改款 ¥800 起、3–5 天出样；铝模单腔 $3k–12k；钢模约为铝模 2–2.5 倍，注塑 MOQ 常 1,000 件起。）</p>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ① · 硬件真实落地成本与模具/认证摊销计算器</h4>
+          <span>算出“含一次性投入摊销 + 返修备件”后的真单价与最低启动资金</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>首批计划量产销量（台）</label><input type="number" id="hQty" value="1000" min="50" step="100"></div>
+          <div class="field"><label>单台 BOM + 组装包装（¥）</label><input type="number" id="hBom" value="95" min="1"></div>
+          <div class="field"><label>开模 / 结构一次性投入（¥）</label><input type="number" id="hMold" value="60000" step="5000"></div>
+          <div class="field"><label>强制认证总预算（¥）</label><input type="number" id="hCert" value="45000" step="5000"></div>
+          <div class="field"><label>备件 / 坏件损耗率 %</label><input type="number" id="hDef" value="4" min="0" max="20"></div>
+          <div class="field"><label>目标零售倍率（× 真成本）</label><input type="number" id="hMult" value="3.5" step="0.5" min="1.5"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">单台摊销模具+认证</span><span class="v" id="hAmort">—</span></div>
+          <div class="kpi hi"><span class="k">真实单台落地成本</span><span class="v" id="hUnit">—</span></div>
+          <div class="kpi"><span class="k">首批刚性启动总资金</span><span class="v" id="hCap">—</span></div>
+          <div class="kpi hi"><span class="k">建议终端零售价底线</span><span class="v" id="hSrp">—</span></div>
+        </div>
+        <div class="calc-verdict" id="hVerdict"></div>
+      </div>
+    </section>
+
+    <!-- 05 强制认证与 EU CRA -->
+    <section id="c5">
+      <span class="eyebrow">05 · Certifications &amp; EU CRA</span>
+      <h2>全球强制认证预算表 &amp; EU CRA 2026–2027 新规</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>市场 / 认证</th><th>适用产品范围</th><th>2026 参考预算区间</th><th>常规周期与关键避坑</th></tr></thead>
+          <tbody>
+            <tr><td><strong>中国 3C 强制认证</strong></td><td>目录内电子电器/电源/家电</td><td>约 ¥10,000–35,000/款</td><td>须有限公司主体，须留年度工厂监督检查费</td></tr>
+            <tr><td><strong>中国 SRRC 无线核准</strong></td><td>带蓝牙 / Wi-Fi / 4G 发射设备</td><td>单 BLE 预测试/代办 <strong>¥2–3k</strong>；2.4G 二合一 <strong>¥3–5k</strong>；双频 Wi-Fi <strong>¥5–8k</strong></td><td>官方审批免费，但<strong>指定实验室若初测不合格，复测与排队成本极高</strong>；周期 6–8 周</td></tr>
+            <tr><td><strong>欧盟 CE（+RoHS）</strong></td><td>几乎全部销往欧盟的电子产品</td><td>自我声明 €500–3k；实验测试 <strong>€3–8k</strong>；公告机构 €10–64k+</td><td>带无线需按 RED 指令与 EN 18031 网络安全评估</td></tr>
+            <tr><td><strong>美国 FCC</strong></td><td>所有电子数字设备 / 无线产品</td><td>SDoC <strong>$3–5k</strong>；无线 RF <strong>$5–9k</strong>（复杂 $9–15k+）</td><td>选用预认证模块可显著缩短射频测试周期</td></tr>
+            <tr><td><strong>电池 UN38.3 / MSDS</strong></td><td>一切含锂电池产品跨境运输</td><td>约 ¥4,000–8,000</td><td>空海运强前置条件，漏办会被货代整批扣仓</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout danger">
+        <span class="ct">2026 联网硬件出海新增红线：欧盟《网络弹性法案》（EU CRA）</span>
+        <p>只要你的硬件带有任何直接或间接网络连接能力（Wi-Fi / 蓝牙 / 以太网 / 云端 OTA），销往欧盟就落入 CRA 管辖：<strong>① 2026-09-11 起已强制执行漏洞与严重安全事件上报</strong>（发现被利用漏洞后 <strong>24 小时初报、72 小时详报、14 天终报</strong>，且覆盖已售出在用设备！）；<strong>② 2027-12-11 起全面强制符合产品安全要求</strong>（须维护 SBOM 软件物料清单、默认无弱口令、提供安全更新支持期）。</p>
+      </div>
+    </section>
+
+    <!-- 06 众筹实收计算与售后体系 -->
+    <section id="c6">
+      <span class="eyebrow">06 · Crowdfunding Math &amp; After-Sales</span>
+      <h2>众筹不是“白捡的预付款”：先算净实收与跨境售后</h2>
+      <p class="sec-lead">无数硬件团队众筹收了 $20 万却倒贴发货：原因往往是漏算了 <strong>25%–35% 的前期广告获客费、8%–10% 平台+处理费、以及国际物流与关税暴涨</strong>。</p>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ② · 众筹目标实收与发货盈亏校验</h4>
+          <span>按 2026 Kickstarter / Indiegogo 通用 5% 平台 + 4% 处理费口径</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>众筹总筹款额（$）</label><input type="number" id="fRaise" value="100000" step="10000"></div>
+          <div class="field"><label>单台支持早鸟均价（$）</label><input type="number" id="fAov" value="149"></div>
+          <div class="field"><label>引流广告投放占比 %</label><input type="number" id="fAd" value="25"></div>
+          <div class="field"><label>单台生产+物流+备件（$）</label><input type="number" id="fUnit" value="62"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">需履约支持者台数</span><span class="v" id="fCnt">—</span></div>
+          <div class="kpi"><span class="k">扣平台+广告后可动用</span><span class="v" id="fAvail">—</span></div>
+          <div class="kpi"><span class="k">总制造履约成本</span><span class="v" id="fCogs">—</span></div>
+          <div class="kpi hi"><span class="k">预计剩余净毛利（未摊开模）</span><span class="v" id="fNet">—</span></div>
+        </div>
+        <div class="calc-verdict" id="fVerdict"></div>
+      </div>
+
+      <p><strong>跨境售后与固件三条铁律：</strong>① <strong>换新代替返修</strong>（把一台故障机从北美寄回深圳维修再寄回，运费往往超过新机 BOM！按 3%–5% 多备整机放在当地仓直接换新）；② <strong>OTA 固件务必做双分区回滚（A/B Partition）</strong>，一次错误推送让 500 台机器变砖等于直接破产；③ <strong>关键元器件提前做 Pin-to-Pin 备选料设计</strong>，防止单芯片停产导致整线停工。</p>
+    </section>
+
+    <!-- 07 暗坑、案例、30天清单与全系列总导航 -->
+    <section id="c7">
+      <span class="eyebrow">07 · Pitfalls, Cases &amp; Complete Series Hub</span>
+      <h2>六大硬件致命暗坑、真实样本与前 30 天立项清单</h2>
+
+      <div class="pit-grid">
+        <div class="pit"><h4>1. 需求未验证就先开钢模</h4><p>一旦开完钢模发现结构尺寸要改，数万至十数万元打水漂并延误整个旺季窗口。</p></div>
+        <div class="pit"><h4>2. 低估认证排队与整改周期</h4><p>把 SRRC/CE/FCC 留在众筹结束后才启动，一旦实验室排队或杂散超标，发货延期半年直接引爆退款潮。</p></div>
+        <div class="pit"><h4>3. 众筹页面提前锁死过低运费</h4><p>海空运波动与美欧 2025–2026 小包免税终结后，建议<strong>在 Pledge Manager 阶段按实时税费与区域精确收取运费</strong>。</p></div>
+        <div class="pit"><h4>4. 固件硬编码无安全更新机制</h4><p>不仅无法修 Bug，更直接违反 2026–2027 欧盟 CRA 网络安全强制法规。</p></div>
+        <div class="pit"><h4>5. 把公模改色当成“自有品牌”</h4><p>外观零辨识度、谁都能在 1688 买到同款，最终必然沦为最低价厮杀。</p></div>
+        <div class="pit"><h4>6. 缺少 24 小时可联系的备货双厂</h4><p>只有一家贴片厂或外壳厂时，旺季对方涨价或交期掉链子你毫无还手之力。</p></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="case">
+          <span class="case-tag">极客样本 · 套件 Kit 轻起步</span>
+          <h4>开源桌面效率仪：Tindie / Crowd Supply 小批盈利</h4>
+          <p>先用开发板 + 亚克力外壳做 50 台预售，公开固件文档吸引极客社区，验证 400+ 台稳定需求后才升级铝模与正式 CE/FCC 认证，零压贷零库存灾难。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--copper);">
+          <span class="case-tag" style="color:var(--copper);">品牌样本 · 众筹启动海外仓复售</span>
+          <h4>便携传感器外设：KS 首发 $180k + 筹后转 Late Pledge</h4>
+          <p>首发前 60 天用落地页积累 3,500 精准邮箱（保证上线首日冲破筹款目标引发自然推荐），预留 5% 备机放在美欧 3PL 直接换新，成功建立高客单自有品牌。</p>
+        </div>
+      </div>
+
+      <div class="chk-head">
+        <h3 style="margin:0;">前 30 天硬件立项降险清单</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="hw1"><span><strong>第 1–7 天：</strong>搜集竞品 100 条中差评，锁定 1 个可明确感知的结构/体验痛点，并决定先做“套件 Kit”还是“成品”。</span></label>
+        <label><input type="checkbox" data-k="hw2"><span><strong>第 8–14 天：</strong>完成 BOM 初步清单并优先选用已过 FCC/CE/SRRC 的预认证无线模块；用计算器 ① 算清真实含摊销单价。</span></label>
+        <label><input type="checkbox" data-k="hw3"><span><strong>第 15–22 天：</strong>3D 打印 + 开发板完成至少 1 台可实际演示的 POC 原理机，录制实拍视频而非纯渲染图。</span></label>
+        <label><input type="checkbox" data-k="hw4"><span><strong>第 23–30 天：</strong>搭建预热落地页向垂直社群收集意向邮箱（目标 ≥100 个），同步联系 2 家第三方检测实验室取得 3C/SRRC/CE/FCC 正式书面报价与周期。</span></label>
+      </div>
+
+      <!-- 返回主页 -->
+      <div class="series-hub" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h4 style="margin-bottom:4px;">返回系列总览书架</h4>
+          <p style="margin:0;font-size:13.2px;color:var(--ink-3);">在主页统一浏览全部 2 本通用底座册与 6 本垂直专册，并查看全局行动清单进度。</p>
+        </div>
+        <a class="hub-link" style="white-space:nowrap;padding:10px 18px;border-color:var(--steel);color:var(--steel);background:var(--steel-soft);" href="./index.html">← 回主页查看全部 8 册</a>
+      </div>
+
+      <ul class="src-list">
+        <li>法规与平台依据：欧盟《网络弹性法案》（Regulation (EU) 2024/2847，2026-09-11 强制漏洞上报、2027-12-11 全面适用）；Kickstarter 与 Indiegogo（2025-10 并入 Gamefound 重构后）官方费率与规则页；2026 中国 SRRC 无线核准检测与预测试公开行情；CE / FCC / 3C / UN38.3 认证机构标准与制造报价区间综合。</li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">专册 06 导览</div>
+    <a href="#c1">01 全球生态与众筹横评</a>
+    <a href="#c2">02 场景定义与降险策略</a>
+    <a href="#c3">03 EVT→MP 打样管线</a>
+    <a href="#c4">04 模具与成本摊销计算</a>
+    <a href="#c5">05 认证矩阵与 EU CRA</a>
+    <a href="#c6">06 众筹实收与售后铁律</a>
+    <a href="#c7">07 暗坑、清单与全系索引</a>
+    <div class="rt">返回</div>
+    <a href="./index.html">← 回主页</a>
+  </aside>
+</div>
+
+<footer>专册 06 · 小硬件与自有品牌实战指引（国内 + 全球） · 核校时点 2026-12-19</footer>
+
+<script>
+(function(){
+  // 进度条 & 目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a[href^="#"]'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 计算器 ① 硬件摊销与建议零售价
+  function updHw(){
+    var q = Math.max(10, +document.getElementById('hQty').value || 1000);
+    var bom = Math.max(1, +document.getElementById('hBom').value || 95);
+    var mold = Math.max(0, +document.getElementById('hMold').value || 0);
+    var cert = Math.max(0, +document.getElementById('hCert').value || 0);
+    var def = Math.min(0.4, Math.max(0, (+document.getElementById('hDef').value || 4)/100));
+    var mult = Math.max(1.2, +document.getElementById('hMult').value || 3.5);
+    var amort = (mold + cert) / q;
+    var unit = bom * (1 + def) + amort;
+    var cap = mold + cert + bom * q * (1 + def);
+    var srp = unit * mult;
+    document.getElementById('hAmort').textContent = '¥' + Math.round(amort).toLocaleString();
+    document.getElementById('hUnit').textContent = '¥' + Math.round(unit).toLocaleString();
+    document.getElementById('hCap').textContent = '¥' + (cap / 10000).toFixed(1) + ' 万';
+    document.getElementById('hSrp').textContent = '¥' + Math.round(srp).toLocaleString();
+    var vd = document.getElementById('hVerdict');
+    if(amort > bom){
+      vd.style.background='#FFF1F2'; vd.style.color='#BE123C';
+      vd.textContent='摊销过重：当前首批销量下，模具+认证摊销已超过物料成本本身！建议优先改用公模、预认证模块或做散件套件（Kit）。';
+    } else {
+      vd.style.background='#EEF8F6'; vd.style.color='#0F6B5B';
+      vd.textContent='合理区间：建议零售价不低于 ¥' + Math.round(srp).toLocaleString() + '（出海约 $' + Math.round(srp / 7.1) + '），方可覆盖营销、渠道抽成、关税与售后换新。';
+    }
+  }
+  ['hQty','hBom','hMold','hCert','hDef','hMult'].forEach(function(id){ document.getElementById(id).addEventListener('input', updHw); });
+  updHw();
+
+  // 计算器 ② 众筹实收盈亏
+  function updCf(){
+    var raise = Math.max(1000, +document.getElementById('fRaise').value || 100000);
+    var aov = Math.max(10, +document.getElementById('fAov').value || 149);
+    var ad = Math.min(0.7, Math.max(0, (+document.getElementById('fAd').value || 25)/100));
+    var unit = Math.max(1, +document.getElementById('fUnit').value || 62);
+    var cnt = Math.round(raise / aov);
+    var avail = raise * (1 - 0.09 - ad); // 5% 平台 + ~4% 处理费 + 广告
+    var cogs = cnt * unit;
+    var net = avail - cogs;
+    document.getElementById('fCnt').textContent = cnt.toLocaleString() + ' 台';
+    document.getElementById('fAvail').textContent = '$' + Math.round(avail).toLocaleString();
+    document.getElementById('fCogs').textContent = '$' + Math.round(cogs).toLocaleString();
+    document.getElementById('fNet').textContent = (net >= 0 ? '$' : '-$') + Math.round(Math.abs(net)).toLocaleString();
+    var vd = document.getElementById('fVerdict');
+    if(net < 0){
+      vd.style.background='#FFF1F2'; vd.style.color='#BE123C';
+      vd.textContent='危险：扣除平台/处理费与引流广告后，筹到的钱甚至不够把这批货做出来发出！请提高早鸟价、控制广告占比或改在筹后另收实报运费。';
+    } else {
+      vd.style.background='#EEF8F6'; vd.style.color='#0F6B5B';
+      vd.textContent='可执行：预计可留出 $' + Math.round(net).toLocaleString() + ' 用于抵扣开模、认证与突发物流波动（注意：筹款额越大越需留出 10% 以上应急缓冲）。';
+    }
+  }
+  ['fRaise','fAov','fAd','fUnit'].forEach(function(id){ document.getElementById(id).addEventListener('input', updCf); });
+  updCf();
+
+  // 30天清单本地保存
+  var storeKey = 'sp06_hw_chk_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChk(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChk();
+    });
+  });
+  updateChk();
+})();
+</script>
+</body>
+</html>

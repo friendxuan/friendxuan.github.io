@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专册 01 · 专业服务与独立咨询全景指引（国内 + 出海）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#F7F7F5; --surface:#FFFFFF; --surface-2:#EFEEEA; --surface-3:#FAFAF8;
+  --line:#E3E1DA; --line-strong:#CDC9BE;
+  --ink:#14181F; --ink-2:#373E47; --ink-3:#6B7280;
+  --navy:#1E3A5F; --navy-soft:#F1F5FA; --navy-bd:#C5D5E8;
+  --brass:#9A6B26; --brass-soft:#FBF6EC; --brass-bd:#E9D4AA;
+  --em:#0F6B5B; --em-soft:#EEF8F6; --em-bd:#B4DED5;
+  --red:#A8243A; --red-soft:#FDF2F4; --red-bd:#F0C5CC;
+  --r:10px;
+  --shadow:0 1px 2px rgba(20,24,31,.04),0 3px 10px rgba(20,24,31,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(30,58,95,.14);}
+a{color:var(--navy);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--navy),var(--brass));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,247,245,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--brass);}
+nav a{font-size:13px;font-weight:500;color:var(--ink-3);flex-shrink:0;}
+nav a:hover{color:var(--navy);text-decoration:none;}
+.base-links{margin-left:auto;display:flex;gap:8px;flex-shrink:0;}
+.base-pill{font-size:11.8px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);}
+.base-pill:hover{border-color:var(--navy);color:var(--navy);text-decoration:none;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 300px at 8% 0%,rgba(30,58,95,.06),transparent 70%),radial-gradient(540px 260px at 90% 15%,rgba(154,107,38,.055),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.5px;letter-spacing:2.4px;font-weight:700;color:var(--brass);text-transform:uppercase;margin-bottom:12px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.5vw,45px);line-height:1.22;letter-spacing:-.4px;margin-bottom:14px;}
+h1 em{font-style:normal;color:var(--navy);border-bottom:3px solid var(--navy-bd);}
+.hero-sub{font-size:13.8px;font-weight:600;color:var(--ink-3);margin-bottom:12px;}
+.hero-lead{font-size:16.2px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:24px;}
+
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;}
+.ov{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;padding:13px 16px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s;}
+.ov:hover{transform:translateY(-2px);border-color:var(--brass);text-decoration:none;}
+.ov .n{font-size:10.8px;font-weight:700;color:var(--brass);letter-spacing:1px;display:block;margin-bottom:3px;}
+.ov .t{font-family:"Noto Serif SC",serif;font-size:15.2px;font-weight:700;color:var(--ink);display:block;margin-bottom:3px;}
+.ov .d{font-size:12.4px;color:var(--ink-3);line-height:1.48;display:block;}
+
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+.meta span{font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.meta span strong{color:var(--navy);}
+
+/* 宽幅对称双栏 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--navy);font-weight:700;border-left-color:var(--navy);background:var(--navy-soft);}
+
+/* 章节与正文 */
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;}
+section:last-of-type{border-bottom:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.6px;font-weight:700;letter-spacing:1.2px;color:var(--brass);text-transform:uppercase;margin-bottom:9px;}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--brass);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(23px,2.3vw,31px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:15.8px;color:var(--ink-2);margin-bottom:22px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18.8px;margin:32px 0 12px;padding-left:13px;border-left:3.5px solid var(--navy);line-height:1.42;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 16px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--brass);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.ref-chip{display:inline-block;font-size:11.6px;font-weight:600;color:var(--navy);background:var(--navy-soft);border:1px solid var(--navy-bd);padding:1px 8px;border-radius:4px;margin-left:4px;vertical-align:middle;}
+.ref-chip:hover{text-decoration:none;background:#E2ECF7;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;color:var(--ink);padding:17px 24px;margin:22px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.6px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--navy-soft);border:1px solid var(--navy-bd);border-left:4px solid var(--navy);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.brass{background:var(--brass-soft);border-color:var(--brass-bd);border-left-color:var(--brass);}
+.callout.ok{background:var(--em-soft);border-color:var(--em-bd);border-left-color:var(--em);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--navy);display:block;margin-bottom:6px;}
+.callout.brass .ct{color:var(--brass);}
+.callout.ok .ct{color:var(--em);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
+.card h4{font-size:14.8px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.6px;margin:0;line-height:1.74;}
+.card .tier{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:4px;margin-bottom:7px;background:var(--navy-soft);color:var(--navy);}
+.card .tier.b{background:var(--brass-soft);color:var(--brass);}
+.card .tier.e{background:var(--em-soft);color:var(--em);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.4px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--em);font-weight:600;}
+.y{color:var(--brass);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 模板代码块（可复制） */
+.tpl-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden;margin:16px 0;box-shadow:var(--shadow);}
+.tpl-head{background:var(--surface-2);padding:9px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12.2px;font-weight:700;color:var(--ink-2);border-bottom:1px solid var(--line);}
+.btn-copy{font-family:inherit;font-size:11.6px;font-weight:600;color:var(--navy);background:var(--surface);border:1px solid var(--line-strong);padding:3px 10px;border-radius:5px;cursor:pointer;}
+.btn-copy:hover{border-color:var(--navy);}
+.tpl-body{padding:15px 18px;font-size:13.6px;line-height:1.8;color:var(--ink-2);white-space:pre-line;}
+
+/* 计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--navy);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.mode-tabs{display:flex;gap:8px;margin-bottom:15px;}
+.m-tab{font-family:inherit;font-size:12.6px;font-weight:600;padding:5px 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-2);cursor:pointer;}
+.m-tab.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.field input[type="range"]{width:100%;accent-color:var(--navy);margin-top:6px;}
+.rv{font-size:12.5px;font-weight:700;color:var(--navy);float:right;}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.4px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--navy-soft);border-color:var(--navy-bd);}
+.kpi.hi .v{color:var(--navy);}
+.calc-verdict{margin-top:12px;font-size:13.2px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+
+.clause-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;}
+.clause{background:var(--surface);border:1px solid var(--line);border-top:2.5px solid var(--navy);border-radius:8px;padding:14px 16px;font-size:13.4px;line-height:1.68;color:var(--ink-2);}
+.clause b{display:block;color:var(--ink);font-size:13.8px;margin-bottom:4px;}
+
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0;}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 14px;box-shadow:var(--shadow);}
+.st .sno{font-size:10.6px;font-weight:700;color:var(--brass);letter-spacing:1px;display:block;margin-bottom:4px;}
+.st .snm{font-size:13.8px;font-weight:700;color:var(--ink);display:block;margin-bottom:4px;}
+.st .sds{font-size:12.2px;color:var(--ink-3);line-height:1.52;}
+
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.pit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:16px 19px;box-shadow:var(--shadow);}
+.pit h4{font-size:14.6px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.pit p{font-size:13.4px;margin:0;line-height:1.7;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--r);padding:18px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:7px;color:var(--ink);}
+.case p{font-size:13.6px;margin:0;line-height:1.72;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--navy);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:8px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--navy);width:16px;height:16px;flex-shrink:0;}
+
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .clause-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .ov-grid,.grid-2,.grid-3,.pit-grid,.steps,.clause-grid,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">专册 01 · 专业服务与独立咨询</span>
+    <a href="#c1">市场与定价差</a>
+    <a href="#c2">定位产品化</a>
+    <a href="#c3">获客与直客</a>
+    <a href="#c4">报价与谈判</a>
+    <a href="#c5">合同与收款</a>
+    <a href="#c6">交付与口碑</a>
+    <a href="#c7">协作与工作室</a>
+    <a href="#c8">暗坑与清单</a>
+    <div class="base-links">
+      <a class="base-pill" href="./index.html">← 回主页</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Specialist Volume 01 · Professional Services &amp; Independent Consulting</div>
+    <h1>专业服务与独立咨询<em>实战指引</em></h1>
+    <div class="hero-sub">适合：设计 · 软件开发 · 商业写作与翻译 · 摄影剪辑 · 财税/法务/HR/营销顾问 · AI 工作流代搭（国内 + 出海）</div>
+    <p class="hero-lead">这是离现金流最近、启动成本最低、却也最容易让人陷入“手停口停与低价消耗”的赛道。专业服务的胜负手从来不是技术炫技，而是四件事：<strong>如何从执行层抬升到方案层、如何建立稳定直客管道、如何守住报价与交付边界、以及如何从单兵执业演进为高毛利协作工作室。</strong></p>
+
+    <div class="ov-grid">
+      <a class="ov" href="#c1"><span class="n">01–02</span><span class="t">定价差与定位</span><span class="d">国内/出海同业对照与服务产品化梯队</span></a>
+      <a class="ov" href="#c3"><span class="n">03–04</span><span class="t">获客与谈判</span><span class="d">案例结构、三档报价与拒白嫖应对口径</span></a>
+      <a class="ov" href="#c5"><span class="n">05–06</span><span class="t">交易与交付</span><span class="d">双地合同收款护城河与五步交付 SOP</span></a>
+      <a class="ov" href="#c7"><span class="n">07–08</span><span class="t">扩容与避雷</span><span class="d">外包协作毛利测算、六大暗坑与 30 天表</span></a>
+    </div>
+
+    <div class="meta">
+      <span>地域视角：<strong>国内 + 出海同题对照</strong></span>
+      <span>演进跨度：<strong>兼职接单 → 全职执业 → 精品工作室</strong></span>
+      <span>含 <strong>2 个专属测算器 + 3 套可复制模板</strong></span>
+      <span>核校：<strong>2026-12-19</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 市场与定价差 -->
+    <section id="c1">
+      <span class="eyebrow">01 · Market &amp; Value Stack</span>
+      <h2>市场地图与跨海定价差：客户到底为什么买单</h2>
+      <p class="sec-lead">专业服务最底层的商业定律只有一条：<strong>客户从来不购买你的工时，只购买“降低风险的确定性”与“替代自身团队的省心程度”。</strong></p>
+
+      <div class="figure">
+        <div class="figure-t">图 1 · 专业服务四层价值金字塔（2026 AI 冲击下的价格分化）<span>越靠下的纯执行越易被 AI 与低价替代，越靠上越拥有定价权</span></div>
+        <svg viewBox="0 0 920 206" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <!-- 层 4 顶层 -->
+          <rect x="230" y="10" width="460" height="40" rx="6" fill="#1E3A5F"/>
+          <text x="460" y="35" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">L4 · 战略顾问与结果兜底（按价值/月费 Retainer 收费）</text>
+          <text x="706" y="35" font-size="11.5" font-weight="700" fill="#0F6B5B">↑ 逆势溢价 · AI 难替代</text>
+
+          <!-- 层 3 -->
+          <rect x="160" y="58" width="600" height="40" rx="6" fill="#3B5B84"/>
+          <text x="460" y="83" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">L3 · 诊断与系统方案（固定总价 · 整合业务流/跨学科）</text>
+          <text x="776" y="83" font-size="11.5" font-weight="700" fill="#0F6B5B">↗ 需求旺盛</text>
+
+          <!-- 层 2 -->
+          <rect x="90" y="106" width="740" height="40" rx="6" fill="#E9D4AA"/>
+          <text x="460" y="131" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14181F">L2 · 成熟技能标准交付（按套打包 · 靠 AI 提效压缩自身工时）</text>
+          <text x="842" y="131" font-size="11.5" font-weight="700" fill="#9A6B26">→ 分化明显</text>
+
+          <!-- 层 1 底层 -->
+          <rect x="20" y="154" width="880" height="40" rx="6" fill="#F0C5CC"/>
+          <text x="460" y="179" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7F1D1D">L1 · 纯执行与计件劳务（改图 / 洗稿 / 基础切片 / 简单搬运 · 价位急剧塌陷）</text>
+          <text x="16" y="144" font-size="11" font-weight="700" fill="#A8243A">↓ 入门级项目萎缩（2026 Upwork 入门类降 29.3%）</text>
+        </svg>
+      </div>
+
+      <h3>同一份手艺：国内市场 vs 海外市场同题对照</h3>
+      <p>国内与出海的客单价差距，本质上不是汇率差，而是<strong>欧美雇佣一个全职员工的综合成本远高于外包</strong>（欧美成熟开发/设计/策略顾问的本地成本常在 $60–$120/小时，而国内同档往往落在 ¥150–¥400/小时）。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>对照维度</th><th>国内市场</th><th>海外市场</th></tr></thead>
+          <tbody>
+            <tr><td><strong>参考小时锚点（成熟期）</strong></td><td>¥150–¥400 / 小时（专家顾问 ¥600–1,500+）</td><td><span class="g">$40–$95 / 小时</span>（细分专家 $120–$200+）</td></tr>
+            <tr><td><strong>主力接单平台</strong></td><td>猪八戒 / 程序员客栈 / 站酷等（低价内卷偏重）</td><td>Upwork（抽 0–15%）/ Fiverr（20%）/ Toptal</td></tr>
+            <tr><td><strong>高价值直客入口</strong></td><td>前同事转介绍、小红书/公众号/知乎专业拆解</td><td>LinkedIn 精准开发、X、独立作品集 + 冷邮件</td></tr>
+            <tr><td><strong>主流付费习惯</strong></td><td>偏重一口价总包；大企业常带 30–90 天账期</td><td>接受小时计费 / <strong>月度顾问（Retainer）</strong> / 托管 Escrow</td></tr>
+            <tr><td><strong>签约与税务关键点</strong></td><td>须防自然人劳务预扣 20%–40% 及专票要求<a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-tax">见国内册</a></td><td>必签 W-8BEN 免美区 30% 预扣；避开电汇高固定费<a class="ref-chip" href="./出海自由职业与创业全景指引.html#s3-tax">见出海册</a></td></tr>
+            <tr><td><strong>隐性沟通成本</strong></td><td>同语言低摩擦，但微信群碎片化与临时改需求高频</td><td>邮件/异步文档规范度高，但存在英语表达与跨时区成本</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 定位与产品化 -->
+    <section id="c2">
+      <span class="eyebrow">02 · Positioning &amp; Productized Service</span>
+      <h2>定位与服务产品化：终结“什么活都接”的比价循环</h2>
+      <p class="sec-lead">“我是全栈开发/资深设计师/全能文案”在买方眼里等于<strong>“价格可替代的通才”</strong>。当你把能力收敛到具体场景与明确结果上，竞争对手立刻减少 90%。</p>
+
+      <h3>改造前后对比：从泛标签到高溢价定位</h3>
+      <p>黄金公式：<strong>我帮助【有明确预算的某类客户】，在【某个具体业务场景】，达成【可感知的确定结果】。</strong></p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>职业方向</th><th>难成交的泛定位（陷入比价）</th><th>高溢价的具体定位（可直接成单）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>设计 / 视觉</strong></td><td>我做 Logo、画册、UI 设计</td><td>帮<strong>准备出海众筹的硬件品牌</strong>，打造高转化 Kickstarter 详情页与视觉包装</td></tr>
+            <tr><td><strong>软件开发</strong></td><td>承接小程序、网站、App 外包</td><td>帮<strong>年销千万级电商团队</strong>，搭建库存预警 + 飞书自动对账的轻量中台</td></tr>
+            <tr><td><strong>内容 / 营销</strong></td><td>代写公众号、小红书文案</td><td>帮<strong>B 端 SaaS / 财税机构</strong>，搭建每月产出 15–20 条高意向线索的决策者内容矩阵</td></tr>
+            <tr><td><strong>顾问 / 咨询</strong></td><td>提供财务/HR/AI 咨询</td><td>帮<strong>10–50 人成长型小微团队</strong>，用 AI 工作流压缩 40% 重复客服与报销工时</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>设计你的“三阶服务产品梯队”（让陌生客户低门槛迈进来）</h3>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tier">入门层 · 破冰诊断（Foot-in-the-door）</span>
+          <h4>付费审计 / 诊断报告</h4>
+          <p><strong>参考定价：</strong>国内 ¥1,500–¥5,000 ｜ 海外 $300–$1,000<br><strong>周期：</strong>2–3 天。帮客户全面体检现有网站/账号/流程/财税漏洞并给行动清单。<strong>客户决策成本低，成交后 40%+ 会升级核心项目。</strong></p>
+        </div>
+        <div class="card">
+          <span class="tier b">主力层 · 标准套餐（Productized Core）</span>
+          <h4>固定范围、固定周期交付包</h4>
+          <p><strong>参考定价：</strong>国内 ¥1.5–6 万 ｜ 海外 $3,000–$15,000<br><strong>周期：</strong>2–6 周。边界清晰、可沉淀内部模板与 AI 加速。<strong>你的效率每提升一倍，实际时薪就翻一倍。</strong></p>
+        </div>
+        <div class="card">
+          <span class="tier e">复利层 · 月度顾问（Retainer）</span>
+          <h4>持续优化与随叫随到支持</h4>
+          <p><strong>参考定价：</strong>国内 ¥6k–2.5 万/月 ｜ 海外 $1,500–$5,000/月<br><strong>周期：</strong>3–12 个月起签。<strong>4 个稳定月费客户就足以托底全年现金流</strong>，彻底告别月初从零找单。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 获客管道与直客过渡 -->
+    <section id="c3">
+      <span class="eyebrow">03 · Pipeline &amp; Client Acquisition</span>
+      <h2>获客管道：如何借平台破零，再切向高粘性直客</h2>
+      <p class="sec-lead">专业服务不需要十万粉丝，只需要<strong>每季度稳定遇到 5–8 个精准决策者</strong>。把接单平台当成“新手村”拿前 3 个公开评价，同步将主力迁往自主掌控的直客渠道。</p>
+
+      <h3>四条获客引擎的实际转化规律</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>获客渠道</th><th>出单速度</th><th>单价天花板</th><th>适用阶段与实操纪律</th></tr></thead>
+          <tbody>
+            <tr><td><strong>弱关系与旧人脉激活</strong></td><td><span class="g">1–3 周</span></td><td>中高</td><td>前同事、老甲方、大学校友、合作上下游。别群发“求介绍”，要发具体你能解决的问题与最新成果。</td></tr>
+            <tr><td><strong>接单平台（Upwork/Fiverr 等）</strong></td><td><span class="g">2–6 周</span></td><td>中（受抽成与比价压制）</td><td>2026 年低端竞标极惨烈；专挑发布 2 小时内、预算明确且带历史高消费记录的客户投标。</td></tr>
+            <tr><td><strong>精准冷触达（Cold Outreach）</strong></td><td>3–8 周</td><td>高</td><td>出海用 LinkedIn/Cold Email，国内用精准微信/私信。<strong>每日 10 条高度定制胜过群发 500 条垃圾模板。</strong></td></tr>
+            <tr><td><strong>专业内容与公开案例（Inbound）</strong></td><td>2–6 个月</td><td><span class="g">最高（买方主动找你）</span></td><td>在决策者出没的地方（公众号/小红书/知乎/LinkedIn/X）持续拆解真实避坑过程，自然筛选高预算客户。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>可直接套用的两套破冰模板</h3>
+      <div class="grid-2">
+        <div class="tpl-box">
+          <div class="tpl-head"><span>模板 A · 三行式高转化案例卡（放在作品集/朋友圈/主页）</span><button class="btn-copy" type="button" data-copy="tplA">复制</button></div>
+          <div class="tpl-body" id="tplA">【背景与痛点】某 [行业+体量客户] 原先面临 [具体业务卡点]，导致 [损失金额/耗时/转化低]。
+【关键动作】我们在 [X 周] 内通过 [你的核心方法/工具]，重点重构了 [2 个最关键环节]（而非堆砌花哨功能）。
+【量化结果】上线后 [核心指标] 提升 [X%] / 每月节省 [X 小时或 X 万元]。附：[脱敏前后对比图/链接]。</div>
+        </div>
+        <div class="tpl-box">
+          <div class="tpl-head"><span>模板 B · 高回复率精准冷触达（微信 / LinkedIn / 邮件）</span><button class="btn-copy" type="button" data-copy="tplB">复制</button></div>
+          <div class="tpl-body" id="tplB">[称呼] 你好，刚看了贵司的 [官网/某条业务动态/招人需求]，注意到在 [具体某一点] 上可能存在 [一个可见的小机会/损耗点]。
+我上个月刚帮一家类似的 [同行客户] 调整过这个环节，帮他们把 [指标] 提了 [X%]。
+我顺手录了一段 2 分钟的诊断思路（或写了 3 条建议），你方便的话我发你参考，不合适直接忽略就行。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 报价与谈判 -->
+    <section id="c4">
+      <span class="eyebrow">04 · Pricing &amp; Negotiation</span>
+      <h2>报价、三档提案与高频谈判应对口径</h2>
+      <p class="sec-lead">只给客户报一个总价，对方大脑里的唯一问题是<strong>“买还是不买”</strong>；给三档梯度方案，问题立刻变成<strong>“选哪一档更值”</strong>。</p>
+
+      <h3>四种计价方式的优劣与切换时机</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>计价方式</th><th>适合场景</th><th>优势</th><th>隐患与使用前提</th></tr></thead>
+          <tbody>
+            <tr><td><strong>按小时 / 按天计费</strong></td><td>需求极度模糊、持续性探索型支持</td><td>范围变更自然多收钱，零亏损敞口</td><td>效率越高赚得越少；适合海外直客或短期救火</td></tr>
+            <tr><td><strong>按项目固定总价</strong></td><td>范围明确、自己非常熟练的标准活</td><td><span class="g">靠 AI 和模板提效即可倍增时薪</span></td><td>必须配书面交付边界清单，防需求无限膨胀</td></tr>
+            <tr><td><strong>月度顾问（Retainer）</strong></td><td>运营、增长、运维、设计支持、法务财税</td><td><span class="g">现金流可预测，获客成本摊到全年</span></td><td>须提前约定每月工时上限或响应额度（防变相全职）</td></tr>
+            <tr><td><strong>底薪 + 结果分成</strong></td><td>直接关联营收/线索/降本的项目</td><td>上限极高，易于谈进大客户</td><td><strong>数据归因必须透明可控</strong>，否则极易扯皮；绝不接受零底薪纯对赌</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 专属计算器 1：项目制 vs 月度顾问 -->
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ① · 服务收入模型与报价反推（国内 / 出海）</h4>
+          <span>直观对比“纯接散单”与“月度顾问 Retainer”所需的客户数量</span>
+        </div>
+        <div class="mode-tabs">
+          <button class="m-tab on" data-cur="CNY">国内人民币口径（¥）</button>
+          <button class="m-tab" data-cur="USD">出海美元口径（$）</button>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label id="lblTgt">目标月到手净收入（¥）</label><input type="number" id="sTgt" value="30000" step="1000"></div>
+          <div class="field"><label>月有效计费天数 <span class="rv" id="sDayV">13 天</span></label><input type="range" id="sDay" min="6" max="20" value="13"></div>
+          <div class="field"><label>税费/通道/工具预留 <span class="rv" id="sResV">20%</span></label><input type="range" id="sRes" min="5" max="35" value="20"></div>
+          <div class="field"><label id="lblRet">单月度顾问报价（¥/月）</label><input type="number" id="sRet" value="10000" step="500"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">含预留月总营收目标</span><span class="v" id="oRev">—</span></div>
+          <div class="kpi hi"><span class="k">保底日价（含 20% 缓冲）</span><span class="v" id="oDay">—</span></div>
+          <div class="kpi"><span class="k">折合有效时薪（6h/天）</span><span class="v" id="oHr">—</span></div>
+          <div class="kpi hi"><span class="k">只需几个顾问客户即达标</span><span class="v" id="oCnt">—</span></div>
+        </div>
+        <div class="calc-verdict" id="sVerdict"></div>
+      </div>
+
+      <h3>三档报价法（锚点设计示例）</h3>
+      <div class="grid-3">
+        <div class="card"><span class="tier">档位 A · 基础版（1.0× 基准价）</span><h4>只解决核心痛点</h4><p>严格最小交付，无额外增值、无后续跟进、限 1 轮修改。作用：给预算极紧的客户留门，保住底价底线。</p></div>
+        <div class="card" style="border-color:var(--brass);border-width:1.5px;"><span class="tier b">档位 B · 推荐版（1.4–1.6× 基准价）</span><h4>完整方案 + 顺畅上线</h4><p>包含主力业务最需要的全部环节、2 轮修改、交接培训及 30 天基础答疑。<strong>60%+ 客户会落在此档。</strong></p></div>
+        <div class="card"><span class="tier e">档位 C · 尊享版（2.2–2.8× 基准价）</span><h4>交钥匙 + 90 天顾问陪跑</h4><p>包含优先加急排期、核心指标复盘与 3 个月顾问支持。作用：拉高心理锚点，让推荐版显得极为划算。</p></div>
+      </div>
+
+      <h3>四类高频压价与白嫖场景的应对口径</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>客户原话</th><th>背后潜台词</th><th>体面而坚定的回复策略</th></tr></thead>
+          <tbody>
+            <tr><td><strong>“先免费做个小样/测试稿看看？”</strong></td><td>想零成本试错，甚至直接白嫖创意</td><td>“我可以分享 2 个同类型完整案例和我的拆解思路；如需针对贵司定制方案，可先走一个低价破冰诊断包，后续合作全额抵扣。”</td></tr>
+            <tr><td><strong>“预算只有你报价的一半，能接吗？”</strong></td><td>试探底线，或确实预算不足</td><td><strong>绝不原价打五折。</strong>“在这个预算内，我们可以把范围精简为最核心的 [A 模块]，去掉 [B/C 模块]，保证核心质量不打折。”</td></tr>
+            <tr><td><strong>“我们以后长期合作，这单先便宜点”</strong></td><td>画大饼换当期折让</td><td>“首单按标准价走，如果我们在合作后签 6 个月以上框架协议或连续合作第 3 单，我直接给您长期客户 9 折回馈。”</td></tr>
+            <tr><td><strong>“这个顺便改一下，应该很快吧？”</strong></td><td>试探范围边界</td><td>“这个想法确实更好，不过它不在原定清单里。我评估约需 [X 小时/天]，我给您发个补充确认单，您点个头我们就加进去做。”</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 合同、收款与合规 -->
+    <section id="c5">
+      <span class="eyebrow">05 · Contracting &amp; Payment Protection</span>
+      <h2>合同、收款与跨海交易护城河</h2>
+      <p class="sec-lead">专业服务不是“一手交钱一手交货”，而是你先投入时间智力、后收回全部报酬。<strong>交易机制的每一条漏洞，最后都会变成收不回来的烂账。</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>交易环节</th><th>国内 B 端 / 直客实操</th><th>海外直客 / 平台实操</th></tr></thead>
+          <tbody>
+            <tr><td><strong>收款节奏</strong></td><td>推荐 <strong>40% 预付 → 40% 中期节点 → 20% 终验尾款</strong>；大企业账期超过 30 天时报价应上浮 5%–10%</td><td>Upwork 走 Escrow 里程碑托管；直客建议 50%-50% 或月初预付月度顾问费（Retainer）</td></tr>
+            <tr><td><strong>资金通道</strong></td><td>小单微信/支付宝/个人卡；需开票走个体户/公司对公账户<a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-flow">通道细节</a></td><td>优先用连连/万里汇/Airwallex <strong>本地美元账户</strong>收款（省掉电汇 $35 固定费与中间行扣费）<a class="ref-chip" href="./出海自由职业与创业全景指引.html#s3">通道细节</a></td></tr>
+            <tr><td><strong>税务关键点</strong></td><td>自然人接企业单常被<strong>当场预扣 20%–40%</strong> 劳务个税；年流水近 10 万即办个体户（按季免税更灵活）<a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-tax">税负测算</a></td><td>美国客户/平台结算必签 <strong>W-8BEN</strong>（每 3 日历年续签），将默认 30% 预扣降至 0%（纯境外劳务）</td></tr>
+            <tr><td><strong>发票 / 收据</strong></td><td>国内企业报销强依赖正规普票/专票，须在报价前确认“含税还是不含税”</td><td>海外客户接受正规 PDF <strong>Invoice（商业发票）</strong>，列明双方抬头、服务明细、币种、付款期限（Net 15）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>必须写死在服务合同里的 6 条生死条款</h3>
+      <div class="clause-grid">
+        <div class="clause"><b>1. 交付范围与排除项</b>附件列明 Deliverables 及明确不包含的事项，从源头阻断 Scope Creep（范围蔓延）。</div>
+        <div class="clause"><b>2. 修改轮次与暂停机制</b>限定免费修订次数（如 2 轮）；约定若甲方超 15 天不反馈，乙方有权顺延排期或结算已完成阶段款。</div>
+        <div class="clause"><b>3. 视同验收条款</b>提交成果后 5–7 个工作日内无书面具体缺陷清单，即视同验收通过，防止无限期搁置尾款。</div>
+        <div class="clause"><b>4. 权属与权限尾款绑定</b>明确“全额收到尾款后”，知识产权、设计源文件、代码仓库管理权与账号方正式移交。</div>
+        <div class="clause"><b>5. 第三方费用与素材责任</b>服务器、字体、付费图库、大模型 API 费用默认由甲方另行承担，明确商用侵权责任边界。</div>
+        <div class="clause"><b>6. 保密、数据与解约费</b>双方互保商业机密；涉用户数据严守个保法 / GDPR；若甲方单方终止，已付定金不退并结清已完成进度。</div>
+      </div>
+    </section>
+
+    <!-- 06 交付管理与口碑 -->
+    <section id="c6">
+      <span class="eyebrow">06 · Delivery &amp; Retention SOP</span>
+      <h2>五步交付法：把“专业感”变成客户愿意转介绍的省心体验</h2>
+      <p class="sec-lead">90% 的客户其实很难精确判断专业细节的 85 分与 95 分之别，但他们能一秒感知到：<strong>“这个人不失联、节点准时、替我想在了前面。”</strong></p>
+
+      <div class="steps">
+        <div class="st"><span class="sno">STEP 01</span><span class="snm">开工对齐会</span><span class="sds">确认唯一拍板人、里程碑日历、沟通渠道及验收标准，发文字纪要双方确认。</span></div>
+        <div class="st"><span class="sno">STEP 02</span><span class="snm">固定周报同步</span><span class="sds">每周五固定发 3 行简报（已完成/下周计划/需对方配合项），跨时区项目尤显专业。</span></div>
+        <div class="st"><span class="sno">STEP 03</span><span class="snm">中期草稿确认</span><span class="sds">完成 30%–50% 时先核大方向（线框/大纲/初剪），严禁憋到最后一天才一次性展示。</span></div>
+        <div class="st"><span class="sno">STEP 04</span><span class="snm">体面交接文档</span><span class="sds">除终稿外多给一页“使用/维护说明”和备忘录，超预期感直接拉升专业溢价。</span></div>
+        <div class="st"><span class="sno">STEP 05</span><span class="snm">结项回访裂变</span><span class="sds">上线 2 周后主动问效果，顺势请求匿名 Case Study 授权、好评与同行转介绍。</span></div>
+      </div>
+
+      <div class="callout ok">
+        <span class="ct">客户分级与排雷：开工前查这 3 个绿灯 / 3 个红灯</span>
+        <p><strong>绿灯信号：</strong>决策人亲自参与沟通；预算与期望时间合理匹配；尊重专业边界、愿意先看合同与流程。<br>
+        <strong>红灯信号：</strong>一上来强调“活很简单随便弄弄”；反复更换对接人却没人能拍板；在过往合作评价中总是把责任全推给乙方。遇到两个以上红灯，即便缺单也慎接。</p>
+      </div>
+    </section>
+
+    <!-- 07 从单兵到精品工作室 -->
+    <section id="c7">
+      <span class="eyebrow">07 · Scaling to a Boutique Studio</span>
+      <h2>从单兵到精品工作室：打破工时天花板的三条路径</h2>
+      <p class="sec-lead">靠个人单打独斗，时间天花板通常停在年营收 30–80 万元。突破瓶颈不需要立刻租写字楼养十个全职员工，更稳妥的演化是<strong>“个人把控定位与客户关系 + 弹性协作网络放大交付产能”</strong>。</p>
+
+      <div class="figure">
+        <div class="figure-t">图 2 · 专业服务打破“手停口停”的三条跃迁路径<span>可根据个人偏好选择单一路径或组合推进</span></div>
+        <svg viewBox="0 0 920 148" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="6" y="14" width="290" height="120" rx="9" fill="#F1F5FA" stroke="#C5D5E8" stroke-width="1.3"/>
+          <text x="24" y="40" font-size="11" font-weight="700" fill="#1E3A5F">路径 A · 向上提价（保持极简）</text>
+          <text x="24" y="66" font-size="14.5" font-weight="700" fill="#14181F">执行者 → 战略/高阶顾问</text>
+          <text x="24" y="92" font-size="12" fill="#373E47">砍掉低价值客户，转接 3–5 家月费顾问；</text>
+          <text x="24" y="112" font-size="12" fill="#373E47">不招人，年收入可跃至 60–120 万量级。</text>
+
+          <rect x="315" y="14" width="290" height="120" rx="9" fill="#FBF6EC" stroke="#E9D4AA" stroke-width="1.3"/>
+          <text x="333" y="40" font-size="11" font-weight="700" fill="#9A6B26">路径 B · 横向杠杆（轻协作工作室）</text>
+          <text x="333" y="66" font-size="14.5" font-weight="700" fill="#14181F">个人 → 项目主理人 + 外包网</text>
+          <text x="333" y="92" font-size="12" fill="#373E47">自己把控商务、方案与终审，执行拆分协作；</text>
+          <text x="333" y="112" font-size="12" fill="#373E47">稳赚 25%–45% 统筹管理毛利，无固定薪资风险。</text>
+
+          <rect x="624" y="14" width="290" height="120" rx="9" fill="#EEF8F6" stroke="#B4DED5" stroke-width="1.3"/>
+          <text x="642" y="40" font-size="11" font-weight="700" fill="#0F6B5B">路径 C · 向下沉淀（跨册资产化）</text>
+          <text x="642" y="66" font-size="14.5" font-weight="700" fill="#14181F">定制项目 → 模板 / 课程 / SaaS</text>
+          <text x="642" y="92" font-size="12" fill="#373E47">把重复 3 次以上的交付提取成标准产品，</text>
+          <text x="642" y="112" font-size="12" fill="#373E47">用服务现金流无痛供养复利产品起步。</text>
+        </svg>
+      </div>
+
+      <!-- 专属计算器 2：外包协作毛利测算器 -->
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ② · 外包协作毛利与工作室盈亏评估</h4>
+          <span>在把单子拆给协作者前，算清自己真正能剩多少钱、是否值得接</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>项目对客总报价（元）</label><input type="number" id="wRev" value="50000" step="1000"></div>
+          <div class="field"><label>分包给协作者费用（元）</label><input type="number" id="wSub" value="25000" step="1000"></div>
+          <div class="field"><label>税费/通道等直接损耗 %</label><input type="number" id="wTax" value="6" min="0" max="30"></div>
+          <div class="field"><label>你投入的沟通/审校工时（h）</label><input type="number" id="wHr" value="25" min="1"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">扣成本后剩余净利</span><span class="v" id="wProf">—</span></div>
+          <div class="kpi hi"><span class="k">项目统筹毛利率</span><span class="v" id="wMarg">—</span></div>
+          <div class="kpi"><span class="k">你的管理有效时薪</span><span class="v" id="wRate">—</span></div>
+          <div class="kpi hi"><span class="k">是否建议接单放大</span><span class="v" id="wFlag">—</span></div>
+        </div>
+        <div class="calc-verdict" id="wVerdict"></div>
+      </div>
+
+      <h3>建立弹性协作网与升级全职团队的 4 条纪律</h3>
+      <ul>
+        <li><strong>先小单验证，再交核心模块：</strong>任何新协作者（设计/前端/剪辑/助教）先用一个小而封闭的付费试单测准时率与沟通质量，切忌拿重要老客户冒风险。</li>
+        <li><strong>背靠背协议防“飞单”与连带责任：</strong>与协作者签书面外包协议，明确保密、原创素材责任（侵权由对方担责）及<strong>禁止在约定期间私下联系你的客户</strong>。</li>
+        <li><strong>对外永远由你统一兜底质量：</strong>绝不可原封不动把外包草稿直接转发给甲方——中间一旦缺乏你的把关与整合，客户立刻会觉得“我直接找便宜的就行”。</li>
+        <li><strong>招第一个全职员工的硬前提：</strong>只有当<strong>连续 6 个月溢出订单 ≥ 个人产能 1.5 倍</strong>、且已沉淀出清晰可复制的交付 SOP 时，才注册有限公司并承担固定底薪与社保成本。</li>
+      </ul>
+    </section>
+
+    <!-- 08 暗坑、案例与 30 天清单 -->
+    <section id="c8">
+      <span class="eyebrow">08 · Pitfalls &amp; 30-Day Execution</span>
+      <h2>六大行业专属暗坑、真实样本与前 30 天清单</h2>
+
+      <div class="pit-grid">
+        <div class="pit"><h4>1. 单一大客户断崖依赖</h4><p>某客户占你收入 70% 时，你实际只是“没五险一金的临时工”。安全底线：任何单一客户占比宜控在 <strong>35% 以下</strong>。</p></div>
+        <div class="pit"><h4>2. 熟人亲友折价与情绪债</h4><p>打五折的熟人项目往往要求最多、周期最长、最不好意思催尾款。要么按市场价签正式合同，要么干脆免费帮个小忙不谈钱。</p></div>
+        <div class="pit"><h4>3. “顺便改一下”的隐形工时黑洞</h4><p>10 次没有书面计费的小改动，足以吃光项目一半利润。养成习惯：先共情肯定，再报价确认，不破坏关系。</p></div>
+        <div class="pit"><h4>4. 商用素材与开源协议连带侵权</h4><p>错用未授权商用字体/图库，或给客户代码混入传染性 GPL 协议组件，可能引发数万元索赔；合同务必约定素材购买责任。</p></div>
+        <div class="pit"><h4>5. 在职兼职触碰职务作品红线</h4><p>使用公司设备、上班时间或公司内部数据接私单，轻则辞退重则索赔知识产权。物理隔离个人设备与网络是底线。</p></div>
+        <div class="pit"><h4>6. 跨时区低效高频开会</h4><p>海外直客协作应坚持“文档异步沟通优先”，仅在开工对齐与关键节点开 30 分钟短会，避免熬夜耗垮身体。</p></div>
+      </div>
+
+      <h3>两个不同市场维度的真实样本</h3>
+      <div class="grid-2">
+        <div class="case">
+          <span class="case-tag">国内样本 · B 端技术与设计轻工作室</span>
+          <h4>从 ¥1.8 万/月全职接单 → 年净利 ¥72 万的 3 人弹性协作</h4>
+          <p>专注“跨境/消费品牌官网 + 详情页视觉”，停接零碎散单后固定报价 ¥4.2 万/套。自己只抓售前诊断、框架策划与终验，具体切片与前端拆给 2 名长期稳定协作者（按 45% 分包），单人精力同时推进 3–4 单且零固定办公室成本。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--brass);">
+          <span class="case-tag" style="color:var(--brass);">出海样本 · 独立顾问转型月度 Retainer</span>
+          <h4>从 Upwork $25/h 熬夜拼单 → 3 家直客月稳 $8,400</h4>
+          <p>在平台攒满 5 个五星好评后，将案例提炼成 3 张英文量化结果卡，通过 LinkedIn 精准触达北美早期 SaaS 创始人，转向“$2,800/月固定设计/工程支持”（上限 20 小时/月），全部签妥 W-8BEN 并经本地美元账户收款，告别低价竞标。</p>
+        </div>
+      </div>
+
+      <div class="chk-head">
+        <h3 style="margin:0;">前 30 天破局行动清单（专业服务专属）</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="sp1"><span><strong>第 1–5 天：</strong>用“黄金公式”重写自己的一句话具体定位，设计好「破冰诊断 / 核心套餐 / 月度顾问」三阶报价表。</span></label>
+        <label><input type="checkbox" data-k="sp2"><span><strong>第 6–12 天：</strong>用三行式结构整理出 3 个量化结果案例卡（出海加备英文版与简洁 PDF 商业发票 Invoice 模板）。</span></label>
+        <label><input type="checkbox" data-k="sp3"><span><strong>第 13–20 天：</strong>建立一份含“范围排除 / 40-40-20 定金 / 2 轮修改 / 视同验收 / 权属尾款绑定”的 1 页标准合同模板。</span></label>
+        <label><input type="checkbox" data-k="sp4"><span><strong>第 21–30 天：</strong>激活 10 位弱关系人脉 + 发出 15 条高度定制的精准触达消息，拿下第 1 笔按标准价（或破冰诊断价）付定金的订单。</span></label>
+      </div>
+
+      <div class="callout brass">
+        <span class="ct">配套查阅通用底座与后续进阶</span>
+        <p>涉及个体户/公司注册、税率算例、灵活就业社保与发票闭环，请查阅 <a href="./国内自由职业与创业全景指引.html"><strong>《国内自由职业与创业全景指引》</strong></a>；涉及 W-8BEN、本地美元账户、外汇留存与港/美主体临界，请查阅 <a href="./出海自由职业与创业全景指引.html"><strong>《出海自由职业与创业全景指引》</strong></a>。当你将重复交付提炼出模板/工具时，可继续延伸至后续《内容 IP 与知识产品》《软件产品与数字工具》专册。</p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">专册 01 导览</div>
+    <a href="#c1">01 市场与跨海定价差</a>
+    <a href="#c2">02 定位与服务产品化</a>
+    <a href="#c3">03 获客与直客模板</a>
+    <a href="#c4">04 报价、三档与谈判</a>
+    <a href="#c5">05 合同、收款与合规</a>
+    <a href="#c6">06 五步交付与排雷</a>
+    <a href="#c7">07 弹性协作与工作室</a>
+    <a href="#c8">08 六大暗坑与 30 天表</a>
+    <div class="rt">返回</div>
+    <a href="./index.html">← 回主页</a>
+  </aside>
+</div>
+
+<footer>专册 01 · 专业服务与独立咨询实战指引（国内 + 出海） · 核校时点 2026-12-19</footer>
+
+<script>
+(function(){
+  // 进度条 & 目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a[href^="#"]'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 一键复制模板
+  document.querySelectorAll('.btn-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-copy');
+      var text = document.getElementById(id).textContent;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var old = btn.textContent; btn.textContent = '已复制';
+          setTimeout(function(){ btn.textContent = old; }, 1400);
+        });
+      }
+    });
+  });
+
+  // 计算器 ① 国内 / 出海服务报价与月度顾问测算
+  var cur = 'CNY';
+  document.querySelectorAll('.m-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.m-tab').forEach(function(t){t.classList.remove('on');});
+      tab.classList.add('on');
+      cur = tab.getAttribute('data-cur');
+      if(cur === 'CNY'){
+        document.getElementById('lblTgt').textContent = '目标月到手净收入（¥）';
+        document.getElementById('lblRet').textContent = '单月度顾问报价（¥/月）';
+        document.getElementById('sTgt').value = 30000;
+        document.getElementById('sRet').value = 10000;
+      } else {
+        document.getElementById('lblTgt').textContent = '目标月到手净收入（$）';
+        document.getElementById('lblRet').textContent = '单月度顾问报价（$/月）';
+        document.getElementById('sTgt').value = 4500;
+        document.getElementById('sRet').value = 2500;
+      }
+      updSrv();
+    });
+  });
+  function updSrv(){
+    var sym = cur === 'CNY' ? '¥' : '$';
+    var t = Math.max(100, +document.getElementById('sTgt').value || 30000);
+    var d = Math.max(1, +document.getElementById('sDay').value || 13);
+    var r = Math.min(0.7, Math.max(0, (+document.getElementById('sRes').value || 20)/100));
+    var ret = Math.max(100, +document.getElementById('sRet').value || 10000);
+    document.getElementById('sDayV').textContent = d + ' 天';
+    document.getElementById('sResV').textContent = Math.round(r*100) + '%';
+    var rev = t / (1 - r);
+    var day = (rev / d) * 1.2;
+    var hr = day / 6;
+    var cnt = Math.ceil(rev / ret);
+    document.getElementById('oRev').textContent = sym + Math.round(rev).toLocaleString();
+    document.getElementById('oDay').textContent = sym + Math.round(day).toLocaleString();
+    document.getElementById('oHr').textContent = sym + Math.round(hr).toLocaleString();
+    document.getElementById('oCnt').textContent = cnt + ' 家客户';
+    document.getElementById('sVerdict').innerHTML = '对比视角：与其每个月从零寻找 6–8 个一次性小单，不如锁定 <strong>' + cnt + ' 家 ' + sym + Math.round(ret).toLocaleString() + '/月</strong> 的长期顾问客户——续约稳定后，可将一半精力用来沉淀产品或升级协作团队。';
+  }
+  ['sTgt','sDay','sRes','sRet'].forEach(function(id){ document.getElementById(id).addEventListener('input', updSrv); });
+  updSrv();
+
+  // 计算器 ② 外包协作毛利测算
+  function updWk(){
+    var rev = Math.max(1, +document.getElementById('wRev').value || 50000);
+    var sub = Math.max(0, +document.getElementById('wSub').value || 0);
+    var tax = Math.min(0.5, Math.max(0, (+document.getElementById('wTax').value || 6)/100));
+    var hr = Math.max(1, +document.getElementById('wHr').value || 25);
+    var prof = rev * (1 - tax) - sub;
+    var marg = prof / rev * 100;
+    var rate = prof / hr;
+    document.getElementById('wProf').textContent = '¥' + Math.round(prof).toLocaleString();
+    document.getElementById('wMarg').textContent = marg.toFixed(1) + '%';
+    document.getElementById('wRate').textContent = '¥' + Math.round(rate).toLocaleString() + '/h';
+    var fl = document.getElementById('wFlag');
+    var vd = document.getElementById('wVerdict');
+    if(marg >= 35){
+      fl.textContent = '优质杠杆'; fl.style.color = '#0F6B5B';
+      vd.style.background = '#EEF8F6'; vd.style.color = '#0F6B5B';
+      vd.textContent = '健康：统筹毛利率 ≥ 35%，既留足了风险返工缓冲，又让你的管理时薪保持高位，适合复制放大。';
+    } else if(marg >= 20){
+      fl.textContent = '勉强可行'; fl.style.color = '#9A6B26';
+      vd.style.background = '#FBF6EC'; vd.style.color = '#9A6B26';
+      vd.textContent = '偏紧：20%–35% 毛利需严控需求变更，否则一次返工或协作者延期即可能蚕食全部利润。';
+    } else {
+      fl.textContent = '不建议外包'; fl.style.color = '#A8243A';
+      vd.style.background = '#FDF2F4'; vd.style.color = '#A8243A';
+      vd.textContent = '警示：扣除分包与税费损耗后毛利不足 20%，相当于免费替甲方承担项目风险与管理责任。';
+    }
+  }
+  ['wRev','wSub','wTax','wHr'].forEach(function(id){ document.getElementById(id).addEventListener('input', updWk); });
+  updWk();
+
+  // 30天清单本地保存
+  var storeKey = 'sp01_service_chk_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChk(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChk();
+    });
+  });
+  updateChk();
+})();
+</script>
+</body>
+</html>

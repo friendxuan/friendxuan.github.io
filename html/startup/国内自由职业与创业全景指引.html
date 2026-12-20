@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国内自由职业与创业全景指引 · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#FAF8F4; --surface:#FFFFFF; --surface-2:#F2EDE4; --surface-3:#FCFBF8;
+  --line:#E6DFD3; --line-strong:#D1C7B5;
+  --ink:#18181B; --ink-2:#3F3F46; --ink-3:#71717A;
+  --teal:#0F766E; --teal-b:#0D9488; --teal-soft:#F0FDFA; --teal-bd:#99F6E4;
+  --gold:#B45309; --gold-b:#D97706; --gold-soft:#FFFBEB; --gold-bd:#FDE68A;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:10px;
+  --shadow:0 1px 2px rgba(24,24,27,.04),0 3px 10px rgba(24,24,27,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(15,118,110,.15);}
+a{color:var(--teal);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--teal),var(--gold-b));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--teal);}
+nav a{font-size:13.2px;font-weight:500;color:var(--ink-3);flex-shrink:0;transition:color .15s;}
+nav a:hover{color:var(--teal);text-decoration:none;}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.home-pill{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);padding:4px 12px;border-radius:999px;flex-shrink:0;}
+.home-pill:hover{border-color:var(--teal);color:var(--teal);text-decoration:none;}
+.sister{margin-left:0;font-size:12px;font-weight:600;color:#0F4C81;background:#EFF6FF;border:1px solid #BFDBFE;padding:4px 12px;border-radius:999px;flex-shrink:0;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 300px at 8% 0%,rgba(15,118,110,.06),transparent 70%),radial-gradient(580px 260px at 92% 16%,rgba(180,83,9,.05),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.6px;letter-spacing:2.4px;font-weight:700;color:var(--teal);text-transform:uppercase;margin-bottom:13px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.6vw,46px);line-height:1.22;letter-spacing:-.5px;margin-bottom:15px;}
+h1 em{font-style:normal;color:var(--teal);border-bottom:3px solid var(--teal-bd);}
+.hero-lead{font-size:16.4px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:24px;}
+
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px;}
+.ov-card{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:8px;padding:15px 17px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s,box-shadow .14s;}
+.ov-card:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:var(--shadow);text-decoration:none;}
+.ov-card .num{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1.2px;display:block;margin-bottom:4px;}
+.ov-card .ttl{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;color:var(--ink);display:block;margin-bottom:4px;}
+.ov-card .dsc{font-size:12.6px;color:var(--ink-3);line-height:1.52;display:block;}
+
+.hero-meta{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}
+.meta-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.meta-tags span{font-size:12.2px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.stage-btns{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.stage-btns .lbl{font-size:12px;color:var(--ink-3);margin-right:3px;font-weight:600;}
+.s-btn{font-family:inherit;font-size:12.2px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:all .14s;}
+.s-btn:hover{border-color:var(--teal);color:var(--teal);}
+.s-btn.active{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* 宽幅对称双栏架构 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a.lv1{font-weight:600;color:var(--ink-2);margin-top:5px;}
+.toc a.lv2{padding-left:20px;font-size:11.8px;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--teal);font-weight:700;border-left-color:var(--teal);background:var(--teal-soft);}
+
+/* 章节样式 */
+section{padding:50px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;transition:opacity .2s;}
+section:last-of-type{border-bottom:none;}
+section.dimmed{opacity:.36;}
+section.dimmed:hover{opacity:1;}
+.chap-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.8px;font-weight:700;letter-spacing:1.2px;color:var(--teal);text-transform:uppercase;margin-bottom:10px;}
+.chap-eyebrow::before{content:"";width:18px;height:2px;background:var(--teal);}
+.chap-eyebrow.gold{color:var(--gold);}
+.chap-eyebrow.gold::before{background:var(--gold);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:16px;color:var(--ink-2);margin-bottom:24px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:19.4px;margin:34px 0 13px;padding-left:13px;border-left:3.5px solid var(--teal);line-height:1.42;}
+.h3-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:34px 0 13px;}
+.h3-bar h3{margin:0;}
+.toggle-all{font-family:inherit;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-bd);padding:4px 11px;border-radius:6px;cursor:pointer;}
+.toggle-all:hover{background:#CCFBF1;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 17px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--teal);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17.2px;font-weight:700;color:var(--ink);padding:17px 24px;margin:24px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.8px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--teal-soft);border:1px solid var(--teal-bd);border-left:4px solid var(--teal);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.warn{background:var(--gold-soft);border-color:var(--gold-bd);border-left-color:var(--gold);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--teal);display:block;margin-bottom:6px;}
+.callout.warn .ct{color:var(--gold);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 21px;box-shadow:var(--shadow);}
+.card h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.8px;margin:0;line-height:1.74;}
+
+.myth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.myth{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px 20px;box-shadow:var(--shadow);}
+.myth .m-bad{font-size:13px;color:var(--red);text-decoration:line-through;margin-bottom:5px;font-weight:600;}
+.myth .m-good{font-size:13.8px;color:var(--ink-2);line-height:1.7;}
+
+.tbl-wrap{overflow-x:auto;margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--teal);font-weight:600;}
+.y{color:var(--gold);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 带展开指示符的折叠业务卡 */
+details.model{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:9px 0;box-shadow:var(--shadow);overflow:hidden;}
+details.model[open]{border-color:var(--teal-bd);}
+details.model summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:11px;transition:background .14s;user-select:none;}
+details.model summary::-webkit-details-marker{display:none;}
+details.model summary:hover{background:var(--surface-3);}
+details.model[open] summary{background:var(--surface-2);border-bottom:1px solid var(--line);}
+.m-no{font-size:11px;font-weight:700;color:#fff;background:var(--ink);padding:2px 8px;border-radius:4px;}
+.m-nm{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;color:var(--ink);}
+.m-sub{font-size:12.6px;color:var(--ink-3);}
+.m-verdict{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.m-chev{width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ink-2);margin-left:6px;flex-shrink:0;}
+.m-chev::before{content:"+";}
+details.model[open] .m-chev{background:var(--teal);border-color:var(--teal);color:#fff;}
+details.model[open] .m-chev::before{content:"−";}
+.pill{font-size:11.4px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);}
+.pill.fast{color:var(--teal);background:var(--teal-soft);border-color:var(--teal-bd);}
+.pill.slow{color:var(--gold);background:var(--gold-soft);border-color:var(--gold-bd);}
+.pill.hard{color:var(--red);background:var(--red-soft);border-color:var(--red-bd);}
+.m-body{padding:19px 23px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;font-size:13.9px;line-height:1.74;}
+.m-item b{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:.35px;margin-bottom:3px;font-weight:700;}
+.m-item.kill b{color:var(--red);}
+
+/* 合同清单紧凑卡片 */
+.clause-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;}
+.clause{background:var(--surface);border:1px solid var(--line);border-top:2.5px solid var(--ink-2);border-radius:8px;padding:14px 16px;font-size:13.4px;line-height:1.68;color:var(--ink-2);}
+.clause b{display:block;color:var(--ink);font-size:13.8px;margin-bottom:4px;}
+
+/* 交互计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--teal);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:15px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.field input[type="range"]{width:100%;accent-color:var(--teal);margin-top:6px;}
+.rv{font-size:12.6px;font-weight:700;color:var(--teal);float:right;}
+.mode-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;}
+.m-tab{font-family:inherit;font-size:12.6px;font-weight:600;padding:6px 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-2);cursor:pointer;}
+.m-tab.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.5px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20.5px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--teal-soft);border-color:var(--teal-bd);}
+.kpi.hi .v{color:var(--teal);}
+.calc-verdict{margin-top:12px;font-size:13.3px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+.figure-cap{font-size:12.2px;color:var(--ink-3);margin-top:9px;line-height:1.6;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:19px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1.1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:8px;color:var(--ink);}
+.case p{font-size:13.6px;margin-bottom:6px;line-height:1.72;}
+.case p:last-child{margin-bottom:0;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--teal);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:10px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0;}
+
+.snap{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r);padding:20px 24px;margin:18px 0;}
+.snap-badge{display:inline-block;font-size:11.2px;font-weight:700;color:var(--red);background:var(--red-soft);border:1px solid var(--red-bd);padding:2px 9px;border-radius:4px;margin-bottom:12px;}
+.src-list{font-size:12.8px;color:var(--ink-3);line-height:1.9;margin-top:14px;}
+
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .clause-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .overview-grid,.grid-2,.grid-3,.myth-grid,.clause-grid,.m-body,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .m-verdict{margin-left:0;width:100%;}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">国内自由职业与创业全景指引</span>
+    <a href="#s1">定路径</a>
+    <a href="#s2">拓客与定价</a>
+    <a href="#s3">收付与财税</a>
+    <a href="#s4">经营与复盘</a>
+    <a href="#glossary">术语速查</a>
+    <a href="#snapshot">规则附录</a>
+    <div class="nav-right">
+      <a class="home-pill" href="./index.html">← 回主页</a>
+      <a class="sister" href="./出海自由职业与创业全景指引.html">前往出海册 →</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Domestic Practice &amp; Entrepreneurship · 2026 Edition</div>
+    <h1>国内自由职业与创业<em>全景指引</em></h1>
+    <p class="hero-lead">从兼职破局到独立执业，再到产品化与团队经营，真正决定成败的往往不是单项技能，而是商业闭环上的四个核心节点：<strong>选对形态、定准价格、理顺收付与税、守住现金流底线</strong>。本指引汇集主流收入形态对比、实战算例、互动测算工具与最新法规口径，可直接作为行动手册查阅。</p>
+
+    <div class="overview-grid">
+      <a class="ov-card" href="#s1"><span class="num">01 · 定路径</span><span class="ttl">形态与阶段</span><span class="dsc">四阶段演进、八类收入横评与深度拆解</span></a>
+      <a class="ov-card" href="#s2"><span class="num">02 · 拓客与定价</span><span class="ttl">订单与防线</span><span class="dsc">首单入口、逆向报价计算与合同条款</span></a>
+      <a class="ov-card" href="#s3"><span class="num">03 · 收付与财税</span><span class="ttl">资金与合规</span><span class="dsc">平台费率、主体税负、社保与高频风险</span></a>
+      <a class="ov-card" href="#s4"><span class="num">04 · 经营与复盘</span><span class="ttl">盈亏与执行</span><span class="dsc">三类案例、单位经济、离职安全门与清单</span></a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-tags">
+        <span><strong>8 类</strong>主流收入形态</span>
+        <span><strong>3 个</strong>实时测算工具</span>
+        <span><strong>自动保存</strong> 90 天进度</span>
+        <span>政策核校：<strong>2026-12-19</strong></span>
+      </div>
+      <div class="stage-btns">
+        <span class="lbl">按阶段聚焦：</span>
+        <button class="s-btn active" data-stage="all">全部</button>
+        <button class="s-btn" data-stage="side">兼职试水</button>
+        <button class="s-btn" data-stage="free">自由职业</button>
+        <button class="s-btn" data-stage="prod">产品化 / 轻协作</button>
+        <button class="s-btn" data-stage="team">团队与公司</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 定路径 -->
+    <section id="s1" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow">Chapter 01 · 战略与选型</span>
+      <h2>定路径：演化阶段、客户控制权与八类收入形态</h2>
+      <p class="sec-lead">个体经营最大的误区，是在业务尚未验证时就套用成熟公司的组织成本。判断一项生意值不值得投入，先确定两个坐标：你身处哪一演化阶段，以及核心客户关系归谁掌握。</p>
+
+      <h3 id="s1-stage">从兼职到团队：自然生长的四段光谱</h3>
+      <p>个体商业化很少是一蹴而就的辞职豪赌，更健康的节奏是随现金流与订单密度自然推进。每一站都可以作为长期稳定形态，关键在于组织复杂度与收入规模相匹配。</p>
+
+      <div class="figure">
+        <div class="figure-t">图 1 · 个体经营与创业的四阶段演进模型<span>收入结构由线性工时逐步转向标准交付与组织杠杆</span></div>
+        <svg viewBox="0 0 920 165" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="4" y="12" width="212" height="140" rx="9" fill="#F2EDE4" stroke="#D1C7B5" stroke-width="1.3"/>
+          <text x="20" y="37" font-size="11" font-weight="700" fill="#71717A">STAGE 01 · 兼职试水</text>
+          <text x="20" y="61" font-size="15.5" font-weight="700" fill="#18181B">主业兜底 · 最小验证</text>
+          <text x="20" y="86" font-size="12" fill="#3F3F46">零囤货、不盲目注册主体</text>
+          <text x="20" y="106" font-size="12" fill="#3F3F46">聚焦验证真实付费意愿</text>
+          <text x="20" y="135" font-size="11.5" font-weight="700" fill="#0F766E">里程碑：收到首笔陌生人付款</text>
+
+          <path d="M 220 82 L 234 82" stroke="#0F766E" stroke-width="2"/><polygon points="232,77 239,82 232,87" fill="#0F766E"/>
+
+          <rect x="240" y="12" width="212" height="140" rx="9" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+          <text x="256" y="37" font-size="11" font-weight="700" fill="#B45309">STAGE 02 · 自由职业</text>
+          <text x="256" y="61" font-size="15.5" font-weight="700" fill="#18181B">专业变现 · 稳健现金</text>
+          <text x="256" y="86" font-size="12" fill="#3F3F46">建立报价体系与合同定金</text>
+          <text x="256" y="106" font-size="12" fill="#3F3F46">衔接灵活就业社保与记账</text>
+          <text x="256" y="135" font-size="11.5" font-weight="700" fill="#B45309">里程碑：月均收入 ≥ 支出 1.5 倍</text>
+
+          <path d="M 456 82 L 470 82" stroke="#0F766E" stroke-width="2"/><polygon points="468,77 475,82 468,87" fill="#0F766E"/>
+
+          <rect x="476" y="12" width="212" height="140" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+          <text x="492" y="37" font-size="11" font-weight="700" fill="#0F766E">STAGE 03 · 产品化 / 协作</text>
+          <text x="492" y="61" font-size="15.5" font-weight="700" fill="#18181B">封装标准件 · 弹性协同</text>
+          <text x="492" y="86" font-size="12" fill="#3F3F46">将高频能力转为课程/工具/套餐</text>
+          <text x="492" y="106" font-size="12" fill="#3F3F46">借助 AI 与外包伙伴放大交付</text>
+          <text x="492" y="135" font-size="11.5" font-weight="700" fill="#0F766E">里程碑：脱离一线仍有持续营收</text>
+
+          <path d="M 692 82 L 706 82" stroke="#0F766E" stroke-width="2"/><polygon points="704,77 711,82 704,87" fill="#0F766E"/>
+
+          <rect x="712" y="12" width="204" height="140" rx="9" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.3"/>
+          <text x="728" y="37" font-size="11" font-weight="700" fill="#1D4ED8">STAGE 04 · 团队与公司</text>
+          <text x="728" y="61" font-size="15.5" font-weight="700" fill="#18181B">组织杠杆 · 风险隔离</text>
+          <text x="728" y="86" font-size="12" fill="#3F3F46">设立有限公司，打通专票闭环</text>
+          <text x="728" y="106" font-size="12" fill="#3F3F46">以流程管理承接溢出订单</text>
+          <text x="728" y="135" font-size="11.5" font-weight="700" fill="#1D4ED8">里程碑：团队执行仍保持正盈利</text>
+        </svg>
+      </div>
+
+      <div class="callout warn">
+        <span class="ct">兼职在职期合规红线（律师特别提示）</span>
+        <p><strong>① 严防“职务作品”权属纠纷：</strong>切勿在工作时间、使用公司电脑、办公网络或公司代码/设计资源制作副业成果，否则知识产权可能被雇主依法主张归属单位。<strong>② 核查劳动合同与竞业限制：</strong>不得承接与本职直接竞争的私单；多数大厂内部合规条款禁止在职员工担任外部企业法定代表人或股东，注册主体前务必先确认公司规章。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>平台持有型（流量租赁逻辑）</h4>
+          <p>覆盖货架电商、纯投流直播、抢单外包及团购平台。优势在于自带交易场景、冷启动快；代价是持续承受<strong>佣金、竞价广告费及比价压缩</strong>。一旦规则调整或账号受限，历史评分与客户名单难以带走。</p>
+        </div>
+        <div class="card">
+          <h4>自主持有型（资产复利逻辑）</h4>
+          <p>覆盖直客专业服务、私域社群、垂直软件与自有品牌。前期需要投入内容与口碑建设，见效偏慢；但<strong>定价权、交易数据与复购关系</strong>均沉淀在自己手中，抗周期能力随时间递增强化。</p>
+        </div>
+      </div>
+
+      <div class="axiom">
+        检验一项国内业务是否具备长期资产属性的底线问题是：“若明日主力平台账号突然停摆，你仍能直接触达多少历史付费客户？”
+        <span>—— 成熟打法通常采用混合结构：以公域平台完成高效曝光，以私域阵地（企微、公众号、会员体系）承接信任与复购。</span>
+      </div>
+
+      <h3 id="s1-models">八类主流收入形态横向总表</h3>
+      <p>先通过下表横向定位符合自身本金、时间耐心与技能禀赋的 1–2 类赛道，再点击下方卡片展开具体操作与风险细节：</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>收入形态</th><th>买单方</th><th>个人可起步</th><th>启动资金</th><th>首笔收入周期</th><th>典型毛利区间</th><th>核心护城河</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01 专业技能服务</strong></td><td>企业 / 高净值个人</td><td><span class="g">可以</span></td><td>极低</td><td><span class="g">2–4 周</span></td><td>40%–65%</td><td>确定性案例与交付口碑</td></tr>
+            <tr><td><strong>02 内容与自媒体</strong></td><td>广告主 / 读者 / 平台</td><td><span class="g">可以</span></td><td>极低</td><td><span class="y">3–12 个月</span></td><td>分成低 / 商单高</td><td>垂类精准度与持续信任</td></tr>
+            <tr><td><strong>03 知识付费与咨询</strong></td><td>C 端个人 / 从业者</td><td><span class="g">可以</span></td><td>低</td><td><span class="g">1–3 个月</span></td><td><span class="g">70%–90%</span></td><td>结构化方案与陪伴结果</td></tr>
+            <tr><td><strong>04 本地生活服务</strong></td><td>周边 3–5 公里居民</td><td>部分可</td><td>轻上门低 / 开店高</td><td><span class="g">1–2 个月</span></td><td>50%–65%（毛）</td><td>地理半径与复购体验</td></tr>
+            <tr><td><strong>05 平台货架电商</strong></td><td>大众网购消费者</td><td>部分可</td><td><span class="r">需备货垫资</span></td><td>1–2 个月</td><td>10%–30%</td><td>货源成本差与周转效率</td></tr>
+            <tr><td><strong>06 内容电商直播</strong></td><td>兴趣消费人群</td><td><span class="g">可以</span></td><td>中（含投流）</td><td>1–3 个月</td><td><span class="y">净利多 0–8%</span></td><td>爆款内容率与 ROI 控制</td></tr>
+            <tr><td><strong>07 软件工具与小程序</strong></td><td>中小商户 / 效率用户</td><td><span class="g">可（须备案）</span></td><td>低</td><td><span class="y">3–9 个月</span></td><td><span class="g">75%–90%</span></td><td>刚需工作流嵌入与留存</td></tr>
+            <tr><td><strong>08 小硬件自有品牌</strong></td><td>细分场景 / 爱好者</td><td><span class="r">不建议</span></td><td><span class="r">3–15 万元</span></td><td><span class="r">3–6 个月</span></td><td>30%–50%</td><td>认证、品控与品牌溢价</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="h3-bar">
+        <h3>八类形态深度拆解（点击卡片展开）</h3>
+        <button class="toggle-all" type="button" id="toggleAllModels">展开全部</button>
+      </div>
+
+      <details class="model">
+        <summary><span class="m-no">01</span><span class="m-nm">专业技能服务与接单</span><span class="m-sub">开发 · 设计 · 写作 · 财税 · 咨询 · 摄影</span><span class="m-verdict"><span class="pill fast">2–4 周见现金</span><span class="pill">极低本金</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>商业本质与客群</b>以专业判断或定制交付解决特定问题，面向企业（B 端）或高净值个人按项目或月度顾问费结算。</div>
+          <div class="m-item"><b>客户归属与壁垒</b>客户关系完全归己。复购与转介绍率高，核心壁垒在于同类项目的确定性案例与结果背书。</div>
+          <div class="m-item"><b>准入与主体升级</b>零星项目可用个人身份起步；年收入逼近 10 万元或 B 端采购索要专票时，应及时设立个体工商户或公司。</div>
+          <div class="m-item kill"><b>典型失效模式</b>无预付款即开工；未锁定需求范围（Scope Creep）；单一客户占总营收超 70%。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">02</span><span class="m-nm">内容创作与自媒体</span><span class="m-sub">图文 · 短视频 · 播客 · 测评</span><span class="m-verdict"><span class="pill slow">3–12 月见效</span><span class="pill">时间密集型</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>收入构成与现实</b>由平台广告分成、品牌商单及后端自有产品转化三层构成。仅靠流量主分成（万次阅读约 ¥30–100）极难支撑全职，核心价值在于构建信任漏斗。</div>
+          <div class="m-item"><b>准入与合规边界</b>个人实名即可开号；医疗、财经、法律等强监管垂类须持有相应执业认证，广告内容须避开极限词及虚假承诺。</div>
+          <div class="m-item"><b>沉淀策略</b>公域粉丝属平台资产，应通过深度资料或交流场景持续向公众号、企业微信等可主动触达的渠道迁移。</div>
+          <div class="m-item kill"><b>典型失效模式</b>选题过于宽泛导致受众无消费意愿；熬不过前 30–50 条冷启动数据平淡期而中途停更。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">03</span><span class="m-nm">知识付费与经验产品化</span><span class="m-sub">咨询诊断 · 训练营 · 专栏 · 模板包</span><span class="m-verdict"><span class="pill fast">1–3 月见效</span><span class="pill fast">高毛利 70–90%</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>交付实质</b>免费信息过剩的时代，付费买单的核心不是信息本身，而是<strong>结构化解决方案、可复用模板及督促落地的确定性</strong>。</div>
+          <div class="m-item"><b>验证路径</b>切忌闭门录制长课程。建议依序推进：1v1 付费诊断验证高频痛点 → 小班直播陪跑打磨交付 → 录播与资料包实现边际成本递减。</div>
+          <div class="m-item"><b>准入边界</b>成人职业技能提升通常无需前置办学许可；严格规避受限的 K12 学科类培训。</div>
+          <div class="m-item kill"><b>典型失效模式</b>缺乏公域信任背书便强行推课；过度低价（如 ¥99 以下）导致低质客户涌入、交付口碑恶化。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">04</span><span class="m-nm">本地生活与线下服务</span><span class="m-sub">家政收纳 · 维修 · 宠物 · 美业 · 餐饮</span><span class="m-verdict"><span class="pill fast">1–2 月见现金</span><span class="pill">地理护城河</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>商业特点</b>交付锁定周边 3–5 公里，天然具备线上电商难以替代的履约壁垒，现金流回笼极快。</div>
+          <div class="m-item"><b>轻资产策略</b>起步优先考虑无需实体门店的预约制上门服务以规避刚性租金；若开设实体店，房租宜严格控制在营收 15% 以内。</div>
+          <div class="m-item"><b>平台协同逻辑</b>美团、抖音团购低价券本质是获客成本，盈利必须依赖到店体验后的会员沉淀与原价复购。</div>
+          <div class="m-item kill"><b>典型失效模式</b>盲目重金装修消耗全部储备金；过度依赖亏损引流券却缺乏承接能力，引发集中差评。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">05</span><span class="m-nm">平台货架电商</span><span class="m-sub">淘宝 · 天猫 · 拼多多 · 京东</span><span class="m-verdict"><span class="pill hard">需备货垫资</span><span class="pill">拼供应链效率</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>盈利公式</b>本质是供应链效率与周转率生意。标品高度透明且全网比价，利润空间取决于工厂成本优势、退货管控与复购率。</div>
+          <div class="m-item"><b>资金占用周期</b>货款先入平台备付账户，确认收货后数日至十余日结算。<strong>在途垫资 ≈ 日均营业额 × 结算天数</strong>，须提前留足流动资金。</div>
+          <div class="m-item"><b>主体要求</b>淘宝部分类目允许个人开店；天猫仅接受中国大陆企业主体，需商标及 5 万–15 万元保证金。</div>
+          <div class="m-item kill"><b>典型失效模式</b>盲目大批量备货导致现金流冻结于库存；忽视首程运费沉没与仅退款（实测常占月单 3%–4%）。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">06</span><span class="m-nm">内容电商与直播带货</span><span class="m-sub">抖音 · 小红书 · 视频号</span><span class="m-verdict"><span class="pill slow">1–3 月启动</span><span class="pill hard">净利率偏薄</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>市场格局</b>内容种草与成交高度绑定。随着投放成本抬升（巨量千川平均 CPM 达 ¥120），叠加达人分佣与高退货，<strong>56.29% 的商家净利率落于 0–5%</strong>。</div>
+          <div class="m-item"><b>准入与合规</b>个体户及企业均可入驻抖店等平台。2026 年 2 月起施行的《直播电商监督管理办法》已将 AI 数字人主播纳入全链条监管。</div>
+          <div class="m-item"><b>适用前提</b>需具备差异化高毛利货源、持续的短视频内容产出能力，以及清晰的投产比（ROI）止损纪律。</div>
+          <div class="m-item kill"><b>典型失效模式</b>投产比跌破盈亏线仍持续追加预算；定价未计入服饰、美妆等品类常超 30% 的退货损耗。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">07</span><span class="m-nm">软件工具与小程序</span><span class="m-sub">效率 SaaS · 行业管理工具 · AI 应用</span><span class="m-verdict"><span class="pill slow">3–9 月见效</span><span class="pill fast">边际成本极低</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>商业模式</b>通过订阅制（月费/年费）或按量计费提供持续可用的软件服务，一次构建可多次交付，资产复利突出。</div>
+          <div class="m-item"><b>准入与结算通道</b>境内上线网站/小程序须完成工信部 ICP 备案，收集用户信息须符合《个人信息保护法》。2026 年 8 月底微信已向个人主体「工具」类目开放虚拟支付（月限 10 万元），须留意 iOS 端 12% 苹果佣金及 45–60 天月结周期。</div>
+          <div class="m-item"><b>产品化要诀</b>切忌追求大而全，优先锁定中小商户或从业者仍在用表格手工硬扛的细分流程，尽快验证首批付费年卡客户。</div>
+          <div class="m-item kill"><b>典型失效模式</b>脱离真实需求闭门研发数月；被早期客户牵引沦为低毛利定制外包；API 未设限流导致成本失控。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">08</span><span class="m-nm">小硬件与自有品牌</span><span class="m-sub">消费电子 · 细分工具 · 硬件+软件生态</span><span class="m-verdict"><span class="pill hard">3–15 万投入</span><span class="pill hard">需强制认证</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>壁垒构成</b>融合物理结构设计、固件/软件与细分场景审美，前期门槛高但一旦形成品牌口碑极难被低价复制。</div>
+          <div class="m-item"><b>合规门槛</b>须以有限公司主体推进。绝大多数电子类产品国内销售前须取得 <strong>3C 强制性认证</strong>，含蓝牙/Wi-Fi 模块需额外办理无线电核准（SRRC）。</div>
+          <div class="m-item"><b>稳健节奏</b>遵循“工程样机小范围预售 → 百台级试产控良率（返修 &lt;2%）→ 确认需求后开钢模”的递进验证。</div>
+          <div class="m-item kill"><b>典型失效模式</b>未验证市场即重金开模压货；低估认证与售后摊销（建议终端零售价至少覆盖出厂物料成本的 3.5–4 倍）。</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 02 拓客与定价 -->
+    <section id="s2" data-stages="all,side,free,prod">
+      <span class="chap-eyebrow">Chapter 02 · 增长与成交</span>
+      <h2>拓客与定价：首单入口、逆向报价与合同清单</h2>
+      <p class="sec-lead">脱离组织保护后，商务拓展、方案沟通、财务行政与空窗期均需由有效交付收入共同分摊。用“原月薪 ÷ 160 小时”推算报价，几乎注定在年度复盘时少赚一半。</p>
+
+      <h3>不同人群的第一笔订单从哪里来？</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>核心从业方向</th><th>最有效的首单验证入口</th><th>提升成交率的关键素材</th></tr></thead>
+          <tbody>
+            <tr><td><strong>专业技能服务者</strong></td><td>前同事/行业老友转介绍、精准私信垂直中小企业负责人</td><td>3 个「痛点—做法—量化结果」案例卡（远胜履历表）</td></tr>
+            <tr><td><strong>内容与知识创作者</strong></td><td>小红书 / 公众号 / B 站持续拆解细分问题，沉淀企微/社群</td><td>可立即套用的免费清单或极低门槛诊断体验</td></tr>
+            <tr><td><strong>电商与零售商家</strong></td><td>一件代发低成本测图测款（淘宝/抖音/小红书小店）</td><td>差异化主图痛点对比 + 清晰售后承诺</td></tr>
+            <tr><td><strong>软件工具 / 本地服务</strong></td><td>垂直行业论坛/同城社群展示解决现场痛点的前后对比</td><td>可免注册直接试用的演示链接或一次体验券</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s2-price">逆向定价模型：从目标收入推导报价底线</h3>
+      <p>专业服务者每月可计费的有效交付天数通常仅为工作日的 <strong>55%–65%</strong>（约 12–14 天）。通过下方工具可精确算出维持目标收益所需的日费率与项目锚点：</p>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>服务类保底报价测算器</h4>
+          <span>按每个有效计费日 6 小时深度交付折算</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>目标月税后净收入（元）</label><input type="number" id="pTarget" value="25000" step="1000" min="3000"></div>
+          <div class="field"><label>月均有效计费天数 <span class="rv" id="pDaysV">13 天</span></label><input type="range" id="pDays" min="6" max="20" value="13"></div>
+          <div class="field"><label>税费/社保/工具预留率 <span class="rv" id="pResV">18%</span></label><input type="range" id="pRes" min="5" max="35" value="18"></div>
+          <div class="field"><label>需求波动风险溢价 <span class="rv" id="pRiskV">20%</span></label><input type="range" id="pRisk" min="0" max="50" value="20"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">所需月度总营收</span><span class="v" id="outRev">—</span></div>
+          <div class="kpi hi"><span class="k">保底计费日价</span><span class="v" id="outDay">—</span></div>
+          <div class="kpi"><span class="k">折合有效时薪</span><span class="v" id="outHr">—</span></div>
+          <div class="kpi hi"><span class="k">10 天项目标准报价</span><span class="v" id="outProj">—</span></div>
+        </div>
+        <div class="calc-verdict" id="pVerdict"></div>
+      </div>
+
+      <h3 id="s2-win">获客成本水位与 AI 时代的定位迁移</h3>
+      <p>过去三年，国内线上平均获客成本上涨约 45%。与此同时，生成式 AI 正持续压低初级执行类工作（常规文案、基础作图、标准化脚本）的边际价格。个体从业者宜主动向<strong>“整合判断、结果兜底、个人信任”</strong>两端迁移：</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>获客渠道</th><th>计价特征与 2026 参考水位</th><th>可控性与复利</th><th>建议角色</th></tr></thead>
+          <tbody>
+            <tr><td><strong>竞价投流（千川 / 万相台）</strong></td><td>按千次曝光（CPM ≈ ¥120）或成交出价</td><td><span class="r">低（停投即停流）</span></td><td>单品毛利与复购跑正后的放大器</td></tr>
+            <tr><td><strong>搜索与种草（小红书聚光/商单）</strong></td><td>点击费 CPC ¥1.5–5；私信线索 ¥30–80；蒲公英另收 10% 服务费</td><td><span class="y">中（内容影响单价）</span></td><td>适合高客单服务、课程及品牌冷启动</td></tr>
+            <tr><td><strong>专业内容与私域口碑</strong></td><td>主要投入时间成本，产出信任复利</td><td><span class="g">高（资产归己）</span></td><td>最稳健的长期低成本获客池</td></tr>
+            <tr><td><strong>转介绍与存量客户</strong></td><td>零现金获客费，依赖交付确定性</td><td><span class="g">极高</span></td><td>主动维护核心老客，换取高溢价复购</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>一页合同 6 条必写核对清单（签前对照）</h3>
+      <div class="clause-grid">
+        <div class="clause"><b>1. 交付范围与不含项</b>写明具体产出物清单及明确“不包含”的内容，预防范围蔓延（Scope Creep）。</div>
+        <div class="clause"><b>2. 分期付款节点</b>推荐 40% 预付开工 → 40% 中期确认 → 20% 尾款终验；拒付定金即视为高危客户。</div>
+        <div class="clause"><b>3. 修改轮次与变更单</b>限定免费修改轮次（通常 2 轮大改），超额或新增需求一律签《变更确认单》另计费。</div>
+        <div class="clause"><b>4. 视同验收条款</b>提交成果后 5–7 个工作日内甲方无书面具体异议，即自动视同验收通过并触发尾款。</div>
+        <div class="clause"><b>5. 权属与核心权限绑定</b>源文件、代码仓库、域名或商用授权，一律在尾款全额到账后移交。</div>
+        <div class="clause"><b>6. 数据合规与违约金</b>涉客户隐私数据须明确双方《个人信息保护法》责任；约定甲方逾期付款的日违约金。</div>
+      </div>
+    </section>
+
+    <!-- 03 收付与财税 -->
+    <section id="s3" data-stages="all,free,prod,team">
+      <span class="chap-eyebrow">Chapter 03 · 资金、税务与合规</span>
+      <h2>收付与财税：通道费率、主体税负与高频风险防护</h2>
+      <p class="sec-lead">自 2025 年 10 月平台涉税信息季报全面施行以来，国内小微经营已进入数据可比对的透明周期。合规成本不再是偶发罚款风险，而是必须前置计入定价的经营入场费。</p>
+
+      <h3 id="s3-flow">资金流转的五个关键节点</h3>
+      <div class="figure">
+        <div class="figure-t">图 2 · 国内商业收付链路与「二次清算（二清）」合规红线<span>多方分账场景须依赖持牌支付机构官方接口</span></div>
+        <svg viewBox="0 0 920 176" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="4" y="14" width="160" height="90" rx="8" fill="#FCFBF8" stroke="#D1C7B5" stroke-width="1.3"/>
+          <text x="84" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#71717A">01 · 交易付款</text>
+          <text x="84" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181B">客户支付</text>
+          <text x="84" y="84" text-anchor="middle" font-size="11.5" fill="#71717A">微信 / 支付宝 / 对公</text>
+          <path d="M 164 59 L 186 59" stroke="#0F766E" stroke-width="2"/><polygon points="184,54 191,59 184,64" fill="#0F766E"/>
+
+          <rect x="192" y="14" width="170" height="90" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+          <text x="277" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">02 · 通道/平台扣费</text>
+          <text x="277" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181B">代收备付或直连</text>
+          <text x="277" y="84" text-anchor="middle" font-size="11.5" fill="#71717A">直连0.6% · 平台0.6–10%</text>
+          <path d="M 362 59 L 384 59" stroke="#0F766E" stroke-width="2"/><polygon points="382,54 389,59 382,64" fill="#0F766E"/>
+
+          <rect x="390" y="14" width="160" height="90" rx="8" fill="#FFFFFF" stroke="#D1C7B5" stroke-width="1.3"/>
+          <text x="470" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#71717A">03 · 应收账期</text>
+          <text x="470" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181B">在途结算 1–21 天</text>
+          <text x="470" y="84" text-anchor="middle" font-size="11.5" font-weight="600" fill="#BE123C">iOS 虚拟支付 45–60 天</text>
+          <path d="M 550 59 L 572 59" stroke="#0F766E" stroke-width="2"/><polygon points="570,54 577,59 570,64" fill="#0F766E"/>
+
+          <rect x="578" y="14" width="156" height="90" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+          <text x="656" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">04 · 资金落账</text>
+          <text x="656" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181B">个人 / 对公账户</text>
+          <text x="656" y="84" text-anchor="middle" font-size="11.5" fill="#71717A">公司收入须入对公户</text>
+          <path d="M 734 59 L 756 59" stroke="#0F766E" stroke-width="2"/><polygon points="754,54 761,59 754,64" fill="#0F766E"/>
+
+          <rect x="762" y="14" width="154" height="90" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.3"/>
+          <text x="839" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">05 · 票税闭环</text>
+          <text x="839" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181B">三流对账申报</text>
+          <text x="839" y="84" text-anchor="middle" font-size="11.5" fill="#3F3F46">成本票与季报核对</text>
+
+          <rect x="4" y="120" width="912" height="44" rx="7" fill="#FFF1F2" stroke="#FECDD3"/>
+          <text x="20" y="147" font-size="12.2" fill="#3F3F46"><tspan font-weight="700" fill="#BE123C">合规红线（二清风险）：</tspan>若中间方未持支付业务许可证却先代收全款再私下转付，即构成违规“二次清算”；一旦涉案，商户货款将面临冻结风险。</text>
+        </svg>
+      </div>
+
+      <h3>主流平台与自收通道费率对照（2026-12 口径）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>平台 / 通道</th><th>技术服务费 / 通道费</th><th>保证金</th><th>结算周期</th><th>入驻主体要求</th></tr></thead>
+          <tbody>
+            <tr><td><strong>微信 / 支付宝标准商户</strong></td><td><strong>0.6%</strong>（经营码借记免费，信用/花呗 0.38%）</td><td>无</td><td>T+1 / 实时</td><td>小微/个体户/企业</td></tr>
+            <tr><td><strong>小程序虚拟支付</strong></td><td>安卓优惠 <strong>1%</strong>（标准 10%）；iOS <strong>12%</strong></td><td>无</td><td>安卓 T+3 / iOS 45–60 天</td><td>企业；个人开放「工具」类目（月限 10 万）</td></tr>
+            <tr><td><strong>抖店</strong></td><td>主流 0.6%–5%（服饰 5%，个别类目 10%）</td><td>500–5,000 元起（特殊 2–20 万）</td><td>确认收货后 3 / 10 / 21 天</td><td>个体户/企业（部分开放个人）</td></tr>
+            <tr><td><strong>淘宝 / 天猫</strong></td><td>0.5%–10%（天猫已取消固定年费）</td><td>天猫旗舰店 5 万–15 万</td><td>确认收货后 T+1 起解冻</td><td>淘宝可个人；<strong>天猫仅限企业</strong></td></tr>
+            <tr><td><strong>美团外卖 / 抖音生活服务</strong></td><td>美团 6%–8%+配送；抖音餐饮主流 2.5%（抖省省部分 4%–7.5%）</td><td>按类目与城市</td><td>核销/完成次日或按周</td><td>营业执照 + 行业许可（如食品经营）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.4px;color:var(--ink-3);"><strong>流动资金测算口诀：</strong>常年在途垫资 ≈ 日均营业额 × 结算天数。例如日销 1 万元、平台结算周期 15 天，须提前预留约 15 万元流动资金。</p>
+
+      <h3 id="s3-tax">市场主体能力对照与真实税负测算</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>主体外壳</th><th>开票能力</th><th>责任边界</th><th>年维护成本</th><th>适用阶段与关键门槛</th></tr></thead>
+          <tbody>
+            <tr><td><strong>自然人（未登记）</strong></td><td><span class="y">需税局代开</span></td><td>无限连带</td><td>0 元</td><td>年网络交易额 ≤10 万元验证期；B 端付款常预扣 <strong>20%–40%</strong> 劳务个税</td></tr>
+            <tr><td><strong>个体工商户</strong></td><td><span class="g">普票 / 专票</span></td><td>无限连带</td><td>1,200–3,000 元</td><td>年流水超 10 万元、需开票、利润主要供个人支配</td></tr>
+            <tr><td><strong>有限责任公司</strong></td><td><span class="g">专票 / 投标</span></td><td><span class="g">有限责任隔离</span></td><td>4,000–15,000 元</td><td>进驻天猫、大额 B 端合同、赔付风险高或利润留存再投入</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="ct">税务师两条高频省钱实操提示</span>
+        <p><strong>① 按季申报比按月申报更抗波动：</strong>小规模纳税人按月未达 10 万元免征增值税，<strong>按季未达 30 万元同样免征</strong>。若业务有淡旺季（如三月营收分别为 2 万、15 万、8 万，合计 25 万），按季申报可合法全免增值税，而按月申报旺季当月须全额按 1% 缴税。</p>
+        <p><strong>② 关注 500 万元“一般纳税人”强制线：</strong>连续 12 个月应税销售额超过 500 万元须升格为一般纳税人（服务 6%、货物 13%，可抵扣进项专票）。同时，多地个体户核定征收已大面积转为查账征收，不应再把异地注册空壳个体户视为避税手段。</p>
+      </div>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>三种主体年度税负实时对比器</h4>
+          <span>已计 2026 优惠：个体户 ≤200 万减半；小微 5%；≥120 万自动含 1% 增值税及 ~6% 附加税费</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>年真实税前利润（万元） <span class="rv" id="tPV">60 万元</span></label><input type="range" id="tP" min="10" max="240" step="5" value="60"></div>
+          <div class="field"><label>年合规有票成本（万元） <span class="rv" id="tCV">40 万元</span></label><input type="range" id="tC" min="0" max="150" step="5" value="40"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">自然人（按劳务报酬）</span><span class="v" id="oNat">—</span></div>
+          <div class="kpi hi"><span class="k">个体工商户（减半+维护）</span><span class="v" id="oInd">—</span></div>
+          <div class="kpi"><span class="k">有限公司（利润全分红）</span><span class="v" id="oLD">—</span></div>
+          <div class="kpi hi"><span class="k">有限公司（发18万薪+留存）</span><span class="v" id="oLR">—</span></div>
+        </div>
+        <div class="calc-verdict" id="tVerdict"></div>
+      </div>
+
+      <h3>财务三账隔离、发票闭环与社保衔接</h3>
+      <div class="grid-3">
+        <div class="card"><h4>个人安全垫账户</h4><p>脱离固定薪资前备齐 <strong>6 个月刚性生活开支</strong>，按月定额划转，严禁挪用于囤货、开模或投放测试。</p></div>
+        <div class="card"><h4>经营周转账户</h4><p>全部营收与业务支出经由此户流转，彻底隔离个人消费与经营开销，确保账面盈亏真实可查。</p></div>
+        <div class="card"><h4>税务与社保预留账户</h4><p>每笔回款按 <strong>10%–15%</strong> 强制拨备至独立账户，应对汇算清缴与按月社保扣缴，避免资金错配。</p></div>
+      </div>
+      <div class="callout warn">
+        <span class="ct">发票三流闭环 &amp; 社保不断档实操（2026 口径）</span>
+        <p><strong>发票闭环：</strong>① 向客户开具销项票；② 向平台主动索取<strong>佣金与推广费发票</strong>（最易漏掉）；③ 向供货方/协作方取得进项成本票。缺少成本票将导致利润虚高、多缴所得税。</p>
+        <p><strong>社保医保：</strong>国家已全面推进<strong>取消在就业地参加职工基本养老保险的户籍限制</strong>。自由职业者可直接在常住地线上办理「灵活就业参保」（养老 20% + 职工医保，待遇与在职一致）。<strong>严禁找中介虚构劳动关系“挂靠代缴”</strong>。</p>
+      </div>
+
+      <h3>高频经营风险与防护排序</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>风险项</th><th>发生概率</th><th>典型损失</th><th>核心防线</th></tr></thead>
+          <tbody>
+            <tr><td><strong>仅退款与恶意索赔</strong></td><td>电商极高（实测月单 3%–4%）</td><td>货款全失、倒赔运费与罚款</td><td>2026 新规禁强推仅退款但仍依赖证据裁决；高单价发货录像，不私下妥协</td></tr>
+            <tr><td><strong>投流涨价与规则变动</strong></td><td>高</td><td>毛利被吞噬、账号限流降权</td><td>单一平台收入不超 70%；投流费占毛利超 40% 即刻复盘刹车</td></tr>
+            <tr><td><strong>税务比对异常</strong></td><td>中（季报后显著上升）</td><td>补税、日万分之五滞纳金及罚款</td><td>申报口径对齐平台报送净额；逐步清退无法提供成本票的供应商</td></tr>
+            <tr><td><strong>知识产权与隐私合规</strong></td><td>中</td><td>字体/图片/专利索赔、违规采集信息</td><td>商用仅用开源/授权字库与正版素材；禁用极限词；AI 内容按规标识</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04 经营与复盘 -->
+    <section id="s4" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow gold">Chapter 04 · 实践与风控</span>
+      <h2>经营与复盘：典型账本、单位经济与 90 天行动</h2>
+      <p class="sec-lead">多数早期项目并非败在产品品质，而是败在盲目扩张前的单位经济失真，以及缺乏客观的离职与止损纪律。</p>
+
+      <h3 id="s4-case">三类典型经营样本对照</h3>
+      <div class="grid-3">
+        <div class="case">
+          <span class="case-tag">电商复盘 · 虚假毛利陷阱</span>
+          <h4>月销 15 万服饰店：实亏 4 千压 7 万货</h4>
+          <p>标价 ¥129、拿货 ¥42，看似毛利 67%。忽略 <strong>34% 退货率</strong>（含首程运费沉没）、28% 投流占比与 3.5% 仅退款后，有效成交仅约 ¥10 万，现金流净亏。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--teal);">
+          <span class="case-tag" style="color:var(--teal);">服务跃迁 · 范围产品化</span>
+          <h4>自由视觉顾问：客户减半，年入增 64%</h4>
+          <p>停接低价散单，将高频需求打包为 ¥3.8 万标准套餐（40-40-20 分期、限 2 轮大改），基础素材借助 AI 提效，腾出时间沉淀复售模板包。</p>
+        </div>
+        <div class="case" style="border-left-color:#1D4ED8;">
+          <span class="case-tag" style="color:#1D4ED8;">轻资产样板 · 信任复购</span>
+          <h4>行业财税陪跑：兼职切入月稳 2.5 万</h4>
+          <p>小红书连发 40 篇小微避坑干货导流企微，先卖 ¥399 单次诊断验证刚需，再转为 ¥2,400/季度小微陪跑社群，零囤货、现金流极稳。</p>
+        </div>
+      </div>
+
+      <h3>单位经济模型实时检验（已计退货首程运费沉没）</h3>
+      <div class="calc">
+        <div class="calc-head">
+          <h4>双模单位经济测算器（实物零售 / 订阅制会员）</h4>
+          <span>精确核算每一单是否真正产生正现金贡献</span>
+        </div>
+        <div class="mode-tabs">
+          <button class="m-tab on" data-mode="goods">实物电商 / 零售团购模型</button>
+          <button class="m-tab" data-mode="sub">订阅制 / 会员 / 软件模型</button>
+        </div>
+        <div id="goodsPanel">
+          <div class="calc-grid">
+            <div class="field"><label>商品标价（元）</label><input type="number" id="ePrice" value="100" min="1"></div>
+            <div class="field"><label>单件货品成本（元）</label><input type="number" id="eGoods" value="28" min="0"></div>
+            <div class="field"><label>首程发货包装物流（元）</label><input type="number" id="eShip" value="7" min="0"></div>
+            <div class="field"><label>退货率 %（物流沉没）</label><input type="number" id="eRet" value="15" min="0" max="80"></div>
+            <div class="field"><label>平台佣金 %</label><input type="number" id="eFee" value="5" min="0" max="30"></div>
+            <div class="field"><label>单均推广/达人费（元）</label><input type="number" id="eAd" value="28" min="0"></div>
+          </div>
+          <div class="calc-out">
+            <div class="kpi"><span class="k">扣退货有效成交额</span><span class="v" id="eEff">—</span></div>
+            <div class="kpi hi"><span class="k">税前真实单笔净利</span><span class="v" id="eProf">—</span></div>
+            <div class="kpi"><span class="k">净利率（占有效额）</span><span class="v" id="eMarg">—</span></div>
+            <div class="kpi hi"><span class="k">保本最低成交 ROI</span><span class="v" id="eRoi">—</span></div>
+          </div>
+        </div>
+        <div id="subPanel" style="display:none;">
+          <div class="calc-grid">
+            <div class="field"><label>月均客单价 ARPU（元）</label><input type="number" id="sArpu" value="49" min="1"></div>
+            <div class="field"><label>月流失率 Churn %</label><input type="number" id="sChurn" value="6" min="0.5" max="50" step="0.5"></div>
+            <div class="field"><label>单客交付成本（元/月）</label><input type="number" id="sCogs" value="6" min="0"></div>
+            <div class="field"><label>获客成本 CAC（元）</label><input type="number" id="sCac" value="120" min="0"></div>
+          </div>
+          <div class="calc-out">
+            <div class="kpi hi"><span class="k">客户终身毛利 LTV</span><span class="v" id="sLtv">—</span></div>
+            <div class="kpi"><span class="k">LTV : CAC 比率</span><span class="v" id="sRatio">—</span></div>
+            <div class="kpi"><span class="k">平均留存周期</span><span class="v" id="sLife">—</span></div>
+            <div class="kpi hi"><span class="k">获客回本周期</span><span class="v" id="sPb">—</span></div>
+          </div>
+        </div>
+        <div class="calc-verdict" id="ueVerdict"></div>
+      </div>
+
+      <h3>一页纸选路决策表 &amp; 四条常见经营误区</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>你当下的核心底牌</th><th>优先切入方向</th><th>同步配套搭建</th><th>早期建议避开</th></tr></thead>
+          <tbody>
+            <tr><td><strong>有专业技能、无客户、现金有限</strong></td><td>01 专业技能服务（最快见现金）</td><td>02 垂类内容获客 + 沉淀标准套餐</td><td>05/08 重备货电商与开模硬件</td></tr>
+            <tr><td><strong>有工厂、批发或供应链价格优势</strong></td><td>05 货架电商 或 06 内容电商</td><td>企微私域承接复购</td><td>07 缺乏产品能力的纯软件研发</td></tr>
+            <tr><td><strong>有行业踩坑经验且愿持续表达</strong></td><td>02 内容自媒体 + 03 知识付费/咨询</td><td>高信任度小班陪跑与模板库</td><td>高固定租金实体门店</td></tr>
+            <tr><td><strong>有本地人脉与线下交付能力</strong></td><td>04 本地生活（优先轻上门）</td><td>同城探店内容与会员储值</td><td>过早跨城连锁扩张</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="myth-grid">
+        <div class="myth"><div class="m-bad">误区：先注册公司、租办公室才算正式创业</div><div class="m-good"><strong>真相：</strong>固定成本会吞噬试错周期。先拿到持续真实付款，再让收入倒逼升级法律外壳。</div></div>
+        <div class="myth"><div class="m-bad">误区：定价越低越容易成交、起量越快</div><div class="m-good"><strong>真相：</strong>低价吸引价格敏感且售后耗能最高的群体，往往同时抬高获客成本与流失率。</div></div>
+        <div class="myth"><div class="m-bad">误区：有流量、粉丝多就自然能赚钱</div><div class="m-good"><strong>真相：</strong>商业价值由“信任度 × 客单价 × 转化路径”决定，泛娱乐十万粉常不如精准一千粉。</div></div>
+        <div class="myth"><div class="m-bad">误区：自由职业意味着时间彻底自由</div><div class="m-good"><strong>真相：</strong>早期往往比打工更累；只有将非标时间逐步转为标准件或复利产品，才会真正赎回时间。</div></div>
+      </div>
+
+      <div class="callout">
+        <span class="ct">准备全职离职前，先核对这 4 道财务安全门</span>
+        <p><strong>① 安全垫达标：</strong>已备齐至少 6 个月刚性生活开支（含社保与家庭必需支出）；<strong>② 副业跑通：</strong>连续 3 个月非主业净收入稳定达月生活费 80% 以上；<strong>③ 无高息负债：</strong>结清信用卡分期等高息消费贷；<strong>④ 获客非偶然：</strong>至少拥有 1 条已验证、可重复获取陌生客户而非靠熟人捧场的渠道。</p>
+      </div>
+
+      <div class="chk-head">
+        <h3 id="s4-90" style="margin:26px 0 6px;">90 天冷启动推进清单</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地浏览器</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="d1"><span><strong>第 1–15 天 · 风险与选题：</strong>盘点 6 个月安全垫并核查现单位劳动合同竞业条款；选定唯一主攻方向，避免多线分散精力。</span></label>
+        <label><input type="checkbox" data-k="d2"><span><strong>第 16–30 天 · 付费验证：</strong>暂不注册公司、不大规模囤货。完成 20 次精准触达或案例拆解发布，达成首笔非亲友的真实付款。</span></label>
+        <label><input type="checkbox" data-k="d3"><span><strong>第 31–60 天 · 标准闭环：</strong>完成 3–5 笔交付并记录实际工时；套用 6 条合同清单固化范本，落实三账物理隔离。</span></label>
+        <label><input type="checkbox" data-k="d4"><span><strong>第 61–90 天 · 合规与升级：</strong>预期年交易额逼近 10 万元或需开票时，注册个体工商户（优先评估按季申报）并衔接灵活就业社保；补齐平台推广与供货进项发票。</span></label>
+      </div>
+
+      <div class="callout danger">
+        <span class="ct">三条客观止损信号</span>
+        <p><strong>① 连续 90 天零陌生人付费：</strong>反映需求判断偏差，而非执行力度不足；<strong>② 单均毛利连续两月低于获客成本：</strong>扩大投放只会加速失血；<strong>③ 单一客户或单平台占比超 50% 且持续半年：</strong>存在极高的单点归零敞口，须立即启动分散策略。</p>
+      </div>
+    </section>
+
+    <!-- 跨海对照 -->
+    <section id="bridge" data-stages="all,prod,team">
+      <span class="chap-eyebrow">Cross-Border Bridge · 视野对照</span>
+      <h2>国内深耕与出海布局的核心结构差</h2>
+      <p>当国内业务模型跑通且边际增长趋缓时，评估出海往往能打开全新的定价与汇率空间。两类市场的关键差异集中在以下四个维度：</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>比较维度</th><th>国内市场（本册）</th><th>海外市场（出海册）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>定价锚点与毛利</strong></td><td>高度追求性价比（常见几十元客单）</td><td><span class="g">普遍高出 4–7 倍（常见几十美元）</span></td></tr>
+            <tr><td><strong>流量与分发机制</strong></td><td>算法推荐与短视频强驱动，停更易掉量</td><td>搜索 SEO、垂直社区与长视频沉淀周期更长</td></tr>
+            <tr><td><strong>核心售后风险</strong></td><td>仅退款（实测占月单 3%–4%）与同质比价</td><td>银行卡拒付（Chargeback，Visa VAMP 1.5% 红线）</td></tr>
+            <tr><td><strong>财税监管形态</strong></td><td>7,000+ 平台按季向税务机关报送数据</td><td>全球多辖区零门槛 VAT、W-8BEN 与 CRS 交换</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="./出海自由职业与创业全景指引.html"><strong>→ 继续阅读第二册：《出海自由职业与创业全景指引》</strong></a></p>
+    </section>
+
+    <!-- 附录一：术语速查 -->
+    <section id="glossary" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow gold">Appendix A · 术语速查</span>
+      <h2>核心商业与财税术语表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>术语</th><th>商业实质与释义</th><th>实操影响</th></tr></thead>
+          <tbody>
+            <tr><td><strong>个体工商户</strong></td><td>登记简便、税负较低且支持开票的经营主体</td><td>年流水超 10 万元或有开票需求时的首选过渡壳</td></tr>
+            <tr><td><strong>有限责任公司</strong></td><td>股东仅以认缴出资额为限承担债务的独立法人</td><td>业务涉较大赔付风险、进驻天猫或留存利润时适用</td></tr>
+            <tr><td><strong>增值税 / 按季起征点</strong></td><td>就销售总额课征的流转税；未达免税门槛则免征</td><td>小规模按月未达 10 万 / 按季未达 30 万免征，达标按 1% 计征</td></tr>
+            <tr><td><strong>一般纳税人</strong></td><td>年销售额超 500 万元强制升格，可抵扣进项专票</td><td>服务类 6%、货物类 13%，团队化阶段必须统筹进项管理</td></tr>
+            <tr><td><strong>进项 / 成本发票</strong></td><td>用以证明采购、外包及推广等真实支出的合法票据</td><td>缺失成本票将导致利润虚高、多缴所得税</td></tr>
+            <tr><td><strong>二清（二次清算）</strong></td><td>无支付牌照机构代收全款后再私下转付他人的违规行为</td><td>存在资金冻结风险，分账须走持牌支付机构接口</td></tr>
+            <tr><td><strong>账期 / 结算周期</strong></td><td>交易完成至资金实际划入商户账户的等待天数</td><td>备货型业务需预留足以覆盖「日销 × 天数」的在途资金</td></tr>
+            <tr><td><strong>CPM / ROI</strong></td><td>千次曝光广告成本 / 投放成交额与花费的比率</td><td>评估付费流量是否具备持续放大价值的底线标尺</td></tr>
+            <tr><td><strong>LTV / CAC / Churn</strong></td><td>客户终身毛利 / 单客获客成本 / 月度客户流失率</td><td>订阅与会员生意健康线通常要求 LTV : CAC ≥ 3 : 1</td></tr>
+            <tr><td><strong>Scope Creep</strong></td><td>范围蔓延：执行期客户在约定之外持续免费追加需求</td><td>须借书面工作说明书（SOW）与变更单明确隔离</td></tr>
+            <tr><td><strong>ICP 备案 / 3C 认证</strong></td><td>境内网站/小程序前置工信部备案 / 电子品强制安全认证</td><td>涉及线上工具上线或硬件国内销售的硬性合规门槛</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 附录二：规则快照与来源 -->
+    <section id="snapshot" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow gold">Appendix B · 动态政策附录与来源</span>
+      <h2>2026 年底现行税率、法规与官方依据</h2>
+      <div class="snap">
+        <span class="snap-badge">核校时点：2026-12-19 · 政策与费率随周期调整，签约申报请以官方最新公告为准</span>
+        <ul>
+          <li><strong>增值税衔接：</strong>小规模纳税人征收率 3% 减按 <strong>1%</strong>；按月销售额<strong>未达到</strong> 10 万元（不含本数）免征、按季未达到 30 万元免征；自然人按次纳税起征点提至 <strong>每次（日）1,000 元</strong>（执行至 2027-12-31）。</li>
+          <li><strong>所得税优惠：</strong>个体工商户年应纳税所得额 200 万元以内部分减半征收个人所得税；小型微利企业（利润 ≤300 万元、人数 ≤300 人、资产 ≤5,000 万元）实际税负 5%；六税两费减半（执行至 2027-12-31）。</li>
+          <li><strong>平台涉税报送：</strong>2025-10-01 起超 7,000 家平台按季报送经营者身份、收入总额、退款金额、净额及订单量，严禁拆分收入规避。</li>
+          <li><strong>交易与直播监管：</strong>2026-02-01 起禁止强制“仅退款”与强制运费险；AI 数字人主播纳入直播全链条追责；规制非生活消费恶意投诉。</li>
+          <li><strong>微信小程序虚拟支付：</strong>2026-04-01 起全终端强制接入；2026-08-31 起对个人主体「工具」类目开放（月限 10 万元），安卓优惠 1%（T+3）、iOS 12%（Apple 月结 45–60 天）。</li>
+          <li><strong>灵活就业参保：</strong>2026 年全面推进取消就业地参加职工基本养老保险户籍限制（养老 20% + 职工医保），严禁第三方挂靠代缴。</li>
+        </ul>
+      </div>
+      <ul class="src-list">
+        <li>《中华人民共和国增值税法》及财政部、税务总局公告 2026 年第 10 号、国家税务总局公告 2026 年第 4 号（chinatax.gov.cn）</li>
+        <li>财政部、税务总局公告 2023 年第 12 号（小微企业与个体工商户所得税、六税两费优惠，mof.gov.cn）</li>
+        <li>《互联网平台企业涉税信息报送规定》（国务院令第 810 号）及税务总局官方解读（gov.cn / chinatax.gov.cn）</li>
+        <li>《网络交易平台规则监督管理办法》《直播电商监督管理办法》《投诉举报处理办法》修订（市场监管总局 samr.gov.cn，2026-02-01）</li>
+        <li>《中华人民共和国个人信息保护法》、微信开放平台虚拟支付文档、支付宝开放平台费率页、抖店/天猫/美团/抖音生活服务规则中心及行业调研综合（2026-12）</li>
+      </ul>
+      <p style="font-size:12.4px;color:var(--ink-3);">声明：文中算例与交互模型用于结构化推演与量级判断，不构成针对特定个案的税务筹划、法律或投资建议。</p>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">本册导览</div>
+    <a href="#s1" class="lv1">01 定路径</a>
+    <a href="#s1-stage" class="lv2">四阶段光谱与在职红线</a>
+    <a href="#s1-models" class="lv2">总表与八类形态</a>
+    <a href="#s2" class="lv1">02 拓客与定价</a>
+    <a href="#s2-price" class="lv2">逆向报价测算器</a>
+    <a href="#s2-win" class="lv2">获客与 6 条合同清单</a>
+    <a href="#s3" class="lv1">03 收付与财税</a>
+    <a href="#s3-flow" class="lv2">资金五关与平台费率</a>
+    <a href="#s3-tax" class="lv2">主体税负、社保与风险</a>
+    <a href="#s4" class="lv1">04 经营与复盘</a>
+    <a href="#s4-case" class="lv2">三类案例、测算与误区</a>
+    <a href="#s4-90" class="lv2">安全门与 90 天清单</a>
+    <div class="rt">对照与附录</div>
+    <a href="#bridge">跨海结构对照</a>
+    <a href="#glossary">核心术语表</a>
+    <a href="#snapshot">规则快照与来源</a>
+    <div class="rt">页面跳转</div>
+    <a href="./index.html">← 回主页</a>
+    <a href="./出海自由职业与创业全景指引.html">前往出海册 →</a>
+  </aside>
+</div>
+
+<footer>国内自由职业与创业全景指引 · 2026 年 12 月核校版</footer>
+
+<script>
+(function(){
+  // 进度条与目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 阶段聚焦
+  document.querySelectorAll('.s-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.s-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var st = btn.getAttribute('data-stage');
+      document.querySelectorAll('section[data-stages]').forEach(function(sec){
+        var list = sec.getAttribute('data-stages').split(',');
+        sec.classList.toggle('dimmed', st !== 'all' && list.indexOf(st) === -1);
+      });
+    });
+  });
+
+  // 展开/收起全部业务卡
+  var tBtn = document.getElementById('toggleAllModels');
+  var allOpen = false;
+  if(tBtn){
+    tBtn.addEventListener('click', function(){
+      allOpen = !allOpen;
+      document.querySelectorAll('details.model').forEach(function(d){ d.open = allOpen; });
+      tBtn.textContent = allOpen ? '收起全部' : '展开全部';
+    });
+  }
+
+  // 90天清单本地保存
+  var storeKey = 'cn_freelance_chk_v2';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChkStatus(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChkStatus();
+    });
+  });
+  updateChkStatus();
+
+  // 工具 ① 报价测算
+  function updPrice(){
+    var t = Math.max(1000, +document.getElementById('pTarget').value || 25000);
+    var d = Math.max(1, +document.getElementById('pDays').value || 13);
+    var r = Math.min(0.8, Math.max(0, (+document.getElementById('pRes').value || 18)/100));
+    var k = Math.max(0, (+document.getElementById('pRisk').value || 20)/100);
+    document.getElementById('pDaysV').textContent = d + ' 天';
+    document.getElementById('pResV').textContent = Math.round(r*100) + '%';
+    document.getElementById('pRiskV').textContent = Math.round(k*100) + '%';
+    var rev = t / (1 - r), day = rev / d, hr = day / 6, proj = day * 10 * (1 + k);
+    document.getElementById('outRev').textContent = '¥' + Math.round(rev).toLocaleString();
+    document.getElementById('outDay').textContent = '¥' + Math.round(day).toLocaleString();
+    document.getElementById('outHr').textContent = '¥' + Math.round(hr).toLocaleString();
+    document.getElementById('outProj').textContent = '¥' + Math.round(proj).toLocaleString();
+    document.getElementById('pVerdict').innerHTML = '议价底线参考：约 <strong>¥' + Math.round(proj*0.85).toLocaleString() + '</strong>（85 折），折价时应同步削减修改轮次或次要交付项，以范围换价格而非单纯折让单价。';
+  }
+  ['pTarget','pDays','pRes','pRisk'].forEach(function(id){ document.getElementById(id).addEventListener('input', updPrice); });
+  updPrice();
+
+  // 工具 ② 税负对比（含 1% 增值税 + ~6% 附加税费）
+  function taxComp(x){
+    if(x<=0) return 0; if(x<=3.6) return x*0.03; if(x<=14.4) return x*0.10-0.252;
+    if(x<=30) return x*0.20-1.692; if(x<=42) return x*0.25-3.192;
+    if(x<=66) return x*0.30-5.292; if(x<=96) return x*0.35-8.592; return x*0.45-18.192;
+  }
+  function taxBiz(x){
+    if(x<=0) return 0; if(x<=3) return x*0.05; if(x<=9) return x*0.10-0.15;
+    if(x<=30) return x*0.20-1.05; if(x<=50) return x*0.30-4.05; return x*0.35-6.55;
+  }
+  function updTax(){
+    var p = +document.getElementById('tP').value || 60;
+    var c = +document.getElementById('tC').value || 0;
+    document.getElementById('tPV').textContent = p + ' 万元';
+    document.getElementById('tCV').textContent = c + ' 万元';
+    var rev = p + c;
+    var vatAll = rev >= 120 ? (rev / 1.01 * 0.01 * 1.06) : 0; // 1% VAT + 减半后~6%附加
+    var natVat = rev / 1.01 * 0.01 * 1.06; // 自然人按次1000元起征，多需缴纳
+    var nat = taxComp(Math.max(0, rev * 0.8 - 6)) + natVat;
+    var txI = Math.max(0, p - 6);
+    var ind = (txI <= 200 ? taxBiz(txI)*0.5 : taxBiz(200)*0.5 + (taxBiz(txI) - taxBiz(200))) + vatAll + 0.2;
+    var cit = p <= 300 ? p*0.05 : p*0.25;
+    var ld = cit + (p - cit)*0.20 + vatAll + 0.6;
+    var sal = Math.min(p, 18), rem = p - sal;
+    var lr = taxComp(Math.max(0, sal - 6)) + (rem <= 300 ? rem*0.05 : rem*0.25) + vatAll + 0.6;
+    document.getElementById('oNat').textContent = '¥' + nat.toFixed(1) + '万';
+    document.getElementById('oInd').textContent = '¥' + ind.toFixed(1) + '万';
+    document.getElementById('oLD').textContent = '¥' + ld.toFixed(1) + '万';
+    document.getElementById('oLR').textContent = '¥' + lr.toFixed(1) + '万';
+    var vatNote = rev >= 120 ? ('<strong>已计入 1% 增值税及减半附加税费约 ¥' + vatAll.toFixed(2) + ' 万</strong>（月均 ≥10 万元触发）；') : '小规模按月未达 10 万（或按季未达 30 万）免征增值税；';
+    document.getElementById('tVerdict').innerHTML = '模拟总营收 <strong>' + rev + ' 万元</strong>，' + vatNote + '未含社保及专项附加扣除。利润供个人支配时，个体户较自然人省约 <strong>¥' + Math.max(0, nat - ind).toFixed(1) + ' 万</strong>；留存公司再投入则小微综合约 <strong>' + (lr/p*100).toFixed(1) + '%</strong>。';
+  }
+  ['tP','tC'].forEach(function(id){ document.getElementById(id).addEventListener('input', updTax); });
+  updTax();
+
+  // 工具 ③ 双模单位经济（实物拆分货本 + 首程发货运费沉没）
+  var ueMode = 'goods';
+  document.querySelectorAll('.m-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.m-tab').forEach(function(t){t.classList.remove('on');});
+      tab.classList.add('on');
+      ueMode = tab.getAttribute('data-mode');
+      document.getElementById('goodsPanel').style.display = ueMode === 'goods' ? 'block' : 'none';
+      document.getElementById('subPanel').style.display = ueMode === 'sub' ? 'block' : 'none';
+      updUE();
+    });
+  });
+  function updUE(){
+    var vd = document.getElementById('ueVerdict');
+    if(ueMode === 'goods'){
+      var p = Math.max(1, +document.getElementById('ePrice').value || 100);
+      var gc = Math.max(0, +document.getElementById('eGoods').value || 0);
+      var sc = Math.max(0, +document.getElementById('eShip').value || 0);
+      var ret = Math.min(0.9, Math.max(0, (+document.getElementById('eRet').value || 0)/100));
+      var fee = Math.min(0.5, Math.max(0, (+document.getElementById('eFee').value || 0)/100));
+      var ad = Math.max(0, +document.getElementById('eAd').value || 0);
+      var eff = p * (1 - ret);
+      var pf = eff * fee;
+      // 退回件冲回货本，但首程发货包装物流 sc 为真实 100% 沉没成本
+      var prof = eff - gc * (1 - ret) - sc - pf - ad;
+      var marg = eff > 0 ? prof / eff * 100 : 0;
+      var gp = eff - gc * (1 - ret) - sc - pf;
+      var roi = gp > 0 ? eff / gp : 99;
+      document.getElementById('eEff').textContent = '¥' + eff.toFixed(1);
+      document.getElementById('eProf').textContent = '¥' + prof.toFixed(1);
+      document.getElementById('eMarg').textContent = marg.toFixed(1) + '%';
+      document.getElementById('eRoi').textContent = roi >= 99 ? '难以回本' : ('1 : ' + roi.toFixed(2));
+      if(prof < 0){ vd.style.background='#FFF1F2'; vd.style.color='#BE123C'; vd.textContent='警示：计入退货首程物流沉没后已呈负毛利，应暂停放量并重核定价或退货率。'; }
+      else if(marg < 10){ vd.style.background='#FFFBEB'; vd.style.color='#B45309'; vd.textContent='偏紧：净利率低于 10%（易被投流涨价及仅退款损耗吞噬），需补足复购或优化供应链。'; }
+      else { vd.style.background='#F0FDFA'; vd.style.color='#0F766E'; vd.textContent='健康：计入首程运费沉没后仍为正收益，可小步扩量并另留 3%–5% 仅退款坏损缓冲。'; }
+    } else {
+      var arpu = Math.max(1, +document.getElementById('sArpu').value || 49);
+      var churn = Math.max(0.005, (+document.getElementById('sChurn').value || 6)/100);
+      var cogs = Math.max(0, +document.getElementById('sCogs').value || 0);
+      var cac = Math.max(0, +document.getElementById('sCac').value || 0);
+      var gm = Math.max(0, arpu - cogs);
+      var life = 1 / churn, ltv = gm * life;
+      var ratio = cac > 0 ? ltv / cac : 99;
+      var pb = gm > 0 ? cac / gm : 99;
+      document.getElementById('sLtv').textContent = '¥' + Math.round(ltv);
+      document.getElementById('sRatio').textContent = cac > 0 ? (ratio.toFixed(1) + ' : 1') : '自然获客';
+      document.getElementById('sLife').textContent = life.toFixed(1) + ' 个月';
+      document.getElementById('sPb').textContent = pb >= 99 ? '难以回本' : (pb.toFixed(1) + ' 个月');
+      if(ratio >= 3 && pb <= 6){ vd.style.background='#ECFDF5'; vd.style.color='#047857'; vd.textContent='健康：LTV : CAC ≥ 3 且半年内收回获客成本，具备放大投入与推广年费的条件。'; }
+      else if(ratio >= 1.5){ vd.style.background='#FFFBEB'; vd.style.color='#B45309'; vd.textContent='承压：建议优先提升留存率、优化定价梯度，暂缓大规模买量。'; }
+      else { vd.style.background='#FFF1F2'; vd.style.color='#BE123C'; vd.textContent='失衡：获客投入高于客户终身贡献毛利，应回归产品刚需与低成本自然渠道。'; }
+    }
+  }
+  ['ePrice','eGoods','eShip','eRet','eFee','eAd','sArpu','sChurn','sCogs','sCac'].forEach(function(id){ document.getElementById(id).addEventListener('input', updUE); });
+  updUE();
+})();
+</script>
+</body>
+</html>

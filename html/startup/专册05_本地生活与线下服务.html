@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专册 05 · 本地生活与线下服务实战指引（国内 + 海外）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --surface-2:#ECEEE8; --surface-3:#FAFBF9;
+  --line:#DFE3DA; --line-strong:#C5CCC0;
+  --ink:#191D19; --ink-2:#3B443B; --ink-3:#687368;
+  --moss:#2D5A43; --moss-soft:#EFF6F2; --moss-bd:#B8D6C6;
+  --amber:#B45309; --amber-soft:#FFFBEB; --amber-bd:#FDE68A;
+  --teal:#1E4E68; --teal-soft:#F0F6F9; --teal-bd:#BDD3E0;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:10px;
+  --shadow:0 1px 2px rgba(25,29,25,.04),0 3px 10px rgba(25,29,25,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(45,90,67,.15);}
+a{color:var(--moss);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--moss),var(--amber));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(246,247,244,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--moss);}
+nav a{font-size:13px;font-weight:500;color:var(--ink-3);flex-shrink:0;}
+nav a:hover{color:var(--moss);text-decoration:none;}
+.base-links{margin-left:auto;display:flex;gap:7px;flex-shrink:0;}
+.base-pill{font-size:11.6px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);}
+.base-pill:hover{border-color:var(--moss);color:var(--moss);text-decoration:none;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 300px at 8% 0%,rgba(45,90,67,.065),transparent 70%),radial-gradient(540px 260px at 90% 15%,rgba(180,83,9,.05),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.5px;letter-spacing:2.4px;font-weight:700;color:var(--moss);text-transform:uppercase;margin-bottom:12px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.5vw,45px);line-height:1.22;letter-spacing:-.4px;margin-bottom:14px;}
+h1 em{font-style:normal;color:var(--moss);border-bottom:3px solid var(--moss-bd);}
+.hero-sub{font-size:13.8px;font-weight:600;color:var(--ink-3);margin-bottom:12px;}
+.hero-lead{font-size:16.2px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:24px;}
+
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;}
+.ov{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--moss);border-radius:8px;padding:13px 16px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s;}
+.ov:hover{transform:translateY(-2px);border-color:var(--amber);text-decoration:none;}
+.ov .n{font-size:10.8px;font-weight:700;color:var(--moss);letter-spacing:1px;display:block;margin-bottom:3px;}
+.ov .t{font-family:"Noto Serif SC",serif;font-size:15.2px;font-weight:700;color:var(--ink);display:block;margin-bottom:3px;}
+.ov .d{font-size:12.4px;color:var(--ink-3);line-height:1.48;display:block;}
+
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+.meta span{font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.meta span strong{color:var(--moss);}
+
+/* 宽幅对称双栏 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--moss);font-weight:700;border-left-color:var(--moss);background:var(--moss-soft);}
+
+/* 章节 */
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;}
+section:last-of-type{border-bottom:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.6px;font-weight:700;letter-spacing:1.2px;color:var(--moss);text-transform:uppercase;margin-bottom:9px;}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--moss);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(23px,2.3vw,31px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:15.8px;color:var(--ink-2);margin-bottom:22px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18.8px;margin:32px 0 12px;padding-left:13px;border-left:3.5px solid var(--moss);line-height:1.42;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 16px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--moss);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.ref-chip{display:inline-block;font-size:11.6px;font-weight:600;color:var(--moss);background:var(--moss-soft);border:1px solid var(--moss-bd);padding:1px 8px;border-radius:4px;margin-left:4px;vertical-align:middle;}
+.ref-chip:hover{text-decoration:none;background:#DCECE3;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;color:var(--ink);padding:17px 24px;margin:22px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.6px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--moss-soft);border:1px solid var(--moss-bd);border-left:4px solid var(--moss);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.warn{background:var(--amber-soft);border-color:var(--amber-bd);border-left-color:var(--amber);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--moss);display:block;margin-bottom:6px;}
+.callout.warn .ct{color:var(--amber);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
+.card h4{font-size:14.8px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.5px;margin:0;line-height:1.72;}
+.card .tag{display:inline-block;font-size:10.8px;font-weight:700;padding:1px 8px;border-radius:4px;margin-bottom:7px;background:var(--moss-soft);color:var(--moss);}
+.card .tag.a{background:var(--amber-soft);color:var(--amber);}
+.card .tag.t{background:var(--teal-soft);color:var(--teal);}
+
+.clause-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;}
+.clause{background:var(--surface);border:1px solid var(--line);border-top:2.5px solid var(--moss);border-radius:8px;padding:14px 16px;font-size:13.4px;line-height:1.68;color:var(--ink-2);}
+.clause b{display:block;color:var(--ink);font-size:13.8px;margin-bottom:4px;}
+
+.tbl-wrap{overflow-x:auto;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.4px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--moss);font-weight:600;}
+.y{color:var(--amber);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--moss);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:15px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.4px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--moss-soft);border-color:var(--moss-bd);}
+.kpi.hi .v{color:var(--moss);}
+.calc-verdict{margin-top:12px;font-size:13.2px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.pit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:16px 19px;box-shadow:var(--shadow);}
+.pit h4{font-size:14.6px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.pit p{font-size:13.4px;margin:0;line-height:1.7;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:var(--r);padding:18px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--moss);letter-spacing:1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:7px;color:var(--ink);}
+.case p{font-size:13.6px;margin:0;line-height:1.72;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--moss);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:8px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--moss);width:16px;height:16px;flex-shrink:0;}
+
+.src-list{font-size:12.6px;color:var(--ink-3);line-height:1.88;margin-top:14px;}
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .clause-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .ov-grid,.grid-2,.grid-3,.clause-grid,.pit-grid,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">专册 05 · 本地生活与线下服务</span>
+    <a href="#c1">生态对照</a>
+    <a href="#c2">保本模型</a>
+    <a href="#c3">选址证照</a>
+    <a href="#c4">团购复购</a>
+    <a href="#c5">预付卡法规</a>
+    <a href="#c6">复制与清单</a>
+    <div class="base-links">
+      <a class="base-pill" href="./index.html">← 回主页</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Specialist Volume 05 · Local Services &amp; Micro-Retail</div>
+    <h1>本地生活与线下服务<em>实战指引</em></h1>
+    <div class="hero-sub">适合：预约上门服务（收纳/清洁/维修/宠物/摄影） · 个人工作室 · 美业养生 · 轻餐饮与社区小店</div>
+    <p class="hero-lead">这是极少数<strong>现金流当天落袋、线上巨无霸很难直接替代</strong>的生意。但它最残酷的一面在于房租、装修与人工都是刚性支出。本册围绕<strong>“先轻上门验证 → 算清保本营业额 → 租约证照排雷 → 团购转会员闭环 → 预付卡强监管合规”</strong>展开。</p>
+
+    <div class="ov-grid">
+      <a class="ov" href="#c1"><span class="n">01–02</span><span class="t">生态与保本账</span><span class="d">国内同城 vs 海外社区及单店保本测算器</span></a>
+      <a class="ov" href="#c3"><span class="n">03</span><span class="t">选址与证照</span><span class="d">先勘消防再签约，6 条租赁合同排雷</span></a>
+      <a class="ov" href="#c4"><span class="n">04</span><span class="t">团购与复购</span><span class="d">抖省省新费率与引流亏损回本计算器</span></a>
+      <a class="ov" href="#c5"><span class="n">05–06</span><span class="t">预付卡与复制</span><span class="d">法释〔2025〕4号红线、暗坑与 30 天表</span></a>
+    </div>
+
+    <div class="meta">
+      <span>地域视角：<strong>国内同城为主 + 海外高人工市场对照</strong></span>
+      <span>重点更新：<strong>最高法预付卡新解 · 2026 抖省省费率格局</strong></span>
+      <span>含 <strong>2 个专属测算器 + 1 张复购飞轮图</strong></span>
+      <span>核校：<strong>2026-12-19</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 生态对照 -->
+    <section id="c1">
+      <span class="eyebrow">01 · Local Ecosystem</span>
+      <h2>国内同城 vs 海外本地服务：人工成本决定一切</h2>
+      <p class="sec-lead">本地生活的核心护城河是“3–5 公里物理交付半径”。同样是上门保洁、宠物洗护、维修或摄影，国内外呈现截然相反的成本与定价结构：</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>对照维度</th><th>国内同城市场</th><th>海外市场（美 / 澳 / 欧 / 新 / 日华人及本地社区）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>主流获客入口</strong></td><td>美团 / 大众点评、抖音主站（种草）+ <strong>抖省省（独立团购货架）</strong>、小红书同城</td><td>Google Business Profile（谷歌地图口碑）、Yelp、Thumbtack、小红书海外同城</td></tr>
+            <tr><td><strong>成本结构核心</strong></td><td>房租占比敏感，人工单价相对可控，价格竞争激烈</td><td><strong>人工贵 3–5 倍</strong>，但客单价与小费文化支撑极高毛利</td></tr>
+            <tr><td><strong>典型平台佣金</strong></td><td>抖音主站餐饮主流 <strong>2.5%</strong>（官方 2026-12 澄清无大范围涨佣）；抖省省 4%–7.5%；美团外卖 6%–8%+配送</td><td>Google 地图自然排名免费；Thumbtack/Angi 按线索收费；本地收单约 2.9%+$0.30</td></tr>
+            <tr><td><strong>核心监管焦点</strong></td><td>食品/卫生/消防许可、<strong>单用途预付卡强监管与 7 天冷静期</strong></td><td>当地职业牌照（如水电/美甲/美容）、公众责任险与严格用工合规</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 单店与轻上门保本模型 -->
+    <section id="c2">
+      <span class="eyebrow">02 · Break-Even Economics</span>
+      <h2>轻上门先于开店：开业前必须算死“保本营业额”</h2>
+      <p class="sec-lead">实体小店第一条黄金定律：<strong>房租严控在月营收 12%–15% 以内，人工严控在 20%–25% 以内</strong>。若你做的是整理收纳、家电清洗、宠物上门、摄影化妆、私教等可移动服务，强烈建议<strong>先以无门店预约制跑满 50 个熟客，再评估是否租工作室</strong>。</p>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ① · 门店 / 工作室月保本营业额测算器</h4>
+          <span>在签租约之前，先算清“每天开门至少要做成几单才不赔钱”</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>月房租+物业能耗（元）</label><input type="number" id="bRent" value="12000" step="500"></div>
+          <div class="field"><label>月人工底薪+社保（元）</label><input type="number" id="bLabor" value="18000" step="1000"></div>
+          <div class="field"><label>其他固定杂费（元）</label><input type="number" id="bMisc" value="3000" step="500"></div>
+          <div class="field"><label>综合毛利率 %（扣耗材/食材）</label><input type="number" id="bGm" value="60" min="10" max="98"></div>
+          <div class="field"><label>平均每单客单价（元）</label><input type="number" id="bAov" value="120" min="10"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">月刚性固定总成本</span><span class="v" id="bFix">—</span></div>
+          <div class="kpi hi"><span class="k">月保本最低营业额</span><span class="v" id="bBe">—</span></div>
+          <div class="kpi"><span class="k">每天须完成订单数</span><span class="v" id="bOrd">—</span></div>
+          <div class="kpi hi"><span class="k">房租占保本营收比</span><span class="v" id="bRentPct">—</span></div>
+        </div>
+        <div class="calc-verdict" id="bVerdict"></div>
+      </div>
+    </section>
+
+    <!-- 03 选址、租约排雷与证照 -->
+    <section id="c3">
+      <span class="eyebrow">03 · Location, Lease &amp; Permits</span>
+      <h2>选址与租约排雷：先查消防排烟，再掏一分钱押金</h2>
+      <p class="sec-lead">新手开店最惨的翻车不是没客人，而是<strong>租约签完、押金交完，去办证时才发现物业排烟/消防不达标或住宅性质不能商用</strong>。</p>
+
+      <div class="clause-grid">
+        <div class="clause"><b>1. 免租装修期</b>至少谈下 30–60 天免租期（重装修餐饮可谈 60–90 天），并明确起租计算日。</div>
+        <div class="clause"><b>2. 证照兜底解约条款</b>写明“若因房屋本身产权/消防/排烟原因导致无法办证，乙方有权无责解约并退还全额押金”。</div>
+        <div class="clause"><b>3. 转租权与主体变更</b>明确允许合理转让或变更经营主体（个体户升公司），防范未来退出或重组时被卡脖子。</div>
+        <div class="clause"><b>4. 水电容量与排污</b>核实是否商电/动力电（380V）、上下水与独立排油烟管道，避免开业后增容多花数万元。</div>
+        <div class="clause"><b>5. 递增与违约上限</b>约定前 2–3 年租金涨幅上限（如每年不超 3%–5%），以及提前退租仅以押金为违约上限。</div>
+        <div class="clause"><b>6. 常用证照核查</b>营业执照 + 食品经营许可（餐饮）/ 公共场所卫生许可（美业住宿）/ 消防安全检查合格证。</div>
+      </div>
+    </section>
+
+    <!-- 04 团购引流与会员复购 -->
+    <section id="c4">
+      <span class="eyebrow">04 · Acquisition &amp; Repeat Loop</span>
+      <h2>团购引流与“到店 → 会员”复购闭环</h2>
+      <p class="sec-lead">抖音于 2026 年 2 月上线独立团购 App <strong>「抖省省」</strong>后，国内形成“主站种草（2.5% 主流）+ 抖省省比价货架（2026-07 起部分餐饮 4%–7.5%）+ 美团搜店”三足格局。记住一条底线：<strong>团购低价券只负责买第一次曝光，亏本卖券却留不住人就是替平台免费打工。</strong></p>
+
+      <div class="figure">
+        <div class="figure-t">图 1 · 本地生活盈利四环飞轮<span>决定门店盈利的不是核销量，而是第 3 环的转化率</span></div>
+        <svg viewBox="0 0 920 132" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="6" y="16" width="212" height="98" rx="8" fill="#ECEEE8" stroke="#C5CCC0"/>
+          <text x="20" y="40" font-size="10.8" font-weight="700" fill="#687368">01 · 公域引流（控亏）</text>
+          <text x="20" y="65" font-size="14" font-weight="700" fill="#191D19">精准套餐 + 同城内容</text>
+          <text x="20" y="88" font-size="11.5" fill="#3B443B">美团/抖省省/小红书同城</text>
+          <text x="20" y="104" font-size="11" fill="#687368">核销率 ≥ 60% 才算健康</text>
+
+          <path d="M 222 65 L 240 65" stroke="#2D5A43" stroke-width="2.2"/><polygon points="238,60 245,65 238,70" fill="#2D5A43"/>
+
+          <rect x="246" y="16" width="212" height="98" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+          <text x="260" y="40" font-size="10.8" font-weight="700" fill="#B45309">02 · 履约与企微沉淀</text>
+          <text x="260" y="65" font-size="14" font-weight="700" fill="#191D19">超预期体验 + 加微信</text>
+          <text x="260" y="88" font-size="11.5" fill="#3B443B">核销即留预约/售后微信，</text>
+          <text x="260" y="104" font-size="11" fill="#B45309">目标沉淀率 ≥ 50%</text>
+
+          <path d="M 462 65 L 480 65" stroke="#2D5A43" stroke-width="2.2"/><polygon points="478,60 485,65 478,70" fill="#2D5A43"/>
+
+          <rect x="486" y="16" width="212" height="98" rx="8" fill="#EFF6F2" stroke="#B8D6C6" stroke-width="1.4"/>
+          <text x="500" y="40" font-size="10.8" font-weight="700" fill="#2D5A43">03 · 复购与升单（利润）</text>
+          <text x="500" y="65" font-size="14" font-weight="700" fill="#191D19">短周期小额次卡/加项</text>
+          <text x="500" y="88" font-size="11.5" fill="#3B443B">原价复购 / 季卡 / 家庭套，</text>
+          <text x="500" y="104" font-size="11" font-weight="700" fill="#2D5A43">此处产生 80% 净利润</text>
+
+          <path d="M 702 65 L 720 65" stroke="#2D5A43" stroke-width="2.2"/><polygon points="718,60 725,65 718,70" fill="#2D5A43"/>
+
+          <rect x="726" y="16" width="188" height="98" rx="8" fill="#F0F6F9" stroke="#BDD3E0"/>
+          <text x="740" y="40" font-size="10.8" font-weight="700" fill="#1E4E68">04 · 口碑自传播</text>
+          <text x="740" y="65" font-size="14" font-weight="700" fill="#191D19">真实评价 + 老带新</text>
+          <text x="740" y="88" font-size="11.5" fill="#3B443B">点评/谷歌地图高分带单，</text>
+          <text x="740" y="104" font-size="11" fill="#1E4E68">逐步减少付费推广依赖</text>
+        </svg>
+      </div>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ② · 低价团购引流回本测算器</h4>
+          <span>算出每卖出一张低价团购券，需要多少比例的人回头正价复购才不亏钱</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>正价客单价（元）</label><input type="number" id="gReg" value="180"></div>
+          <div class="field"><label>团购引流价（元）</label><input type="number" id="gDeal" value="79"></div>
+          <div class="field"><label>平台抽佣+达人分佣 %</label><input type="number" id="gFee" value="12"></div>
+          <div class="field"><label>单次直接耗材/人工成本（元）</label><input type="number" id="gCost" value="65"></div>
+          <div class="field"><label>预期后续正价复购率 %</label><input type="number" id="gRep" value="25"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">首单核销净赚/净亏</span><span class="v" id="gFirst">—</span></div>
+          <div class="kpi"><span class="k">单次正价复购毛利</span><span class="v" id="gSec">—</span></div>
+          <div class="kpi hi"><span class="k">打平至少需复购率</span><span class="v" id="gBe">—</span></div>
+          <div class="kpi hi"><span class="k">当前预期综合单均</span><span class="v" id="gTot">—</span></div>
+        </div>
+        <div class="calc-verdict" id="gVerdict"></div>
+      </div>
+    </section>
+
+    <!-- 05 预付卡强监管与收银风控 -->
+    <section id="c5">
+      <span class="eyebrow">05 · Prepaid Rules &amp; Operations Risk</span>
+      <h2>2025–2026 预付卡强监管红线、收银与责任险</h2>
+
+      <div class="callout danger">
+        <span class="ct">⚠ 最高法预付式消费新规（法释〔2025〕4号）与多地备案收紧</span>
+        <p>① <strong>霸王条款一律无效：</strong>“收款不退、丢卡不补、限制转卡、最终解释权归本店”均不受法律保护；<strong>② 7 日冷静期退款：</strong>消费者自付款之日起 7 日内（未曾体验同类服务前提下）有权要求退回预付款本金；经营者搬迁造成明显不便须支持解约退余额；<strong>③ 地方备案与存管：</strong>如上海（2026 新规）明确 7 日冷静期与预收余额上限，北京（2026-05 修订）余额达 <strong>20 万元</strong>须向商务部门备案，单张记名卡限额通常 ≤5,000 元 / 不记名 ≤1,000 元。</p>
+        <p><strong>经营铁律：</strong><strong>绝不靠动辄几千元三年储值卡缓解短期亏损！</strong>推荐改成<strong>小额短周期次卡（如 5–10 次季卡）</strong>，并将未核销预收款视作“客户存在你这里的负债”，绝不可直接挪去装修新店。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><h4>聚合收银与避开“二清”</h4><p>门店扫码优先直连微信/支付宝经营码或持牌聚合支付（避免非持牌中间商代收转付<a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-flow">二清红线</a>）；多合伙人门店须提前约定每日对账与分账权责。</p></div>
+        <div class="card"><h4>千余元“公众/雇主责任险”兜底</h4><p>无论开店还是入户上门（防损坏贵重地板/家电、宠物抓咬、客人在店滑倒或食品问题），一份年度公众/雇主责任险常只需数百至数千元，却能挡掉毁灭性的大额赔偿。</p></div>
+      </div>
+    </section>
+
+    <!-- 06 复制第二家店、暗坑与 30 天清单 -->
+    <section id="c6">
+      <span class="eyebrow">06 · Scaling, Pitfalls &amp; 30-Day Launch</span>
+      <h2>门店复制硬前提、六大暗坑与 30 天启动清单</h2>
+
+      <div class="pit-grid">
+        <div class="pit"><h4>1. 没查排烟消防就先签长期租约</h4><p>签完才发现无法办食品/卫生证，押金打水漂，还没开业先亏几万元。</p></div>
+        <div class="pit"><h4>2. 拿未核销储值款当利润去开新店</h4><p>一旦老店遇淡季退卡潮或业绩下滑，两家店会同时现金流崩盘。</p></div>
+        <div class="pit"><h4>3. 过度依赖“金牌技师/主厨个人”</h4><p>核心手艺人一旦离职就带走半数老客。必须用企业微信留住客户，辅以透明提成与阶段分红留人。</p></div>
+        <div class="pit"><h4>4. 盲目砸钱买快招加盟品牌</h4><p>打着“包选址包回本”旗号收高额加盟费与强制设备款的品牌，往往只赚加盟商的钱不赚消费者的钱。</p></div>
+        <div class="pit"><h4>5. 情绪化回复差评激化舆论</h4><p>线下生意口碑传播极快。正确三步法：2 小时内诚恳致歉 → 客观还原事实留给旁观者判断 → 线下私信闭环补救。</p></div>
+        <div class="pit"><h4>6. 单店未稳就急着开第二家</h4><p>只有同时满足<strong>“脱离店主稳盈利 60 天 + SOP 新人 14 天能上岗 + 备用现金撑新店 6 个月”</strong>再谈复制。</p></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="case">
+          <span class="case-tag">国内样本 · 轻上门起盘</span>
+          <h4>家庭深度保洁/收纳：0 房租做到区域 4 人协作</h4>
+          <p>用小红书同城前后对比实拍引流，接单后沉淀微信并推“季度 4 次焕新包”（无大额长周期储值）。单人满负荷后按单分成招 3 名稳定兼职阿姨，创始人专注品控抽检与获客，月净留约 ¥3.5 万且零房租负担。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--teal);">
+          <span class="case-tag" style="color:var(--teal);">海外样本 · 高人工红利</span>
+          <h4>华人区上门摄影 / 宠物洗护：Google 地图复利</h4>
+          <p>在澳洲/新加坡华人社区以小红书同城破零，每服务完一单礼貌邀请留 <strong>Google Maps 带图五星好评</strong>。6 个月积累 70+ 真实评价后自然排进前三，无需付费买量，周末档期稳排至两月后。</p>
+        </div>
+      </div>
+
+      <div class="chk-head">
+        <h3 style="margin:0;">前 30 天启动行动清单（本地生活与线下服务专属）</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="lc1"><span><strong>第 1–7 天：</strong>先用计算器 ① 算死保本营业额；能用“预约制无门店上门”试水的，绝不在第 1 个月租店装修。</span></label>
+        <label><input type="checkbox" data-k="lc2"><span><strong>第 8–14 天：</strong>若确需实体门店，完成商圈客流蹲点 + 消防/排烟/产权前置核验，并在租约中写入“证照不过无责退押金”。</span></label>
+        <label><input type="checkbox" data-k="lc3"><span><strong>第 15–22 天：</strong>用计算器 ② 设计一张不亏穿的引流体验券，准备好接待加微信话术及短周期次卡（符合法释〔2025〕4号）。</span></label>
+        <label><input type="checkbox" data-k="lc4"><span><strong>第 23–30 天：</strong>投保公众/雇主责任险，上线同城内容或 Google Maps / 美团基础信息，拿满首批 20 条带图真实评价。</span></label>
+      </div>
+
+      <ul class="src-list">
+        <li>法规与数据依据：最高人民法院《关于审理预付式消费民事纠纷案件适用法律若干问题的解释》（法释〔2025〕4号，2025-05-01 施行）；《上海市单用途预付消费卡管理实施办法》（2026 新规）、《北京市单用途商业预付卡备案及预收资金管理实施办法》（京商秩字〔2026〕16号）；抖音生活服务 2026-07 抖省省费率公告与 2026-12-17 官方政策稳定说明；美团商家规则公开口径。</li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">专册 05 导览</div>
+    <a href="#c1">01 国内外本地生态对照</a>
+    <a href="#c2">02 保本营业额计算器</a>
+    <a href="#c3">03 选址、租约与证照</a>
+    <a href="#c4">04 团购引流与复购飞轮</a>
+    <a href="#c5">05 预付卡强监管红线</a>
+    <a href="#c6">06 复制、暗坑与 30 天表</a>
+    <div class="rt">返回</div>
+    <a href="./index.html">← 回主页</a>
+  </aside>
+</div>
+
+<footer>专册 05 · 本地生活与线下服务实战指引（国内 + 海外） · 核校时点 2026-12-19</footer>
+
+<script>
+(function(){
+  // 进度条 & 目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a[href^="#"]'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 计算器 ① 保本营业额
+  function updBe(){
+    var rent = Math.max(0, +document.getElementById('bRent').value || 0);
+    var lab = Math.max(0, +document.getElementById('bLabor').value || 0);
+    var misc = Math.max(0, +document.getElementById('bMisc').value || 0);
+    var gm = Math.max(0.05, Math.min(0.99, (+document.getElementById('bGm').value || 60)/100));
+    var aov = Math.max(1, +document.getElementById('bAov').value || 120);
+    var fix = rent + lab + misc;
+    var be = fix / gm;
+    var ord = be / 30 / aov;
+    var rentPct = be > 0 ? (rent / be * 100) : 0;
+    document.getElementById('bFix').textContent = '¥' + Math.round(fix).toLocaleString();
+    document.getElementById('bBe').textContent = '¥' + Math.round(be).toLocaleString();
+    document.getElementById('bOrd').textContent = Math.ceil(ord) + ' 单/天';
+    document.getElementById('bRentPct').textContent = rentPct.toFixed(1) + '%';
+    var vd = document.getElementById('bVerdict');
+    if(rentPct > 20){
+      vd.style.background='#FFF1F2'; vd.style.color='#BE123C';
+      vd.textContent='房租红灯：房租占保本营收超 20%，租金压力偏高，务必确认高峰翻台/预约密度是否撑得住或另寻轻成本点位。';
+    } else {
+      vd.style.background='#EFF6F2'; vd.style.color='#2D5A43';
+      vd.textContent='健康基准：每天稳定完成 ' + Math.ceil(ord) + ' 单即可打平；建议以保本营业额的 1.4 倍作为理想盈利目标。';
+    }
+  }
+  ['bRent','bLabor','bMisc','bGm','bAov'].forEach(function(id){ document.getElementById(id).addEventListener('input', updBe); });
+  updBe();
+
+  // 计算器 ② 团购引流回本测算
+  function updGp(){
+    var reg = Math.max(1, +document.getElementById('gReg').value || 180);
+    var deal = Math.max(0, +document.getElementById('gDeal').value || 79);
+    var fee = Math.min(0.8, Math.max(0, (+document.getElementById('gFee').value || 12)/100));
+    var cost = Math.max(0, +document.getElementById('gCost').value || 65);
+    var rep = Math.min(1, Math.max(0, (+document.getElementById('gRep').value || 25)/100));
+    var first = deal * (1 - fee) - cost;
+    var sec = reg - cost;
+    var need = first >= 0 ? 0 : (sec > 0 ? Math.abs(first) / sec * 100 : 999);
+    var tot = first + sec * rep;
+    document.getElementById('gFirst').textContent = (first >= 0 ? '+' : '-') + '¥' + Math.abs(first).toFixed(1);
+    document.getElementById('gSec').textContent = '¥' + sec.toFixed(1);
+    document.getElementById('gBe').textContent = need >= 999 ? '无法回本' : (need === 0 ? '首单已赚' : (need.toFixed(1) + '%'));
+    document.getElementById('gTot').textContent = (tot >= 0 ? '+' : '-') + '¥' + Math.abs(tot).toFixed(1);
+    var vd = document.getElementById('gVerdict');
+    if(tot < 0){
+      vd.style.background='#FFF1F2'; vd.style.color='#BE123C';
+      vd.textContent='警示：按当前复购率计算，这张团购券属于“卖得越多亏得越多”。请适度提高券价或强化企微沉淀与升单话术。';
+    } else {
+      vd.style.background='#EFF6F2'; vd.style.color='#2D5A43';
+      vd.textContent='可持续：首单获客亏/赚处于可控范围，只要到店沉淀复购率不低于 ' + need.toFixed(1) + '% 即能稳步盈利。';
+    }
+  }
+  ['gReg','gDeal','gFee','gCost','gRep'].forEach(function(id){ document.getElementById(id).addEventListener('input', updGp); });
+  updGp();
+
+  // 30天清单本地保存
+  var storeKey = 'sp05_local_chk_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChk(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChk();
+    });
+  });
+  updateChk();
+})();
+</script>
+</body>
+</html>

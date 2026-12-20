@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自由职业与创业全景指引 · 系列总览（8 册）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --surface-2:#ECEAE3; --surface-3:#FAF9F6;
+  --line:#E2DFD6; --line-strong:#CBC6B9;
+  --ink:#15181C; --ink-2:#3C424A; --ink-3:#6B717A;
+  --accent:#1F3A52; --accent-soft:#F0F4F8; --accent-bd:#C2D1DF;
+  --gold:#9A6B26; --gold-soft:#FBF6EC; --gold-bd:#E9D4AA;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:12px;
+  --shadow:0 1px 2px rgba(21,24,28,.04),0 4px 14px rgba(21,24,28,.03);
+  --shadow-lg:0 10px 28px rgba(21,24,28,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.78;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(31,58,82,.14);}
+a{color:inherit;text-decoration:none;}
+
+.container{max-width:1360px;margin:0 auto;padding:0 32px;}
+
+/* 顶部极简栏 */
+nav{position:sticky;top:0;z-index:40;background:rgba(246,245,241,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1360px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:10px;}
+.brand::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--ink);}
+.nav-links{display:flex;align-items:center;gap:20px;font-size:13px;font-weight:500;color:var(--ink-3);}
+.nav-links a:hover{color:var(--ink);}
+.nav-stat{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-bd);padding:3px 11px;border-radius:999px;white-space:nowrap;}
+
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.ppt-pill{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);padding:4px 12px;border-radius:999px;flex-shrink:0;}
+.ppt-pill:hover{border-color:var(--ocean);color:var(--ocean);text-decoration:none;}
+
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:64px 0 52px;position:relative;overflow:hidden;}
+header::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(800px 320px at 8% 0%,rgba(15,118,110,.055),transparent 68%),
+    radial-gradient(700px 300px at 92% 10%,rgba(15,76,129,.06),transparent 65%);
+}
+.hero-in{position:relative;}
+.kicker{font-size:11.6px;letter-spacing:2.6px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(32px,4vw,50px);line-height:1.2;letter-spacing:-.6px;margin-bottom:16px;color:var(--ink);}
+h1 em{font-style:normal;color:var(--accent);border-bottom:3px solid var(--accent-bd);}
+.hero-lead{font-size:16.6px;color:var(--ink-2);max-width:56rem;line-height:1.82;margin-bottom:26px;}
+.hero-metrics{display:flex;flex-wrap:wrap;gap:28px;padding-top:22px;border-top:1px solid var(--line);}
+.hm b{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;color:var(--ink);display:block;line-height:1.15;}
+.hm span{font-size:12.4px;color:var(--ink-3);}
+
+/* 区块间距 */
+section{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px;}
+section:last-of-type{border-bottom:none;}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:24px;}
+.sec-eyebrow{font-size:11.4px;font-weight:700;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:6px;}
+h2{font-family:"Noto Serif SC",serif;font-size:clamp(22px,2.2vw,28px);font-weight:700;color:var(--ink);line-height:1.3;}
+.sec-note{font-size:13.8px;color:var(--ink-3);max-width:34rem;}
+
+/* 3问选书向导 */
+.finder{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--accent);border-radius:var(--r);padding:24px 28px;box-shadow:var(--shadow);}
+.f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px;}
+.f-q label{display:block;font-size:12.4px;font-weight:700;color:var(--ink);margin-bottom:9px;}
+.f-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.opt{font-family:inherit;font-size:12.6px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-2);cursor:pointer;transition:all .14s;}
+.opt:hover{border-color:var(--accent);color:var(--accent);}
+.opt.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.f-res{background:var(--accent-soft);border:1px solid var(--accent-bd);border-radius:9px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+.f-res-txt{font-size:14px;color:var(--ink-2);max-width:46rem;line-height:1.7;}
+.f-res-txt strong{color:var(--ink);}
+.f-res-btns{display:flex;flex-wrap:wrap;gap:9px;}
+.f-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 15px;border-radius:7px;background:var(--ink);color:#fff;transition:opacity .15s;}
+.f-go.sub{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);}
+.f-go:hover{opacity:.88;}
+
+/* 筛选条 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;}
+.flt{font-family:inherit;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:all .14s;}
+.flt.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+/* 书架网格 */
+.shelf-label{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--ink-3);text-transform:uppercase;margin:26px 0 12px;display:flex;align-items:center;gap:10px;}
+.shelf-label::after{content:"";flex:1;height:1px;background:var(--line);}
+.grid-base{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.grid-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+
+.book{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px 18px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,opacity .2s;
+}
+.book::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c,var(--ink));}
+.book:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong);}
+.book.hl{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#1F3A52) 22%,transparent),var(--shadow-lg);}
+.book.dim{opacity:.42;}
+.book.dim:hover{opacity:1;}
+.book.hidden{display:none;}
+
+.b-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;}
+.b-badge{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#1F3A52) 9%,transparent);padding:3px 9px;border-radius:4px;}
+.b-tier{font-size:11px;font-weight:600;color:var(--ink-3);}
+.book h3{font-family:"Noto Serif SC",serif;font-size:19.5px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.34;}
+.b-sub{font-size:12.6px;font-weight:600;color:var(--ink-3);margin-bottom:10px;}
+.b-desc{font-size:13.8px;color:var(--ink-2);line-height:1.72;margin-bottom:14px;}
+.b-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.b-tags span{font-size:11.4px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:4px;}
+.b-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--line);font-size:12.2px;}
+.b-prog{color:var(--ink-3);font-weight:500;}
+.b-prog.done{color:#0F6B5B;font-weight:700;}
+.b-open{font-weight:700;color:var(--c,var(--ink));display:inline-flex;align-items:center;gap:4px;}
+
+/* 关键日期雷达 */
+.dates-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.dt-card{background:var(--surface);border:1px solid var(--line);border-left:3.5px solid var(--gold);border-radius:8px;padding:14px 17px;box-shadow:var(--shadow);}
+.dt-card.urg{border-left-color:var(--red);background:var(--red-soft);border-color:var(--red-bd);}
+.dt-card .d{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:3px;display:block;}
+.dt-card.urg .d{color:var(--red);}
+.dt-card h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.dt-card p{font-size:12.6px;color:var(--ink-2);line-height:1.58;}
+
+footer{padding:36px 0 54px;background:var(--surface);border-top:1px solid var(--line);font-size:12.6px;color:var(--ink-3);text-align:center;}
+footer strong{color:var(--ink-2);}
+
+@media(max-width:1080px){
+  .grid-sp,.f-grid,.dates-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:720px){
+  .container,nav .in{padding:0 18px;}
+  .nav-links{display:none;}
+  header{padding:44px 0 36px;}
+  section{padding:38px 0;}
+  .grid-base,.grid-sp,.f-grid,.dates-grid{grid-template-columns:minmax(0,1fr);}
+  .finder{padding:18px 16px;}
+  .f-res{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <span class="brand">自由职业与创业全景指引</span>
+    <div class="nav-links">
+      <a href="#finder">选书向导</a>
+      <a href="#shelf">全套书架</a>
+      <a href="#radar">关键政策时间轴</a>
+    </div>
+    <div class="nav-right">
+      <a class="ppt-pill" href="./PPT_自由职业与创业全景指引推介.html">PPT</a>
+    </div>
+    <span class="nav-stat" id="totalProg">已完成 0 / 32 项行动</span>
+  </div>
+</nav>
+
+<header>
+  <div class="container hero-in">
+    <div class="kicker">Complete 8-Volume Reference Library · 2026–2027 Edition</div>
+    <h1>自由职业与创业<em>全景指引</em></h1>
+    <p class="hero-lead">两本按地域划分的通用底座册，解决主体、收付、财税、社保与合规底盘；六本按商业引擎划分的垂直专册，横向打通国内与出海同业对照、专属算账工具与实战避坑。从兼职破零到自由职业、产品化协作乃至团队化经营，按需取用即可。</p>
+    <div class="hero-metrics">
+      <div class="hm"><b>2 册</b><span>通用底座（国内 / 出海）</span></div>
+      <div class="hm"><b>6 册</b><span>垂直专册（国内 + 出海合璧）</span></div>
+      <div class="hm"><b>18 个</b><span>内置实时互动测算器</span></div>
+      <div class="hm"><b>2026-12</b><span>法规与平台费率统一核校</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 3问选书向导 -->
+  <section id="finder">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Quick Route</span>
+          <h2>三问选书向导</h2>
+        </div>
+        <span class="sec-note">选中你的当前条件，系统会直接高亮最匹配的「1 本底座 + 1 本专册」。</span>
+      </div>
+
+      <div class="finder">
+        <div class="f-grid">
+          <div class="f-q">
+            <label>1. 目前的主要市场方向？</label>
+            <div class="f-opts" data-q="mkt">
+              <button class="opt on" type="button" data-v="cn">国内为主</button>
+              <button class="opt" type="button" data-v="gl">出海为主</button>
+              <button class="opt" type="button" data-v="both">想先两边对比</button>
+            </div>
+          </div>
+          <div class="f-q">
+            <label>2. 最核心的变现引擎？</label>
+            <div class="f-opts" data-q="biz">
+              <button class="opt on" type="button" data-v="sp01">专业技能与顾问</button>
+              <button class="opt" type="button" data-v="sp02">内容与知识产品</button>
+              <button class="opt" type="button" data-v="sp03">软件 / AI 工具</button>
+              <button class="opt" type="button" data-v="sp04">电商与实物零售</button>
+              <button class="opt" type="button" data-v="sp05">本地与线下服务</button>
+              <button class="opt" type="button" data-v="sp06">小硬件自有品牌</button>
+            </div>
+          </div>
+          <div class="f-q">
+            <label>3. 你当下处于哪一步？</label>
+            <div class="f-opts" data-q="stg">
+              <button class="opt on" type="button" data-v="start">兼职试水 / 刚起步</button>
+              <button class="opt" type="button" data-v="run">已有稳定接单/出单</button>
+              <button class="opt" type="button" data-v="scale">准备扩规模 / 建团队</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-res">
+          <div class="f-res-txt" id="fTxt"></div>
+          <div class="f-res-btns" id="fBtns"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全套书架 -->
+  <section id="shelf">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Library Shelf</span>
+          <h2>全套 8 册索引</h2>
+        </div>
+        <div class="filters">
+          <button class="flt on" type="button" data-flt="all">全部 8 册</button>
+          <button class="flt" type="button" data-flt="base">底座双册</button>
+          <button class="flt" type="button" data-flt="t1">核心专册（01–04）</button>
+          <button class="flt" type="button" data-flt="t2">特色专册（05–06）</button>
+        </div>
+      </div>
+
+      <!-- 底座双册 -->
+      <div class="shelf-label" data-group="base">底座双册 · 按地域划分通用规则与合规</div>
+      <div class="grid-base" data-group="base">
+        <a class="book" id="card-cn" data-cat="base" style="--c:#0F766E;" href="./国内自由职业与创业全景指引.html">
+          <div>
+            <div class="b-top"><span class="b-badge">底座册 I · 纸墨青金</span><span class="b-tier">通用必读</span></div>
+            <h3>国内自由职业与创业全景指引</h3>
+            <div class="b-sub">四阶段演化 · 主体税负 · 收付与社保 · 90 天行动</div>
+            <p class="b-desc">理清个体户与有限公司税负临界、按季 30 万免税实操、平台涉税季报、灵活就业社保、在职兼职红线、合同 6 条与含首程运费沉没的单位经济测算。</p>
+            <div class="b-tags"><span>8 类形态总表</span><span>报价反推器</span><span>税负对比器</span><span>单位经济测算</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="cn_freelance_chk_v2">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+
+        <a class="book" id="card-gl" data-cat="base" style="--c:#0F4C81;" href="./出海自由职业与创业全景指引.html">
+          <div>
+            <div class="b-top"><span class="b-badge">底座册 II · 白瓷海图</span><span class="b-tier">出海必读</span></div>
+            <h3>出海自由职业与创业全景指引</h3>
+            <div class="b-sub">MoR vs Stripe · 港/美主体 · W-8BEN · VAMP 1.5%</div>
+            <p class="b-desc">拆解跨境资金四层分工、港企与个体户真实税负交叉曲线、全球零门槛 VAT、Form 5472 警示、Lemon Squeezy 停运迁移及跨境银行卡组合。</p>
+            <div class="b-tags"><span>MoR 临界计算器</span><span>美元报价器</span><span>港企税负曲线</span><span>双模单位经济</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="global_freelance_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+      </div>
+
+      <!-- 六本垂直专册 -->
+      <div class="shelf-label" data-group="sp">垂直专册 · 按商业引擎划分（每册均含国内 + 出海对照）</div>
+      <div class="grid-sp" data-group="sp">
+        <a class="book" id="card-sp01" data-cat="t1" style="--c:#1E3A5F;" href="./专册01_专业服务与独立咨询.html">
+          <div>
+            <div class="b-top"><span class="b-badge">专册 01 · 玄石松铜</span><span class="b-tier">第一梯队</span></div>
+            <h3>专业服务与独立咨询</h3>
+            <div class="b-sub">设计 · 开发 · 写作 · 财税/营销顾问 · AI 代搭</div>
+            <p class="b-desc">从执行层跃升至方案与月度顾问，含定位公式、三档提案法、拒白嫖谈判口径、双地合同 6 条与外包协作工作室毛利测算。</p>
+            <div class="b-tags"><span>可复制模板</span><span>Retainer 计算器</span><span>协作毛利测算</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="sp01_service_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+
+        <a class="book" id="card-sp02" data-cat="t1" style="--c:#6B2D5C;" href="./专册02_内容IP与知识产品.html">
+          <div>
+            <div class="b-top"><span class="b-badge">专册 02 · 素笺墨紫</span><span class="b-tier">第一梯队</span></div>
+            <h3>内容 IP 与知识产品</h3>
+            <div class="b-sub">自媒体 · 贴图 · Newsletter · 陪跑 · 模板/课程</div>
+            <p class="b-desc">打通垂类打分、一鱼多吃、AI 标识（GB 45438-2025）、公域转私域/邮箱漏斗、小报童/星球/小鹅通费率临界与训练营答疑工时评估。</p>
+            <div class="b-tags"><span>工具成本对比器</span><span>陪跑时薪测算</span><span>AI 标识合规</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="sp02_content_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+
+        <a class="book" id="card-sp03" data-cat="t1" style="--c:#0B5D63;" href="./专册03_软件产品与数字工具.html">
+          <div>
+            <div class="b-top"><span class="b-badge">专册 03 · 青灰极客</span><span class="b-tier">第一梯队</span></div>
+            <h3>软件产品与数字工具</h3>
+            <div class="b-sub">Web SaaS · 移动 App · 小程序 · 扩展 · AI 应用</div>
+            <p class="b-desc">涵盖立项前零代码验证、API 成本四道防火墙、计费模式取舍、2026 国内 AI「三轨制」登记备案、微信个人虚拟支付与微 SaaS 估值。</p>
+            <div class="b-tags"><span>API 成本压测器</span><span>MRR 复利预测</span><span>AI 三轨制</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="sp03_saas_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+
+        <a class="book" id="card-sp04" data-cat="t1" style="--c:#9A3412;" href="./专册04_电商与实物零售.html">
+          <div>
+            <div class="b-top"><span class="b-badge">专册 04 · 陶土琥珀</span><span class="b-tier">第一梯队</span></div>
+            <h3>电商与实物零售</h3>
+            <div class="b-sub">货架/内容直播 · Amazon · TikTok · 独立站 POD</div>
+            <p class="b-desc">聚焦美欧小包免税终结后的落地关税重组、Amazon DD+7 与 3.5% 燃油附加费、量化测款淘汰线、在途压资周期与仅退款/TRO 防护。</p>
+            <div class="b-tags"><span>全栈成本计算器</span><span>备货压资测算</span><span>美欧新关税</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="sp04_ecom_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+
+        <a class="book" id="card-sp05" data-cat="t2" style="--c:#2D5A43;" href="./专册05_本地生活与线下服务.html">
+          <div>
+            <div class="b-top"><span class="b-badge">专册 05 · 青苔砂岩</span><span class="b-tier">第二梯队</span></div>
+            <h3>本地生活与线下服务</h3>
+            <div class="b-sub">轻上门服务 · 工作室 · 美业 · 宠物 · 轻餐饮</div>
+            <p class="b-desc">涵盖无店上门先验、租约排烟消防排雷、2026 抖省省与美团团购转会员闭环、最高法预付卡 7 日冷静期与京沪备案红线，及海外华人圈对照。</p>
+            <div class="b-tags"><span>保本营业额测算</span><span>团购回本计算</span><span>预付卡新规</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="sp05_local_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+
+        <a class="book" id="card-sp06" data-cat="t2" style="--c:#2C3E55;" href="./专册06_小硬件与自有品牌.html">
+          <div>
+            <div class="b-top"><span class="b-badge">专册 06 · 钛灰铜金</span><span class="b-tier">第二梯队</span></div>
+            <h3>小硬件与自有品牌</h3>
+            <div class="b-sub">开发板 · DIY 套件 · 消费电子 · 软硬结合</div>
+            <p class="b-desc">按物理制造顺序列出 EVT→DVT→PVT→MP 管线、公模/铝模/钢模摊销、3C/SRRC/CE/FCC、EU CRA 2026–2027 强规及 KS/IGG 众筹盈亏核算。</p>
+            <div class="b-tags"><span>模具认证摊销器</span><span>众筹实收计算</span><span>EU CRA 新规</span></div>
+          </div>
+          <div class="b-foot"><span class="b-prog" data-key="sp06_hw_chk_v1">清单 0 / 4</span><span class="b-open">打开阅读 →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键政策时间雷达 -->
+  <section id="radar">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Policy Radar</span>
+          <h2>2026–2027 关键时间节点速览</h2>
+        </div>
+        <span class="sec-note">汇总全套 8 册中影响定价、通道与合规的硬截止日期（核校至 2026-12-19）。</span>
+      </div>
+      <div class="dates-grid">
+        <div class="dt-card urg"><span class="d">2026-12-31</span><h4>PayPal 中国 0.5% 结汇优惠截止</h4><p>企业账户 RMB 结汇届时恢复 1.0% 标准费率（服务费另加 6% 增值税）。详见底座册 II。</p></div>
+        <div class="dt-card urg"><span class="d">2027-01-31 / 02-01</span><h4>YouTube YPP 新门槛生效</h4><p>老号须于 1 月底确认新条款；2 月起新号广告档升至 8,000 小时 / 2,000 万 Shorts。详见专册 02。</p></div>
+        <div class="dt-card urg"><span class="d">2027-03-31</span><h4>Lemon Squeezy 永久停服</h4><p>2026-11 已停接新户，中国大陆卖家不在 Stripe 迁移国名单内，须切往 Creem/Paddle。详见底座册 II。</p></div>
+        <div class="dt-card"><span class="d">2027-07-01</span><h4>美国 $800 小包免税法定废除</h4><p>自 2025 年暂停取消后正式入法永久废除，跨境零售全面转入批量清关本土仓模式。详见专册 04。</p></div>
+        <div class="dt-card"><span class="d">2027-12-11</span><h4>欧盟 EU CRA 全面强制合规</h4><p>2026-09 已生效漏洞 24h 上报，2027 年底全面强制 SBOM 与安全更新支持期。详见专册 06。</p></div>
+        <div class="dt-card"><span class="d">2027-12-31</span><h4>国内增值税 / 所得税阶段优惠到期</h4><p>小规模 3% 减按 1%、按月未达 10 万免征、个体户 200 万内减半及小微 5% 政策本轮截止。详见底座册 I。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>自由职业与创业全景指引</strong> · 共 8 册（2 本通用底座 + 6 本垂直专册） · 全部文件置于同一目录即可离线本地使用 · 核校时点 2026-12-19
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 1. 全套清单进度读取（与各册 localStorage key 精确对应）
+  var keys = [
+    'cn_freelance_chk_v2','global_freelance_chk_v1',
+    'sp01_service_chk_v1','sp02_content_chk_v1','sp03_saas_chk_v1',
+    'sp04_ecom_chk_v1','sp05_local_chk_v1','sp06_hw_chk_v1'
+  ];
+  var totalDone = 0, totalAll = keys.length * 4;
+  keys.forEach(function(k){
+    var done = 0;
+    try {
+      var obj = JSON.parse(localStorage.getItem(k) || '{}');
+      Object.keys(obj).forEach(function(p){ if(obj[p]) done++; });
+    } catch(e){}
+    totalDone += Math.min(4, done);
+    var el = document.querySelector('.b-prog[data-key="' + k + '"]');
+    if(el){
+      el.textContent = done >= 4 ? '✓ 清单 4 / 4 已完成' : ('清单 ' + done + ' / 4');
+      if(done >= 4) el.classList.add('done');
+    }
+  });
+  var tp = document.getElementById('totalProg');
+  if(tp) tp.textContent = '已完成 ' + totalDone + ' / ' + totalAll + ' 项行动';
+
+  // 2. 书架分类筛选
+  document.querySelectorAll('.flt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      var f = btn.getAttribute('data-flt');
+      document.querySelectorAll('.book').forEach(function(bk){
+        var c = bk.getAttribute('data-cat');
+        var show = (f === 'all') || (f === 'base' && c === 'base') || (f === 't1' && c === 't1') || (f === 't2' && c === 't2');
+        bk.classList.toggle('hidden', !show);
+      });
+      var gBase = document.querySelectorAll('[data-group="base"]');
+      var gSp = document.querySelectorAll('[data-group="sp"]');
+      gBase.forEach(function(el){ el.style.display = (f === 'all' || f === 'base') ? '' : 'none'; });
+      gSp.forEach(function(el){ el.style.display = (f === 'all' || f === 't1' || f === 't2') ? '' : 'none'; });
+    });
+  });
+
+  // 3. 三问选书向导
+  var meta = {
+    cn: {t:'国内通用册', u:'./国内自由职业与创业全景指引.html', id:'card-cn'},
+    gl: {t:'出海通用册', u:'./出海自由职业与创业全景指引.html', id:'card-gl'},
+    sp01: {t:'专册 01 · 专业服务', u:'./专册01_专业服务与独立咨询.html', id:'card-sp01', tip:'建议先用接单/诊断包跑通首笔现金流，再用 40-40-20 合同与顾问月费稳住底盘。'},
+    sp02: {t:'专册 02 · 内容与知识', u:'./专册02_内容IP与知识产品.html', id:'card-sp02', tip:'先定高付费垂类并搭好自有受众池（企微/邮箱），再从小报童/Gumroad 轻品起卖。'},
+    sp03: {t:'专册 03 · 软件与工具', u:'./专册03_软件产品与数字工具.html', id:'card-sp03', tip:'别先闷头写半年代码：先验证付费信号，上线即焊死 API 成本闸门与合规通道。'},
+    sp04: {t:'专册 04 · 电商与零售', u:'./专册04_电商与实物零售.html', id:'card-sp04', tip:'开卖前务必算透含退货首程运费与 2026 美欧新关税的真实净利，再小步代发测款。'},
+    sp05: {t:'专册 05 · 本地与线下', u:'./专册05_本地生活与线下服务.html', id:'card-sp05', tip:'能以预约上门验证就别先租门店；签租约前务必查清排烟消防，避开大额储值坑。'},
+    sp06: {t:'专册 06 · 小硬件品牌', u:'./专册06_小硬件与自有品牌.html', id:'card-sp06', tip:'严守 EVT→DVT→PVT→MP 关口，优先用预认证无线模块并提前评估 EU CRA 要求。'}
+  };
+  var state = {mkt:'cn', biz:'sp01', stg:'start'};
+  var stgNote = {
+    start:'刚起步阶段先看专册前 3 章完成验证，暂不必折腾复杂公司架构。',
+    run:'已有稳定收入时重点看底座册的税务/通道章节，以及专册的定价升级与留存。',
+    scale:'准备扩规模时重点关注底座册的主体升级/风控，以及专册后半部分的协作团队与账期管理。'
+  };
+
+  function renderFinder(){
+    var baseA = state.mkt === 'gl' ? meta.gl : meta.cn;
+    var sp = meta[state.biz];
+    var bothText = state.mkt === 'both' ? '（建议同时对照 <strong>出海通用册</strong>）' : '';
+    document.getElementById('fTxt').innerHTML =
+      '推荐组合：<strong>' + baseA.t + '</strong>' + bothText + ' + <strong>' + sp.t + '</strong>。<br>' +
+      sp.tip + ' ' + stgNote[state.stg];
+
+    var btns = '<a class="f-go" href="' + sp.u + '">直达 ' + sp.t + ' →</a>' +
+               '<a class="f-go sub" href="' + baseA.u + '">配套：' + baseA.t + '</a>';
+    if(state.mkt === 'both'){
+      btns += '<a class="f-go sub" href="' + meta.gl.u + '">对照：出海通用册</a>';
+    }
+    document.getElementById('fBtns').innerHTML = btns;
+
+    // 高亮书架卡片
+    var activeIds = [baseA.id, sp.id];
+    if(state.mkt === 'both') activeIds.push('card-gl');
+    document.querySelectorAll('.book').forEach(function(bk){
+      var hit = activeIds.indexOf(bk.id) !== -1;
+      bk.classList.toggle('hl', hit);
+      bk.classList.toggle('dim', !hit);
+    });
+  }
+
+  document.querySelectorAll('.f-opts').forEach(function(grp){
+    var q = grp.getAttribute('data-q');
+    grp.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        grp.querySelectorAll('.opt').forEach(function(b){b.classList.remove('on');});
+        btn.classList.add('on');
+        state[q] = btn.getAttribute('data-v');
+        renderFinder();
+      });
+    });
+  });
+  renderFinder();
+})();
+</script>
+</body>
+</html>

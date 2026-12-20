@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专册 04 · 电商与实物零售实战指引（国内 + 出海）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#FAF7F4; --surface:#FFFFFF; --surface-2:#F1EAE3; --surface-3:#FCF9F6;
+  --line:#E6DCD2; --line-strong:#D0C2B5;
+  --ink:#1D1714; --ink-2:#443A34; --ink-3:#786C64;
+  --terra:#9A3412; --terra-soft:#FFF5F0; --terra-bd:#F6C7B3;
+  --teal:#0F766E; --teal-soft:#F0FDFA; --teal-bd:#99F6E4;
+  --amber:#B45309; --amber-soft:#FFFBEB; --amber-bd:#FDE68A;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:10px;
+  --shadow:0 1px 2px rgba(29,23,20,.04),0 3px 10px rgba(29,23,20,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(154,52,18,.14);}
+a{color:var(--terra);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--terra),var(--amber));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,247,244,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:19px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--terra);}
+nav a{font-size:13px;font-weight:500;color:var(--ink-3);flex-shrink:0;}
+nav a:hover{color:var(--terra);text-decoration:none;}
+.base-links{margin-left:auto;display:flex;gap:7px;flex-shrink:0;}
+.base-pill{font-size:11.6px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);}
+.base-pill:hover{border-color:var(--terra);color:var(--terra);text-decoration:none;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 300px at 8% 0%,rgba(154,52,18,.065),transparent 70%),radial-gradient(540px 260px at 90% 15%,rgba(180,83,9,.05),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.5px;letter-spacing:2.4px;font-weight:700;color:var(--terra);text-transform:uppercase;margin-bottom:12px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.5vw,45px);line-height:1.22;letter-spacing:-.4px;margin-bottom:14px;}
+h1 em{font-style:normal;color:var(--terra);border-bottom:3px solid var(--terra-bd);}
+.hero-sub{font-size:13.8px;font-weight:600;color:var(--ink-3);margin-bottom:12px;}
+.hero-lead{font-size:16.2px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:20px;}
+
+.alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px;}
+.al{background:var(--red-soft);border:1px solid var(--red-bd);border-radius:8px;padding:11px 15px;font-size:12.5px;line-height:1.58;color:var(--ink-2);}
+.al.amber{background:var(--amber-soft);border-color:var(--amber-bd);}
+.al b{display:block;font-size:11.6px;color:var(--red);margin-bottom:3px;}
+.al.amber b{color:var(--amber);}
+
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;}
+.ov{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:8px;padding:13px 16px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s;}
+.ov:hover{transform:translateY(-2px);border-color:var(--amber);text-decoration:none;}
+.ov .n{font-size:10.8px;font-weight:700;color:var(--terra);letter-spacing:1px;display:block;margin-bottom:3px;}
+.ov .t{font-family:"Noto Serif SC",serif;font-size:15.2px;font-weight:700;color:var(--ink);display:block;margin-bottom:3px;}
+.ov .d{font-size:12.4px;color:var(--ink-3);line-height:1.48;display:block;}
+
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+.meta span{font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.meta span strong{color:var(--terra);}
+
+/* 宽幅对称双栏 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--terra);font-weight:700;border-left-color:var(--terra);background:var(--terra-soft);}
+
+/* 章节与正文 */
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;}
+section:last-of-type{border-bottom:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.6px;font-weight:700;letter-spacing:1.2px;color:var(--terra);text-transform:uppercase;margin-bottom:9px;}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--terra);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(23px,2.3vw,31px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:15.8px;color:var(--ink-2);margin-bottom:22px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18.8px;margin:32px 0 12px;padding-left:13px;border-left:3.5px solid var(--terra);line-height:1.42;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 16px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--terra);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.ref-chip{display:inline-block;font-size:11.6px;font-weight:600;color:var(--terra);background:var(--terra-soft);border:1px solid var(--terra-bd);padding:1px 8px;border-radius:4px;margin-left:4px;vertical-align:middle;}
+.ref-chip:hover{text-decoration:none;background:#FDE6DC;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;color:var(--ink);padding:17px 24px;margin:22px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.6px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--terra-soft);border:1px solid var(--terra-bd);border-left:4px solid var(--terra);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.ok{background:var(--teal-soft);border-color:var(--teal-bd);border-left-color:var(--teal);}
+.callout.warn{background:var(--amber-soft);border-color:var(--amber-bd);border-left-color:var(--amber);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--terra);display:block;margin-bottom:6px;}
+.callout.ok .ct{color:var(--teal);}
+.callout.warn .ct{color:var(--amber);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
+.card h4{font-size:14.8px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.5px;margin:0;line-height:1.72;}
+.card .tag{display:inline-block;font-size:10.8px;font-weight:700;padding:1px 8px;border-radius:4px;margin-bottom:7px;background:var(--terra-soft);color:var(--terra);}
+.card .tag.t{background:var(--teal-soft);color:var(--teal);}
+.card .tag.a{background:var(--amber-soft);color:var(--amber);}
+
+.tbl-wrap{overflow-x:auto;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.4px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--teal);font-weight:600;}
+.y{color:var(--amber);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--terra);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:15px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.mode-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;}
+.m-tab{font-family:inherit;font-size:12.6px;font-weight:600;padding:6px 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-2);cursor:pointer;}
+.m-tab.on{background:var(--terra);border-color:var(--terra);color:#fff;}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.4px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--terra-soft);border-color:var(--terra-bd);}
+.kpi.hi .v{color:var(--terra);}
+.calc-verdict{margin-top:12px;font-size:13.2px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.pit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:16px 19px;box-shadow:var(--shadow);}
+.pit h4{font-size:14.6px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.pit p{font-size:13.4px;margin:0;line-height:1.7;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:var(--r);padding:18px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--terra);letter-spacing:1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:7px;color:var(--ink);}
+.case p{font-size:13.6px;margin:0;line-height:1.72;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--terra);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:8px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--terra);width:16px;height:16px;flex-shrink:0;}
+
+.src-list{font-size:12.6px;color:var(--ink-3);line-height:1.88;margin-top:14px;}
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .ov-grid,.alerts,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .ov-grid,.alerts,.grid-2,.grid-3,.grid-4,.pit-grid,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">专册 04 · 电商与实物零售</span>
+    <a href="#c1">四大盘面</a>
+    <a href="#c2">选品算账</a>
+    <a href="#c3">供应链</a>
+    <a href="#c4">测款指标</a>
+    <a href="#c5">流量投放</a>
+    <a href="#c6">账期压资</a>
+    <a href="#c7">售后合规</a>
+    <a href="#c8">团队与清单</a>
+    <div class="base-links">
+      <a class="base-pill" href="./index.html">← 回主页</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Specialist Volume 04 · E-Commerce &amp; Physical Retail</div>
+    <h1>电商与实物零售<em>实战指引</em></h1>
+    <div class="hero-sub">适合：国内货架/内容电商 · 直播带货 · 跨境平台（Amazon / TikTok Shop / Shopee） · 独立站与 POD 卖家</div>
+    <p class="hero-lead">实物零售从来不是“低买高卖”这么简单，而是一场关于<strong>落地成本、退货沉没、投放投产比与资金周转周期</strong>的精密博弈。尤其在 2025–2026 年美欧小包免税政策相继终结后，不重算成本模型的跨境卖家极易在爆单中亏空现金流。</p>
+
+    <div class="alerts">
+      <div class="al"><b>⚠ 美国 $800 小包免税终结</b>2025-05-02 取消中港原产、2025-08-29 扩至全球（2027-07-01 法定永久废除）。单票直邮均须正式清关缴税，<strong>批量拼柜进本土仓/3PL</strong> 已成主流正解。</div>
+      <div class="al"><b>⚠ 欧盟 ≤€150 新关税 + 处理费</b><strong>2026-07-01 起</strong>对直邮小包按海关编码行收 <strong>€3 固定关税</strong>；<strong>2026-11-01 起</strong>再加收 <strong>€2/项欧盟处理费</strong>（本土已清关仓发货免此费）。</div>
+      <div class="al amber"><b>⏱ Amazon FBA 2026 成本与账期</b>美区配送费 2026-01 平均 +$0.08/件、04-17 起加收 <strong>3.5% 燃油物流附加费</strong>；<strong>DD+7 预留机制</strong>已于 2026-03 全球铺开。</div>
+    </div>
+
+    <div class="ov-grid">
+      <a class="ov" href="#c1"><span class="n">01–02</span><span class="t">盘面与选品算账</span><span class="d">四大模式横评与国内/跨境全栈测算器</span></a>
+      <a class="ov" href="#c3"><span class="n">03–04</span><span class="t">供应链与测款</span><span class="d">代发→小单快反路径与量化淘汰阈值</span></a>
+      <a class="ov" href="#c5"><span class="n">05–06</span><span class="t">流量与资金周期</span><span class="d">搜索/内容投放纪律与备货压资计算器</span></a>
+      <a class="ov" href="#c7"><span class="n">07–08</span><span class="t">合规、团队与清单</span><span class="d">仅退款/拒付/关税应对与 30 天表</span></a>
+    </div>
+
+    <div class="meta">
+      <span>地域视角：<strong>国内 + 出海全覆盖</strong></span>
+      <span>重点更新：<strong>美欧小包税改 · Amazon DD+7 · 仅退款新规</strong></span>
+      <span>含 <strong>2 个专属测算器 + 1 张资金周期图</strong></span>
+      <span>核校：<strong>2026-12-19</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 四大零售盘面 -->
+    <section id="c1">
+      <span class="eyebrow">01 · Four Retail Arenas</span>
+      <h2>四种零售盘面横评：选错战场，运营再拼命也徒劳</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>盘面类型</th><th>主要获客引擎</th><th>典型退货率</th><th>资金占用周期</th><th>当前最大瓶颈</th></tr></thead>
+          <tbody>
+            <tr><td><strong>国内货架电商</strong>（淘宝/天猫/拼多多/京东）</td><td>搜索关键词、活动比价、直通车/万相台</td><td>8%–25%</td><td>15–35 天</td><td>标品全网底价透明、仅退款损耗</td></tr>
+            <tr><td><strong>国内内容电商</strong>（抖音/小红书/视频号）</td><td>短视频爆款、直播间停留、千川投流</td><td><span class="r">20%–45%</span>（服饰尤高）</td><td>20–45 天</td><td>千川 CPM 涨至 ¥120，56% 商家净利 0–5%</td></tr>
+            <tr><td><strong>跨境平台电商</strong>（Amazon / TT / Shopee）</td><td>站内搜索 PPC、评分、大促秒杀</td><td>5%–15%</td><td><span class="r">70–110 天</span>（DD+7+海运）</td><td>关税剧震、FBA 费用叠加、压货风险</td></tr>
+            <tr><td><strong>独立站与 POD</strong>（Shopify / Printify）</td><td>Meta / TikTok 广告、微网红、SEO</td><td>3%–12%</td><td>POD 正向 / 自备货中</td><td>欧美 CAC 高企、欧盟/英国零门槛 VAT 与拒付</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 选品与全栈单位经济 -->
+    <section id="c2">
+      <span class="eyebrow">02 · Landed Unit Economics</span>
+      <h2>开卖前的全栈算账：把关税、运费沉没与退货一次性扣净</h2>
+      <p class="sec-lead">卖货界最经典的破产句式是“这东西进货 30 卖 100，毛利 70% 稳赚”。在今天，<strong>建议终端零售价至少要达到“含头程关税的落地货本”的 3.5–4 倍</strong>，否则根本扛不住推广、退货与售后损耗。</p>
+
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ① · 电商全栈单位经济测算器（国内 / 跨境双模）</h4>
+          <span>退货件冲回货本，但首程发货运费/头程清关费计为真实沉没损失</span>
+        </div>
+        <div class="mode-tabs">
+          <button class="m-tab on" data-mode="cn">国内电商（¥ · 含首程运费沉没）</button>
+          <button class="m-tab" data-mode="gl">跨境 FBA / 独立站（$ · 含关税与履约）</button>
+        </div>
+
+        <div id="cnPanel">
+          <div class="calc-grid">
+            <div class="field"><label>商品售价（¥）</label><input type="number" id="cnP" value="119"></div>
+            <div class="field"><label>单件货本（¥）</label><input type="number" id="cnG" value="32"></div>
+            <div class="field"><label>首程发货包装（¥）</label><input type="number" id="cnS" value="7"></div>
+            <div class="field"><label>退货/仅退款率 %</label><input type="number" id="cnR" value="20"></div>
+            <div class="field"><label>平台佣金 %</label><input type="number" id="cnF" value="5"></div>
+            <div class="field"><label>单均投流/达人费（¥）</label><input type="number" id="cnA" value="32"></div>
+          </div>
+        </div>
+
+        <div id="glPanel" style="display:none;">
+          <div class="calc-grid">
+            <div class="field"><label>海外零售价（$）</label><input type="number" id="glP" value="39.9" step="0.5"></div>
+            <div class="field"><label>FOB 出厂价（$）</label><input type="number" id="glG" value="8.5" step="0.5"></div>
+            <div class="field"><label>头程海运+关税（$/件）</label><input type="number" id="glD" value="3.8" step="0.2"></div>
+            <div class="field"><label>FBA 尾程配送/燃油（$）</label><input type="number" id="glFba" value="5.6" step="0.2"></div>
+            <div class="field"><label>平台佣金 %</label><input type="number" id="glF" value="15"></div>
+            <div class="field"><label>单均广告 PPC/Meta（$）</label><input type="number" id="glA" value="8.5" step="0.5"></div>
+          </div>
+        </div>
+
+        <div class="calc-out">
+          <div class="kpi"><span class="k">有效单件收入</span><span class="v" id="eEff">—</span></div>
+          <div class="kpi hi"><span class="k">税前单件净利</span><span class="v" id="eProf">—</span></div>
+          <div class="kpi"><span class="k">真实净利率</span><span class="v" id="eMarg">—</span></div>
+          <div class="kpi hi"><span class="k">盈亏平衡 ROAS/ROI</span><span class="v" id="eRoi">—</span></div>
+        </div>
+        <div class="calc-verdict" id="eVerdict"></div>
+      </div>
+
+      <h3>优秀选品的 4 条过滤标准（避免一上来就进修罗场）</h3>
+      <div class="grid-4">
+        <div class="card"><span class="tag">轻小标准</span><h4>重量 &lt;500g、不易碎</h4><p>大幅压缩头程海运/空运与 FBA 尺寸分段费用，破损差评率低。</p></div>
+        <div class="card"><span class="tag t">低退货率</span><h4>非强尺码非主观品</h4><p>远离多色多码快时尚服饰，优先选功能明确、刚需高频配件或耗材。</p></div>
+        <div class="card"><span class="tag a">可差异化</span><h4>差评里找 1 个小改进</h4><p>别抄公模拼最低价，解决热销款最集中的 1 个结构/说明书/包装槽点。</p></div>
+        <div class="card"><span class="tag">合规干净</span><h4>无强专利无敏感带电</h4><p>新人首款绕开纯电池、强医疗功效、大牌 IP 与婴幼儿强安规类目。</p></div>
+      </div>
+    </section>
+
+    <!-- 03 供应链与采购谈判 -->
+    <section id="c3">
+      <span class="eyebrow">03 · Sourcing &amp; Fulfillment Shift</span>
+      <h2>供应链三阶升级与 2026 跨境履约重组</h2>
+      <ul>
+        <li><strong>第一阶 · 一件代发测款（零库存）：</strong>国内用 1688 严选/分销宝、跨境用 POD 或海外仓现成一件代发。唯一目标是用最小亏损测出点击率与真实转化，绝不在此阶段追求最低拿货价。</li>
+        <li><strong>第二阶 · 小单快反试产（50–300 件）：</strong>验证有自然出单后，找配合度高的中型工厂拿小批现货并优化自定义包装。发货前务必做 <strong>AQL 抽检（哪怕花几百元请验货员）</strong>——烂货发进海外仓后销毁比货值还贵。</li>
+        <li><strong>第三阶 · 拼柜清关与账期锁定（2026 跨境生死线）：</strong>美国 $800 免税及欧盟 €150 免税终结后，<strong>“小包直邮”固定清关与 €3+€2 费用会瞬间击穿低客单毛利</strong>。稳定出单品应尽早转为<strong>「国内集货 → 批量正式报关海运（按批发价值缴一次关税）→ 本土 3PL / FBA 尾程派送」</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 04 上架测款与量化淘汰线 -->
+    <section id="c4">
+      <span class="eyebrow">04 · Testing &amp; Kill Criteria</span>
+      <h2>测款期盯住四个数字：别对烂品产生感情</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>核心指标</th><th>健康及格线（参考范围）</th><th>低于该值说明什么？</th><th>对应处理动作</th></tr></thead>
+          <tbody>
+            <tr><td><strong>主图点击率（CTR）</strong></td><td>货架 1.5%–3%+ / 信息流 1.2%+</td><td>人群不感兴趣或首图无视觉钩子</td><td>先换 3 版痛点场景主图/前 3 秒视频</td></tr>
+            <tr><td><strong>详情加购率</strong></td><td>6%–12%+</td><td>价格偏高、卖点模糊或评价信任不足</td><td>补齐真实使用对比图与售后保障</td></tr>
+            <tr><td><strong>下单转化率（CVR）</strong></td><td>货架 3%–8% / 独立站 1.5%–3.5%</td><td>流量不精准，或结账流程缺少本地支付</td><td>缩紧投放词；出海站补齐 PayPal/Apple Pay/本地支付</td></tr>
+            <tr><td><strong>首周退货 / 差评率</strong></td><td>标品 &lt;5%–8%（服饰 &lt;25%）</td><td>实物严重不符或品控翻车</td><td><strong>立刻停投广告，先修产品再谈放量</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 流量与投放控盘 -->
+    <section id="c5">
+      <span class="eyebrow">05 · Traffic &amp; Ad Discipline</span>
+      <h2>流量引擎：国内内容爆款 vs 海外搜索长尾</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>国内盘：搜索托底 + 短视频测素材 + 达人分佣</h4>
+          <p>标品优先卡搜索长尾词吃精准转化；非标/新奇特走“先发自然流短视频测前 3 秒留存 → 跑出点击率高模板 → 小额千川放大 → 邀垂直中小达人（10%–25% 佣金）放量”。<strong>严禁把达人报价打到破价体系，否则自播无法承接。</strong></p>
+        </div>
+        <div class="card">
+          <h4>海外盘：Amazon PPC 分层 + 素材工业化迭代</h4>
+          <p>Amazon 新品先用低价自动组跑出真实搜索词，再迁移至精准词组死控 ACOS（广告销售成本比 ≤ 毛利率减 10%）；独立站 Meta/TikTok 核心壁垒已非投放后台技巧，而是<strong>每周稳定测试 5–10 条不同角度 UGC 真人痛点视频</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 账期、资金周转与备货计算 -->
+    <section id="c6">
+      <span class="eyebrow">06 · Working Capital &amp; Cash Cycle</span>
+      <h2>为什么卖得越火反而没钱了？算清你的压资周期</h2>
+      <p class="sec-lead">实物电商最常见的死法不是亏本，而是<strong>资金全部变成了海上飘着的货和平台没释放的待结算款</strong>。</p>
+
+      <div class="figure">
+        <div class="figure-t">图 1 · 三种零售模式的现金流转换周期（Cash Conversion Cycle）对比<span>周期越长，放大销售时越需要充足的垫资缓冲</span></div>
+        <svg viewBox="0 0 920 148" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <text x="10" y="34" font-size="12.5" font-weight="700" fill="#0F766E">POD 按需打印 / 代发</text>
+          <rect x="200" y="18" width="100" height="26" rx="4" fill="#0F766E"/>
+          <text x="312" y="36" font-size="11.5" font-weight="700" fill="#0F766E">几乎零压货 · 收到货款后再付供应商（正向现金流）</text>
+
+          <text x="10" y="80" font-size="12.5" font-weight="700" fill="#B45309">国内淘宝 / 抖店备货</text>
+          <rect x="200" y="64" width="210" height="26" rx="4 0 0 4" fill="#D97706"/>
+          <rect x="410" y="64" width="84" height="26" rx="0 4 4 0" fill="#FDE68A"/>
+          <text x="305" y="81" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">国内补货周期 ~15–20天</text>
+          <text x="506" y="81" font-size="11.5" fill="#443A34">结算 3–21 天（总计常压 20–40 天）</text>
+
+          <text x="10" y="126" font-size="12.5" font-weight="700" fill="#BE123C">Amazon FBA 跨境备货</text>
+          <rect x="200" y="110" width="380" height="26" rx="4 0 0 4" fill="#9A3412"/>
+          <rect x="580" y="110" width="180" height="26" rx="0 4 4 0" fill="#BE123C"/>
+          <text x="390" y="127" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">生产 + 海运头程入仓 45–80 天</text>
+          <text x="670" y="127" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">DD+7 &amp; 结算 21–26 天</text>
+          <text x="772" y="127" font-size="11.5" font-weight="700" fill="#BE123C">70–110天！</text>
+        </svg>
+      </div>
+
+      <!-- 专属计算器 ② 资金占用与补货触发点 -->
+      <div class="calc">
+        <div class="calc-head">
+          <h4>专属测算器 ② · 电商压资总额与安全补货点（Reorder Point）</h4>
+          <span>在计划把月销翻倍前，先看银行卡里够不够垫这笔周转金</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>日均预计销量（件/天）</label><input type="number" id="wQty" value="25" min="1"></div>
+          <div class="field"><label>单件落地成本（含头程/税）</label><input type="number" id="wCost" value="45" min="1"></div>
+          <div class="field"><label>补货前置期（生产+物流天数）</label><input type="number" id="wLead" value="45" min="1"></div>
+          <div class="field"><label>平台回款账期（天）</label><input type="number" id="wSettle" value="21" min="0"></div>
+          <div class="field"><label>安全缓冲库存（天）</label><input type="number" id="wBuf" value="15" min="0"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">总资金占用天数</span><span class="v" id="wDays">—</span></div>
+          <div class="kpi hi"><span class="k">至少须备流动资金</span><span class="v" id="wCash">—</span></div>
+          <div class="kpi"><span class="k">库存降至多少件立即补货</span><span class="v" id="wRop">—</span></div>
+          <div class="kpi hi"><span class="k">单轮周转需压货件数</span><span class="v" id="wUnits">—</span></div>
+        </div>
+        <div class="calc-verdict" id="wVerdict"></div>
+      </div>
+    </section>
+
+    <!-- 07 售后风控与海内外合规 -->
+    <section id="c7">
+      <span class="eyebrow">07 · After-Sales &amp; Compliance</span>
+      <h2>售后风控与海内外合规基线</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">国内合规重点</span>
+          <h4>仅退款、运费险与平台涉税报送</h4>
+          <p>2026-02-01 起法规禁止平台强制商家“仅退款”，但争议仍需依赖<strong>发货称重与打包录像</strong>举证；高退货率会急剧拉高运费险保费。另须紧盯平台季报涉税数据（7,000+ 平台接入），务必从工厂与平台要齐<strong>进项与推广费发票</strong><a class="ref-chip" href="./国内自由职业与创业全景指引.html#s3-tax">国内税规</a>。</p>
+        </div>
+        <div class="card">
+          <span class="tag t">出海合规重点</span>
+          <h4>DDP 完税、欧盟 IOSS 与 VAMP/知识产权</h4>
+          <p>直邮美国须走 <strong>DDP 完税清关</strong>防买家拒收；直邮欧盟留意 <strong>€3 关税 + €2 处理费</strong>并合规申报 VAT/IOSS。合规实物零售出口可在综试区申请<strong>4% 应税所得率核定</strong><a class="ref-chip" href="./出海自由职业与创业全景指引.html#s3-tax">出海税规</a>。上架前严查欧美商标与外观专利（防 TRO 临时限制令冻结全部货款）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 团队分工、暗坑与 30 天清单 -->
+    <section id="c8">
+      <span class="eyebrow">08 · Team, Pitfalls &amp; 30-Day Launch</span>
+      <h2>从单人卖家到零售小团队、六大暗坑与 30 天清单</h2>
+
+      <div class="pit-grid">
+        <div class="pit"><h4>1. 跨境仍按“旧免税小包”核算利润</h4><p>2026 年漏算美国正式关税或欧盟 €3+€2/项新费，一件 $20 的小件直接由微利变净亏。</p></div>
+        <div class="pit"><h4>2. 忽略“退货件首程运费与凑单退货”</h4><p>尤其女装与大促凑单，退回的货要重检熨烫且首程快递费全额沉没，账面毛利极易失真。</p></div>
+        <div class="pit"><h4>3. 把平台回款周期误当成净利润花掉</h4><p>账户刚盈利就提现消费，下月该补大货和交广告费时现金流当场断裂。</p></div>
+        <div class="pit"><h4>4. 没留质检就整柜直发海外仓</h4><p>遇到一批不良品，跨境退回运费比货值还贵，只能贴钱销毁并毁掉链接评分。</p></div>
+        <div class="pit"><h4>5. 触碰欧美商标/外观专利（TRO 冻款）</h4><p>独立站或亚马逊卖擦边 IP 图案/公模侵权外观，可能被律所申请法院冻结全店余额。</p></div>
+        <div class="pit"><h4>6. 滞销库存舍不得打折清仓</h4><p>超过 90–120 天不动的货继续付高额仓储费（Amazon 库龄附加费尤狠），早 7 折清货回现金是唯一正解。</p></div>
+      </div>
+
+      <h3>零售小团队的自然分工顺序</h3>
+      <p>从个人起步，按最消耗时间且易标准化的环节依次剥离：<strong>① 客服与售后（固定话术+工单最快外包） → ② 打包发货/3PL 托管（摆脱体力搬砖） → ③ 视觉/短视频素材剪辑 → ④ 专职投流运营</strong>；老板本人始终守住<strong>选品判断、核心供应链谈判与资金现金流仪表盘</strong>。</p>
+
+      <div class="grid-2">
+        <div class="case">
+          <span class="case-tag">国内样本 · 避开标品内卷</span>
+          <h4>细分宠物护理耗材：公域引流 + 企微复购跑稳净利 18%</h4>
+          <p>避开猫砂/主粮红海，切入特定犬种泪痕与耳道护理湿巾。抖店达人分佣冷启动后，靠包裹内合规品牌卡引导添加售后顾问，60 天自然复购率拉升至 32%，成功摆脱对高价千川投流的依赖。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--teal);">
+          <span class="case-tag" style="color:var(--teal);">出海样本 · 后免税时代重组</span>
+          <h4>家居收纳 DTC 品牌：告别直邮改拼柜海外仓保住毛利</h4>
+          <p>2025 年美国取消 $800 免税后小包清关费暴增，该卖家果断削减低客单 SKU、推“3 件套装”将客单从 $24 提至 $58，改走整批海运正式清关进美国 3PL，最终保住了 85% 的税改前毛利率。</p>
+        </div>
+      </div>
+
+      <div class="chk-head">
+        <h3 style="margin:0;">前 30 天冷启动行动清单（电商与实物零售专属）</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="ec1"><span><strong>第 1–7 天：</strong>选出 3 个轻小、低退货、有改进空间的候选品，用计算器 ① 算清含运费沉没/关税/广告后的真实净利率（&lt;12% 直接毙掉）。</span></label>
+        <label><input type="checkbox" data-k="ec2"><span><strong>第 8–14 天：</strong>核查商标、外观专利与强制认证要求（国内 3C/食药、海外 CE/FCC）；通过一件代发或小样采购完成实物体验与拍摄。</span></label>
+        <label><input type="checkbox" data-k="ec3"><span><strong>第 15–23 天：</strong>上线小额测款（同步准备 3 版痛点主图/短视频）；紧盯 CTR、加购率与转化率，果断砍掉不达标款。</span></label>
+        <label><input type="checkbox" data-k="ec4"><span><strong>第 24–30 天：</strong>用计算器 ② 算出赢家款的资金占用与补货触发点，落实发货录像留证与收款服务商（连连/万里汇）绑卡测试。</span></label>
+      </div>
+
+      <ul class="src-list">
+        <li>参考依据：美国 CBP / Federal Register 关于 Section 321 ($800 De Minimis) 2025 取消及 2026 延续公告（2027-07-01 法定废除）；欧盟理事会 Regulation (EU) 2026/382（2026-07-01 起 €3 临时固定关税、2026-11-01 起 €2 处理费）；Amazon Seller Central 2026 FBA 费用、3.5% 燃油附加费及 DD+7 政策（2026-01/03/04）；市场监管总局《网络交易平台规则监督管理办法》（2026-02-01）。</li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">专册 04 导览</div>
+    <a href="#c1">01 四大零售盘面横评</a>
+    <a href="#c2">02 全栈单位经济测算</a>
+    <a href="#c3">03 供应链与履约重组</a>
+    <a href="#c4">04 测款与淘汰阈值</a>
+    <a href="#c5">05 流量与投放控盘</a>
+    <a href="#c6">06 账期与压资计算器</a>
+    <a href="#c7">07 售后与海内外合规</a>
+    <a href="#c8">08 团队、暗坑与清单</a>
+    <div class="rt">返回</div>
+    <a href="./index.html">← 回主页</a>
+  </aside>
+</div>
+
+<footer>专册 04 · 电商与实物零售实战指引（国内 + 出海） · 核校时点 2026-12-19</footer>
+
+<script>
+(function(){
+  // 进度条 & 目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a[href^="#"]'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 计算器 ① 国内 / 跨境全栈单位经济
+  var mode = 'cn';
+  document.querySelectorAll('.m-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.m-tab').forEach(function(t){t.classList.remove('on');});
+      tab.classList.add('on');
+      mode = tab.getAttribute('data-mode');
+      document.getElementById('cnPanel').style.display = mode === 'cn' ? 'block' : 'none';
+      document.getElementById('glPanel').style.display = mode === 'gl' ? 'block' : 'none';
+      updUE();
+    });
+  });
+  function updUE(){
+    var vd = document.getElementById('eVerdict');
+    if(mode === 'cn'){
+      var p = Math.max(1, +document.getElementById('cnP').value || 119);
+      var g = Math.max(0, +document.getElementById('cnG').value || 0);
+      var s = Math.max(0, +document.getElementById('cnS').value || 0);
+      var r = Math.min(0.85, Math.max(0, (+document.getElementById('cnR').value || 0)/100));
+      var f = Math.min(0.5, Math.max(0, (+document.getElementById('cnF').value || 0)/100));
+      var a = Math.max(0, +document.getElementById('cnA').value || 0);
+      var eff = p * (1 - r);
+      var pf = eff * f;
+      var prof = eff - g * (1 - r) - s - pf - a;
+      var marg = eff > 0 ? prof / eff * 100 : 0;
+      var gp = eff - g * (1 - r) - s - pf;
+      var roi = gp > 0 ? eff / gp : 99;
+      document.getElementById('eEff').textContent = '¥' + eff.toFixed(1);
+      document.getElementById('eProf').textContent = '¥' + prof.toFixed(1);
+      document.getElementById('eMarg').textContent = marg.toFixed(1) + '%';
+      document.getElementById('eRoi').textContent = roi >= 99 ? '难以回本' : ('1 : ' + roi.toFixed(2));
+      if(prof < 0){ vd.style.background='#FFF1F2'; vd.style.color='#BE123C'; vd.textContent='警示：计入退货首程物流沉没后已亏损，应暂停放量并重核定价或退货率。'; }
+      else if(marg < 10){ vd.style.background='#FFFBEB'; vd.style.color='#B45309'; vd.textContent='偏薄：净利低于 10%，极易被投流波动与仅退款吞噬，需提升复购或优化货本。'; }
+      else { vd.style.background='#F0FDFA'; vd.style.color='#0F766E'; vd.textContent='健康：模型为正，建议小步扩量并预留 3%–5% 仅退款坏损缓冲。'; }
+    } else {
+      var p = Math.max(1, +document.getElementById('glP').value || 39.9);
+      var g = Math.max(0, +document.getElementById('glG').value || 0);
+      var d = Math.max(0, +document.getElementById('glD').value || 0);
+      var fba = Math.max(0, +document.getElementById('glFba').value || 0);
+      var f = Math.min(0.5, Math.max(0, (+document.getElementById('glF').value || 0)/100));
+      var a = Math.max(0, +document.getElementById('glA').value || 0);
+      var pf = p * f;
+      var gp = p - g - d - fba - pf;
+      var prof = gp - a;
+      var marg = prof / p * 100;
+      var roas = gp > 0 ? p / gp : 99;
+      document.getElementById('eEff').textContent = '$' + p.toFixed(2);
+      document.getElementById('eProf').textContent = '$' + prof.toFixed(2);
+      document.getElementById('eMarg').textContent = marg.toFixed(1) + '%';
+      document.getElementById('eRoi').textContent = roas >= 99 ? '难以回本' : (roas.toFixed(2) + '×');
+      if(prof < 0){ vd.style.background='#FFF1F2'; vd.style.color='#BE123C'; vd.textContent='警示：扣除头程关税与 FBA 尾程后已亏钱，请核实是否应捆绑套装提高客单价。'; }
+      else if(marg < 12){ vd.style.background='#FFFBEB'; vd.style.color='#B45309'; vd.textContent='偏紧：跨境退货损耗、仓储旺季附加费及 3.5% 燃油费极易吃光余量，需警惕压货。'; }
+      else { vd.style.background='#F0FDFA'; vd.style.color='#0F766E'; vd.textContent='健康：具备投放放大空间；持续监控关税变化与 ACOS 控制线。'; }
+    }
+  }
+  ['cnP','cnG','cnS','cnR','cnF','cnA','glP','glG','glD','glFba','glF','glA'].forEach(function(id){ document.getElementById(id).addEventListener('input', updUE); });
+  updUE();
+
+  // 计算器 ② 压资与补货触发点
+  function updWc(){
+    var q = Math.max(1, +document.getElementById('wQty').value || 25);
+    var c = Math.max(1, +document.getElementById('wCost').value || 45);
+    var l = Math.max(1, +document.getElementById('wLead').value || 45);
+    var s = Math.max(0, +document.getElementById('wSettle').value || 21);
+    var b = Math.max(0, +document.getElementById('wBuf').value || 15);
+    var totDays = l + s + b;
+    var rop = q * (l + b);
+    var units = q * totDays;
+    var cash = units * c;
+    document.getElementById('wDays').textContent = totDays + ' 天';
+    document.getElementById('wCash').textContent = '¥' + Math.round(cash).toLocaleString();
+    document.getElementById('wRop').textContent = rop.toLocaleString() + ' 件';
+    document.getElementById('wUnits').textContent = units.toLocaleString() + ' 件';
+    document.getElementById('wVerdict').innerHTML = '经营纪律：当在仓可售库存跌至 <strong>' + rop.toLocaleString() + ' 件</strong> 时必须立即下采购单以免断货掉权重；想把日销翻倍，须同步准备额外约 <strong>¥' + Math.round(cash).toLocaleString() + '</strong> 流动周转金。';
+  }
+  ['wQty','wCost','wLead','wSettle','wBuf'].forEach(function(id){ document.getElementById(id).addEventListener('input', updWc); });
+  updWc();
+
+  // 30天清单本地保存
+  var storeKey = 'sp04_ecom_chk_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChk(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChk();
+    });
+  });
+  updateChk();
+})();
+</script>
+</body>
+</html>

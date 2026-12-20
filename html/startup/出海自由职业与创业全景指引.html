@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出海自由职业与创业全景指引 · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --surface-2:#EEF2F6; --surface-3:#F8FAFC;
+  --line:#E2E8F0; --line-strong:#CBD5E1;
+  --ink:#0B172A; --ink-2:#334155; --ink-3:#64748B;
+  --ocean:#0F4C81; --ocean-b:#0E7490; --ocean-soft:#F0F9FF; --ocean-bd:#BAE6FD;
+  --gold:#B45309; --gold-b:#D97706; --gold-soft:#FFFBEB; --gold-bd:#FDE68A;
+  --em:#047857; --em-soft:#ECFDF5; --em-bd:#A7F3D0;
+  --red:#BE123C; --red-soft:#FFF1F2; --red-bd:#FECDD3;
+  --r:10px;
+  --shadow:0 1px 2px rgba(11,23,42,.04),0 3px 10px rgba(11,23,42,.025);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);color:var(--ink);line-height:1.82;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(15,76,129,.14);}
+a{color:var(--ocean);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--ocean),var(--ocean-b),var(--gold-b));}
+
+/* 顶栏 */
+nav{position:sticky;top:0;z-index:50;background:rgba(245,247,250,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav .in{max-width:1420px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+nav .in::-webkit-scrollbar{display:none;}
+nav .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-shrink:0;}
+nav .brand::before{content:"";width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,var(--ocean),var(--ocean-b));}
+nav a{font-size:13.2px;font-weight:500;color:var(--ink-3);flex-shrink:0;transition:color .15s;}
+nav a:hover{color:var(--ocean);text-decoration:none;}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.home-pill{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);padding:4px 12px;border-radius:999px;flex-shrink:0;}
+.home-pill:hover{border-color:var(--ocean);color:var(--ocean);text-decoration:none;}
+.sister{margin-left:0;font-size:12px;font-weight:600;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:4px 12px;border-radius:999px;flex-shrink:0;}
+
+/* Hero */
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:60px 0 46px;position:relative;overflow:hidden;}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(780px 300px at 8% 0%,rgba(15,76,129,.07),transparent 70%),radial-gradient(560px 260px at 92% 16%,rgba(14,116,144,.055),transparent 65%);}
+.hero-in{max-width:1420px;margin:0 auto;padding:0 32px;position:relative;}
+.kicker{font-size:11.6px;letter-spacing:2.4px;font-weight:700;color:var(--ocean);text-transform:uppercase;margin-bottom:13px;}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,3.6vw,46px);line-height:1.22;letter-spacing:-.5px;margin-bottom:15px;}
+h1 em{font-style:normal;color:var(--ocean);border-bottom:3px solid var(--ocean-bd);}
+.hero-lead{font-size:16.4px;color:var(--ink-2);max-width:62rem;line-height:1.82;margin-bottom:22px;}
+
+/* 关键时间窗口警示栏 */
+.alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px;}
+.al{background:var(--red-soft);border:1px solid var(--red-bd);border-radius:8px;padding:11px 15px;font-size:12.6px;line-height:1.58;color:var(--ink-2);}
+.al.amber{background:var(--gold-soft);border-color:var(--gold-bd);}
+.al b{display:block;font-size:11.8px;color:var(--red);margin-bottom:3px;}
+.al.amber b{color:var(--gold);}
+
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px;}
+.ov-card{background:var(--surface-3);border:1px solid var(--line);border-top:3px solid var(--ocean);border-radius:8px;padding:15px 17px;color:inherit;text-decoration:none;transition:transform .14s,border-color .14s,box-shadow .14s;}
+.ov-card:hover{transform:translateY(-2px);border-color:var(--ocean);box-shadow:var(--shadow);text-decoration:none;}
+.ov-card .num{font-size:11px;font-weight:700;color:var(--ocean);letter-spacing:1.2px;display:block;margin-bottom:4px;}
+.ov-card .ttl{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;color:var(--ink);display:block;margin-bottom:4px;}
+.ov-card .dsc{font-size:12.6px;color:var(--ink-3);line-height:1.52;display:block;}
+
+.hero-meta{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}
+.meta-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.meta-tags span{font-size:12.2px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:6px;background:var(--bg);}
+.stage-btns{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.stage-btns .lbl{font-size:12px;color:var(--ink-3);margin-right:3px;font-weight:600;}
+.s-btn{font-family:inherit;font-size:12.2px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:all .14s;}
+.s-btn:hover{border-color:var(--ocean);color:var(--ocean);}
+.s-btn.active{background:var(--ocean);border-color:var(--ocean);color:#fff;}
+
+/* 宽幅对称双栏架构 */
+.layout{max-width:1420px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:42px;align-items:start;}
+main{min-width:0;}
+aside.toc{position:sticky;top:76px;margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 18px;box-shadow:var(--shadow);font-size:12.4px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.toc .rt{font-size:10.4px;letter-spacing:1.5px;color:var(--ink-3);font-weight:700;padding:6px 10px 4px;text-transform:uppercase;}
+.toc a{display:block;padding:4.5px 10px;color:var(--ink-3);border-left:2px solid transparent;border-radius:0 5px 5px 0;line-height:1.45;}
+.toc a.lv1{font-weight:600;color:var(--ink-2);margin-top:5px;}
+.toc a.lv2{padding-left:20px;font-size:11.8px;}
+.toc a:hover{color:var(--ink);background:var(--surface-3);text-decoration:none;}
+.toc a.on{color:var(--ocean);font-weight:700;border-left-color:var(--ocean);background:var(--ocean-soft);}
+
+/* 章节样式 */
+section{padding:50px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px;transition:opacity .2s;}
+section:last-of-type{border-bottom:none;}
+section.dimmed{opacity:.36;}
+section.dimmed:hover{opacity:1;}
+.chap-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.8px;font-weight:700;letter-spacing:1.2px;color:var(--ocean);text-transform:uppercase;margin-bottom:10px;}
+.chap-eyebrow::before{content:"";width:18px;height:2px;background:var(--ocean);}
+.chap-eyebrow.gold{color:var(--gold);}
+.chap-eyebrow.gold::before{background:var(--gold);}
+h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.32;margin-bottom:12px;color:var(--ink);}
+.sec-lead{font-size:16px;color:var(--ink-2);margin-bottom:24px;line-height:1.8;}
+h3{font-family:"Noto Serif SC",serif;font-weight:700;font-size:19.4px;margin:34px 0 13px;padding-left:13px;border-left:3.5px solid var(--ocean);line-height:1.42;}
+.h3-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:34px 0 13px;}
+.h3-bar h3{margin:0;}
+.toggle-all{font-family:inherit;font-size:12px;font-weight:600;color:var(--ocean);background:var(--ocean-soft);border:1px solid var(--ocean-bd);padding:4px 11px;border-radius:6px;cursor:pointer;}
+.toggle-all:hover{background:#E0F2FE;}
+p{margin-bottom:14px;color:var(--ink-2);}
+ul,ol{margin:0 0 17px 22px;color:var(--ink-2);}
+li{margin-bottom:7px;}
+li::marker{color:var(--ocean-b);font-weight:700;}
+strong{color:var(--ink);font-weight:700;}
+
+.axiom{font-family:"Noto Serif SC",serif;font-size:17.2px;font-weight:700;color:var(--ink);padding:17px 24px;margin:24px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ocean);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow);line-height:1.68;}
+.axiom span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.8px;font-weight:400;color:var(--ink-3);margin-top:6px;}
+
+.callout{background:var(--ocean-soft);border:1px solid var(--ocean-bd);border-left:4px solid var(--ocean);border-radius:var(--r);padding:16px 21px;margin:20px 0;}
+.callout.ok{background:var(--em-soft);border-color:var(--em-bd);border-left-color:var(--em);}
+.callout.warn{background:var(--gold-soft);border-color:var(--gold-bd);border-left-color:var(--gold);}
+.callout.danger{background:var(--red-soft);border-color:var(--red-bd);border-left-color:var(--red);}
+.callout .ct{font-size:13.8px;font-weight:700;color:var(--ocean);display:block;margin-bottom:6px;}
+.callout.ok .ct{color:var(--em);}
+.callout.warn .ct{color:var(--gold);}
+.callout.danger .ct{color:var(--red);}
+.callout p{margin-bottom:6px;font-size:14.2px;}
+.callout p:last-child{margin-bottom:0;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 21px;box-shadow:var(--shadow);}
+.card h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.card p{font-size:13.8px;margin:0;line-height:1.74;}
+
+.myth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.myth{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px 20px;box-shadow:var(--shadow);}
+.myth .m-bad{font-size:13px;color:var(--red);text-decoration:line-through;margin-bottom:5px;font-weight:600;}
+.myth .m-good{font-size:13.8px;color:var(--ink-2);line-height:1.7;}
+
+.clause-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;}
+.clause{background:var(--surface);border:1px solid var(--line);border-top:2.5px solid var(--ocean);border-radius:8px;padding:14px 16px;font-size:13.4px;line-height:1.68;color:var(--ink-2);}
+.clause b{display:block;color:var(--ink);font-size:13.8px;margin-bottom:4px;}
+
+.tbl-wrap{overflow-x:auto;margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:650px;line-height:1.66;}
+thead{background:var(--surface-2);}
+th{text-align:left;padding:11px 14px;font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line-strong);white-space:nowrap;color:var(--ink);}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface-3);}
+.g{color:var(--em);font-weight:600;}
+.y{color:var(--gold);font-weight:600;}
+.r{color:var(--red);font-weight:600;}
+
+/* 折叠业务卡 */
+details.model{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:9px 0;box-shadow:var(--shadow);overflow:hidden;}
+details.model[open]{border-color:var(--ocean-bd);}
+details.model summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:11px;transition:background .14s;user-select:none;}
+details.model summary::-webkit-details-marker{display:none;}
+details.model summary:hover{background:var(--surface-3);}
+details.model[open] summary{background:var(--surface-2);border-bottom:1px solid var(--line);}
+.m-no{font-size:11px;font-weight:700;color:#fff;background:var(--ink);padding:2px 8px;border-radius:4px;}
+.m-nm{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;color:var(--ink);}
+.m-sub{font-size:12.6px;color:var(--ink-3);}
+.m-verdict{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.m-chev{width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ink-2);margin-left:6px;flex-shrink:0;}
+.m-chev::before{content:"+";}
+details.model[open] .m-chev{background:var(--ocean);border-color:var(--ocean);color:#fff;}
+details.model[open] .m-chev::before{content:"−";}
+.pill{font-size:11.4px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);}
+.pill.fast{color:var(--em);background:var(--em-soft);border-color:var(--em-bd);}
+.pill.slow{color:var(--gold);background:var(--gold-soft);border-color:var(--gold-bd);}
+.pill.hard{color:var(--red);background:var(--red-soft);border-color:var(--red-bd);}
+.m-body{padding:19px 23px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;font-size:13.9px;line-height:1.74;}
+.m-item b{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:.35px;margin-bottom:3px;font-weight:700;}
+.m-item.kill b{color:var(--red);}
+
+/* 交互计算器 */
+.calc{background:var(--surface);border:1px solid var(--line-strong);border-top:3.5px solid var(--ocean);border-radius:var(--r);padding:22px 26px;margin:22px 0;box-shadow:var(--shadow);}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:15px;}
+.calc-head h4{font-family:"Noto Serif SC",serif;font-size:16.2px;font-weight:700;color:var(--ink);}
+.calc-head span{font-size:12px;color:var(--ink-3);}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;}
+.field input[type="number"]{width:100%;padding:8px 11px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);}
+.field input[type="range"]{width:100%;accent-color:var(--ocean);margin-top:6px;}
+.rv{font-size:12.6px;font-weight:700;color:var(--ocean);float:right;}
+.mode-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;}
+.m-tab{font-family:inherit;font-size:12.6px;font-weight:600;padding:6px 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-2);cursor:pointer;}
+.m-tab.on{background:var(--ocean);border-color:var(--ocean);color:#fff;}
+.calc-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:15px;border-top:1px dashed var(--line-strong);}
+.kpi{background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:12px 15px;}
+.kpi .k{font-size:11.5px;color:var(--ink-3);display:block;margin-bottom:3px;}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:20.5px;font-weight:900;color:var(--ink);}
+.kpi.hi{background:var(--ocean-soft);border-color:var(--ocean-bd);}
+.kpi.hi .v{color:var(--ocean);}
+.calc-verdict{margin-top:12px;font-size:13.3px;padding:10px 15px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);line-height:1.68;}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px 15px;margin:22px 0;box-shadow:var(--shadow);}
+.figure-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.figure-t span{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);}
+.figure svg{width:100%;height:auto;display:block;}
+.figure-cap{font-size:12.2px;color:var(--ink-3);margin-top:9px;line-height:1.6;}
+
+.case{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ocean-b);border-radius:var(--r);padding:19px 21px;box-shadow:var(--shadow);}
+.case-tag{font-size:11px;font-weight:700;color:var(--ocean-b);letter-spacing:1.1px;display:block;margin-bottom:4px;}
+.case h4{font-family:"Noto Serif SC",serif;font-size:15.6px;margin-bottom:8px;color:var(--ink);}
+.case p{font-size:13.6px;margin-bottom:6px;line-height:1.72;}
+.case p:last-child{margin-bottom:0;}
+
+.chk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.chk-status{font-size:12px;font-weight:600;color:var(--ocean);}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 22px;margin:10px 0 20px;box-shadow:var(--shadow);}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;color:var(--ink-2);}
+.chk label:last-child{border-bottom:none;}
+.chk input{margin-top:5px;accent-color:var(--ocean);width:16px;height:16px;flex-shrink:0;}
+
+.snap{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r);padding:20px 24px;margin:18px 0;}
+.snap-badge{display:inline-block;font-size:11.2px;font-weight:700;color:var(--red);background:var(--red-soft);border:1px solid var(--red-bd);padding:2px 9px;border-radius:4px;margin-bottom:12px;}
+.src-list{font-size:12.8px;color:var(--ink-3);line-height:1.9;margin-top:14px;}
+
+footer{padding:38px 0 54px;text-align:center;font-size:12.6px;color:var(--ink-3);background:var(--surface);border-top:1px solid var(--line);}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  aside.toc{display:none;}
+  .overview-grid,.alerts{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .clause-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px){
+  nav .in,.hero-in,.layout{padding:0 18px;}
+  header{padding:42px 0 32px;}
+  section{padding:36px 0;}
+  .overview-grid,.alerts,.grid-2,.grid-3,.myth-grid,.clause-grid,.m-body,.calc-out{grid-template-columns:minmax(0,1fr);}
+  .m-verdict{margin-left:0;width:100%;}
+  .calc{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="in">
+    <span class="brand">出海自由职业与创业全景指引</span>
+    <a href="#s1">定路径</a>
+    <a href="#s2">拓客与定价</a>
+    <a href="#s3">收付与合规</a>
+    <a href="#s4">经营与复盘</a>
+    <a href="#glossary">术语速查</a>
+    <a href="#snapshot">规则附录</a>
+    <div class="nav-right">
+      <a class="home-pill" href="./index.html">← 回主页</a>
+      <a class="sister" href="./国内自由职业与创业全景指引.html">← 返回国内册</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-in">
+    <div class="kicker">Cross-Border Practice &amp; Entrepreneurship · 2026 Edition</div>
+    <h1>出海自由职业与创业<em>全景指引</em></h1>
+    <p class="hero-lead">出海的核心红利在于<strong>成本与定价的地理错配</strong>：依托境内生活与供应链底盘，换取美元级定价权、全球长尾市场与原币留存弹性。真正决定成败的同样是四个闭环节点：<strong>选对形态与收单身份、定准国际价格、打通外汇合规链条、严守拒付与库存风控底线</strong>。</p>
+
+    <div class="alerts">
+      <div class="al"><b>⚠ 迁徙窗口 · Lemon Squeezy 停服</b>2026-11-16 已停接新户，<strong>2027-03-31 永久关停</strong>。其推荐替代方案 Stripe Managed Payments 暂不支持中国大陆，存量卖家须尽快切往 Creem / Paddle / Dodo。</div>
+      <div class="al amber"><b>⏱ 费率变更 · PayPal 中国结汇</b>企业账户人民币结汇 <strong>0.5% 限时优惠 2026-12-31 截止</strong>，此后恢复 1.0% 标准率（服务费另加 6% 增值税）；电汇提现 $35/笔。</div>
+      <div class="al amber"><b>⏱ 门槛调整 · YouTube YPP</b><strong>2027-02-01 起</strong>新号广告档升至 8,000 小时 / 2,000 万 Shorts；老号须于 1 月 31 日前确认新条款并维持 1,000 万 Shorts 以保留短视频分成。</div>
+    </div>
+
+    <div class="overview-grid">
+      <a class="ov-card" href="#s1"><span class="num">01 · 定路径</span><span class="ttl">形态与阶段</span><span class="dsc">四阶段演进、收单卖方归属与八类形态横评</span></a>
+      <a class="ov-card" href="#s2"><span class="num">02 · 拓客与定价</span><span class="ttl">订单与防线</span><span class="dsc">首单渠道、美元逆向报价与跨境合同清单</span></a>
+      <a class="ov-card" href="#s3"><span class="num">03 · 收付与合规</span><span class="ttl">通道与红线</span><span class="dsc">MoR vs Stripe、用卡换汇、VAMP 与税线</span></a>
+      <a class="ov-card" href="#s4"><span class="num">04 · 经营与复盘</span><span class="ttl">盈亏与执行</span><span class="dsc">三类案例、双模测算、选路矩阵与 90 天清单</span></a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-tags">
+        <span><strong>8 类</strong>出海收入形态</span>
+        <span><strong>3 个</strong>实时测算工具</span>
+        <span><strong>自动保存</strong> 90 天进度</span>
+        <span>核校时点：<strong>2026-12-19</strong></span>
+      </div>
+      <div class="stage-btns">
+        <span class="lbl">按阶段聚焦：</span>
+        <button class="s-btn active" data-stage="all">全部</button>
+        <button class="s-btn" data-stage="side">兼职破零</button>
+        <button class="s-btn" data-stage="free">自由职业</button>
+        <button class="s-btn" data-stage="prod">产品化 / 轻协作</button>
+        <button class="s-btn" data-stage="team">境外主体 / 团队</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- 01 定路径 -->
+    <section id="s1" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow">Chapter 01 · 战略与选型</span>
+      <h2>定路径：演化阶段、卖方归属与八类出海形态</h2>
+      <p class="sec-lead">出海新手最昂贵的误判，是在尚未收到第一笔 100 美元时就先行注册香港或美国公司，背上每年数千至上万元的固定维护与税务申报义务。正确的顺序永远是：先跑通收款，再升级主体。</p>
+
+      <h3 id="s1-stage">从兼职破零到全球化团队：四段自然演进</h3>
+      <div class="figure">
+        <div class="figure-t">图 1 · 出海经营的四阶段演进光谱<span>法律架构与收单复杂度的升级，始终滞后于已验证的美元现金流</span></div>
+        <svg viewBox="0 0 920 165" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="4" y="12" width="212" height="140" rx="9" fill="#EEF2F6" stroke="#CBD5E1" stroke-width="1.3"/>
+          <text x="20" y="37" font-size="11" font-weight="700" fill="#64748B">STAGE 01 · 兼职破零</text>
+          <text x="20" y="61" font-size="15.5" font-weight="700" fill="#0B172A">个人身份 · 零年费</text>
+          <text x="20" y="86" font-size="12" fill="#334155">招行全币种卡（付款用）</text>
+          <text x="20" y="106" font-size="12" fill="#334155">借力平台或 MoR 代管收税</text>
+          <text x="20" y="135" font-size="11.5" font-weight="700" fill="#0F4C81">里程碑：收到首笔 $100</text>
+
+          <path d="M 220 82 L 234 82" stroke="#0E7490" stroke-width="2"/><polygon points="232,77 239,82 232,87" fill="#0E7490"/>
+
+          <rect x="240" y="12" width="212" height="140" rx="9" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/>
+          <text x="256" y="37" font-size="11" font-weight="700" fill="#0F4C81">STAGE 02 · 自由职业</text>
+          <text x="256" y="61" font-size="15.5" font-weight="700" fill="#0B172A">直客外币 · 原币留存</text>
+          <text x="256" y="86" font-size="12" fill="#334155">必签 W-8BEN 免 30% 预扣</text>
+          <text x="256" y="106" font-size="12" fill="#334155">港卡或虚拟户收美元少汇损</text>
+          <text x="256" y="135" font-size="11.5" font-weight="700" fill="#0F4C81">里程碑：月流稳达 $3,000+</text>
+
+          <path d="M 456 82 L 470 82" stroke="#0E7490" stroke-width="2"/><polygon points="468,77 475,82 468,87" fill="#0E7490"/>
+
+          <rect x="476" y="12" width="212" height="140" rx="9" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.4"/>
+          <text x="492" y="37" font-size="11" font-weight="700" fill="#047857">STAGE 03 · 产品化 / 协作</text>
+          <text x="492" y="61" font-size="15.5" font-weight="700" fill="#0B172A">资产复利 · 异步协同</text>
+          <text x="492" y="86" font-size="12" fill="#334155">订阅工具/模板/内容矩阵</text>
+          <text x="492" y="106" font-size="12" fill="#334155">按需外包本地化与设计</text>
+          <text x="492" y="135" font-size="11.5" font-weight="700" fill="#047857">里程碑：月收 $5k–$10k</text>
+
+          <path d="M 692 82 L 706 82" stroke="#0E7490" stroke-width="2"/><polygon points="704,77 711,82 704,87" fill="#0E7490"/>
+
+          <rect x="712" y="12" width="204" height="140" rx="9" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+          <text x="728" y="37" font-size="11" font-weight="700" fill="#B45309">STAGE 04 · 境外主体/团队</text>
+          <text x="728" y="61" font-size="15.5" font-weight="700" fill="#0B172A">Stripe 直连 · 合规扩容</text>
+          <text x="728" y="86" font-size="12" fill="#334155">港/新/美公司 + 本地支付方式</text>
+          <text x="728" y="106" font-size="12" fill="#334155">统筹全球 VAT、认证与 CRS</text>
+          <text x="728" y="135" font-size="11.5" font-weight="700" fill="#B45309">里程碑：月流稳过 $10k+</text>
+        </svg>
+      </div>
+
+      <div class="callout warn">
+        <span class="ct">兼职出海合规提醒（在职者必看）</span>
+        <p>切勿在雇主工作时间、使用公司设备或代码/设计素材推进海外副业，避免引发职务作品知识产权争议；注册境外公司担任董事或股东前，亦须核查现单位劳动合同、竞业限制及利益冲突申报规定。</p>
+      </div>
+
+      <h3>出海独有的核心分水岭：法律意义上“谁是卖方”</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>收单模式</th><th>法律上的卖方</th><th>全球 VAT / 销售税</th><th>拒付（Chargeback）与监控</th><th>综合费率区间</th><th>适用阶段</th></tr></thead>
+          <tbody>
+            <tr><td><strong>平台收单</strong><br>（App Store / Amazon / Steam）</td><td>平台</td><td><span class="g">平台全额代缴</span></td><td><span class="g">平台承担</span></td><td><span class="r">12%–30%</span></td><td>借用自带买家流量冷启动</td></tr>
+            <tr><td><strong>记录商户 MoR</strong><br>（Creem / Paddle / Dodo）</td><td><span class="g">MoR 代卖方</span></td><td><span class="g">MoR 代收代缴</span></td><td><span class="g">MoR 承担大部分</span></td><td><span class="y">4%–6%</span></td><td><strong>个人与早期数字产品首选</strong></td></tr>
+            <tr><td><strong>支付服务商 PSP</strong><br>（Stripe / PayPal 直连）</td><td><span class="r">你本人或公司</span></td><td><span class="r">自行注册按季申报</span></td><td><span class="r">自担坏账与封号风险</span></td><td><span class="g">3%–4.4%</span></td><td>月流过 $10k、已有境外主体</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="axiom">
+        别只盯着“Stripe 3% 好像比 MoR 5% 便宜”——那多出的 2 个点，买下的是二十余个国家零门槛 VAT 注册、按季申报、罚款隔离以及信用卡拒付防弹衣。
+        <span>—— 规模尚小时买确定性，稳定放量后再买毛利差。</span>
+      </div>
+
+      <h3 id="s1-models">八类出海收入形态横向总表</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>收入形态</th><th>客户归谁</th><th>个人可起步</th><th>启动资金</th><th>首笔收入周期</th><th>核心壁垒 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01 专业技能与创意服务</strong></td><td><span class="g">你</span></td><td><span class="g">可以</span></td><td>极低</td><td><span class="g">2–6 周</span></td><td>英语沟通、案例与结果背书</td></tr>
+            <tr><td><strong>02 数字内容与素材</strong></td><td>平台 / MoR</td><td><span class="g">可以</span></td><td>极低</td><td><span class="g">1–3 个月</span></td><td>细分审美与成套方案溢价</td></tr>
+            <tr><td><strong>03 内容流量变现</strong></td><td>平台</td><td><span class="g">可以</span></td><td>极低</td><td><span class="r">6–18 个月</span></td><td>耐心与 2027 新门槛达标</td></tr>
+            <tr><td><strong>04 移动应用 App</strong></td><td>平台</td><td><span class="g">可以</span></td><td>几百元</td><td><span class="y">3–6 个月</span></td><td>过审与商店外内容引流</td></tr>
+            <tr><td><strong>05 SaaS 与效率工具</strong></td><td><span class="g">你</span></td><td><span class="g">MoR 路径可</span></td><td>低</td><td><span class="y">3–9 个月</span></td><td>持续留存率与长尾获客</td></tr>
+            <tr><td><strong>06 平台电商（Amazon 等）</strong></td><td>平台</td><td><span class="r">须企业执照</span></td><td><span class="r">1–3 万元</span></td><td>2–4 个月</td><td>70–110 天资金占用与选品</td></tr>
+            <tr><td><strong>07 独立站与 POD</strong></td><td><span class="g">你</span></td><td><span class="y">PSP 须主体</span></td><td>几百–数千元</td><td>2–4 个月</td><td>广告投产比与全球 VAT</td></tr>
+            <tr><td><strong>08 软硬结合自有产品</strong></td><td><span class="g">你</span></td><td><span class="r">须公司主体</span></td><td><span class="r">3–15 万元</span></td><td><span class="r">6–12 个月</span></td><td>CE / FCC 认证与模具开支</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="h3-bar">
+        <h3>八类形态深度拆解（点击卡片展开）</h3>
+        <button class="toggle-all" type="button" id="toggleAllModels">展开全部</button>
+      </div>
+
+      <details class="model">
+        <summary><span class="m-no">01</span><span class="m-nm">专业技能与创意服务</span><span class="m-sub">开发 · 设计 · 写作 · AI 流程 · 咨询</span><span class="m-verdict"><span class="pill fast">2–6 周见美元</span><span class="pill">零本金</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>市场水温（2026）</b>Upwork 财报及项目统计显示：<strong>入门级通用项目降幅达 29.3%</strong>，而生成式 AI 与专家级合同同比增 90%。须聚焦业务结果而非低价跑腿。</div>
+          <div class="m-item"><b>收款与平台费</b>Upwork 按累计收入抽 0%–15%、Fiverr 固定 20%。直客合作配合收款服务商本地美元账户最划算，务必签署 <strong>W-8BEN</strong>。</div>
+          <div class="m-item"><b>客户归属</b>完全归己，老客复购与转介绍率高，是最稳健的冷启动现金流桥梁。</div>
+          <div class="m-item kill"><b>典型失效模式</b>按国内薪资水平低价竞标；时差会议拖垮节奏；单一大客户占比超过 70%。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">02</span><span class="m-nm">数字内容与素材</span><span class="m-sub">设计模板 · 代码脚手架 · 电子书 · 音效</span><span class="m-verdict"><span class="pill fast">1–3 月见效</span><span class="pill">零库存</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>收款平台</b>Gumroad（2025 起担任 MoR，直销 10%+$0.50、Discover 30%）或 Payhip（免费版 5%），个人 KYC 即可开卖。</div>
+          <div class="m-item"><b>定价算术</b>$5 单件需卖 2,000 份方达 $1 万；$49–$199 的成套解决方案只需数十至两百份，更能抵御 AI 廉价生成冲击。</div>
+          <div class="m-item"><b>交付优势</b>一次创作反复售卖，无物流、无库存积压，非常适合作为服务业务之外的副线资产。</div>
+          <div class="m-item kill"><b>典型失效模式</b>低价单张素材陷入同质化归零；缺少社交媒体、博客或社区分发入口。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">03</span><span class="m-nm">内容流量变现</span><span class="m-sub">YouTube · Newsletter · 播客 · 专栏</span><span class="m-verdict"><span class="pill slow">6–18 月见效</span><span class="pill hard">2027 门槛翻倍</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>2027 准入新规</b>YouTube <strong>2027-02-01 起</strong>新号广告分成升至 1,000 订阅 + <strong>8,000 小时 / 2,000 万 Shorts</strong>；老号须在 2027-01-31 前确认新条款并维持 90 天 1,000 万 Shorts 以保留短视频分成。</div>
+          <div class="m-item"><b>品类 RPM 差异</b>英文教育科普中位 RPM 约 <strong>$10.22</strong>（约 9.8 万播放赚 $1,000），科技数码仅 <strong>$2.33</strong>。Substack 付费专栏创作者净得约 87%。</div>
+          <div class="m-item"><b>变现组合</b>广告分成只是注意力批发价，须尽早衔接赞助、联盟营销（Affiliate）或自有数字产品。</div>
+          <div class="m-item kill"><b>典型失效模式</b>前 6 个月无正反馈即放弃；低质 AI 批量混剪触犯复用内容政策失去盈利资格。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">04</span><span class="m-nm">移动应用 App</span><span class="m-sub">iOS · Android · 订阅或买断</span><span class="m-verdict"><span class="pill slow">3–6 月见效</span><span class="pill">平台代缴税</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>准入与测试门槛</b>Apple 年费 <strong>$99</strong>；Google 一次性 <strong>$25</strong>（个人新号须 <strong>12 名测试者连测 14 天</strong>，组织号需 D-U-N-S 编码）。</div>
+          <div class="m-item"><b>最新佣金口径</b>非中国区标准 30%、小企业计划 <strong>15%</strong>（年收 &lt;$1M）；<strong>Apple 中国大陆区 2026-03-15 起标准 25%、优惠档 12%</strong>。</div>
+          <div class="m-item"><b>税务与结算</b>平台代收全球流转税，开发者按月收取净额，后台务必填写 W-8BEN 避免美区默认 30% 预扣。</div>
+          <div class="m-item kill"><b>典型失效模式</b>纯依赖商店搜索却无外部短视频/社媒导流；因功能雷同被苹果 4.3 条款拒审。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">05</span><span class="m-nm">SaaS 与 Web 工具</span><span class="m-sub">在线服务 · 浏览器扩展 · AI 工具</span><span class="m-verdict"><span class="pill slow">3–9 月见效</span><span class="pill fast">MoR 可起步</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>起步优势</b>Chrome 应用商店仅需 $5 一次性注册费；采用 <strong>Creem / Paddle 等 MoR</strong> 无需境外公司即可合法面向全球收单与缴税。</div>
+          <div class="m-item"><b>核心指标</b><strong>LTV = 月毛利 ÷ 月流失率</strong>。月费 $25–$100 档流失率显著低于 $25 以下低价档（4.2% vs 6.1%），优先主推年付锁定现金。</div>
+          <div class="m-item"><b>获客长尾</b>海外市场更看重长尾搜索（SEO）、垂直社区（Reddit / 行业论坛）与真实问题解决日志，而非单日冲榜。</div>
+          <div class="m-item kill"><b>典型失效模式</b>新项目误接即将停服的 Lemon Squeezy；缺乏显眼退订入口导致银行卡拒付率飙升。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">06</span><span class="m-nm">平台电商（实物出口）</span><span class="m-sub">Amazon · eBay · Shopee · TikTok Shop</span><span class="m-verdict"><span class="pill hard">1–3 万起步</span><span class="pill hard">长周期压资</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>准入与成本</b>专业销售账户须营业执照（Amazon 约 $39.99/月 + 8%–15% 佣金）；实际出口需具备报关资质或委托货代。</div>
+          <div class="m-item"><b>现金流真相</b>Amazon 实行 DD+7 预留金 + 14 天结算 + 3–5 天银行处理，签收后 <strong>21–26 天</strong>才回款；叠加备货头程，单批资金锁定常达 <strong>70–110 天</strong>。</div>
+          <div class="m-item"><b>税收政策利好</b>符合条件的综试区跨境电商实物零售出口，可申请按 <strong>4% 应税所得率</strong>核定征收企业所得税（2019 年第 36 号公告）。</div>
+          <div class="m-item kill"><b>典型失效模式</b>选品失误造成海外仓高额仓储费；关联封号冻结余额；站内竞价广告吞噬全部利润。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">07</span><span class="m-nm">独立站与按需打印（DTC / POD）</span><span class="m-sub">Shopify 品牌站 · Printify / Printful</span><span class="m-verdict"><span class="pill">免库存试水</span><span class="pill hard">拼投流与 VAT</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>成本基准</b>Shopify Basic 约 $29–39/月（接第三方网关另加 2%）；POD 模式无起订量，典型单件：售价 $32 − 生产 $14 − 运费 $4.5 − 费率 $3.5 = <strong>毛利 $10（31%）</strong>。</div>
+          <div class="m-item"><b>收单路径</b>Stripe 直连须港/新/美主体；大陆企业可选 PingPong、Oceanpayment、AsiaBill 等持牌跨境收单。</div>
+          <div class="m-item"><b>合规重点</b>非本地企业向英国、欧盟消费者销售存在<strong>零门槛 VAT 注册义务</strong>，切勿遗漏。</div>
+          <div class="m-item kill"><b>典型失效模式</b>欧美投流 CAC 逼近单件毛利线；图案侵权被支付商冻结；拒付率超线。</div>
+        </div>
+      </details>
+
+      <details class="model">
+        <summary><span class="m-no">08</span><span class="m-nm">软硬结合自有品牌</span><span class="m-sub">开发板 · 细分消费电子 · DIY 套件</span><span class="m-verdict"><span class="pill hard">3–15 万投入</span><span class="pill hard">CE / FCC 硬门槛</span><span class="m-chev"></span></span></summary>
+        <div class="m-body">
+          <div class="m-item"><b>认证先行支出</b><strong>CE</strong>：自我声明 €500–3k / 实验测试 €3–8k / 公告机构 €10–64k+；<strong>FCC</strong>：SDoC $3–5k / 无线 RF $5–9k+。用预认证模块可缩至 2–4 周（成本 +15–30%）。</div>
+          <div class="m-item"><b>模具与周期</b>公模改款 ¥800 起；铝模 $3–12k，钢模贵 2–2.5 倍；注塑起订多为 1,000 件，首批交期 8–16 周。</div>
+          <div class="m-item"><b>定价纪律</b>真实单件成本 = BOM + 物流 + <strong>(模具 + 认证) ÷ 计划销量</strong>，务必留足海外售后与退换缓冲。</div>
+          <div class="m-item kill"><b>典型失效模式</b>小批量无法摊薄模具认证费；固件缺陷引发高昂跨境退货返修。</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 02 拓客与定价 -->
+    <section id="s2" data-stages="all,side,free,prod">
+      <span class="chap-eyebrow">Chapter 02 · 增长与成交</span>
+      <h2>拓客与定价：首单渠道、美元报价与跨境合同</h2>
+      <p class="sec-lead">海外市场买单逻辑与国内高度不同：低价不仅难以换取信任，反而会精准筛选出最爱发起信用卡拒付（Chargeback）的高损耗客群。</p>
+
+      <h3>不同出海方向的冷启动首单入口</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>核心方向</th><th>高转化首单入口</th><th>关键转化要素</th></tr></thead>
+          <tbody>
+            <tr><td><strong>技能与创意服务</strong></td><td>LinkedIn 精准联系决策人、Upwork 垂直专家标、旧客户引荐</td><td>英语清晰的 3 个量化结果案例 + 明确时区响应承诺（SLA）</td></tr>
+            <tr><td><strong>内容与数字素材</strong></td><td>Gumroad / Payhip + YouTube / X / Reddit 垂直干货帖</td><td>免费精简版（Lead Magnet）换取邮箱订阅，再推完整付费包</td></tr>
+            <tr><td><strong>软件 / App / 扩展</strong></td><td>长尾搜索 SEO 落地页、Reddit 痛点帖、TikTok/Reels 短演示</td><td>直观的前后对比演示 + 清晰年付优惠 + 显眼退订入口</td></tr>
+            <tr><td><strong>跨境电商 / POD</strong></td><td>垂直社群情绪梗/兴趣圈层、Shopify 搭配微网红寄样测评</td><td>本地化支付方式（iDEAL/Pix/PayPal 等）+ 透明物流时效</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s2-price">美元保底报价测算器</h3>
+      <div class="calc">
+        <div class="calc-head">
+          <h4>出海服务保底美元报价器</h4>
+          <span>对比参照：欧美全职资深岗位外包成本通常达 $60–$120 / 小时</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>目标月到手收入（USD）</label><input type="number" id="uTgt" value="4500" step="500" min="500"></div>
+          <div class="field"><label>月均有效计费天数 <span class="rv" id="uDayV">14 天</span></label><input type="range" id="uDay" min="6" max="20" value="14"></div>
+          <div class="field"><label>通道/汇损/税务预留 <span class="rv" id="uResV">20%</span></label><input type="range" id="uRes" min="5" max="35" value="20"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi"><span class="k">所需月度营收</span><span class="v" id="uRev">—</span></div>
+          <div class="kpi hi"><span class="k">保底计费日价</span><span class="v" id="uRate">—</span></div>
+          <div class="kpi"><span class="k">折合有效时薪（6h/天）</span><span class="v" id="uHr">—</span></div>
+          <div class="kpi hi"><span class="k">约合人民币（×7.1）</span><span class="v" id="uCny">—</span></div>
+        </div>
+        <div class="calc-verdict" id="uVerdict"></div>
+      </div>
+
+      <p><strong>本地支付红利：</strong>信用卡仅占全球电商交易约四成。结账页每增加一种当地主流方式（如荷兰 iDEAL +39%、波兰 BLIK +46%、巴西 Pix +38%、日本 Konbini +27%），平均可提升 <strong>+7.4% 转化与 +12% 收入</strong>，且本地清算费率（Stripe 香港 1.5%–2.2%）显著低于刷卡。</p>
+
+      <h3>涉外合作合同 6 条必写核对清单</h3>
+      <div class="clause-grid">
+        <div class="clause"><b>1. 英文 SOW 与排除项</b>逐条列出可验收成果（Deliverables）及 Out-of-Scope 排除项，杜绝范围蔓延。</div>
+        <div class="clause"><b>2. 里程碑收款 / 托管</b>直客建议 40%-40%-20% 或 50%-50%；平台合作走 Escrow 资金托管，切忌零定金启动。</div>
+        <div class="clause"><b>3. 修订轮次与变更计费</b>限定包含 2 轮修订，超出部分按书面 Change Order 与约定小时费率另计。</div>
+        <div class="clause"><b>4. 视同验收与跨时区 SLA</b>交付后 5–7 个工作日无书面异议视同验收；明确工作时区与消息响应时间上限。</div>
+        <div class="clause"><b>5. 知识产权移交条件</b>明确约定“全额结清款项后（Upon Full Payment）”知识产权与源码方正式转移至甲方。</div>
+        <div class="clause"><b>6. 税务、隐私与管辖</b>明确各自承担本国税负、附 W-8BEN；涉欧美用户数据写明 GDPR / CCPA 合规边界与争议管辖地。</div>
+      </div>
+    </section>
+
+    <!-- 03 收付与合规 -->
+    <section id="s3" data-stages="all,free,prod,team">
+      <span class="chap-eyebrow">Chapter 03 · 通道、资金与税务</span>
+      <h2>收付与合规：四层分工、通道临界点与 VAMP 红线</h2>
+      <p class="sec-lead">跨境资金涉及收单、税务代管、搬运结汇与消费用卡四个独立层次。混为一谈比价，最容易把“需要境外主体才能开的低费率通道”误当成零门槛方案。</p>
+
+      <div class="figure">
+        <div class="figure-t">图 2 · 跨境支付四层分工 &amp; Visa VAMP 1.5% 拒付监控标尺<span>2026-04-01 起商户 Excessive 监控线已由 2.2% 降至 1.5%</span></div>
+        <svg viewBox="0 0 920 202" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <rect x="4" y="10" width="218" height="96" rx="8" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/>
+          <text x="20" y="33" font-size="11" font-weight="700" fill="#0F4C81">LAYER 1 · 收单 PSP</text>
+          <text x="20" y="55" font-size="14.5" font-weight="700" fill="#0B172A">刷卡授权与清算</text>
+          <text x="20" y="76" font-size="11.5" fill="#334155">Stripe · PayPal · AsiaBill</text>
+          <text x="20" y="95" font-size="11" font-weight="600" fill="#BE123C">✗ 自扛全球 VAT 与拒付</text>
+
+          <rect x="234" y="10" width="218" height="96" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/>
+          <text x="250" y="33" font-size="11" font-weight="700" fill="#047857">LAYER 2 · 记录商户 MoR</text>
+          <text x="250" y="55" font-size="14.5" font-weight="700" fill="#0B172A">代当卖方 · 包税拒付</text>
+          <text x="250" y="76" font-size="11.5" fill="#334155">Creem · Paddle · Dodo</text>
+          <text x="250" y="95" font-size="11" font-weight="600" fill="#047857">✓ 个人起步最优解</text>
+
+          <rect x="464" y="10" width="218" height="96" rx="8" fill="#EEF2F6" stroke="#CBD5E1" stroke-width="1.3"/>
+          <text x="480" y="33" font-size="11" font-weight="700" fill="#64748B">LAYER 3 · 收款搬运</text>
+          <text x="480" y="55" font-size="14.5" font-weight="700" fill="#0B172A">本地户收款与结汇</text>
+          <text x="480" y="76" font-size="11.5" fill="#334155">连连 · 万里汇 · Airwallex</text>
+          <text x="480" y="95" font-size="11" fill="#64748B">常规提现 0.2%–0.4% 量级</text>
+
+          <rect x="694" y="10" width="222" height="96" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+          <text x="710" y="33" font-size="11" font-weight="700" fill="#B45309">LAYER 4 · 银行卡 Card</text>
+          <text x="710" y="55" font-size="14.5" font-weight="700" fill="#0B172A">原币消费与取现</text>
+          <text x="710" y="76" font-size="11.5" fill="#334155">汇丰蓝狮子 · 招行全币种</text>
+          <text x="710" y="95" font-size="11" font-weight="600" fill="#0F4C81">外币储蓄后缀 833/888（勿填001）</text>
+
+          <rect x="4" y="122" width="912" height="72" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <text x="20" y="145" font-size="12" font-weight="700" fill="#0B172A">Visa VAMP 公式：<tspan font-weight="400" fill="#475569">(TC40 欺诈报告 + TC15 争议拒付) ÷ TC05 结算笔数 · 一笔欺诈可能算两次，赢下争议或退款均不剔除！</tspan></text>
+          <rect x="20" y="156" width="220" height="17" rx="3 0 0 3" fill="#10B981"/><rect x="240" y="156" width="146" height="17" fill="#F59E0B"/>
+          <rect x="386" y="156" width="182" height="17" fill="#F97316"/><rect x="568" y="156" width="330" height="17" rx="0 3 3 0" fill="#BE123C"/>
+          <text x="130" y="168" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">安全区 &lt;0.6%</text>
+          <text x="313" y="168" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">均值 0.6–1.0%</text>
+          <text x="477" y="168" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">高危 1.0–1.5%</text>
+          <text x="733" y="168" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">Excessive ≥1.5%（月≥1,500笔 · 每笔罚$8）</text>
+          <text x="568" y="187" text-anchor="middle" font-size="10.2" font-weight="700" fill="#BE123C">1.5% 罚线（仅 RDR / CE 3.0 符合豁免）</text>
+        </svg>
+      </div>
+
+      <h3 id="s3-calc">MoR vs Stripe 直连：真实年度总成本临界点</h3>
+      <div class="calc">
+        <div class="calc-head">
+          <h4>MoR 与 Stripe 直连年度成本对比器（含境外主体维护费）</h4>
+          <span>港企维护按 ≈$1,900/年；美国 LLC 含 Form 5472 报税按 ≈$1,000/年估算</span>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>月流水 GMV（USD） <span class="rv" id="gmvV">$5,000/月</span></label><input type="range" id="gmv" min="1000" max="50000" step="1000" value="5000"></div>
+          <div class="field"><label>平均客单价（USD）</label><input type="number" id="aov" value="49" min="5" max="2000"></div>
+          <div class="field"><label>国际卡交易占比 <span class="rv" id="intlV">90%</span></label><input type="range" id="intl" min="0" max="100" step="5" value="90"></div>
+        </div>
+        <div class="calc-out">
+          <div class="kpi hi"><span class="k">Creem MoR（含1%银行提现）</span><span class="v" id="oCreem">—</span></div>
+          <div class="kpi"><span class="k">Paddle MoR（纯美元）</span><span class="v" id="oPaddle">—</span></div>
+          <div class="kpi"><span class="k">Stripe HK + 港企维护</span><span class="v" id="oStHk">—</span></div>
+          <div class="kpi"><span class="k">Stripe US + LLC/5472</span><span class="v" id="oStUs">—</span></div>
+        </div>
+        <div class="calc-verdict" id="morVerdict"></div>
+      </div>
+
+      <h3>主流收单、收款服务商与跨境用卡速查</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>类别与机构</th><th>准入要求</th><th>核心公开费率 / 成本</th><th>关键注意事项</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Creem（MoR）</strong></td><td><span class="g">大陆个人可开</span></td><td><strong>3.9% + $0.40</strong>，无月费</td><td>每月 1/15 日打款；支持支付宝提现（≤¥5万/笔）；暂不支持 PayPal</td></tr>
+            <tr><td><strong>Paddle（MoR）</strong></td><td><span class="g">个人 / 个体户</span></td><td>5% + $0.50（&lt;$10 收 10%）</td><td>换汇另加 2%–3%；银行转账发票 3.5%；订阅 SaaS 标杆</td></tr>
+            <tr><td><strong>Dodo（MoR）</strong></td><td><span class="g">大陆卖家可开</span></td><td>4%+$0.40（美）；国际+1.5%、订阅+0.5%</td><td>全国际订阅叠加约 6%+$0.40；PayPal/BNPL 另 +3%</td></tr>
+            <tr><td><strong>Stripe（HK / US）</strong></td><td><span class="r">须港/新/美主体</span></td><td>HK 国际 3.9%+$0.30；US 国际 4.4%+$0.30</td><td>HK 换汇 +2%、US +1%；拒付与全球 VAT 须自理</td></tr>
+            <tr><td><strong>PayPal（中国）</strong></td><td><span class="g">大陆企业 / 个人</span></td><td>4.40% + $0.30；电汇 $35/笔</td><td>企业 RMB 结汇 0.5% 优惠至 2026-12-31（后 1.0%+6% 增值税）；180 天争议期</td></tr>
+            <tr><td><strong>连连 / 万里汇 / Airwallex</strong></td><td>个人或企业</td><td>连连 0.2–0.3%；万里汇 0.3–0.7%；Airwallex 换汇 0.4–1%</td><td>Payoneer 跨境提现 1.2–4% 且年收 &lt;$6k 收 $29.95 年费</td></tr>
+            <tr><td><strong>汇丰蓝狮子 / 招行全币种</strong></td><td>港户 / 境内身份证</td><td>蓝狮子 12 币种 0 费 + 0.4% 回赠；招行 0 兑换费</td><td>招行仅用于付款；个人卡严禁长期收经营性货款，防休眠须季度主动消费</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s3-tax">境外主体税负交叉曲线 &amp; 税务合规红线</h3>
+      <div class="figure">
+        <div class="figure-t">图 3 · 税负交叉曲线：香港有限公司 vs 中国个体工商户<span>已计港企 ¥1.35 万年维护 + 超 ¥180 万 RMB 的 16.5% 第二档利得税</span></div>
+        <svg viewBox="0 0 920 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+          <line x1="68" y1="204" x2="872" y2="204" stroke="#334155" stroke-width="1.4"/>
+          <line x1="68" y1="138" x2="872" y2="138" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+          <line x1="68" y1="72" x2="872" y2="72" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+          <line x1="68" y1="26" x2="68" y2="204" stroke="#334155" stroke-width="1.4"/>
+          <text x="58" y="208" text-anchor="end" font-size="11.5" fill="#64748B">0%</text>
+          <text x="58" y="142" text-anchor="end" font-size="11.5" fill="#64748B">10%</text>
+          <text x="58" y="76" text-anchor="end" font-size="11.5" fill="#64748B">20%</text>
+
+          <text x="108" y="224" text-anchor="middle" font-size="11.5" fill="#64748B">10万</text>
+          <text x="196" y="224" text-anchor="middle" font-size="11.5" fill="#64748B">30万</text>
+          <text x="284" y="224" text-anchor="middle" font-size="11.5" fill="#64748B">50万</text>
+          <text x="476" y="224" text-anchor="middle" font-size="11.5" fill="#64748B">100万</text>
+          <text x="660" y="224" text-anchor="middle" font-size="11.5" fill="#64748B">180万</text>
+          <text x="854" y="224" text-anchor="middle" font-size="11.5" fill="#64748B">300万</text>
+          <text x="470" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#0B172A">年税前利润（人民币）· 非线性间距示意</text>
+
+          <line x1="660" y1="34" x2="660" y2="204" stroke="#BAE6FD" stroke-dasharray="3 3"/>
+          <text x="666" y="48" font-size="10.8" fill="#0F4C81">HK$200万档折点 (16.5%)</text>
+
+          <polyline points="108,60 196,120 284,131 334,135 476,141 660,145 854,125" fill="none" stroke="#0F4C81" stroke-width="3"/>
+          <circle cx="108" cy="60" r="4" fill="#0F4C81"/><text x="116" y="56" font-size="11" font-weight="700" fill="#0F4C81">21.8%</text>
+          <circle cx="476" cy="141" r="4" fill="#0F4C81"/><text x="476" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#0F4C81">9.6%</text>
+          <circle cx="854" cy="125" r="4" fill="#0F4C81"/><text x="846" y="114" text-anchor="end" font-size="11" font-weight="700" fill="#0F4C81">12.0% (36.0万)</text>
+
+          <polyline points="108,195 196,162 284,143 334,135 476,117 660,104 854,62" fill="none" stroke="#D97706" stroke-width="3"/>
+          <circle cx="108" cy="195" r="4" fill="#D97706"/><text x="116" y="192" font-size="11" font-weight="700" fill="#B45309">1.3%</text>
+          <circle cx="476" cy="117" r="4" fill="#D97706"/><text x="476" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">13.2%</text>
+          <circle cx="854" cy="62" r="4" fill="#D97706"/><text x="846" y="53" text-anchor="end" font-size="11" font-weight="700" fill="#B45309">21.5% (64.6万)</text>
+
+          <circle cx="334" cy="135" r="6" fill="#fff" stroke="#BE123C" stroke-width="2.4"/>
+          <text x="334" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">交叉点 ≈ 62 万（无6万扣除则在50万）</text>
+
+          <line x1="560" y1="20" x2="586" y2="20" stroke="#0F4C81" stroke-width="3"/><text x="593" y="24" font-size="11.5" font-weight="700" fill="#0F4C81">香港公司（含1.35万维护）</text>
+          <line x1="560" y1="38" x2="586" y2="38" stroke="#D97706" stroke-width="3"/><text x="593" y="42" font-size="11.5" font-weight="700" fill="#B45309">中国个体户（减半+6万扣）</text>
+        </svg>
+        <div class="figure-cap">注：未计香港离岸豁免审批差异（常耗时 6–12 个月且需证明业务全在港外）与个人分回境内时的申报义务。核心原则：设立香港公司买的是「收单通道与有限责任」，而非自动免税。</div>
+      </div>
+
+      <div class="callout ok">
+        <span class="ct">跨境税务师四项必检合规清单</span>
+        <p><strong>① W-8BEN / W-8BEN-E：</strong>所有美国客户及平台必填，避免默认 30% 预提税（纯境外完成劳务降至 0%，版税按协定 10%）；该表<strong>每满三个日历年须重新签署</strong>。<strong>② 美国 LLC 必报 Form 5472：</strong>哪怕全年零收入，漏报罚金 $25,000/份。<strong>③ CRS 与境内汇算：</strong>中国税务居民境外所得须于次年 3–6 月并入年度汇算（已缴税可抵免）。<strong>④ 个人外汇红线：</strong>年度 5 万美元便利化额度严禁用于境外直接投资；涉返程架构须办 37 号文登记。</p>
+      </div>
+    </section>
+
+    <!-- 04 经营与复盘 -->
+    <section id="s4" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow gold">Chapter 04 · 实践与风控</span>
+      <h2>经营与复盘：典型账本、单位经济与 90 天行动</h2>
+      <p class="sec-lead">出海最大的隐形风险是通道断流与无效买量。通过三类真实量级样本、双模测算与客观止损线，保持财务抗脆弱。</p>
+
+      <h3 id="s4-case">三类典型出海样本对照</h3>
+      <div class="grid-3">
+        <div class="case">
+          <span class="case-tag">服务跃迁 · 摆脱低价竞标</span>
+          <h4>UI / 前端顾问：从 Upwork 卷单转向直客月费</h4>
+          <p>早期在平台以 $25/小时熬夜接单，扣抽成仅剩 $20。转型后整理 3 个英语商业案例在 LinkedIn 精准触达 SaaS 创始人，改为 $2,800/月固定支持协议，签妥 W-8BEN，工时降一半、收入翻倍。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--em);">
+          <span class="case-tag" style="color:var(--em);">产品复利 · 顺势迁通道</span>
+          <h4>文档 AI 工具：$0 到 $11.5k MRR 升级路径</h4>
+          <p>定价 $29/月与 $249/年，先用 Creem（MoR）零公司成本跑通首年验证；稳过 $11.5k MRR 且出现企业开票需求后，才设港企切入 Stripe 直连并保留 Creem 作为灾备通道。</p>
+        </div>
+        <div class="case" style="border-left-color:var(--red);">
+          <span class="case-tag" style="color:var(--red);">电商尸检 · 毛利错估</span>
+          <h4>POD 印花独立站：卖 300 件倒亏 $1,400</h4>
+          <p>售价 $36、生产加运费 $19，以为毛利 $17 充裕。但实测 Meta 投流获客达 $18/单，叠加拒付罚金与欧盟 VAT 询函，越卖越亏——单件毛利低于 $20 的标品极难扛住欧美买量。</p>
+        </div>
+      </div>
+
+      <h3>双模单位经济测算器</h3>
+      <div class="calc">
+        <div class="calc-head">
+          <h4>出海双模单位经济测算器（SaaS 订阅 / POD 实物）</h4>
+          <span>在投入付费广告前先验证单笔正现金贡献</span>
+        </div>
+        <div class="mode-tabs">
+          <button class="m-tab on" data-mode="saas">海外 SaaS / 订阅模型</button>
+          <button class="m-tab" data-mode="pod">DTC / POD 实物模型</button>
+        </div>
+        <div id="saasPanel">
+          <div class="calc-grid">
+            <div class="field"><label>月费 ARPU（USD）</label><input type="number" id="sArpu" value="29" min="1"></div>
+            <div class="field"><label>月流失率 Churn %</label><input type="number" id="sChurn" value="5" min="0.5" max="50" step="0.5"></div>
+            <div class="field"><label>单客通道+API 成本（USD/月）</label><input type="number" id="sCogs" value="4" min="0"></div>
+            <div class="field"><label>获客成本 CAC（USD）</label><input type="number" id="sCac" value="65" min="0"></div>
+          </div>
+          <div class="calc-out">
+            <div class="kpi hi"><span class="k">客户终身毛利 LTV</span><span class="v" id="sLtv">—</span></div>
+            <div class="kpi"><span class="k">LTV : CAC 比率</span><span class="v" id="sRatio">—</span></div>
+            <div class="kpi"><span class="k">平均留存月数</span><span class="v" id="sLife">—</span></div>
+            <div class="kpi hi"><span class="k">CAC 回本周期</span><span class="v" id="sPb">—</span></div>
+          </div>
+        </div>
+        <div id="podPanel" style="display:none;">
+          <div class="calc-grid">
+            <div class="field"><label>零售价（USD）</label><input type="number" id="dPrice" value="32" min="1"></div>
+            <div class="field"><label>生产+履约运费（USD）</label><input type="number" id="dCost" value="18.5" min="0" step="0.5"></div>
+            <div class="field"><label>通道/平台费（USD）</label><input type="number" id="dFee" value="3.5" min="0" step="0.5"></div>
+            <div class="field"><label>拒付/退货计提 %</label><input type="number" id="dRet" value="3" min="0" max="40" step="0.5"></div>
+            <div class="field"><label>单均广告 CAC（USD）</label><input type="number" id="dAd" value="8" min="0" step="0.5"></div>
+          </div>
+          <div class="calc-out">
+            <div class="kpi"><span class="k">广告前净毛利</span><span class="v" id="dGp">—</span></div>
+            <div class="kpi hi"><span class="k">单件净利</span><span class="v" id="dProf">—</span></div>
+            <div class="kpi"><span class="k">净利率</span><span class="v" id="dMarg">—</span></div>
+            <div class="kpi hi"><span class="k">保本广告 ROI</span><span class="v" id="dRoi">—</span></div>
+          </div>
+        </div>
+        <div class="calc-verdict" id="ueVerdict"></div>
+      </div>
+
+      <h3>一页纸选路决策表 &amp; 四条出海常见误区</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>你当下的核心底牌</th><th>优先切入方向</th><th>同步配套搭建</th><th>早期建议避开</th></tr></thead>
+          <tbody>
+            <tr><td><strong>英语尚可、有技能、预算极低</strong></td><td>01 海外专业服务（最快破零）</td><td>02 高价模板包 + W-8BEN 与直客渠道</td><td>06 Amazon 囤货与 08 硬件认证</td></tr>
+            <tr><td><strong>有工程 / AI 能力，偏好资产复利</strong></td><td>05 SaaS / 扩展 或 04 应用</td><td>MoR 收款 + SEO/Reddit/X 内容引流</td><td>过早花费 ¥1.35 万开港企接 Stripe</td></tr>
+            <tr><td><strong>强审美 / 行业洞察 / 愿持续出镜</strong></td><td>02 数字素材 + 03 英文内容专栏</td><td>邮箱列表沉淀 + 联盟营销变现</td><td>单押平台广告分成等 2027 新规</td></tr>
+            <tr><td><strong>有成熟工厂或跨境供应链资源</strong></td><td>06 平台电商（综试区 4% 核定）</td><td>07 高溢价独立站承接复购</td><td>低毛利标品泛投欧美 Meta 广告</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="myth-grid">
+        <div class="myth"><div class="m-bad">误区：必须先注册美国/香港公司才能出海收钱</div><div class="m-good"><strong>真相：</strong>借助 Creem / Paddle 等 MoR 或平台收单，中国大陆个人无需境外主体即可合法合规收遍全球。</div></div>
+        <div class="myth"><div class="m-bad">误区：香港公司天然零税负，是绝佳避税工具</div><div class="m-good"><strong>真相：</strong>离岸豁免需漫长实质举证，且 2023 年已推行 FSIE 规则；其真实价值在于通道准入与有限责任。</div></div>
+        <div class="myth"><div class="m-bad">误区：拿到美元马上全部结汇成人民币最安全</div><div class="m-good"><strong>真相：</strong>来回换汇白损 3%–5%；业务需持续采购海外云、API 或广告时，原币留存是最划算的理财。</div></div>
+        <div class="myth"><div class="m-bad">误区：拒付输掉了退钱就行，不算大事</div><div class="m-good"><strong>真相：</strong>Visa VAMP 1.5% 统计欺诈与争议笔数，胜诉与退款均不剔除；一旦触线面临罚款与永久封户。</div></div>
+      </div>
+
+      <div class="callout">
+        <span class="ct">双币种三本账与离职安全门</span>
+        <p>财务上物理隔离：<strong>① 人民币安全垫账</strong>（存足 6 个月刚性生活费与国内社保医保）；<strong>② 外币业务周转账</strong>（USD/HKD 原币留存直付云服务、域名、海外广告）；<strong>③ 税务与年费预留账</strong>（每笔营收划出 10%–15% 应对 CRS 汇算与年审续费）。</p>
+      </div>
+
+      <div class="chk-head">
+        <h3 id="s4-90" style="margin:26px 0 6px;">90 天出海冷启动推进清单</h3>
+        <span class="chk-status" id="chkStatus">进度自动保存在本地浏览器</span>
+      </div>
+      <div class="chk" id="chkList">
+        <label><input type="checkbox" data-k="g1"><span><strong>第 1–15 天 · 收付基建：</strong>办妥 0 兑换费招行全币种卡 + 注册连连/万里汇本地美元户，完成 $20 小额实测并核对英文名与账号后缀。</span></label>
+        <label><input type="checkbox" data-k="g2"><span><strong>第 16–30 天 · 首单破零：</strong>接入 Creem / Paddle（严禁新入即将停服的 Lemon Squeezy）或开启 Upwork/直客，填妥 W-8BEN 拿下首笔美元付款。</span></label>
+        <label><input type="checkbox" data-k="g3"><span><strong>第 31–60 天 · 渠道与证据：</strong>固定运营 1 个长尾获取渠道（SEO/Reddit/YouTube），建立收支台账并留存登录 IP / 签收交付证据防拒付。</span></label>
+        <label><input type="checkbox" data-k="g4"><span><strong>第 61–90 天 · 备灾与防休眠：</strong>配置第 2 条备用收款通道完成小额验证；每季度在港卡/外币户做一笔真实消费防休眠（LS 老店须于 2027-01 中前启动迁移）。</span></label>
+      </div>
+
+      <div class="callout danger">
+        <span class="ct">三条客观止损信号</span>
+        <p><strong>① 连续 90 天零陌生人付费：</strong>反映需求或定价定位偏差，及时调整市场而非硬熬；<strong>② 获客成本连续两月高于生命周期毛利：</strong>收缩买量回到免费长尾验证；<strong>③ 单一平台或客户占比超 50% 达半年：</strong>必须立刻配置备用收单与分散获客。</p>
+      </div>
+    </section>
+
+    <!-- 跨海对照 -->
+    <section id="bridge" data-stages="all,prod,team">
+      <span class="chap-eyebrow">Domestic Bridge · 视野对照</span>
+      <h2>出海与国内的双轨协同逻辑</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>比较维度</th><th>海外市场（本册）</th><th>国内市场（国内册）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>定价锚点与毛利</strong></td><td><span class="g">普遍高出 4–7 倍（常见几十美元）</span></td><td>高度追求性价比（常见几十元客单）</td></tr>
+            <tr><td><strong>流量与分发机制</strong></td><td>搜索 SEO、垂直社区与长视频沉淀周期更长</td><td>算法推荐与短视频强驱动，停更易掉量</td></tr>
+            <tr><td><strong>核心售后风险</strong></td><td>银行卡拒付（Visa VAMP 1.5% 红线）</td><td>仅退款（实测占月单 3%–4%）与同质比价</td></tr>
+            <tr><td><strong>财税监管形态</strong></td><td>全球零门槛 VAT、W-8BEN 与 CRS 交换</td><td>7,000+ 平台按季向税务机关报送数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="./国内自由职业与创业全景指引.html"><strong>← 返回第一册：《国内自由职业与创业全景指引》</strong></a></p>
+    </section>
+
+    <!-- 附录一：术语速查 -->
+    <section id="glossary" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow gold">Appendix A · 术语速查</span>
+      <h2>核心跨境商业、支付与税务术语表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>术语</th><th>商业实质与释义</th><th>实操影响</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MoR（记录商户）</strong></td><td>法律上充当卖方开票、收钱、代缴全球流转税并扛拒付</td><td>Creem / Paddle 属此类，无境外主体个人起步首选</td></tr>
+            <tr><td><strong>PSP（支付服务商）</strong></td><td>仅提供收单通道，法律卖方、税务与拒付均归商户承担</td><td>Stripe / PayPal 属此类，需先有对应主体与税务能力</td></tr>
+            <tr><td><strong>Visa VAMP</strong></td><td>Visa 合并欺诈与争议监控指标（2026-04 起罚线 1.5%）</td><td>TC40+TC15 计数且胜诉不剔除，安全区宜严控 &lt;0.6%</td></tr>
+            <tr><td><strong>W-8BEN / W-8BEN-E</strong></td><td>非美居民个人 / 企业税务身份声明表（每 3 日历年到期）</td><td>避免美区平台/客户默认扣走 30% 预提税</td></tr>
+            <tr><td><strong>OSS / IOSS</strong></td><td>欧盟非居民一站式增值税申报机制（数字服务 / ≤€150 小包）</td><td>脱离 MoR 自接 Stripe 售欧时必须评估注册</td></tr>
+            <tr><td><strong>Form 5472</strong></td><td>外资持股美国 LLC 年度关联信息披露表</td><td>哪怕全年零收入也须按时申报，漏报罚 $25,000/份</td></tr>
+            <tr><td><strong>CRS</strong></td><td>共同申报准则，参与辖区间自动交换金融账户信息</td><td>中国居民境外所得须于次年 3–6 月汇算申报</td></tr>
+            <tr><td><strong>FSIE</strong></td><td>香港外地收入豁免机制（针对股息/利息/知识产权等被动收入）</td><td>设立港企须留意经济实质要求，非无条件免税</td></tr>
+            <tr><td><strong>DD+7</strong></td><td>Amazon 签收后锁定 7 天再进入结算周期的预留规则</td><td>叠加头程海运后，资金常年占用 70–110 天</td></tr>
+            <tr><td><strong>CE / FCC / SDoC</strong></td><td>欧盟与美国电子硬件准入强制合规认证标志</td><td>硬件出海须前置计入模具与认证的一次性摊销</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 附录二：规则快照与来源 -->
+    <section id="snapshot" data-stages="all,side,free,prod,team">
+      <span class="chap-eyebrow gold">Appendix B · 动态政策附录与来源</span>
+      <h2>2026 年底现行跨境费率、关停节点与官方依据</h2>
+      <div class="snap">
+        <span class="snap-badge">核校时点：2026-12-19 · 费率与准入规则动态变化，签约请以各机构官方条款为准</span>
+        <ul>
+          <li><strong>Lemon Squeezy 关停：</strong>2026-11-16 停止新开户，<strong>2027-03-31 彻底停服</strong>。替代方案 Stripe Managed Payments（基础费 + 3.5%，迁移期 1.5% 至 2027-12）仅覆盖 37 国，不含中国大陆，且不迁移店铺/卡密/联盟/PayPal 订阅。</li>
+          <li><strong>PayPal 中国（PPCN）：</strong>国际收款 4.40%+$0.30，电汇 $35/笔；企业 RMB 结汇 <strong>0.5% 限时优惠 2026-12-31 到期</strong>（后 1.0% + 服务费 6% 增值税）。</li>
+          <li><strong>Visa VAMP（2026-04-01）：</strong>商户 Excessive 阈值 <strong>1.5%</strong>（月 ≥1,500 笔，每笔罚 $8）；仅 RDR / CE 3.0 符合豁免口径。</li>
+          <li><strong>Apple / Google / YouTube：</strong>Apple 中国大陆 2026-03-15 起标准 25%、优惠档 <strong>12%</strong>（非中国 30%/15%）；Google Play 新个人号 12 人连测 14 天；YouTube 2027-02-01 起新号广告档升至 8,000h/2,000 万 Shorts，老号 1 月 31 日前须确认条款。</li>
+          <li><strong>主体与税收：</strong>香港利得税两级制（首 HK$200 万 8.25%，超出 16.5%）；中国个体户 200 万内减半征收（至 2027-12-31）；综试区实物零售出口 4% 应税所得率核定（2019 年第 36 号公告）。</li>
+        </ul>
+      </div>
+      <ul class="src-list">
+        <li>Lemon Squeezy 官方迁移公告（2026-11-16）、Stripe 费率与 VAMP 文档（stripe.com，2026-12）</li>
+        <li>PayPal（北京）企业账户费率表（paypal.cn，2026-12）、Apple Newsroom（2026-03/10）、Google Play 与 YouTube 官方帮助文档</li>
+        <li>香港税务局《利得税两级制》与 FSIE 指引、IRS Form 5472/W-8BEN 指南、国家外汇管理局汇发〔2014〕37 号、财政部 2020 年第 3 号及 2019 年第 36 号公告</li>
+        <li>Creem / Paddle / Dodo / Gumroad / 连连 / 万里汇 / Airwallex / Payoneer / 汇丰蓝狮子 / 招行全币种官方公示、Upwork 2026 财报与 Baremetrics 基准</li>
+      </ul>
+      <p style="font-size:12.4px;color:var(--ink-3);">声明：文中算例与测算器用于结构化推演与量级判断，不构成针对特定个案的税务、法律、外汇合规或投资建议。</p>
+    </section>
+  </main>
+
+  <aside class="toc">
+    <div class="rt">本册导览</div>
+    <a href="#s1" class="lv1">01 定路径</a>
+    <a href="#s1-stage" class="lv2">四阶段光谱与卖方归属</a>
+    <a href="#s1-models" class="lv2">总表与八类出海形态</a>
+    <a href="#s2" class="lv1">02 拓客与定价</a>
+    <a href="#s2-price" class="lv2">美元保底报价测算器</a>
+    <a href="#s2-win" class="lv2">涉外 6 条合同清单</a>
+    <a href="#s3" class="lv1">03 收付与合规</a>
+    <a href="#s3-calc" class="lv2">MoR vs Stripe 临界计算</a>
+    <a href="#s3-tax" class="lv2">港企税负曲线与红线</a>
+    <a href="#s4" class="lv1">04 经营与复盘</a>
+    <a href="#s4-case" class="lv2">三类案例、测算与误区</a>
+    <a href="#s4-90" class="lv2">90 天清单与止损</a>
+    <div class="rt">对照与附录</div>
+    <a href="#bridge">国内结构对照</a>
+    <a href="#glossary">核心术语表</a>
+    <a href="#snapshot">规则快照与来源</a>
+    <div class="rt">页面跳转</div>
+    <a href="./index.html">← 回主页</a>
+    <a href="./国内自由职业与创业全景指引.html">← 返回国内册</a>
+  </aside>
+</div>
+
+<footer>出海自由职业与创业全景指引 · 2026 年 12 月核校版</footer>
+
+<script>
+(function(){
+  // 进度条与目录高亮
+  var bar = document.getElementById('bar');
+  var links = Array.from(document.querySelectorAll('aside.toc a'));
+  var map = links.map(function(a){return {a:a, el:document.querySelector(a.getAttribute('href'))};}).filter(function(o){return o.el;});
+  function onScroll(){
+    var s = window.scrollY, h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(bar && h > 0) bar.style.width = Math.min(100, s / h * 100) + '%';
+    var y = s + 130, cur = map[0];
+    map.forEach(function(o){ if(o.el.getBoundingClientRect().top + s <= y) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 阶段聚焦
+  document.querySelectorAll('.s-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.s-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var st = btn.getAttribute('data-stage');
+      document.querySelectorAll('section[data-stages]').forEach(function(sec){
+        var list = sec.getAttribute('data-stages').split(',');
+        sec.classList.toggle('dimmed', st !== 'all' && list.indexOf(st) === -1);
+      });
+    });
+  });
+
+  // 展开/收起全部业务卡
+  var tBtn = document.getElementById('toggleAllModels');
+  var allOpen = false;
+  if(tBtn){
+    tBtn.addEventListener('click', function(){
+      allOpen = !allOpen;
+      document.querySelectorAll('details.model').forEach(function(d){ d.open = allOpen; });
+      tBtn.textContent = allOpen ? '收起全部' : '展开全部';
+    });
+  }
+
+  // 90天清单本地保存
+  var storeKey = 'global_freelance_chk_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e){}
+  var boxes = Array.from(document.querySelectorAll('#chkList input[type="checkbox"]'));
+  function updateChkStatus(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    var el = document.getElementById('chkStatus');
+    if(el) el.textContent = '已完成 ' + done + ' / ' + boxes.length + '（自动保存在本地）';
+  }
+  boxes.forEach(function(box){
+    var k = box.getAttribute('data-k');
+    if(saved[k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[k] = box.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+      updateChkStatus();
+    });
+  });
+  updateChkStatus();
+
+  // 工具 ① 美元报价测算
+  function updUsd(){
+    var t = Math.max(200, +document.getElementById('uTgt').value || 4500);
+    var d = Math.max(1, +document.getElementById('uDay').value || 14);
+    var r = Math.min(0.8, Math.max(0, (+document.getElementById('uRes').value || 20)/100));
+    document.getElementById('uDayV').textContent = d + ' 天';
+    document.getElementById('uResV').textContent = Math.round(r*100) + '%';
+    var rev = t / (1 - r), rate = rev / d, hr = rate / 6;
+    document.getElementById('uRev').textContent = '$' + Math.round(rev).toLocaleString();
+    document.getElementById('uRate').textContent = '$' + Math.round(rate).toLocaleString();
+    document.getElementById('uHr').textContent = '$' + Math.round(hr).toLocaleString();
+    document.getElementById('uCny').textContent = '¥' + Math.round(t * 7.1).toLocaleString();
+    document.getElementById('uVerdict').innerHTML = '对标参照：只要英语沟通清晰且能独立交付结果，<strong>$' + Math.round(hr) + '/小时</strong>（约 ¥' + Math.round(hr*7.1) + '/小时）在欧美市场具备极强性价比。';
+  }
+  ['uTgt','uDay','uRes'].forEach(function(id){ document.getElementById(id).addEventListener('input', updUsd); });
+  updUsd();
+
+  // 工具 ② MoR vs Stripe 年度总成本
+  function updMor(){
+    var m = +document.getElementById('gmv').value || 5000;
+    var aov = Math.max(5, +document.getElementById('aov').value || 49);
+    var intl = (+document.getElementById('intl').value || 90)/100;
+    document.getElementById('gmvV').textContent = '$' + m.toLocaleString() + '/月';
+    document.getElementById('intlV').textContent = Math.round(intl*100) + '%';
+    var rev = m * 12, tx = rev / aov;
+    var creem = rev * 0.039 + tx * 0.40 + rev * 0.01; // 含银行提现 1%
+    var paddle = rev * 0.05 + tx * 0.50;
+    var stHk = rev * (0.034 + intl * 0.005) + tx * 0.30 + 1900;
+    var stUs = rev * (0.029 + intl * 0.015) + tx * 0.30 + 1000;
+    document.getElementById('oCreem').textContent = '$' + Math.round(creem).toLocaleString();
+    document.getElementById('oPaddle').textContent = '$' + Math.round(paddle).toLocaleString();
+    document.getElementById('oStHk').textContent = '$' + Math.round(stHk).toLocaleString();
+    document.getElementById('oStUs').textContent = '$' + Math.round(stUs).toLocaleString();
+    var vd = document.getElementById('morVerdict');
+    if(creem <= stHk && creem <= stUs){
+      vd.style.background='#ECFDF5'; vd.style.color='#047857';
+      vd.innerHTML='当前年流水 <strong>$' + rev.toLocaleString() + '</strong>：<strong>Creem（MoR）综合总成本仍最低</strong>，且同步免除全球零门槛 VAT 申报与拒付监控风险，暂无需过早设立境外公司。';
+    } else {
+      vd.style.background='#F0F9FF'; vd.style.color='#0F4C81';
+      vd.innerHTML='当前年流水 <strong>$' + rev.toLocaleString() + '</strong>：账面上 <strong>Stripe 直连已具成本优势</strong>（未计自行申报欧盟/英国 VAT 的会计费用）。若客户地区集中或需本地支付方式，可启动港/美主体评估并保留 MoR 作为灾备通道。';
+    }
+  }
+  ['gmv','aov','intl'].forEach(function(id){ document.getElementById(id).addEventListener('input', updMor); });
+  updMor();
+
+  // 工具 ③ 双模单位经济
+  var ueMode = 'saas';
+  document.querySelectorAll('.m-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.m-tab').forEach(function(t){t.classList.remove('on');});
+      tab.classList.add('on');
+      ueMode = tab.getAttribute('data-mode');
+      document.getElementById('saasPanel').style.display = ueMode === 'saas' ? 'block' : 'none';
+      document.getElementById('podPanel').style.display = ueMode === 'pod' ? 'block' : 'none';
+      updUE();
+    });
+  });
+  function updUE(){
+    var vd = document.getElementById('ueVerdict');
+    if(ueMode === 'saas'){
+      var arpu = Math.max(1, +document.getElementById('sArpu').value || 29);
+      var churn = Math.max(0.005, (+document.getElementById('sChurn').value || 5)/100);
+      var cogs = Math.max(0, +document.getElementById('sCogs').value || 0);
+      var cac = Math.max(0, +document.getElementById('sCac').value || 0);
+      var gm = Math.max(0, arpu - cogs);
+      var life = 1 / churn, ltv = gm * life;
+      var ratio = cac > 0 ? ltv / cac : 99;
+      var pb = gm > 0 ? cac / gm : 99;
+      document.getElementById('sLtv').textContent = '$' + Math.round(ltv);
+      document.getElementById('sRatio').textContent = cac > 0 ? (ratio.toFixed(1) + ' : 1') : '自然获客';
+      document.getElementById('sLife').textContent = life.toFixed(1) + ' 个月';
+      document.getElementById('sPb').textContent = pb >= 99 ? '难以回本' : (pb.toFixed(1) + ' 个月');
+      if(ratio >= 3 && pb <= 6){ vd.style.background='#ECFDF5'; vd.style.color='#047857'; vd.textContent='健康：LTV : CAC ≥ 3 且半年内收回获客成本，具备加大 SEO / 内容与年付推广的条件。'; }
+      else if(ratio >= 1.5){ vd.style.background='#FFFBEB'; vd.style.color='#B45309'; vd.textContent='承压：建议优先优化定价至 $29–$49 档或提升留存率，暂缓大规模买量。'; }
+      else { vd.style.background='#FFF1F2'; vd.style.color='#BE123C'; vd.textContent='失衡：获客投入超过客户终身贡献毛利，应回归刚需验证与免费长尾渠道。'; }
+    } else {
+      var p = Math.max(1, +document.getElementById('dPrice').value || 32);
+      var c = Math.max(0, +document.getElementById('dCost').value || 0);
+      var f = Math.max(0, +document.getElementById('dFee').value || 0);
+      var ret = Math.min(0.4, Math.max(0, (+document.getElementById('dRet').value || 0)/100));
+      var ad = Math.max(0, +document.getElementById('dAd').value || 0);
+      var gp = p * (1 - ret) - c - f;
+      var prof = gp - ad;
+      var marg = p > 0 ? prof / p * 100 : 0;
+      var roi = gp > 0 ? p / gp : 99;
+      document.getElementById('dGp').textContent = '$' + gp.toFixed(1);
+      document.getElementById('dProf').textContent = '$' + prof.toFixed(1);
+      document.getElementById('dMarg').textContent = marg.toFixed(1) + '%';
+      document.getElementById('dRoi').textContent = roi >= 99 ? '难以回本' : ('1 : ' + roi.toFixed(2));
+      if(prof < 0){ vd.style.background='#FFF1F2'; vd.style.color='#BE123C'; vd.textContent='警示：计入拒付退货计提后每单亏损，须提高客单价（套装捆绑）或停止泛投流。'; }
+      else if(marg < 12){ vd.style.background='#FFFBEB'; vd.style.color='#B45309'; vd.textContent='偏紧：余量难以抵抗广告竞价波动与拒付争议成本，须依赖细分情绪或社群溢价。'; }
+      else { vd.style.background='#ECFDF5'; vd.style.color='#047857'; vd.textContent='健康：单位经济跑正，注意留存签收证明并评估欧盟/英国零门槛 VAT 注册义务。'; }
+    }
+  }
+  ['sArpu','sChurn','sCogs','sCac','dPrice','dCost','dFee','dRet','dAd'].forEach(function(id){ document.getElementById(id).addEventListener('input', updUE); });
+  updUE();
+})();
+</script>
+</body>
+</html>
